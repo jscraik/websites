@@ -6,16 +6,19 @@ test.describe("portfolio interface contracts", () => {
     await preparePage(page, "/");
 
     const panel = page.locator(".feature-block-img--skills");
-    const artwork = panel.locator(".skillsbar-artwork");
-    const caption = panel.locator(".feature-proof-panel");
-    const [panelBox, artworkBox, captionBox] = await Promise.all([panel.boundingBox(), artwork.boundingBox(), caption.boundingBox()]);
-    expect(panelBox).not.toBeNull();
-    expect(artworkBox).not.toBeNull();
-    expect(captionBox).not.toBeNull();
-    expect(artworkBox!.y).toBeCloseTo(panelBox!.y, 0);
-    expect(artworkBox!.width).toBeCloseTo(panelBox!.width, 0);
-    expect(captionBox!.y).toBeCloseTo(artworkBox!.y + artworkBox!.height, 0);
-    expect(artworkBox!.height + captionBox!.height).toBeCloseTo(panelBox!.height, 0);
+    await expect(panel.locator(".skillsbar-artwork")).toBeVisible();
+    await expect(panel.locator(".feature-proof-panel")).toBeVisible();
+
+    // Read all three boxes in the same frame while the entry animation settles.
+    const [panelBox, artworkBox, captionBox] = await panel.evaluate(element => [
+      element.getBoundingClientRect().toJSON(),
+      element.querySelector(".skillsbar-artwork")!.getBoundingClientRect().toJSON(),
+      element.querySelector(".feature-proof-panel")!.getBoundingClientRect().toJSON(),
+    ]);
+    expect(artworkBox.y).toBeCloseTo(panelBox.y, 0);
+    expect(artworkBox.width).toBeCloseTo(panelBox.width, 0);
+    expect(captionBox.y).toBeCloseTo(artworkBox.bottom, 0);
+    expect(artworkBox.height + captionBox.height).toBeCloseTo(panelBox.height, 0);
   });
 
   test("pullquote copy buttons copy the quote and current article URL", async ({ page }) => {

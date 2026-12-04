@@ -548,7 +548,7 @@ test.describe("UI polish contracts", () => {
     await preparePage(page, "/now/");
 
     const shell = await page.evaluate(() => ({
-      viewportWidth: window.innerWidth,
+      viewportWidth: document.documentElement.getBoundingClientRect().width,
       mainWidth: document.querySelector("main")!.getBoundingClientRect().width,
       headerBackground: getComputedStyle(document.querySelector(".site-header")!).backgroundImage,
       mainBackground: getComputedStyle(document.querySelector("main")!).backgroundImage,
