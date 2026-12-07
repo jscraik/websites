@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
+import { launchPatchedChrome } from "./lib/patched-chrome.mjs";
 
 const repoRoot = process.cwd();
 const distRoot = path.join(repoRoot, "dist");
@@ -36,7 +37,7 @@ try {
     browser = await chromium.connectOverCDP(cdpEndpoint, { noDefaults: true });
     context = await browser.newContext();
   } else {
-    browser = await chromium.launch();
+    browser = await launchPatchedChrome(chromium);
     context = await browser.newContext();
   }
 } catch (error) {
