@@ -1,4 +1,15 @@
-import { expect, test } from "../helpers/test";
+import { expect, test, type Locator } from "../helpers/test";
+
+async function clickAfterEntrySettles(link: Locator) {
+  await expect(link).toBeVisible();
+  await expect.poll(() => link.evaluate(element => {
+    for (let ancestor: Element | null = element; ancestor; ancestor = ancestor.parentElement) {
+      if (ancestor.getAnimations().some(animation => animation.playState === "running")) return false;
+    }
+    return true;
+  })).toBe(true);
+  await link.click();
+}
 
 test.describe("navigation without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
@@ -15,15 +26,9 @@ test.describe("navigation without JavaScript", () => {
     await expect(page).toHaveURL(/\/now\/$/);
     await expect(page.locator("main h1")).toBeVisible();
 
-    await page.goBack({ waitUntil: "commit" });
-    await expect(start).toBeVisible();
-    await expect.poll(() => start.evaluate(element => {
-      for (let ancestor: Element | null = element; ancestor; ancestor = ancestor.parentElement) {
-        if (ancestor.getAnimations().some(animation => animation.playState === "running")) return false;
-      }
-      return true;
-    })).toBe(true);
-    await start.click();
+    await page.goBack();
+    await expect(page).toHaveURL("/");
+    await clickAfterEntrySettles(start);
     await expect(page).toHaveURL(/\/demos\/skillsbar\/$/);
     await expect(page.locator("main h1")).toBeVisible();
     const fallback = page.locator(".scenario-fallback");
@@ -42,8 +47,9 @@ test.describe("navigation without JavaScript", () => {
       "Installed copy found",
     ]);
 
-    await page.goBack({ waitUntil: "commit" });
-    await page.locator('main a[href="/work/skillsbar/"]').first().click();
+    await page.goBack();
+    await expect(page).toHaveURL("/");
+    await clickAfterEntrySettles(page.locator('main a[href="/work/skillsbar/"]').first());
     await expect(page).toHaveURL(/\/work\/skillsbar\/$/);
     await expect(page.locator("main h1")).toContainText("SkillsProof");
 
