@@ -130,3 +130,7 @@ schema_version: 2
 - Supplemental: generated screenshots, recordings, runtime cards, Playwright reports, and ad hoc artifacts unless the user explicitly asks to promote them.
 
 - When explaining something to the user, use the `visualize` skill when a diagram materially improves the explanation.
+
+## CircleCI governance pilot
+
+Use the `native-linear-gate`, `native-risk-policy-gate`, and `native-docs-gate` results as parallel evidence during the migration. Keep the current required checks and existing Harness jobs until the replacements have been verified on a live pull request.

@@ -20,6 +20,39 @@ commands:
             npm view "@brainwav/coding-harness@${harness_version}" version --json
 
 jobs:
+  run-native-governance:
+    docker:
+      - image: cimg/node:26.3.0
+    resource_class: small
+    parameters:
+      check:
+        type: enum
+        enum: [linear, risk, docs]
+    steps:
+      - checkout
+      - run:
+          name: Fetch comparison base
+          command: git fetch --no-tags origin +main:refs/remotes/origin/main
+      - run:
+          name: Test native governance rules
+          command: node --test scripts/test-circleci-governance.mjs
+      - run:
+          name: Evaluate native << parameters.check >> policy
+          command: |
+            set -euo pipefail
+            if [[ "<< parameters.check >>" == "linear" ]]; then
+              if ! command -v gh >/dev/null 2>&1; then
+                sudo apt-get update
+                sudo apt-get install -y gh
+              fi
+              export GH_TOKEN="${GITHUB_PERSONAL_ACCESS_TOKEN:-${GH_TOKEN:-${GITHUB_TOKEN:-}}}"
+              pr_ref="$(HARNESS_CIRCLECI_PR_REF_CHECK_NAME=native-linear-gate bash scripts/resolve-circleci-pr-ref.sh)"
+              gh pr view "$pr_ref" --repo jscraik/websites --json body,title,headRefName,headRefOid \
+                | node scripts/check-circleci-governance.mjs linear
+            else
+              node scripts/check-circleci-governance.mjs "<< parameters.check >>"
+            fi
+
   typecheck-complete:
     docker:
       - image: cimg/node:26.3.0
@@ -381,6 +414,32 @@ workflows:
 
           command: bash scripts/run-harness-gate.sh policy-gate --max-tier medium --json
 
+          filters:
+            branches:
+              ignore: main
+            tags:
+              ignore: /.*/
+      - run-native-governance:
+          name: native-linear-gate
+          check: linear
+          requires:
+            - pr-template
+          filters:
+            branches:
+              ignore: main
+            tags:
+              ignore: /.*/
+      - run-native-governance:
+          name: native-risk-policy-gate
+          check: risk
+          filters:
+            branches:
+              ignore: main
+            tags:
+              ignore: /.*/
+      - run-native-governance:
+          name: native-docs-gate
+          check: docs
           filters:
             branches:
               ignore: main
