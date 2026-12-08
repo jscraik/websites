@@ -547,13 +547,24 @@ test.describe("UI polish contracts", () => {
     await page.setViewportSize({ width: 645, height: 964 });
     await preparePage(page, "/now/");
 
-    const shell = await page.evaluate(() => ({
-      viewportWidth: window.innerWidth,
-      mainWidth: document.querySelector("main")!.getBoundingClientRect().width,
-      headerBackground: getComputedStyle(document.querySelector(".site-header")!).backgroundImage,
-      mainBackground: getComputedStyle(document.querySelector("main")!).backgroundImage,
-      mainBackgroundColor: getComputedStyle(document.querySelector("main")!).backgroundColor
-    }));
+    const shell = await page.evaluate(() => {
+      const viewportProbe = document.createElement("div");
+      viewportProbe.style.cssText = "position: fixed; inset: 0; visibility: hidden; pointer-events: none;";
+      document.body.append(viewportProbe);
+      // Measure the fixed viewport independently of the root element's width.
+      const viewportWidth = viewportProbe.getBoundingClientRect().width;
+      viewportProbe.remove();
+
+      const main = document.querySelector("main")!;
+      const mainStyle = getComputedStyle(main);
+      return {
+        viewportWidth,
+        mainWidth: main.getBoundingClientRect().width,
+        headerBackground: getComputedStyle(document.querySelector(".site-header")!).backgroundImage,
+        mainBackground: mainStyle.backgroundImage,
+        mainBackgroundColor: mainStyle.backgroundColor
+      };
+    });
 
     expect(shell.mainWidth).toBe(shell.viewportWidth);
     expect(shell.headerBackground).toBe("none");

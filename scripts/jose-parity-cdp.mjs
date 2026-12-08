@@ -89,13 +89,12 @@ if (!referenceBaseURL) {
 }
 
 let browser;
-let page;
 let context;
 
 try {
   browser = await connectToChrome();
   context = await browser.newContext();
-  page = await context.newPage();
+  const page = await context.newPage();
   const rows = [];
 
   for (const viewport of viewports) {
@@ -170,11 +169,10 @@ try {
   console.error(error?.stack ?? error);
   process.exitCode = 1;
 } finally {
-  if (page) {
-    await page.close().catch(() => {});
-  }
   if (context) {
-    await context.close().catch(() => {});
+    await context.close().catch(() => {
+      console.warn("Could not close the isolated Chrome context.");
+    });
   }
 }
 

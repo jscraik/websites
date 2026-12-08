@@ -86,7 +86,7 @@ for (const scriptPath of ["tests/screenshots/jose-jamie.spec.ts", "scripts/jose-
     );
     assert.match(
       source,
-      /if \(context\) \{\s+await context\.close\(\)\.catch\(\(\) => \{\}\);\s+\}/,
+      /if \(context\) \{\s+await context\.close\(\)\.catch\(/,
       "CDP parity must release only its own isolated context",
     );
     assert.doesNotMatch(source, /browser\.close\(|browser\.contexts\(/,
