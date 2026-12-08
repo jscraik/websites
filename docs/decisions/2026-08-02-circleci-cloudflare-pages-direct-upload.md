@@ -30,10 +30,15 @@ Use **CircleCI-controlled Cloudflare Pages Direct Upload**:
   `CLOUDFLARE_PAGES_PROJECT`; values are never stored in source or echoed.
 - Wrangler is invoked at the repository-pinned version (`4.69.0`) and receives
   `--branch=main` plus the checked-out Git SHA as `--commit-hash` metadata.
-- Before upload, the job plans a `portfolio-production` release for the
-  checked-out SHA. After upload, it marks the release running and requires the
-  public homepage to return HTTP 200. The `release-portfolio` job then listens
-  for the named `website_uptime` failure signal for 15 minutes.
+- The publish job stamps four HTML routes with the checked-out SHA and
+  verifies the Pages project's production branch before uploading. It runs
+  the smoke check on the immutable preview deployment URL. A failed preview
+  stops publication.
+- The job plans a `portfolio-production` release and uploads the same stamped
+  directory to `main`. It marks the release running and checks the production
+  hostname for the same revision on `/`, `/proof/`, `/blog/`, and `/contact/`.
+  The `release-portfolio` job then listens for the named `website_uptime`
+  failure signal for 15 minutes.
 - Automatic rollback remains disabled. A CircleCI release version is a Git SHA;
   Cloudflare's rollback API requires a Pages deployment ID. Do not enable
   automatic rollback until the mapping and rollback path have been verified.
@@ -59,9 +64,13 @@ account, DNS, or hosted-state setup.
 - The uploaded artifact is source- and build-bound to the CircleCI checkout.
 - A missing or mis-scoped CircleCI context fails the publish job before an
   upload is attempted.
-- The homepage check establishes that the public URL returned HTTP 200 from
-  the CI runner; it does not prove that the response is the newly uploaded
-  commit or that every route works.
+- The release smoke check requires HTTP 200 HTML and the expected
+  revision-and-route marker on each selected page. It rejects redirects,
+  stale releases, and a fallback page served with HTTP 200.
+- If the production smoke fails after upload, verify the current deployment
+  and choose the previous successful production deployment in Pages. Roll
+  back by deployment ID and repeat the same smoke check on the restored
+  revision through the production hostname.
 - CircleCI succeeds when the validation window closes without a matching
   failure. A silent or disconnected monitor is therefore not evidence of a
   healthy release. Verify webhook delivery during an active validation window
