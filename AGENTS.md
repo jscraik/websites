@@ -107,6 +107,8 @@ schema_version: 2
   dependency compatibility notes in `docs/agents/00-architecture-bootstrap.md` and
   architecture and governance documentation before push. The removed diagram
   dependency is not a release requirement; stored projections are historical.
+- Keep Astro at `7.4.7` or later for the production audit. Preserve the existing
+  audit thresholds when updating Astro or its lockfile.
 
 ## Visual Reference Work
 - Preserve Jamie's site identity while using Jose Ocando as a structural reference. Do not replace source content or brand direction with copied benchmark content.
