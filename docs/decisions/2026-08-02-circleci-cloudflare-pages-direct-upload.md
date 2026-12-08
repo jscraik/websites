@@ -67,10 +67,20 @@ account, DNS, or hosted-state setup.
 - The release smoke check requires HTTP 200 HTML and the expected
   revision-and-route marker on each selected page. It rejects redirects,
   stale releases, and a fallback page served with HTTP 200.
+  <!-- coderabbit-ai-generated:v1 -->
+
+  <!-- coderabbit-ai-generated-section:v1:921a30de9a329020372db0de1e19c4037737e7a69bfbecb01e4394656c5bb6a6 -->
+
 - If the production smoke fails after upload, verify the current deployment
-  and choose the previous successful production deployment in Pages. Roll
-  back by deployment ID and repeat the same smoke check on the restored
-  revision through the production hostname.
+  and select an earlier successful production deployment with a
+  `deployment-revision` marker on all four smoke routes. Roll back by
+  deployment ID, then run
+  `node scripts/release-smoke.mjs verify <restored-sha> https://jscraik.com 5`
+  using the restored deployment's full Git SHA. Deployments published before
+  stamping was introduced are outside this procedure. If no stamped target
+  exists, escalate to the Cloudflare account owner before rolling back.
+
+  <!-- /coderabbit-ai-generated:v1 -->
 - CircleCI succeeds when the validation window closes without a matching
   failure. A silent or disconnected monitor is therefore not evidence of a
   healthy release. Verify webhook delivery during an active validation window
@@ -139,10 +149,16 @@ hosted publication only after the domain reports active.
   the project's custom domain settings, add `jscraik.com`, and verify the DNS
   CNAME record points to the Pages project. Escalate to the DNS administrator if
   DNS changes are restricted.
+  <!-- coderabbit-ai-generated:v1 -->
+
+  <!-- coderabbit-ai-generated-section:v1:07ba72d1918a05d5290d368b4b1ee2a5c5ebf9effefc73a46398087b929ae7b4 -->
+
 - **A release fails after upload**: The new Pages deployment may still be live.
-  Inspect Cloudflare Pages and, if needed, manually roll back to a verified
-  earlier production deployment. A failed CircleCI status does not itself
-  revert Cloudflare.
+  Inspect Cloudflare Pages and, if needed, follow the stamped deployment
+  rollback procedure in [Consequences](#consequences). A failed CircleCI
+  status does not itself revert Cloudflare.
+
+  <!-- /coderabbit-ai-generated:v1 -->
 - **No monitoring events appear**: Check the secret expiry, webhook delivery,
   component, environment, project and signal names. A release that passes with
   no matching events has not proved the monitoring connection.

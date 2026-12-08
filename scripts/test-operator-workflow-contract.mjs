@@ -510,11 +510,30 @@ check("CircleCI publication reports upload and health failures", () => {
     + '[ "${CI_TEST_FAILURE:-}" != plan ] || [ "$1 $2 $3" != "run release plan" ] || exit 44\n'
     + '[ "${CI_TEST_FAILURE:-}" != running ] || [ "$1 $2 $3 $4 $5" != "run release update portfolio-production --status=running" ] || exit 45\n'
     + '[ "${CI_TEST_FAILURE:-}" != upload-report ] || [ "$1 $2 $3 $4 $5" != "run release update portfolio-production --status=FAILED" ] || exit 77\n');
+  const previewUrl = "https://abcdef12.portfolio.pages.dev";
   fake("npx", 'printf "%s\\n" "upload $*" >> "$CI_TEST_TRACE"\n'
-    + 'case "${CI_TEST_FAILURE:-}" in upload|upload-report) exit 42 ;; esac\n');
-  fake("curl", 'printf "%s\\n" "probe $*" >> "$CI_TEST_TRACE"\n'
-    + '[ "${CI_TEST_FAILURE:-}" != probe ] || exit 43\n'
-    + 'if [ "${CI_TEST_FAILURE:-}" = redirect ]; then printf 302; else printf 200; fi\n');
+    + 'case " $* " in\n'
+    + '  *" --branch=release-preview-' + commit + ' "*)\n'
+    + '    if [ "$CI_TEST_FAILURE" = preview-url ]; then\n'
+    + '      printf "%s\\n" "Deployment complete! Take a peek over at https://abcdef12.other.pages.dev"\n'
+    + '    else\n'
+    + '      printf "%s\\n" "Deployment complete! Take a peek over at ' + previewUrl + '"\n'
+    + '    fi ;;\n'
+    + '  *" --branch=main "*)\n'
+    + '    case "$CI_TEST_FAILURE" in upload|upload-report) exit 42 ;; esac ;;\n'
+    + '  *) exit 99 ;;\n'
+    + 'esac\n');
+  fake("node", 'case "$*" in\n'
+    + '  "scripts/release-smoke.mjs stamp ' + commit + '") ;;\n'
+    + '  "scripts/release-smoke.mjs check-project") printf "%s\\n" portfolio.pages.dev ;;\n'
+    + '  "scripts/release-smoke.mjs verify ' + commit + ' ' + previewUrl + ' 5")\n'
+    + '    printf "%s\\n" "verify $3 $4 $5" >> "$CI_TEST_TRACE"\n'
+    + '    [ "$CI_TEST_FAILURE" != preview-mismatch ] || exit 43 ;;\n'
+    + '  "scripts/release-smoke.mjs verify ' + commit + ' https://jscraik.com 5")\n'
+    + '    printf "%s\\n" "verify $3 $4 $5" >> "$CI_TEST_TRACE"\n'
+    + '    [ "$CI_TEST_FAILURE" != production-mismatch ] || exit 43 ;;\n'
+    + '  *) exit 99 ;;\n'
+    + 'esac\n');
   const run = (failure, credentials = true) => {
     writeFileSync(trace, "");
     const env = {
@@ -531,37 +550,48 @@ check("CircleCI publication reports upload and health failures", () => {
   try {
     const success = run("");
     assert.equal(success.result.status, 0, success.result.stderr);
-    assert.match(success.events[0], new RegExp("^run release plan portfolio-production .*--target-version=" + commit + "$"));
-    assert.match(success.events[1], /^upload .*wrangler@4\.69\.0 pages deploy dist /);
-    assert.equal(success.events[2], "run release update portfolio-production --status=running");
-    assert.match(success.events[3], /^probe .*https:\/\/jscraik\.com\//);
-    assert.equal(success.events.length, 4);
+    const previewUpload = "upload --yes wrangler@4.69.0 pages deploy dist --project-name=portfolio "
+      + `--branch=release-preview-${commit} --commit-hash=${commit} --commit-message=CircleCI release preview ${commit}`;
+    const previewVerify = `verify ${commit} ${previewUrl} 5`;
+    const plan = "run release plan portfolio-production --environment-name=production --component-name=portfolio "
+      + `--target-version=${commit}`;
+    const productionUpload = "upload --yes wrangler@4.69.0 pages deploy dist --project-name=portfolio "
+      + `--branch=main --commit-hash=${commit} --commit-message=CircleCI main publish ${commit}`;
+    const running = "run release update portfolio-production --status=running";
+    const productionVerify = `verify ${commit} https://jscraik.com 5`;
+    const failed = "run release update portfolio-production --status=FAILED";
+    const failedKeepLive = failed + " --keep-target-version-live";
+    assert.deepEqual(success.events, [previewUpload, previewVerify, plan, productionUpload, running, productionVerify]);
     assert.doesNotMatch(success.result.stdout + success.result.stderr, /test-token/);
+
+    const previewUrlFailure = run("preview-url");
+    assert.equal(previewUrlFailure.result.status, 1);
+    assert.match(previewUrlFailure.result.stderr, /did not return the immutable preview URL/);
+    assert.deepEqual(previewUrlFailure.events, [previewUpload]);
+
+    const previewMismatch = run("preview-mismatch");
+    assert.equal(previewMismatch.result.status, 43);
+    assert.deepEqual(previewMismatch.events, [previewUpload, previewVerify]);
 
     const uploadFailure = run("upload");
     assert.equal(uploadFailure.result.status, 42);
-    assert.equal(uploadFailure.events.at(-1), "run release update portfolio-production --status=FAILED");
-    assert.equal(uploadFailure.events.some((event) => event.startsWith("probe ")), false);
+    assert.deepEqual(uploadFailure.events, [previewUpload, previewVerify, plan, productionUpload, failed]);
 
     const runningFailure = run("running");
     assert.equal(runningFailure.result.status, 45);
-    assert.equal(runningFailure.events.at(-1), "run release update portfolio-production --status=FAILED --keep-target-version-live");
-    assert.equal(runningFailure.events.some((event) => event.startsWith("probe ")), false);
+    assert.deepEqual(runningFailure.events, [previewUpload, previewVerify, plan, productionUpload, running, failedKeepLive]);
 
-    const probeFailure = run("probe");
-    assert.equal(probeFailure.result.status, 43);
-    assert.equal(probeFailure.events.at(-1), "run release update portfolio-production --status=FAILED --keep-target-version-live");
-
-    const redirect = run("redirect");
-    assert.notEqual(redirect.result.status, 0);
-    assert.equal(redirect.events.at(-1), "run release update portfolio-production --status=FAILED --keep-target-version-live");
+    const productionMismatch = run("production-mismatch");
+    assert.equal(productionMismatch.result.status, 43);
+    assert.deepEqual(productionMismatch.events, [...success.events, failedKeepLive]);
 
     const reportingFailure = run("upload-report");
     assert.equal(reportingFailure.result.status, 42);
+    assert.deepEqual(reportingFailure.events, uploadFailure.events);
 
     const planFailure = run("plan");
     assert.equal(planFailure.result.status, 44);
-    assert.equal(planFailure.events.length, 1);
+    assert.deepEqual(planFailure.events, [previewUpload, previewVerify, plan]);
     const missingToken = run("", false);
     assert.notEqual(missingToken.result.status, 0);
     assert.deepEqual(missingToken.events, []);
