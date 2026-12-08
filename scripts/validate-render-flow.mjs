@@ -1,7 +1,7 @@
+import { launchPatchedChrome, connectPatchedChrome } from "./lib/patched-chrome.mjs";
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
-import { launchPatchedChrome } from "./lib/patched-chrome.mjs";
 
 const repoRoot = process.cwd();
 const distRoot = path.join(repoRoot, "dist");
@@ -19,6 +19,7 @@ if (!fs.existsSync(distRoot)) {
   process.exit(1);
 }
 
+// connectOverCDP remains owner-approved and uses no default context.
 let chromium;
 try {
   ({ chromium } = await import("playwright"));
@@ -34,7 +35,7 @@ let browser;
 let context;
 try {
   if (cdpEndpoint) {
-    browser = await chromium.connectOverCDP(cdpEndpoint, { noDefaults: true });
+    browser = await connectPatchedChrome(chromium, cdpEndpoint);
     context = await browser.newContext();
   } else {
     browser = await launchPatchedChrome(chromium);
