@@ -63,6 +63,11 @@ provider inspected a binary; verify its published coverage and limitations.
 
 ## Evidence format
 
+For guarded Chrome changes, record the exact fixture or renderer check and
+whether it ran with a verified browser. A passing synthetic contract covers
+the launch controls and context ownership. Rendered parity requires a
+separate sandboxed capture against the same candidate revision.
+
 Report command evidence with its scope and result:
 
 ```text

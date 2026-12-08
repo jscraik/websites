@@ -37,6 +37,8 @@ schema_version: 2
   Chrome selection, sandboxed local launches and the security-version floor. Run
   `npm run test:social-profile-assets-contract` for its synthetic rejection checks;
   the runtime owner must still verify any external CDP executable and fresh profile.
+  Use the guarded fixture for Playwright specs and retain its headed option for
+  local debugging. CDP callers close only contexts they created.
 - Social-profile generation supports the approved disposable `CHROME_CDP_URL`
   route; keep its source-bound receipt current after brand-token changes and
   preserve the runtime owner's browser by closing only generated contexts.
