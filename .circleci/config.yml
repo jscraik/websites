@@ -38,20 +38,7 @@ jobs:
           command: node --test scripts/test-circleci-governance.mjs
       - run:
           name: Evaluate native << parameters.check >> policy
-          command: |
-            set -euo pipefail
-            if [[ "<< parameters.check >>" == "linear" ]]; then
-              if ! command -v gh >/dev/null 2>&1; then
-                sudo apt-get update
-                sudo apt-get install -y gh
-              fi
-              export GH_TOKEN="${GITHUB_PERSONAL_ACCESS_TOKEN:-${GH_TOKEN:-${GITHUB_TOKEN:-}}}"
-              pr_ref="$(HARNESS_CIRCLECI_PR_REF_CHECK_NAME=native-linear-gate bash scripts/resolve-circleci-pr-ref.sh)"
-              gh pr view "$pr_ref" --repo jscraik/websites --json body,title,headRefName,headRefOid \
-                | node scripts/check-circleci-governance.mjs linear
-            else
-              node scripts/check-circleci-governance.mjs "<< parameters.check >>"
-            fi
+          command: node scripts/check-circleci-governance.mjs "<< parameters.check >>"
 
   typecheck-complete:
     docker:

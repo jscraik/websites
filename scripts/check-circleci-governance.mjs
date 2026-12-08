@@ -146,15 +146,36 @@ function report(check, base, errors, detail) {
   if (errors.length > 0) process.exitCode = 1;
 }
 
+/** Select the one open PR that still points at this CircleCI checkout. */
+export function matchingPull(pulls, head) {
+  const matches = pulls.filter((pull) => pull.state === "open" && pull.head?.sha === head);
+  if (matches.length !== 1) {
+    throw new Error("Expected one open websites PR at the CircleCI checkout commit");
+  }
+  return matches[0];
+}
+
+/** Read public GitHub metadata without adding a credential to the CI job. */
+async function githubMetadata(head) {
+  const hint = process.env.CIRCLE_PULL_REQUEST ?? process.env.CIRCLE_PULL_REQUESTS?.split(",")[0];
+  const number = /^https:\/\/github\.com\/jscraik\/websites\/pull\/(\d+)\/?$/.exec(hint ?? "")?.[1];
+  const route = number ? "pulls/" + number : "commits/" + head + "/pulls";
+  const result = await fetch("https://api.github.com/repos/jscraik/websites/" + route, {
+    headers: { Accept: "application/vnd.github+json" },
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!result.ok) throw new Error("Public GitHub PR lookup failed with HTTP " + result.status);
+  const payload = await result.json();
+  const pull = matchingPull(number ? [payload] : payload, head);
+  return { headRefName: pull.head.ref, title: pull.title, body: pull.body ?? "" };
+}
+
 /** Run one CircleCI check using policy from the fetched comparison branch. */
-function run(check) {
+async function run(check) {
   const base = git("rev-parse", "--verify", "origin/main^{commit}").trim();
   const policy = JSON.parse(git("show", base + ":harness.contract.json"));
   if (check === "linear") {
-    const metadata = JSON.parse(readFileSync(0, "utf8"));
-    if (metadata.headRefOid !== git("rev-parse", "HEAD").trim()) {
-      throw new Error("GitHub PR metadata does not match the CircleCI checkout");
-    }
+    const metadata = await githubMetadata(git("rev-parse", "HEAD").trim());
     const errors = linearErrors(policy.issueTrackingPolicy, metadata,
       JSON.parse(read("package.json")).bugs?.url, read(".github/ISSUE_TEMPLATE/config.yml"));
     return report(check, base, errors);
@@ -169,5 +190,5 @@ function run(check) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  run(process.argv[2]);
+  await run(process.argv[2]);
 }

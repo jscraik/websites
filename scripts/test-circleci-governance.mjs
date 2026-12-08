@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { highestRisk, linearErrors, missingDocs } from "./check-circleci-governance.mjs";
+import { highestRisk, linearErrors, matchingPull, missingDocs } from "./check-circleci-governance.mjs";
 
 const url = "https://linear.app/example/project/portfolio";
 const policy = { projectUrl: url, branchPrefix: "jscraik" };
@@ -39,4 +39,12 @@ test("docs require updated companions for CircleCI changes and ignore deleted do
   assert.deepEqual(missingDocs(docs, { paths, updated: paths }), []);
   assert.deepEqual(missingDocs(docs, { paths, updated: paths.slice(1, 3) }), ["AGENTS.md"]);
   assert.deepEqual(missingDocs(docs, { paths: ["src/site.ts"], updated: [] }), []);
+});
+
+
+test("public GitHub metadata must identify one open PR at the exact checkout", () => {
+  const pull = { state: "open", head: { sha: "candidate" } };
+  assert.equal(matchingPull([{ ...pull, state: "closed" }, pull], "candidate"), pull);
+  assert.throws(() => matchingPull([pull], "new-head"), /one open websites PR/);
+  assert.throws(() => matchingPull([pull, pull], "candidate"), /one open websites PR/);
 });
