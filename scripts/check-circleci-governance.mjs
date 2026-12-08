@@ -170,6 +170,18 @@ async function githubMetadata(head) {
   return { headRefName: pull.head.ref, title: pull.title, body: pull.body ?? "" };
 }
 
+/** Check companion docs and pass the same candidate and policy to the docs validator. */
+function runDocs(base, policy, diff) {
+  const errors = missingDocs(policy.docsGatePolicy, diff);
+  report("docs", base, errors);
+  const head = git("rev-parse", "HEAD").trim();
+  execFileSync("ruby", ["scripts/check-circleci-docs.rb"], {
+    cwd: root,
+    input: JSON.stringify({ ...diff, base, head, policy }),
+    stdio: ["pipe", "inherit", "inherit"],
+  });
+}
+
 /** Run one CircleCI check using policy from the fetched comparison branch. */
 async function run(check) {
   const base = git("rev-parse", "--verify", "origin/main^{commit}").trim();
@@ -185,7 +197,7 @@ async function run(check) {
     const tier = highestRisk(policy.riskTierRules, diff.paths);
     return report(check, base, tier === "high" ? ["Change exceeds the medium risk ceiling"] : [], { tier });
   }
-  if (check === "docs") return report(check, base, missingDocs(policy.docsGatePolicy, diff));
+  if (check === "docs") return runDocs(base, policy, diff);
   throw new Error("Expected one check: linear, risk, or docs");
 }
 

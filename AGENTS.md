@@ -134,3 +134,5 @@ schema_version: 2
 ## CircleCI governance pilot
 
 Use the `native-linear-gate`, `native-risk-policy-gate`, and `native-docs-gate` results as parallel evidence during the migration. Keep the current required checks and existing Harness jobs until the replacements have been verified on a live pull request.
+
+For docs coverage changes, verify `native-docs-gate` and `native-docs-release-rehearsal` on the same hosted head. The rehearsal has no production context and leaves the production dependency on `docs-gate`.

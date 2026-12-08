@@ -27,7 +27,7 @@ jobs:
     parameters:
       check:
         type: enum
-        enum: [linear, risk, docs]
+        enum: [linear, risk, docs, release]
     steps:
       - checkout
       - run:
@@ -38,7 +38,20 @@ jobs:
           command: node --test scripts/test-circleci-governance.mjs
       - run:
           name: Evaluate native << parameters.check >> policy
-          command: node scripts/check-circleci-governance.mjs "<< parameters.check >>"
+          command: |
+            check="<< parameters.check >>"
+            if [[ "$check" == docs || "$check" == release ]]; then
+              if ! command -v ruby >/dev/null; then
+                sudo apt-get update
+                sudo apt-get install -y ruby
+              fi
+              ruby scripts/test-circleci-docs.rb
+            fi
+            if [[ "$check" == release ]]; then
+              ruby scripts/check-circleci-docs.rb release
+            else
+              node scripts/check-circleci-governance.mjs "$check"
+            fi
 
   typecheck-complete:
     docker:
@@ -427,6 +440,17 @@ workflows:
       - run-native-governance:
           name: native-docs-gate
           check: docs
+          filters:
+            branches:
+              ignore: main
+            tags:
+              ignore: /.*/
+      - run-native-governance:
+          name: native-docs-release-rehearsal
+          check: release
+          requires:
+            - docs-gate
+            - native-docs-gate
           filters:
             branches:
               ignore: main
