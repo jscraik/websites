@@ -56,6 +56,16 @@ function issueKeys(value) {
   return (value.match(/\b[A-Z][A-Z0-9]*-\d+\b/gi) ?? []).map((key) => key.toUpperCase());
 }
 
+/** Remove HTML comments until no further comment delimiters can be formed. */
+function stripHtmlComments(value) {
+  let current = value;
+  while (true) {
+    const next = current.replace(/<!--[\s\S]*?-->/g, "");
+    if (next === current) return next;
+    current = next;
+  }
+}
+
 /** Detect an explicit standalone declaration and concrete Linear n/a reason. */
 function standalone(body) {
   const reason = /^-\s*Linear reference:\s*n\.?\/?a\.?\s+because\s+(.+?)\s*$/im.exec(body);
@@ -68,7 +78,7 @@ function linkageErrors(policy, metadata) {
   if ([headRefName, title, body].some((value) => typeof value !== "string")) {
     throw new Error("Missing GitHub PR metadata for Linear validation");
   }
-  const visibleBody = body.replace(/<!--[\s\S]*?-->/g, "");
+  const visibleBody = stripHtmlComments(body);
   const errors = [];
   if (!headRefName.startsWith(policy.branchPrefix + "/")) errors.push("Use the configured branch prefix");
   if (standalone(visibleBody)) return errors;
