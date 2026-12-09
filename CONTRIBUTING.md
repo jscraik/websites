@@ -246,3 +246,9 @@ Configure GitHub branch protection (or rulesets) on `main`:
 - Require workflows to pin third-party actions to full commit SHAs.
 - Configure required checks workflows to run on both `pull_request` and `merge_group` when using merge queue.
 - Block direct pushes to `main`.
+
+## Native CircleCI governance pilot
+
+On a pull request, `native-linear-gate` checks issue linkage and the configured intake routes, `native-risk-policy-gate` applies the current medium risk ceiling, and `native-docs-gate` checks companion documentation. Review all three job results on the same candidate as the existing jobs before proposing a cutover. Run the focused rule tests with `node --test scripts/test-circleci-governance.mjs`.
+
+Run the docs policy and production dependency fixtures with `ruby scripts/test-circleci-docs.rb`. On CircleCI, `native-docs-release-rehearsal` verifies the main-only, success-only release dependency without a production context. The existing `docs-gate` still guards the production publisher.
