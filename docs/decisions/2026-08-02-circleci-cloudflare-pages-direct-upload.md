@@ -30,10 +30,15 @@ Use **CircleCI-controlled Cloudflare Pages Direct Upload**:
   `CLOUDFLARE_PAGES_PROJECT`; values are never stored in source or echoed.
 - Wrangler is invoked at the repository-pinned version (`4.69.0`) and receives
   `--branch=main` plus the checked-out Git SHA as `--commit-hash` metadata.
-- Before upload, the job plans a `portfolio-production` release for the
-  checked-out SHA. After upload, it marks the release running and requires the
-  public homepage to return HTTP 200. The `release-portfolio` job then listens
-  for the named `website_uptime` failure signal for 15 minutes.
+- The publish job stamps four HTML routes with the checked-out SHA and
+  verifies the Pages project's production branch before uploading. It runs
+  the smoke check on the immutable preview deployment URL. A failed preview
+  stops publication.
+- The job plans a `portfolio-production` release and uploads the same stamped
+  directory to `main`. It marks the release running and checks the production
+  hostname for the same revision on `/`, `/proof/`, `/blog/`, and `/contact/`.
+  The `release-portfolio` job then listens for the named `website_uptime`
+  failure signal for 15 minutes.
 - Automatic rollback remains disabled. A CircleCI release version is a Git SHA;
   Cloudflare's rollback API requires a Pages deployment ID. Do not enable
   automatic rollback until the mapping and rollback path have been verified.
@@ -59,9 +64,23 @@ account, DNS, or hosted-state setup.
 - The uploaded artifact is source- and build-bound to the CircleCI checkout.
 - A missing or mis-scoped CircleCI context fails the publish job before an
   upload is attempted.
-- The homepage check establishes that the public URL returned HTTP 200 from
-  the CI runner; it does not prove that the response is the newly uploaded
-  commit or that every route works.
+- The release smoke check requires HTTP 200 HTML and the expected
+  revision-and-route marker on each selected page. It rejects redirects,
+  stale releases, and a fallback page served with HTTP 200.
+  <!-- coderabbit-ai-generated:v1 -->
+
+  <!-- coderabbit-ai-generated-section:v1:921a30de9a329020372db0de1e19c4037737e7a69bfbecb01e4394656c5bb6a6 -->
+
+- If the production smoke fails after upload, verify the current deployment
+  and select an earlier successful production deployment with a
+  `deployment-revision` marker on all four smoke routes. Roll back by
+  deployment ID, then run
+  `node scripts/release-smoke.mjs verify <restored-sha> https://jscraik.com 5`
+  using the restored deployment's full Git SHA. Deployments published before
+  stamping was introduced are outside this procedure. If no stamped target
+  exists, escalate to the Cloudflare account owner before rolling back.
+
+  <!-- /coderabbit-ai-generated:v1 -->
 - CircleCI succeeds when the validation window closes without a matching
   failure. A silent or disconnected monitor is therefore not evidence of a
   healthy release. Verify webhook delivery during an active validation window
@@ -130,10 +149,16 @@ hosted publication only after the domain reports active.
   the project's custom domain settings, add `jscraik.com`, and verify the DNS
   CNAME record points to the Pages project. Escalate to the DNS administrator if
   DNS changes are restricted.
+  <!-- coderabbit-ai-generated:v1 -->
+
+  <!-- coderabbit-ai-generated-section:v1:07ba72d1918a05d5290d368b4b1ee2a5c5ebf9effefc73a46398087b929ae7b4 -->
+
 - **A release fails after upload**: The new Pages deployment may still be live.
-  Inspect Cloudflare Pages and, if needed, manually roll back to a verified
-  earlier production deployment. A failed CircleCI status does not itself
-  revert Cloudflare.
+  Inspect Cloudflare Pages and, if needed, follow the stamped deployment
+  rollback procedure in [Consequences](#consequences). A failed CircleCI
+  status does not itself revert Cloudflare.
+
+  <!-- /coderabbit-ai-generated:v1 -->
 - **No monitoring events appear**: Check the secret expiry, webhook delivery,
   component, environment, project and signal names. A release that passes with
   no matching events has not proved the monitoring connection.
