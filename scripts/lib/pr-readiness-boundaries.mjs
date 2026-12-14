@@ -382,6 +382,17 @@ export function checkGlobalReviewReceipt(result, pr, run, python, gatePath, addB
     codex: details.codex_completion_evidence ?? null };
 }
 
+/** Reject edits, replacements or deletions across the live Dots recheck. */
+function unchangedComment(before, entry) {
+  if (!Array.isArray(before) || !Number.isFinite(Date.parse(entry.updated_at))) return false;
+  const matches = before.filter(item => item?.id === entry.id);
+  if (matches.length !== 1) return false;
+  const [prior] = matches;
+  return prior.html_url === entry.html_url && prior.body === entry.body &&
+    prior.updated_at === entry.updated_at && prior.user?.id === entry.user.id &&
+    prior.user.login === entry.user.login && prior.user.type === entry.user.type;
+}
+
 /** Dots verifies both verdicts. Require their distinct live artifacts on this PR. */
 function splitCodexReview(entries, head, prUrl, proof) {
   if (proof?.reviewed_head !== head || proof.code_findings !== "none" ||
@@ -392,7 +403,8 @@ function splitCodexReview(entries, head, prUrl, proof) {
     typeof entry.body === "string" && entry.body.startsWith("<!-- codex-review-receipt:v1 -->"));
   const code = receipts.filter(entry => entry.html_url === proof.code_receipt_url);
   const security = receipts.filter(entry => entry.html_url === proof.security_receipt_url);
-  return code.length === 1 && security.length === 1 && code[0].user.id === security[0].user.id ? code[0] : null;
+  if (code.length !== 1 || security.length !== 1 || code[0].user.id !== security[0].user.id) return null;
+  return unchangedComment(proof.before, code[0]) && unchangedComment(proof.before, security[0]) ? code[0] : null;
 }
 
 /** Locate an authenticated current-head Codex completion artifact, not merge clearance. */
@@ -414,12 +426,15 @@ export function currentCodexCompletion(entries, head, prUrl, proof = null) {
   }
   if (candidates.length !== 1) return null;
   const { entry, code } = candidates[0];
-  if (code.status === "completed" && code.has_any_findings === null &&
-    code.has_unresolved_findings === null && proof?.summary_url === entry.html_url) {
+  if (code.status !== "completed") return null;
+  const clean = code.has_any_findings === false && code.has_unresolved_findings === false;
+  if (proof?.code_receipt_url && proof.security_receipt_url) {
+    const unknown = code.has_any_findings === null && code.has_unresolved_findings === null;
+    if (!clean && !unknown) return null;
+    if (proof.summary_url !== entry.html_url || !unchangedComment(proof.before, entry)) return null;
     return splitCodexReview(entries, head, prUrl, proof);
   }
-  return code.status === "completed" && code.has_any_findings === false &&
-    code.has_unresolved_findings === false ? entry : null;
+  return clean ? entry : null;
 }
 
 /** Match the live comment against a full review already verified by the global gate. */

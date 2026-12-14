@@ -137,7 +137,9 @@ If the Codex summary leaves both code finding flags unknown, it cannot clear the
 review. The gate can instead match separate code and security receipts when
 Dots revalidates both verdicts for the current commit. Both bot comments must
 still exist on this PR and match their distinct receipt URLs. An unknown verdict
-on either receipt keeps the gate closed.
+on either receipt keeps the gate closed. The gate reads GitHub comments before
+and after the Dots check. The summary and both receipts must retain the same
+body, author, URL, ID and edit timestamp throughout that check.
 
 ## Failure policy
 

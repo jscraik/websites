@@ -333,7 +333,7 @@ test("malformed ruleset detail cannot silently remove a human quorum", () => {
 
 test("Codex split receipts need both authenticated reviews from the live quorum", () => {
   const head = "a".repeat(40), url = "https://github.com/example/site/pull/42";
-  const comment = id => ({ id, user: { id: 5, type: "Bot", login: "chatgpt-codex-connector[bot]" },
+  const comment = id => ({ id, updated_at: "2026-12-14T12:00:00Z", user: { id: 5, type: "Bot", login: "chatgpt-codex-connector[bot]" },
     html_url: `${url}#issuecomment-${id}`, body: "<!-- codex-review-receipt:v1 -->\n\nReview" });
   const code = comment(1), security = comment(2);
   const proof = { reviewed_head: head, code_findings: "none", security_findings: "no_findings",
@@ -341,12 +341,25 @@ test("Codex split receipts need both authenticated reviews from the live quorum"
   const state = { code_review: { commit_sha: head, status: "completed", has_any_findings: null, has_unresolved_findings: null } };
   const summary = { ...comment(3), body: `<!-- codex-pull-request-review-summary -->\n<!-- codex-review-state:v1 ${JSON.stringify(state)} -->` };
   proof.summary_url = summary.html_url;
+  proof.before = [summary, code, security];
   const check = (entries, patch) => currentCodexCompletion([summary, ...entries], head, url, { ...proof, ...patch });
   assert.equal(check([code, security]), code);
+  for (const entry of [code, security]) {
+    const edited = [code, security].map(item => item === entry ? { ...item, body: item.body + "\nNew finding" } : item);
+    assert.equal(check(edited), null);
+  }
+  assert.equal(check([code, security], { before: [] }), null);
+  assert.equal(check([code, { ...security, updated_at: "2026-12-14T12:01:00Z" }]), null);
   assert.equal(check([code, security], { summary_url: code.html_url }), null);
   assert.equal(currentCodexCompletion([code, security], head, url, proof), null);
   const stale = { ...summary, body: summary.body.replace(head, "b".repeat(40)) };
   assert.equal(currentCodexCompletion([stale, code, security], head, url, proof), null);
+  const editedSummary = { ...summary, body: summary.body.replaceAll("null", "false") };
+  assert.equal(currentCodexCompletion([editedSummary, code, security], head, url, proof), null);
+  assert.equal(currentCodexCompletion([editedSummary, code], head, url, proof), null);
+  const explicit = { ...proof, before: [editedSummary, code, security] };
+  assert.equal(currentCodexCompletion([editedSummary, code, security], head, url, explicit), code);
+  assert.equal(currentCodexCompletion([editedSummary, code], head, url, explicit), null);
   for (const patch of [{ reviewed_head: "b".repeat(40) }, { security_findings: null },
     { code_findings: "unknown" }, { security_receipt_url: code.html_url }]) {
     assert.equal(check([code, security], patch), null);
