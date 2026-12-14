@@ -126,6 +126,10 @@ remove that compatibility pin only when the dependency chain resolves a
 patched version and the normal production audit passes.
 Astro `7.4.7` is the minimum release that clears both advisories reported by
 the production audit. Keep the manifest and lockfile on a patched release.
+Keep dependency notes in the architecture bootstrap aligned with the manifest
+and lockfile. Update root `AGENTS.md` and this file together for governance
+changes. For the SVGO override, verify both parser paths with `npm ls css-what`
+and exercise SVG optimisation before promotion.
 The architecture bootstrap records the scoped FTP override and Puppeteer pin;
 preserve their adapter compatibility proof when updating those dependencies.
 
