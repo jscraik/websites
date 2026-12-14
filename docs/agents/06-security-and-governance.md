@@ -2,6 +2,10 @@
 
 ## Worktree and source boundaries
 
+Keep scoped mise approval bound to the reviewed file. If its contents change,
+stop and request a new review. A failed query or conflicting trust reports
+must stop activation even when one line says the project is trusted.
+
 Treat an existing dirty checkout as user-owned until its paths and ownership
 are classified. Inventory does not authorize cleanup. Create a dedicated
 worktree for task changes and run the read-only branch-transition preflight

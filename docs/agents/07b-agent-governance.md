@@ -7,6 +7,11 @@ reached.
 
 ## Scope and handoff
 
+When handing off environment changes, report the tested revision, the mise
+trust scope and the outcome of the real preflight separately from fixture
+results. Keep CI, publisher access and deployment evidence separate. A local
+Harness attestation covers only the environment in which it ran.
+
 The approved editorial theme is a portfolio presentation change. Preserve
 product-demo styling and public content; any later Ask assistant needs its own
 source, privacy, abuse-control and release acceptance evidence. Coordination
