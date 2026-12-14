@@ -375,6 +375,10 @@ export function checkGlobalReviewReceipt(result, pr, run, python, gatePath, addB
   if (!valid) addBlocker(result, "global_review_clearance_missing",
     "Merge requires a passing current-head global update receipt and live review/check revalidation",
     { output: execution.output });
+  if (!valid) return null;
+  const details = receipt.lanes.reviews.details;
+  if (details?.review_mode !== "bot_quorum" || details.head_sha !== pr.headRefOid) return null;
+  return details.coderabbit_completion_evidence ?? null;
 }
 
 /** Locate an authenticated current-head Codex completion artifact, not merge clearance. */
@@ -400,8 +404,16 @@ export function currentCodexCompletion(entries, head, prUrl) {
     code.has_unresolved_findings === false ? entry : null;
 }
 
-/** Locate a supported authenticated CodeRabbit reply artifact; global readiness owns clearance. */
-export function currentCodeRabbitCompletion(entries, head, prUrl) {
+/** Match the live comment against a full review already verified by the global gate. */
+function matchesNativeReview(entry, head, evidence) {
+  return evidence?.reviewed_head === head && evidence.incremental === false &&
+    evidence.summary_url === entry.html_url && evidence.summary_body === entry.body &&
+    Number.isSafeInteger(evidence.check_run_id) && evidence.check_run_id > 0 &&
+    entry.body.startsWith("<!-- coderabbit-ai-generated:v1 -->");
+}
+
+/** Locate a supported authenticated CodeRabbit artifact. Global readiness owns clearance. */
+export function currentCodeRabbitCompletion(entries, head, prUrl, evidence = null) {
   if (!/^[0-9a-f]{40}(?:[0-9a-f]{24})?$/.test(head)) return null;
   const events = entries.filter(entry => entry?.user?.login === "coderabbitai[bot]");
   const dated = events.map(entry => ({ entry, time: Math.max(Date.parse(entry.created_at), Date.parse(entry.updated_at)) }));
@@ -418,6 +430,7 @@ export function currentCodeRabbitCompletion(entries, head, prUrl) {
   if (entry.user?.type !== "Bot" ||
     !Number.isInteger(entry.user?.id) || entry.user.id <= 0 || !Number.isInteger(entry.id) || entry.id <= 0 ||
     entry.html_url !== `${prUrl}#issuecomment-${entry.id}` || typeof entry.body !== "string") return null;
+  if (matchesNativeReview(entry, head, evidence)) return entry;
   let body = entry.body.replace(/^<!-- coderabbit-ai-generated:v1 -->\n\n/, "");
   if (!body.startsWith(`${header}\n\n`)) return null;
   body = body.slice(header.length + 2);

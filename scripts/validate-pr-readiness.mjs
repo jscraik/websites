@@ -273,7 +273,7 @@ function isBot(review) {
 }
 
 /** Evaluate current-head review artifacts and the separately configured human quorum. */
-function checkReviews(result, repo, pr, requiredApprovals) {
+function checkReviews(result, repo, pr, requiredApprovals, evidence) {
   const reviews = getReviews(result, repo, pr.number);
   const latestByReviewer = new Map();
   for (const review of reviews) {
@@ -295,7 +295,7 @@ function checkReviews(result, repo, pr, requiredApprovals) {
     addBlocker(result, "review_artifacts_invalid", "Bot comment inventory must be an array");
   }
   const completion = currentCodexCompletion(Array.isArray(commentPages) ? commentPages.flat() : [], pr.headRefOid, pr.url);
-  const rabbitCompletion = currentCodeRabbitCompletion(Array.isArray(commentPages) ? commentPages.flat() : [], pr.headRefOid, pr.url);
+  const rabbitCompletion = currentCodeRabbitCompletion(Array.isArray(commentPages) ? commentPages.flat() : [], pr.headRefOid, pr.url, evidence);
   const independentApprovals = current.filter(
     (review) => review.state === "APPROVED" && !isBot(review) && review.user?.login !== pr.author?.login,
   );
@@ -400,11 +400,11 @@ function main() {
   if (pr && result.repo) {
     checkStackParent(result, result.repo, pr, metadata.defaultBranch);
     const required = requiredChecks(result, result.repo, metadata.defaultBranch, run, GH, commandJson, parseJson, addBlocker);
-    checkReviews(result, result.repo, pr, required.requiredApprovals);
     checkChecks(result, result.repo, pr, metadata.defaultBranch, required);
-    if (options.phase === "merge") {
-      checkGlobalReviewReceipt(result, pr, run, "python3", join(homedir(), ".codex/scripts/pr-readiness.py"), addBlocker);
-    }
+    const evidence = options.phase === "merge"
+      ? checkGlobalReviewReceipt(result, pr, run, "python3", join(homedir(), ".codex/scripts/pr-readiness.py"), addBlocker)
+      : null;
+    checkReviews(result, result.repo, pr, required.requiredApprovals, evidence);
   }
   result.status = result.blockers.length > 0 ? "blocked" : "pass";
   if (options.json) console.log(JSON.stringify(result, null, 2));

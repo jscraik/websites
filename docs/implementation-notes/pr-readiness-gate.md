@@ -68,6 +68,12 @@ detection, not independent clearance: the global current-head update receipt
 still verifies reviewer verdicts, reaction provenance, later concerns and all
 other merge requirements before merge.
 
+For automatic CodeRabbit summaries, the merge gate first rechecks the global
+update receipt. A full bot-quorum review must identify the current commit and
+native check run. Its saved summary must match the latest authenticated bot
+comment on this PR byte for byte. An edited summary, incremental review or
+missing receipt cannot supply this evidence.
+
 CodeRabbit can also publish its result as a chat reply. The local inventory
 recognises the supported complete reply layout with the exact bot identity,
 PR comment URL and full current-head no-findings statement. Versioned headers
