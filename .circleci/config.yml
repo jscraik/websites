@@ -66,8 +66,16 @@ jobs:
       - run:
           name: Fetch comparison base
           command: |
-            git fetch --no-tags --depth=200 origin +main:refs/remotes/origin/main || \
-              git fetch --no-tags origin +main:refs/remotes/origin/main
+            if [ "<< parameters.checkout_method >>" = "full" ]; then
+              if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
+                git fetch --no-tags --unshallow origin +main:refs/remotes/origin/main
+              else
+                git fetch --no-tags origin +main:refs/remotes/origin/main
+              fi
+            else
+              git fetch --no-tags --depth=200 origin +main:refs/remotes/origin/main || \
+                git fetch --no-tags origin +main:refs/remotes/origin/main
+            fi
       - run:
           name: Verify GH token wiring
           command: |
