@@ -4,7 +4,13 @@ import { highestRisk, linearErrors, matchingPull, missingDocs } from "./check-ci
 
 const url = "https://linear.app/example/project/portfolio";
 const policy = { projectUrl: url, branchPrefix: "jscraik" };
-const intake = "blank_issues_enabled: false\ncontact_links:\n    url: " + url;
+const intake = `
+blank_issues_enabled: false
+contact_links:
+  - name: Linear
+    url: ${url}
+    about: Track work in Linear.
+`;
 const issue = { headRefName: "jscraik/jsc-123-fix", title: "Fix display", body: "Refs JSC-123" };
 
 test("Linear requires matching issue keys and a current intake route", () => {
@@ -12,6 +18,26 @@ test("Linear requires matching issue keys and a current intake route", () => {
   assert.equal(linearErrors(policy, { ...issue, body: "Fixes JSC-432" }, url, intake).length, 1);
   assert.equal(linearErrors(policy, issue, url + "-old", intake).length, 1);
   assert.equal(linearErrors(policy, issue, url, intake.replace("false", "true")).length, 1);
+});
+
+test("Linear accepts quoted contact URLs and ignores URLs in about text", () => {
+  const quoted = intake.replace(url, '"' + url + '"');
+  assert.deepEqual(linearErrors(policy, issue, url, quoted), []);
+
+  const aboutOnly = `
+blank_issues_enabled: false
+contact_links:
+  - name: Support
+    url: https://example.com/support
+    about: |
+      url: ${url}
+`;
+  assert.deepEqual(linearErrors(policy, issue, url, aboutOnly),
+    ["GitHub issue intake must route to the configured Linear project"]);
+  assert.deepEqual(linearErrors(policy, issue, url, intake.replace("false", '"false"')),
+    ["GitHub issue intake must route to the configured Linear project"]);
+  assert.deepEqual(linearErrors(policy, issue, url, intake + "broken: ["),
+    ["GitHub issue intake must route to the configured Linear project"]);
 });
 
 test("Linear standalone work requires a reason and the same branch namespace", () => {

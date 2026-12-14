@@ -70,6 +70,21 @@ end
 config_path = File.expand_path('../.circleci/config.yml', __dir__)
 config = YAML.safe_load(File.read(config_path), aliases: true)
 check(CircleCIDocs.rehearse(config).nil?, 'production graph and proposed release dependency pass')
+workflow = YAML.safe_load(<<~YAML)
+  workflows:
+    pr-pipeline:
+      jobs:
+        - lint
+        - checks:
+            name: typecheck
+            requires: [lint]
+YAML
+check(CircleCIDocs.workflow_jobs(workflow) == { 'lint' => {}, 'typecheck' => { 'name' => 'typecheck', 'requires' => ['lint'] } },
+      'bare and named workflow jobs preserve their effective names and options')
+workflow.dig('workflows', 'pr-pipeline', 'jobs') << 'typecheck'
+rejects('bare and named workflow jobs cannot share a name', 'Duplicate CircleCI workflow job name') do
+  CircleCIDocs.workflow_jobs(workflow)
+end
 publish = CircleCIDocs.workflow_jobs(config).fetch('publish-pages')
 publish['requires'] = publish['requires'].map { |name| name == 'docs-gate' ? { name => %w[success failed] } : name }
 rejects('production cannot bypass failed docs', 'success-only') { CircleCIDocs.rehearse(config) }

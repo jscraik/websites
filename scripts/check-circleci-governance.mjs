@@ -90,6 +90,18 @@ function linkageErrors(policy, metadata) {
   return errors;
 }
 
+/** Parse intake YAML with the same safe loader used by the native docs check. */
+function parseIssueTemplate(source) {
+  const json = execFileSync("ruby", ["-ryaml", "-rjson", "-e", `
+    begin
+      puts JSON.generate(YAML.safe_load(STDIN.read))
+    rescue Psych::Exception
+      puts "null"
+    end
+  `], { input: source, encoding: "utf8" });
+  return JSON.parse(json);
+}
+
 /** Validate the Linear intake routes and the current PR's linkage. */
 export function linearErrors(policy, metadata, bugsUrl, issueTemplate) {
   const url = new URL(policy.projectUrl);
@@ -100,9 +112,9 @@ export function linearErrors(policy, metadata, bugsUrl, issueTemplate) {
   if (bugsUrl?.replace(/\/+$/, "") !== policy.projectUrl.replace(/\/+$/, "")) {
     result.push("package.json bugs.url must match the configured Linear project");
   }
-  const contactUrls = [...issueTemplate.matchAll(/^[ \t]+url:[ \t]+([^\s]+)[ \t]*$/gm)];
-  if (!/^blank_issues_enabled:[ \t]*false[ \t]*$/m.test(issueTemplate) ||
-      !contactUrls.some((match) => match[1] === policy.projectUrl)) {
+  const intake = parseIssueTemplate(issueTemplate);
+  if (intake?.blank_issues_enabled !== false || !Array.isArray(intake.contact_links) ||
+      !intake.contact_links.some((link) => link?.url === policy.projectUrl)) {
     result.push("GitHub issue intake must route to the configured Linear project");
   }
   return result;

@@ -184,7 +184,7 @@ module CircleCIDocs
 
   def self.workflow_jobs(config)
     jobs = config.fetch('workflows').fetch('pr-pipeline').fetch('jobs').map do |entry|
-      job, options = entry.first
+      job, options = entry.is_a?(String) ? [entry, {}] : entry.first
       [options.fetch('name', job), options]
     end
     assert(jobs.map(&:first).uniq.size == jobs.size, 'Duplicate CircleCI workflow job name')
