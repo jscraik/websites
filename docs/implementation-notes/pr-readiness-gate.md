@@ -68,6 +68,12 @@ detection, not independent clearance: the global current-head update receipt
 still verifies reviewer verdicts, reaction provenance, later concerns and all
 other merge requirements before merge.
 
+For automatic CodeRabbit summaries, the merge gate first rechecks the global
+update receipt. A full bot-quorum review must identify the current commit and
+native check run. Its saved summary must match the latest authenticated bot
+comment on this PR byte for byte. An edited summary, incremental review or
+missing receipt cannot supply this evidence.
+
 CodeRabbit can also publish its result as a chat reply. The local inventory
 recognises the supported complete reply layout with the exact bot identity,
 PR comment URL and full current-head no-findings statement. Versioned headers
@@ -126,6 +132,14 @@ npm run validate:pr-readiness -- \
 ```
 
 The JSON output has schema `portfolio-pr-readiness/v1` and includes `ancestry`, `stack`, `reviews`, `checks`, `scope`, `dirty_worktree`, and a severity-neutral `blockers` array. A blocked result is evidence that creation or merge readiness is not established; it is not evidence that the source code itself fails its ordinary validation suite.
+
+If the Codex summary leaves both code finding flags unknown, it cannot clear the
+review. The gate can instead match separate code and security receipts when
+Dots revalidates both verdicts for the current commit. Both bot comments must
+still exist on this PR and match their distinct receipt URLs. An unknown verdict
+on either receipt keeps the gate closed. The gate reads GitHub comments before
+and after the Dots check. The summary and both receipts must retain the same
+body, author, URL, ID and edit timestamp throughout that check.
 
 ## Failure policy
 

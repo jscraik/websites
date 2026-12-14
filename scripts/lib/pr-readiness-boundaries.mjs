@@ -375,10 +375,40 @@ export function checkGlobalReviewReceipt(result, pr, run, python, gatePath, addB
   if (!valid) addBlocker(result, "global_review_clearance_missing",
     "Merge requires a passing current-head global update receipt and live review/check revalidation",
     { output: execution.output });
+  if (!valid) return null;
+  const details = receipt.lanes.reviews.details;
+  if (details?.review_mode !== "bot_quorum" || details.head_sha !== pr.headRefOid) return null;
+  return { rabbit: details.coderabbit_completion_evidence ?? null,
+    codex: details.codex_completion_evidence ?? null };
+}
+
+/** Reject edits, replacements or deletions across the live Dots recheck. */
+function unchangedComment(before, entry) {
+  if (!Array.isArray(before) || !Number.isFinite(Date.parse(entry.updated_at))) return false;
+  const matches = before.filter(item => item?.id === entry.id);
+  if (matches.length !== 1) return false;
+  const [prior] = matches;
+  return prior.html_url === entry.html_url && prior.body === entry.body &&
+    prior.updated_at === entry.updated_at && prior.user?.id === entry.user.id &&
+    prior.user.login === entry.user.login && prior.user.type === entry.user.type;
+}
+
+/** Dots verifies both verdicts. Require their distinct live artifacts on this PR. */
+function splitCodexReview(entries, head, prUrl, proof) {
+  if (proof?.reviewed_head !== head || proof.code_findings !== "none" ||
+    proof.security_findings !== "no_findings" || proof.code_receipt_url === proof.security_receipt_url) return null;
+  const receipts = entries.filter(entry => entry?.user?.login === "chatgpt-codex-connector[bot]" &&
+    entry.user.type === "Bot" && Number.isSafeInteger(entry.user.id) && entry.user.id > 0 &&
+    Number.isSafeInteger(entry.id) && entry.id > 0 && entry.html_url === `${prUrl}#issuecomment-${entry.id}` &&
+    typeof entry.body === "string" && entry.body.startsWith("<!-- codex-review-receipt:v1 -->"));
+  const code = receipts.filter(entry => entry.html_url === proof.code_receipt_url);
+  const security = receipts.filter(entry => entry.html_url === proof.security_receipt_url);
+  if (code.length !== 1 || security.length !== 1 || code[0].user.id !== security[0].user.id) return null;
+  return unchangedComment(proof.before, code[0]) && unchangedComment(proof.before, security[0]) ? code[0] : null;
 }
 
 /** Locate an authenticated current-head Codex completion artifact, not merge clearance. */
-export function currentCodexCompletion(entries, head, prUrl) {
+export function currentCodexCompletion(entries, head, prUrl, proof = null) {
   const candidates = [];
   for (const entry of entries) {
     if (entry?.user?.login !== "chatgpt-codex-connector[bot]" || entry.user?.type !== "Bot" ||
@@ -396,12 +426,27 @@ export function currentCodexCompletion(entries, head, prUrl) {
   }
   if (candidates.length !== 1) return null;
   const { entry, code } = candidates[0];
-  return code.status === "completed" && code.has_any_findings === false &&
-    code.has_unresolved_findings === false ? entry : null;
+  if (code.status !== "completed") return null;
+  const clean = code.has_any_findings === false && code.has_unresolved_findings === false;
+  if (proof?.code_receipt_url && proof.security_receipt_url) {
+    const unknown = code.has_any_findings === null && code.has_unresolved_findings === null;
+    if (!clean && !unknown) return null;
+    if (proof.summary_url !== entry.html_url || !unchangedComment(proof.before, entry)) return null;
+    return splitCodexReview(entries, head, prUrl, proof);
+  }
+  return clean ? entry : null;
 }
 
-/** Locate a supported authenticated CodeRabbit reply artifact; global readiness owns clearance. */
-export function currentCodeRabbitCompletion(entries, head, prUrl) {
+/** Match the live comment against a full review already verified by the global gate. */
+function matchesNativeReview(entry, head, evidence) {
+  return evidence?.reviewed_head === head && evidence.incremental === false &&
+    evidence.summary_url === entry.html_url && evidence.summary_body === entry.body &&
+    Number.isSafeInteger(evidence.check_run_id) && evidence.check_run_id > 0 &&
+    entry.body.startsWith("<!-- coderabbit-ai-generated:v1 -->");
+}
+
+/** Locate a supported authenticated CodeRabbit artifact. Global readiness owns clearance. */
+export function currentCodeRabbitCompletion(entries, head, prUrl, evidence = null) {
   if (!/^[0-9a-f]{40}(?:[0-9a-f]{24})?$/.test(head)) return null;
   const events = entries.filter(entry => entry?.user?.login === "coderabbitai[bot]");
   const dated = events.map(entry => ({ entry, time: Math.max(Date.parse(entry.created_at), Date.parse(entry.updated_at)) }));
@@ -418,6 +463,7 @@ export function currentCodeRabbitCompletion(entries, head, prUrl) {
   if (entry.user?.type !== "Bot" ||
     !Number.isInteger(entry.user?.id) || entry.user.id <= 0 || !Number.isInteger(entry.id) || entry.id <= 0 ||
     entry.html_url !== `${prUrl}#issuecomment-${entry.id}` || typeof entry.body !== "string") return null;
+  if (matchesNativeReview(entry, head, evidence)) return entry;
   let body = entry.body.replace(/^<!-- coderabbit-ai-generated:v1 -->\n\n/, "");
   if (!body.startsWith(`${header}\n\n`)) return null;
   body = body.slice(header.length + 2);
