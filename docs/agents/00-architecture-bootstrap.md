@@ -27,6 +27,11 @@ metadata and omit artwork when it is absent, so changing the featured article
 cannot inherit another article's illustration. Astro validates this strict
 object during content sync; generated-route smoke checks cover both consumers.
 
+Astro's SVGO 4.1.0 uses `css-what` directly and through `css-select`.
+Both request version 7. The override confines 8.1.0 to that SVG processing
+chain. Check selector matching and unused rule removal when updating the pin.
+Remove it once both paths resolve a compatible version and the audit passes.
+
 The package override pins Vite to `8.1.6`, the patched `8.1` maintenance release
 for GHSA-698v-4r3x-3vcv. Keep the override and lockfile aligned until the Astro
 dependency chain resolves a patched version without it. The ordinary audit
