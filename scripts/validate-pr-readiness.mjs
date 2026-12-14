@@ -272,8 +272,15 @@ function isBot(review) {
   return review.user?.type === "Bot" || login.endsWith("[bot]") || /coderabbit|codex|chatgpt/i.test(login);
 }
 
+function reviewComments(result, repo, number) {
+  const pages = commandJson(result, GH, ["api", "--paginate", "--slurp", `repos/${repo}/issues/${number}/comments`], "Bot completion artifacts");
+  if (Array.isArray(pages) && pages.every(Array.isArray)) return pages.flat();
+  addBlocker(result, "review_artifacts_invalid", "Bot comment inventory must contain pages of comments");
+  return [];
+}
+
 /** Evaluate current-head review artifacts and the separately configured human quorum. */
-function checkReviews(result, repo, pr, requiredApprovals) {
+function checkReviews(result, repo, pr, requiredApprovals, evidence) {
   const reviews = getReviews(result, repo, pr.number);
   const latestByReviewer = new Map();
   for (const review of reviews) {
@@ -287,15 +294,9 @@ function checkReviews(result, repo, pr, requiredApprovals) {
   const current = [...latestByReviewer.values()].filter((review) => review.state !== "DISMISSED");
   const currentCodex = currentBotReviews(current, pr.headRefOid, pr.url, "chatgpt-codex-connector[bot]");
   const currentCodeRabbit = currentBotReviews(current, pr.headRefOid, pr.url, "coderabbitai[bot]");
-  const blockersBeforeComments = result.blockers.length;
-  const commentPages = currentCodex.length === 0 || currentCodeRabbit.length === 0
-    ? commandJson(result, GH, ["api", "--paginate", "--slurp", `repos/${repo}/issues/${pr.number}/comments`], "Bot completion artifacts")
-    : [];
-  if (!Array.isArray(commentPages) && result.blockers.length === blockersBeforeComments) {
-    addBlocker(result, "review_artifacts_invalid", "Bot comment inventory must be an array");
-  }
-  const completion = currentCodexCompletion(Array.isArray(commentPages) ? commentPages.flat() : [], pr.headRefOid, pr.url);
-  const rabbitCompletion = currentCodeRabbitCompletion(Array.isArray(commentPages) ? commentPages.flat() : [], pr.headRefOid, pr.url);
+  const comments = currentCodex.length && currentCodeRabbit.length ? [] : reviewComments(result, repo, pr.number);
+  const completion = currentCodexCompletion(comments, pr.headRefOid, pr.url, { ...evidence?.codex, before: evidence?.before });
+  const rabbitCompletion = currentCodeRabbitCompletion(comments, pr.headRefOid, pr.url, evidence?.rabbit);
   const independentApprovals = current.filter(
     (review) => review.state === "APPROVED" && !isBot(review) && review.user?.login !== pr.author?.login,
   );
@@ -400,11 +401,12 @@ function main() {
   if (pr && result.repo) {
     checkStackParent(result, result.repo, pr, metadata.defaultBranch);
     const required = requiredChecks(result, result.repo, metadata.defaultBranch, run, GH, commandJson, parseJson, addBlocker);
-    checkReviews(result, result.repo, pr, required.requiredApprovals);
     checkChecks(result, result.repo, pr, metadata.defaultBranch, required);
-    if (options.phase === "merge") {
-      checkGlobalReviewReceipt(result, pr, run, "python3", join(homedir(), ".codex/scripts/pr-readiness.py"), addBlocker);
-    }
+    const before = options.phase === "merge" ? reviewComments(result, result.repo, pr.number) : [];
+    const evidence = options.phase === "merge"
+      ? checkGlobalReviewReceipt(result, pr, run, "python3", join(homedir(), ".codex/scripts/pr-readiness.py"), addBlocker)
+      : null;
+    checkReviews(result, result.repo, pr, required.requiredApprovals, { ...evidence, before });
   }
   result.status = result.blockers.length > 0 ? "blocked" : "pass";
   if (options.json) console.log(JSON.stringify(result, null, 2));
