@@ -444,7 +444,7 @@ check("CircleCI retains check labels and success-only Astro dependency", () => {
   assert.deepEqual(Object.keys(byName).sort(), [
     "pr-template", "linear-gate", "risk-policy-gate", "dependency-scan",
     "orb-pinning", "docs-gate", "lint", "typecheck", "test", "audit",
-    "check", "memory", "security-scan", "snyk-dependency-scan", "publish-pages",
+    "check", "memory", "security-scan", "snyk-dependency-scan", "publish-pages", "release-portfolio",
   ].sort());
   assert.equal(jobs.length, Object.keys(byName).length);
   assert.equal(packageJson.scripts.typecheck, "ASTRO_TELEMETRY_DISABLED=1 npm run check");
@@ -470,6 +470,134 @@ check("CircleCI retains check labels and success-only Astro dependency", () => {
   ]);
   assert.deepEqual(byName["publish-pages"].filters, { branches: { only: "main" }, tags: { ignore: "/.*/" } });
   assert.equal(byName["publish-pages"].context, "cloudflare-pages-production");
+  assert.deepEqual(byName["release-portfolio"].requires, ["publish-pages"]);
+  assert.deepEqual(byName["release-portfolio"].filters, byName["publish-pages"].filters);
+  const release = config.jobs["release-portfolio"];
+  assert.equal(release.type, "release");
+  assert.equal(release.plan_name, "portfolio-production");
+  assert.equal(release.validation.enabled, true);
+  assert.equal(release.validation.auto_rollback_on_failure, false);
+  assert.equal(release.validation.evaluation_time, "15m");
+  assert.deepEqual(release.validation.webhooks, [{
+    name: "website_uptime",
+    provider: "custom",
+    data_points: {
+      component_name: "request.component_name",
+      env: "request.env",
+      project_id: "request.project_id",
+      signal_name: "request.signal_name",
+      criteria: "request.status",
+    },
+    fail_when: 'criteria == "firing"',
+    max_failures: 1,
+  }]);
+});
+
+check("CircleCI publication reports upload and health failures", () => {
+  const config = parse(circleciConfig);
+  const publish = config.jobs["publish-pages"].steps.find(
+    (step) => step.run?.name === "Publish main artifact to Cloudflare Pages",
+  ).run.command;
+  const temporary = mkdtempSync(path.join(tmpdir(), "portfolio-release-contract-"));
+  const bin = path.join(temporary, "bin");
+  const trace = path.join(temporary, "trace");
+  const commit = "0123456789abcdef0123456789abcdef01234567";
+  mkdirSync(bin);
+  mkdirSync(path.join(temporary, "dist"));
+  const fake = (name, content) => writeFileSync(path.join(bin, name), "#!/bin/sh\n" + content, { mode: 0o755 });
+  fake("git", 'test "$*" = "rev-parse HEAD" || exit 99\nprintf "%s\\n" "' + commit + '"\n');
+  fake("circleci", 'printf "%s\\n" "$*" >> "$CI_TEST_TRACE"\n'
+    + '[ "${CI_TEST_FAILURE:-}" != plan ] || [ "$1 $2 $3" != "run release plan" ] || exit 44\n'
+    + '[ "${CI_TEST_FAILURE:-}" != running ] || [ "$1 $2 $3 $4 $5" != "run release update portfolio-production --status=running" ] || exit 45\n'
+    + '[ "${CI_TEST_FAILURE:-}" != upload-report ] || [ "$1 $2 $3 $4 $5" != "run release update portfolio-production --status=FAILED" ] || exit 77\n');
+  const previewUrl = "https://abcdef12.portfolio.pages.dev";
+  fake("npx", 'printf "%s\\n" "upload $*" >> "$CI_TEST_TRACE"\n'
+    + 'case " $* " in\n'
+    + '  *" --branch=release-preview-' + commit + ' "*)\n'
+    + '    if [ "$CI_TEST_FAILURE" = preview-url ]; then\n'
+    + '      printf "%s\\n" "Deployment complete! Take a peek over at https://abcdef12.other.pages.dev"\n'
+    + '    else\n'
+    + '      printf "%s\\n" "Deployment complete! Take a peek over at ' + previewUrl + '"\n'
+    + '    fi ;;\n'
+    + '  *" --branch=main "*)\n'
+    + '    case "$CI_TEST_FAILURE" in upload|upload-report) exit 42 ;; esac ;;\n'
+    + '  *) exit 99 ;;\n'
+    + 'esac\n');
+  fake("node", 'case "$*" in\n'
+    + '  "scripts/release-smoke.mjs stamp ' + commit + '") ;;\n'
+    + '  "scripts/release-smoke.mjs check-project") printf "%s\\n" portfolio.pages.dev ;;\n'
+    + '  "scripts/release-smoke.mjs verify ' + commit + ' ' + previewUrl + ' 5")\n'
+    + '    printf "%s\\n" "verify $3 $4 $5" >> "$CI_TEST_TRACE"\n'
+    + '    [ "$CI_TEST_FAILURE" != preview-mismatch ] || exit 43 ;;\n'
+    + '  "scripts/release-smoke.mjs verify ' + commit + ' https://jscraik.com 5")\n'
+    + '    printf "%s\\n" "verify $3 $4 $5" >> "$CI_TEST_TRACE"\n'
+    + '    [ "$CI_TEST_FAILURE" != production-mismatch ] || exit 43 ;;\n'
+    + '  *) exit 99 ;;\n'
+    + 'esac\n');
+  const run = (failure, credentials = true) => {
+    writeFileSync(trace, "");
+    const env = {
+      PATH: bin + ":/usr/bin:/bin",
+      CI_TEST_TRACE: trace,
+      CI_TEST_FAILURE: failure,
+      CLOUDFLARE_ACCOUNT_ID: "test-account",
+      CLOUDFLARE_PAGES_PROJECT: "portfolio",
+    };
+    if (credentials) env.CLOUDFLARE_API_TOKEN = "test-token";
+    const result = spawnSync("bash", ["-c", publish], { cwd: temporary, env, encoding: "utf8" });
+    return { result, events: readFileSync(trace, "utf8").trim().split("\n").filter(Boolean) };
+  };
+  try {
+    const success = run("");
+    assert.equal(success.result.status, 0, success.result.stderr);
+    const previewUpload = "upload --yes wrangler@4.69.0 pages deploy dist --project-name=portfolio "
+      + `--branch=release-preview-${commit} --commit-hash=${commit} --commit-message=CircleCI release preview ${commit}`;
+    const previewVerify = `verify ${commit} ${previewUrl} 5`;
+    const plan = "run release plan portfolio-production --environment-name=production --component-name=portfolio "
+      + `--target-version=${commit}`;
+    const productionUpload = "upload --yes wrangler@4.69.0 pages deploy dist --project-name=portfolio "
+      + `--branch=main --commit-hash=${commit} --commit-message=CircleCI main publish ${commit}`;
+    const running = "run release update portfolio-production --status=running";
+    const productionVerify = `verify ${commit} https://jscraik.com 5`;
+    const failed = "run release update portfolio-production --status=FAILED";
+    const failedKeepLive = failed + " --keep-target-version-live";
+    assert.deepEqual(success.events, [previewUpload, previewVerify, plan, productionUpload, running, productionVerify]);
+    assert.doesNotMatch(success.result.stdout + success.result.stderr, /test-token/);
+
+    const previewUrlFailure = run("preview-url");
+    assert.equal(previewUrlFailure.result.status, 1);
+    assert.match(previewUrlFailure.result.stderr, /did not return the immutable preview URL/);
+    assert.deepEqual(previewUrlFailure.events, [previewUpload]);
+
+    const previewMismatch = run("preview-mismatch");
+    assert.equal(previewMismatch.result.status, 43);
+    assert.deepEqual(previewMismatch.events, [previewUpload, previewVerify]);
+
+    const uploadFailure = run("upload");
+    assert.equal(uploadFailure.result.status, 42);
+    assert.deepEqual(uploadFailure.events, [previewUpload, previewVerify, plan, productionUpload, failed]);
+
+    const runningFailure = run("running");
+    assert.equal(runningFailure.result.status, 45);
+    assert.deepEqual(runningFailure.events, [previewUpload, previewVerify, plan, productionUpload, running, failedKeepLive]);
+
+    const productionMismatch = run("production-mismatch");
+    assert.equal(productionMismatch.result.status, 43);
+    assert.deepEqual(productionMismatch.events, [...success.events, failedKeepLive]);
+
+    const reportingFailure = run("upload-report");
+    assert.equal(reportingFailure.result.status, 42);
+    assert.deepEqual(reportingFailure.events, uploadFailure.events);
+
+    const planFailure = run("plan");
+    assert.equal(planFailure.result.status, 44);
+    assert.deepEqual(planFailure.events, [previewUpload, previewVerify, plan]);
+    const missingToken = run("", false);
+    assert.notEqual(missingToken.result.status, 0);
+    assert.deepEqual(missingToken.events, []);
+  } finally {
+    rmSync(temporary, { recursive: true, force: true });
+  }
 });
 
 check("CircleCI security scan identifies stages and stops on scanner failure", () => {

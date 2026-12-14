@@ -37,6 +37,8 @@ schema_version: 2
   Chrome selection, sandboxed local launches and the security-version floor. Run
   `npm run test:social-profile-assets-contract` for its synthetic rejection checks;
   the runtime owner must still verify any external CDP executable and fresh profile.
+  Use the guarded fixture for Playwright specs and retain its headed option for
+  local debugging. CDP callers close only contexts they created.
 - Social-profile generation supports the approved disposable `CHROME_CDP_URL`
   route; keep its source-bound receipt current after brand-token changes and
   preserve the runtime owner's browser by closing only generated contexts.
@@ -107,6 +109,8 @@ schema_version: 2
   dependency compatibility notes in `docs/agents/00-architecture-bootstrap.md` and
   architecture and governance documentation before push. The removed diagram
   dependency is not a release requirement; stored projections are historical.
+- Keep Astro at `7.4.7` or later for the production audit. Preserve the existing
+  audit thresholds when updating Astro or its lockfile.
 
 ## Visual Reference Work
 - Preserve Jamie's site identity while using Jose Ocando as a structural reference. Do not replace source content or brand direction with copied benchmark content.

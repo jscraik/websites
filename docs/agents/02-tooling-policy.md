@@ -77,7 +77,9 @@ Accessibility and visual tests can use the same disposable endpoint through
 `tests/helpers/test.ts`; `noDefaults: true` avoids browser-context default
 overrides unsupported by the approved endpoint. Each test uses an isolated
 context, and CDP runs use one worker to preserve keyboard-focus ownership.
-Without `CHROME_CDP_URL`, Playwright's normal fixture remains in effect.
+Without `CHROME_CDP_URL`, the same fixture launches installed Chrome through
+the shared sandbox and browser-version checks. It honors Playwright's
+`headless` option for local debugging.
 
 The pre-push hook is deliberately limited to the portfolio contract: operator
 validation, Git worktree authority, `validate:fast`, `check`, and `build`.

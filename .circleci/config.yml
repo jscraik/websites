@@ -282,11 +282,66 @@ jobs:
             done
             test -d dist
             commit_hash="$(git rev-parse HEAD)"
+            node scripts/release-smoke.mjs stamp "$commit_hash"
+            pages_domain="$(node scripts/release-smoke.mjs check-project)"
+            export NO_COLOR=1
+            preview_output="$(npx --yes wrangler@4.69.0 pages deploy dist \
+              --project-name="$CLOUDFLARE_PAGES_PROJECT" \
+              --branch="release-preview-$commit_hash" \
+              --commit-hash="$commit_hash" \
+              --commit-message="CircleCI release preview $commit_hash")"
+            preview_url="$(printf '%s\n' "$preview_output" | sed -n 's/.*Deployment complete! Take a peek over at //p')"
+            preview_host="${preview_url#https://}"
+            preview_id="${preview_host%%.*}"
+            if [[ ! "$preview_id" =~ ^[a-f0-9]{8}$ || "$preview_url" != "https://$preview_id.$pages_domain" ]]; then
+              echo "Wrangler did not return the immutable preview URL for this Pages project." >&2
+              exit 1
+            fi
+            node scripts/release-smoke.mjs verify "$commit_hash" "$preview_url" 5
+            circleci run release plan portfolio-production \
+              --environment-name=production \
+              --component-name=portfolio \
+              --target-version="$commit_hash"
+            release_uploaded=0
+            report_release_failure() {
+              result=$?
+              trap - ERR
+              if [[ "$release_uploaded" -eq 1 ]]; then
+                circleci run release update portfolio-production --status=FAILED --keep-target-version-live || true
+              else
+                circleci run release update portfolio-production --status=FAILED || true
+              fi
+              exit "$result"
+            }
+            trap report_release_failure ERR
             npx --yes wrangler@4.69.0 pages deploy dist \
               --project-name="$CLOUDFLARE_PAGES_PROJECT" \
               --branch=main \
               --commit-hash="$commit_hash" \
               --commit-message="CircleCI main publish $commit_hash"
+            release_uploaded=1
+            circleci run release update portfolio-production --status=running
+            node scripts/release-smoke.mjs verify "$commit_hash" https://jscraik.com 5
+            trap - ERR
+
+  release-portfolio:
+    type: release
+    plan_name: portfolio-production
+    validation:
+      enabled: true
+      evaluation_time: 15m
+      auto_rollback_on_failure: false
+      webhooks:
+        - name: website_uptime
+          provider: custom
+          data_points:
+            component_name: request.component_name
+            env: request.env
+            project_id: request.project_id
+            signal_name: request.signal_name
+            criteria: request.status
+          fail_when: 'criteria == "firing"'
+          max_failures: 1
 
 workflows:
   pr-pipeline:
@@ -540,6 +595,14 @@ workflows:
             - check
             - memory
             - security-scan
+          filters:
+            branches:
+              only: main
+            tags:
+              ignore: /.*/
+      - release-portfolio:
+          requires:
+            - publish-pages
           filters:
             branches:
               only: main
