@@ -112,7 +112,7 @@ test("merge clearance consumes a matching global receipt and cannot rely on arti
     };
     const native = checkGlobalReviewReceipt(result, pr, run, "python3", "/gate/pr-readiness.py", (target, code) => target.blockers.push(code));
     assert.equal(result.global_review_clearance.status, expected);
-    assert.deepEqual(native, expected === "pass" ? evidence : null);
+    assert.deepEqual(native, expected === "pass" ? { rabbit: evidence, codex: null } : null);
     assert.equal(result.blockers.length, expected === "pass" ? 0 : 1);
   }
 });
@@ -329,6 +329,30 @@ test("malformed ruleset detail cannot silently remove a human quorum", () => {
       (target, code) => target.blockers.push(code));
     assert.ok(result.blockers.includes("approval_policy_invalid"));
   }
+});
+
+test("Codex split receipts need both authenticated reviews from the live quorum", () => {
+  const head = "a".repeat(40), url = "https://github.com/example/site/pull/42";
+  const comment = id => ({ id, user: { id: 5, type: "Bot", login: "chatgpt-codex-connector[bot]" },
+    html_url: `${url}#issuecomment-${id}`, body: "<!-- codex-review-receipt:v1 -->\n\nReview" });
+  const code = comment(1), security = comment(2);
+  const proof = { reviewed_head: head, code_findings: "none", security_findings: "no_findings",
+    code_receipt_url: code.html_url, security_receipt_url: security.html_url };
+  const state = { code_review: { commit_sha: head, status: "completed", has_any_findings: null, has_unresolved_findings: null } };
+  const summary = { ...comment(3), body: `<!-- codex-pull-request-review-summary -->\n<!-- codex-review-state:v1 ${JSON.stringify(state)} -->` };
+  proof.summary_url = summary.html_url;
+  const check = (entries, patch) => currentCodexCompletion([summary, ...entries], head, url, { ...proof, ...patch });
+  assert.equal(check([code, security]), code);
+  assert.equal(check([code, security], { summary_url: code.html_url }), null);
+  assert.equal(currentCodexCompletion([code, security], head, url, proof), null);
+  const stale = { ...summary, body: summary.body.replace(head, "b".repeat(40)) };
+  assert.equal(currentCodexCompletion([stale, code, security], head, url, proof), null);
+  for (const patch of [{ reviewed_head: "b".repeat(40) }, { security_findings: null },
+    { code_findings: "unknown" }, { security_receipt_url: code.html_url }]) {
+    assert.equal(check([code, security], patch), null);
+  }
+  for (const entries of [[code], [security], [code, security, security], [code, { ...security, user: {} }],
+    [code, { ...security, body: "unrecognised" }]]) assert.equal(check(entries), null);
 });
 
 test("native summaries require the same live bot comment and a full verified check", () => {

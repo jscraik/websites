@@ -133,6 +133,12 @@ npm run validate:pr-readiness -- \
 
 The JSON output has schema `portfolio-pr-readiness/v1` and includes `ancestry`, `stack`, `reviews`, `checks`, `scope`, `dirty_worktree`, and a severity-neutral `blockers` array. A blocked result is evidence that creation or merge readiness is not established; it is not evidence that the source code itself fails its ordinary validation suite.
 
+If the Codex summary leaves both code finding flags unknown, it cannot clear the
+review. The gate can instead match separate code and security receipts when
+Dots revalidates both verdicts for the current commit. Both bot comments must
+still exist on this PR and match their distinct receipt URLs. An unknown verdict
+on either receipt keeps the gate closed.
+
 ## Failure policy
 
 The gate must fail closed when it cannot read a required surface. Examples include missing Git ancestry, an unreadable scope manifest, unavailable hosted PR metadata, unavailable reviews or checks, no configured required checks, stale-head review evidence, a missing stacked parent, or an unapproved dirty path. Use the exact command and blocker code in the closeout so the next iteration can repair the correct boundary rather than re-running unrelated tests.

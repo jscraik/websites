@@ -294,8 +294,9 @@ function checkReviews(result, repo, pr, requiredApprovals, evidence) {
   if (!Array.isArray(commentPages) && result.blockers.length === blockersBeforeComments) {
     addBlocker(result, "review_artifacts_invalid", "Bot comment inventory must be an array");
   }
-  const completion = currentCodexCompletion(Array.isArray(commentPages) ? commentPages.flat() : [], pr.headRefOid, pr.url);
-  const rabbitCompletion = currentCodeRabbitCompletion(Array.isArray(commentPages) ? commentPages.flat() : [], pr.headRefOid, pr.url, evidence);
+  const comments = Array.isArray(commentPages) ? commentPages.flat() : [];
+  const completion = currentCodexCompletion(comments, pr.headRefOid, pr.url, evidence?.codex);
+  const rabbitCompletion = currentCodeRabbitCompletion(comments, pr.headRefOid, pr.url, evidence?.rabbit);
   const independentApprovals = current.filter(
     (review) => review.state === "APPROVED" && !isBot(review) && review.user?.login !== pr.author?.login,
   );

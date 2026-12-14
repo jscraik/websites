@@ -378,11 +378,25 @@ export function checkGlobalReviewReceipt(result, pr, run, python, gatePath, addB
   if (!valid) return null;
   const details = receipt.lanes.reviews.details;
   if (details?.review_mode !== "bot_quorum" || details.head_sha !== pr.headRefOid) return null;
-  return details.coderabbit_completion_evidence ?? null;
+  return { rabbit: details.coderabbit_completion_evidence ?? null,
+    codex: details.codex_completion_evidence ?? null };
+}
+
+/** Dots verifies both verdicts. Require their distinct live artifacts on this PR. */
+function splitCodexReview(entries, head, prUrl, proof) {
+  if (proof?.reviewed_head !== head || proof.code_findings !== "none" ||
+    proof.security_findings !== "no_findings" || proof.code_receipt_url === proof.security_receipt_url) return null;
+  const receipts = entries.filter(entry => entry?.user?.login === "chatgpt-codex-connector[bot]" &&
+    entry.user.type === "Bot" && Number.isSafeInteger(entry.user.id) && entry.user.id > 0 &&
+    Number.isSafeInteger(entry.id) && entry.id > 0 && entry.html_url === `${prUrl}#issuecomment-${entry.id}` &&
+    typeof entry.body === "string" && entry.body.startsWith("<!-- codex-review-receipt:v1 -->"));
+  const code = receipts.filter(entry => entry.html_url === proof.code_receipt_url);
+  const security = receipts.filter(entry => entry.html_url === proof.security_receipt_url);
+  return code.length === 1 && security.length === 1 && code[0].user.id === security[0].user.id ? code[0] : null;
 }
 
 /** Locate an authenticated current-head Codex completion artifact, not merge clearance. */
-export function currentCodexCompletion(entries, head, prUrl) {
+export function currentCodexCompletion(entries, head, prUrl, proof = null) {
   const candidates = [];
   for (const entry of entries) {
     if (entry?.user?.login !== "chatgpt-codex-connector[bot]" || entry.user?.type !== "Bot" ||
@@ -400,6 +414,10 @@ export function currentCodexCompletion(entries, head, prUrl) {
   }
   if (candidates.length !== 1) return null;
   const { entry, code } = candidates[0];
+  if (code.status === "completed" && code.has_any_findings === null &&
+    code.has_unresolved_findings === null && proof?.summary_url === entry.html_url) {
+    return splitCodexReview(entries, head, prUrl, proof);
+  }
   return code.status === "completed" && code.has_any_findings === false &&
     code.has_unresolved_findings === false ? entry : null;
 }
