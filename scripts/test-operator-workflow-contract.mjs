@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -444,7 +444,7 @@ check("CircleCI retains check labels and success-only Astro dependency", () => {
   assert.deepEqual(Object.keys(byName).sort(), [
     "pr-template", "linear-gate", "risk-policy-gate", "dependency-scan",
     "orb-pinning", "docs-gate", "lint", "typecheck", "test", "audit",
-    "check", "memory", "security-scan", "snyk-dependency-scan", "publish-pages",
+    "check", "memory", "security-scan", "snyk-dependency-scan", "publish-pages", "release-portfolio",
   ].sort());
   assert.equal(jobs.length, Object.keys(byName).length);
   assert.equal(packageJson.scripts.typecheck, "ASTRO_TELEMETRY_DISABLED=1 npm run check");
@@ -470,6 +470,218 @@ check("CircleCI retains check labels and success-only Astro dependency", () => {
   ]);
   assert.deepEqual(byName["publish-pages"].filters, { branches: { only: "main" }, tags: { ignore: "/.*/" } });
   assert.equal(byName["publish-pages"].context, "cloudflare-pages-production");
+  assert.deepEqual(byName["release-portfolio"].requires, ["publish-pages"]);
+  assert.deepEqual(byName["release-portfolio"].filters, byName["publish-pages"].filters);
+  const release = config.jobs["release-portfolio"];
+  assert.equal(release.type, "release");
+  assert.equal(release.plan_name, "portfolio-production");
+  assert.equal(release.validation.enabled, true);
+  assert.equal(release.validation.auto_rollback_on_failure, false);
+  assert.equal(release.validation.evaluation_time, "15m");
+  assert.deepEqual(release.validation.webhooks, [{
+    name: "website_uptime",
+    provider: "custom",
+    data_points: {
+      component_name: "request.component_name",
+      env: "request.env",
+      project_id: "request.project_id",
+      signal_name: "request.signal_name",
+      criteria: "request.status",
+    },
+    fail_when: 'criteria == "firing"',
+    max_failures: 1,
+  }]);
+});
+
+check("CircleCI publication reports upload and health failures", () => {
+  const config = parse(circleciConfig);
+  const publish = config.jobs["publish-pages"].steps.find(
+    (step) => step.run?.name === "Publish main artifact to Cloudflare Pages",
+  ).run.command;
+  const temporary = mkdtempSync(path.join(tmpdir(), "portfolio-release-contract-"));
+  const bin = path.join(temporary, "bin");
+  const trace = path.join(temporary, "trace");
+  const commit = "0123456789abcdef0123456789abcdef01234567";
+  mkdirSync(bin);
+  mkdirSync(path.join(temporary, "dist"));
+  const fake = (name, content) => writeFileSync(path.join(bin, name), "#!/bin/sh\n" + content, { mode: 0o755 });
+  fake("git", 'test "$*" = "rev-parse HEAD" || exit 99\nprintf "%s\\n" "' + commit + '"\n');
+  fake("circleci", 'printf "%s\\n" "$*" >> "$CI_TEST_TRACE"\n'
+    + '[ "${CI_TEST_FAILURE:-}" != plan ] || [ "$1 $2 $3" != "run release plan" ] || exit 44\n'
+    + '[ "${CI_TEST_FAILURE:-}" != running ] || [ "$1 $2 $3 $4 $5" != "run release update portfolio-production --status=running" ] || exit 45\n'
+    + '[ "${CI_TEST_FAILURE:-}" != upload-report ] || [ "$1 $2 $3 $4 $5" != "run release update portfolio-production --status=FAILED" ] || exit 77\n');
+  const previewUrl = "https://abcdef12.portfolio.pages.dev";
+  fake("npx", 'printf "%s\\n" "upload $*" >> "$CI_TEST_TRACE"\n'
+    + 'case " $* " in\n'
+    + '  *" --branch=release-preview-' + commit + ' "*)\n'
+    + '    if [ "$CI_TEST_FAILURE" = preview-url ]; then\n'
+    + '      printf "%s\\n" "Deployment complete! Take a peek over at https://abcdef12.other.pages.dev"\n'
+    + '    else\n'
+    + '      printf "%s\\n" "Deployment complete! Take a peek over at ' + previewUrl + '"\n'
+    + '    fi ;;\n'
+    + '  *" --branch=main "*)\n'
+    + '    case "$CI_TEST_FAILURE" in upload|upload-report) exit 42 ;; esac ;;\n'
+    + '  *) exit 99 ;;\n'
+    + 'esac\n');
+  fake("node", 'case "$*" in\n'
+    + '  "scripts/release-smoke.mjs stamp ' + commit + '") ;;\n'
+    + '  "scripts/release-smoke.mjs check-project") printf "%s\\n" portfolio.pages.dev ;;\n'
+    + '  "scripts/release-smoke.mjs verify ' + commit + ' ' + previewUrl + ' 5")\n'
+    + '    printf "%s\\n" "verify $3 $4 $5" >> "$CI_TEST_TRACE"\n'
+    + '    [ "$CI_TEST_FAILURE" != preview-mismatch ] || exit 43 ;;\n'
+    + '  "scripts/release-smoke.mjs verify ' + commit + ' https://jscraik.com 5")\n'
+    + '    printf "%s\\n" "verify $3 $4 $5" >> "$CI_TEST_TRACE"\n'
+    + '    [ "$CI_TEST_FAILURE" != production-mismatch ] || exit 43 ;;\n'
+    + '  *) exit 99 ;;\n'
+    + 'esac\n');
+  const run = (failure, credentials = true) => {
+    writeFileSync(trace, "");
+    const env = {
+      PATH: bin + ":/usr/bin:/bin",
+      CI_TEST_TRACE: trace,
+      CI_TEST_FAILURE: failure,
+      CLOUDFLARE_ACCOUNT_ID: "test-account",
+      CLOUDFLARE_PAGES_PROJECT: "portfolio",
+    };
+    if (credentials) env.CLOUDFLARE_API_TOKEN = "test-token";
+    const result = spawnSync("bash", ["-c", publish], { cwd: temporary, env, encoding: "utf8" });
+    return { result, events: readFileSync(trace, "utf8").trim().split("\n").filter(Boolean) };
+  };
+  try {
+    const success = run("");
+    assert.equal(success.result.status, 0, success.result.stderr);
+    const previewUpload = "upload --yes wrangler@4.69.0 pages deploy dist --project-name=portfolio "
+      + `--branch=release-preview-${commit} --commit-hash=${commit} --commit-message=CircleCI release preview ${commit}`;
+    const previewVerify = `verify ${commit} ${previewUrl} 5`;
+    const plan = "run release plan portfolio-production --environment-name=production --component-name=portfolio "
+      + `--target-version=${commit}`;
+    const productionUpload = "upload --yes wrangler@4.69.0 pages deploy dist --project-name=portfolio "
+      + `--branch=main --commit-hash=${commit} --commit-message=CircleCI main publish ${commit}`;
+    const running = "run release update portfolio-production --status=running";
+    const productionVerify = `verify ${commit} https://jscraik.com 5`;
+    const failed = "run release update portfolio-production --status=FAILED";
+    const failedKeepLive = failed + " --keep-target-version-live";
+    assert.deepEqual(success.events, [previewUpload, previewVerify, plan, productionUpload, running, productionVerify]);
+    assert.doesNotMatch(success.result.stdout + success.result.stderr, /test-token/);
+
+    const previewUrlFailure = run("preview-url");
+    assert.equal(previewUrlFailure.result.status, 1);
+    assert.match(previewUrlFailure.result.stderr, /did not return the immutable preview URL/);
+    assert.deepEqual(previewUrlFailure.events, [previewUpload]);
+
+    const previewMismatch = run("preview-mismatch");
+    assert.equal(previewMismatch.result.status, 43);
+    assert.deepEqual(previewMismatch.events, [previewUpload, previewVerify]);
+
+    const uploadFailure = run("upload");
+    assert.equal(uploadFailure.result.status, 42);
+    assert.deepEqual(uploadFailure.events, [previewUpload, previewVerify, plan, productionUpload, failed]);
+
+    const runningFailure = run("running");
+    assert.equal(runningFailure.result.status, 45);
+    assert.deepEqual(runningFailure.events, [previewUpload, previewVerify, plan, productionUpload, running, failedKeepLive]);
+
+    const productionMismatch = run("production-mismatch");
+    assert.equal(productionMismatch.result.status, 43);
+    assert.deepEqual(productionMismatch.events, [...success.events, failedKeepLive]);
+
+    const reportingFailure = run("upload-report");
+    assert.equal(reportingFailure.result.status, 42);
+    assert.deepEqual(reportingFailure.events, uploadFailure.events);
+
+    const planFailure = run("plan");
+    assert.equal(planFailure.result.status, 44);
+    assert.deepEqual(planFailure.events, [previewUpload, previewVerify, plan]);
+    const missingToken = run("", false);
+    assert.notEqual(missingToken.result.status, 0);
+    assert.deepEqual(missingToken.events, []);
+  } finally {
+    rmSync(temporary, { recursive: true, force: true });
+  }
+});
+
+check("CircleCI security scan identifies stages and stops on scanner failure", () => {
+  const config = parse(circleciConfig);
+  const job = config.workflows["pr-pipeline"].jobs
+    .map((entry) => entry["run-governance-check"])
+    .find((entry) => entry?.name === "security-scan");
+  const temporary = mkdtempSync(path.join(tmpdir(), "websites-security-scan-"));
+  const bin = path.join(temporary, "bin");
+  const home = path.join(temporary, "home");
+  const trace = path.join(temporary, "trace");
+  const bashEnv = path.join(temporary, "bash-env");
+  const fixture = (file, lines) => writeFileSync(file, `${lines.join("\n")}\n`, { mode: 0o755 });
+  try {
+    mkdirSync(bin);
+    mkdirSync(home);
+    mkdirSync(path.join(temporary, "scripts"));
+    writeFileSync(path.join(temporary, ".gitleaks.toml"), "fixture");
+    fixture(path.join(bin, "mise"), [
+      "#!/bin/bash",
+      'case "$1" in',
+      '  install) printf "install:%s %s\\n" "$2" "$3" >> "$TRACE_FILE" ;;',
+      '  which) printf "which:%s\\n" "$2" >> "$TRACE_FILE"; [[ "${FAIL_STAGE:-}" != "resolve-$2" ]] || exit 1; printf "%s/%s\\n" "$STUB_BIN" "$2" ;;',
+      "  *) exit 1 ;;",
+      "esac",
+    ]);
+    for (const scanner of ["gitleaks", "trivy"]) {
+      fixture(path.join(bin, scanner), [
+        "#!/bin/bash",
+        `printf '%s:%s\\n' '${scanner}' "$*" >> "$TRACE_FILE"`,
+        `[[ "\u0024{FAIL_STAGE:-}" != '${scanner}' ]]`,
+      ]);
+    }
+    fixture(path.join(temporary, "scripts/check-semgrep-full.sh"), [
+      "#!/bin/bash",
+      'printf "semgrep\\n" >> "$TRACE_FILE"',
+      '[[ "${FAIL_STAGE:-}" != semgrep ]]',
+    ]);
+    const run = (failStage = "") => {
+      rmSync(path.join(home, ".local"), { force: true, recursive: true });
+      writeFileSync(trace, "");
+      writeFileSync(bashEnv, "");
+      const result = spawnSync("/bin/bash", ["--noprofile", "--norc", "-eo", "pipefail", "-c", job.command], {
+        cwd: temporary,
+        encoding: "utf8",
+        env: { HOME: home, PATH: `${bin}:/usr/bin:/bin`, BASH_ENV: bashEnv, TRACE_FILE: trace, STUB_BIN: bin, FAIL_STAGE: failStage },
+      });
+      return { ...result, trace: readFileSync(trace, "utf8").trim().split("\n").filter(Boolean) };
+    };
+    const success = run();
+    assert.equal(success.status, 0, success.stderr);
+    assert.deepEqual(success.trace, [
+      "install:gitleaks trivy", "which:gitleaks", "which:trivy",
+      "gitleaks:detect --source . --config .gitleaks.toml --redact --no-banner",
+      "trivy:fs --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 .",
+      "semgrep",
+    ]);
+    const stages = [
+      "Installing tools", "Tool installation complete", "Resolving gitleaks", "Resolved gitleaks",
+      "Resolving trivy", "Resolved trivy", "Starting Gitleaks", "Gitleaks complete",
+      "Starting Trivy", "Trivy complete", "Starting Semgrep", "Semgrep complete",
+    ];
+    let previous = -1;
+    for (const stage of stages) {
+      const position = success.stdout.indexOf(`[security-scan] ${stage}`);
+      assert.ok(position > previous, `missing or out-of-order stage: ${stage}`);
+      previous = position;
+    }
+    for (const [failure, started, completed, next, forbiddenTrace] of [
+      ["resolve-gitleaks", "Resolving gitleaks", "Resolved gitleaks", "Resolving trivy", "which:trivy"],
+      ["gitleaks", "Starting Gitleaks", "Gitleaks complete", "Starting Trivy", "trivy:"],
+      ["trivy", "Starting Trivy", "Trivy complete", "Starting Semgrep", "semgrep"],
+      ["semgrep", "Starting Semgrep", "Semgrep complete", null, null],
+    ]) {
+      const failed = run(failure);
+      assert.notEqual(failed.status, 0, `${failure} must fail the job`);
+      assert.ok(failed.stdout.includes(`[security-scan] ${started}`));
+      assert.ok(!failed.stdout.includes(`[security-scan] ${completed}`));
+      if (next) assert.ok(!failed.stdout.includes(`[security-scan] ${next}`));
+      if (forbiddenTrace) assert.ok(!failed.trace.some((line) => line.startsWith(forbiddenTrace)));
+    }
+  } finally {
+    rmSync(temporary, { force: true, recursive: true });
+  }
 });
 
 check("CircleCI memory predicate fails closed without full governance setup", () => {

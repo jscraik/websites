@@ -16,6 +16,7 @@
   .blog-list-item > span,
   .blog-about-card .text-lg p,
   .about-copy p,
+  .contact-page > div > p:not(.eyebrow),
   .contact-panel > p,
   .proof-index header > p,
   .case-work-header > p,

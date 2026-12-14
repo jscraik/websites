@@ -95,9 +95,12 @@ test("all local script launch sites and the test fixture use the guarded boundar
 
 test("every executable Playwright test imports the guarded fixture", () => {
   const root = new URL("../tests/", import.meta.url);
+  const directTestImport = /import\s*\{[^}]*\btest\b[^}]*\}\s*from\s*["']@playwright\/test["']/;
+  assert.match("import { test as direct } from '@playwright/test';", directTestImport);
+  assert.doesNotMatch("import { expect } from '@playwright/test';", directTestImport);
   for (const file of readdirSync(root, { recursive: true }).filter((name) => name.endsWith(".spec.ts"))) {
     const source = readFileSync(new URL(file, root), "utf8");
-    assert.match(source, /from "\.\.\/helpers\/test"/, file);
-    assert.doesNotMatch(source, /import\s*\{[^}]*\btest\b[^}]*\}\s*from "@playwright\/test"/, file);
+    assert.match(source, /from\s*["']\.\.\/helpers\/test["']/, file);
+    assert.doesNotMatch(source, directTestImport, file);
   }
 });

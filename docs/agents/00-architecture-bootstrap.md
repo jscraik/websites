@@ -27,14 +27,20 @@ metadata and omit artwork when it is absent, so changing the featured article
 cannot inherit another article's illustration. Astro validates this strict
 object during content sync; generated-route smoke checks cover both consumers.
 
+Astro's SVGO 4.1.0 uses `css-what` directly and through `css-select`.
+Both request version 7. The override confines 8.1.0 to that SVG processing
+chain. Check selector matching and unused rule removal when updating the pin.
+Remove it once both paths resolve a compatible version and the audit passes.
+
 The package override pins Vite to `8.1.6`, the patched `8.1` maintenance release
 for GHSA-698v-4r3x-3vcv. Keep the override and lockfile aligned until the Astro
 dependency chain resolves a patched version without it. The ordinary audit
 job rejects production advisories at low severity or higher; `audit:strict` is the separate
 high-severity dependency-scan lane. Neither threshold is waived by this pin.
 
-The October security refresh keeps Astro on the patched `7.3` maintenance
-line and updates the locked Undici, Zod and Vitest dependencies. Puppeteer
+Astro uses the `7.4` maintenance line with a minimum of `7.4.7` for
+GHSA-mh32-jxcr-mh9f and GHSA-r3h5-4585-7x3w. The October security refresh
+updated the locked Undici, Zod and Vitest dependencies. Puppeteer
 is pinned to `25.16.0` so its BiDi dependency uses patched Zod. The scoped
 `get-uri` override selects `basic-ftp` `6.2.3` for both proxy stacks; remove
 it only when those upstream ranges admit a patched parser. Source/build
@@ -195,9 +201,6 @@ sandbox denial and old versions block rendered checks; never disable the sandbox
 or install a browser as a fallback. CDP endpoints must be explicit loopback HTTP
 addresses and remain subject to owner-approved disposable-profile and immutable
 artifact requirements. The version check does not prove external launch flags or
-profile isolation. CDP parity creates and closes its own context and leaves the
-external browser running. Run `node --test scripts/test-patched-chrome.mjs` for
-offline launch/version/connection rejection, headed-mode and routing contracts.
-`npm run test:jose-parity-measurements` executes the production diagnostic
-formatter: version rejections advise updating Chrome, while generic launch
-failures retain their existing recovery guidance. Neither test launches Chrome.
+profile isolation. CDP parity now creates and closes its own context and leaves
+the external browser running. Run `node --test scripts/test-patched-chrome.mjs`
+for offline launch/version/connection rejection and source-routing coverage.

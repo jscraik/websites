@@ -1,4 +1,4 @@
-# Harness-managed CodeRabbit baseline for downstream repositories.
+# CodeRabbit review rules for websites.
 # yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
 
 reviews:
@@ -57,7 +57,7 @@ reviews:
   path_instructions:
     - path: "**"
       instructions: |
-        Use repository evidence first: package scripts, tracked docs, harness contracts, and validation wrappers over assumptions.
+        Use repository-owned instructions, tracked validation commands, and CircleCI results as review evidence. Follow the repository's current PR template and required checks.
         Treat contradictions between code, docs, and workflow policy as review-worthy even when code changes look reasonable.
         Prioritize behavioral risk, missing validation, and governance drift over style-only feedback.
         Avoid style-only comments unless they affect an executable contract, agent workflow, or future maintenance cost.
@@ -88,13 +88,13 @@ reviews:
       mode: "warning"
     issue_assessment:
       mode: "warning"
-    # Keep these warning-only during the initial tuning period; promote after
-    # false positives are measured and the team agrees they should block merges.
+    # These checks are advisory and follow the repository's current policy.
+    # GitHub branch rules determine the required checks.
     custom_checks:
       - mode: "warning"
         name: "Validation evidence"
         instructions: |
-          Pass only when the PR description or comments list validation commands run, their pass/fail/blocked result, and any skipped checks with reasons.
+          Check the evidence required by the repository's current PR template and validation guidance. Look for exact commands or hosted jobs, outcomes, and reasons for applicable skipped or blocked checks. Accept explicit pending and not-applicable entries when repository policy permits them. Do not require retired Harness commands or receipts.
       - mode: "warning"
         name: "Generated provenance"
         instructions: |

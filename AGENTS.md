@@ -37,14 +37,11 @@ schema_version: 2
   Chrome selection, sandboxed local launches and the security-version floor. Run
   `npm run test:social-profile-assets-contract` for its synthetic rejection checks;
   the runtime owner must still verify any external CDP executable and fresh profile.
+  Use the guarded fixture for Playwright specs and retain its headed option for
+  local debugging. CDP callers close only contexts they created.
 - Social-profile generation supports the approved disposable `CHROME_CDP_URL`
   route; keep its source-bound receipt current after brand-token changes and
   preserve the runtime owner's browser by closing only generated contexts.
-- Renderer completion uses owned CDP contexts and guarded renderer connections;
-  `scripts/test-patched-chrome.mjs` covers routing and headed-mode selection.
-  `scripts/test-jose-parity-measurements.mjs` also executes the production error
-  formatter to distinguish version rejection from launch-environment failures.
-  These offline contracts do not replace approved current-artifact browser proof.
 - Read `docs/agents/00-architecture-bootstrap.md` when changing schemas, route
   coverage, motion infrastructure, development tooling, dependencies, or tracked
   diagrams. Stored diagrams are historical references; automatic generation is retired.
@@ -108,10 +105,13 @@ schema_version: 2
   focused contract test. Inspect newly visible debt before updating the
   baseline, and never use a baseline update to conceal debt introduced by the
   current delivery.
-- For dependency or lockfile changes, run the package audit and update affected
-  dependency compatibility notes in `docs/agents/00-architecture-bootstrap.md` and
-  architecture and governance documentation before push. The removed diagram
-  dependency is not a release requirement; stored projections are historical.
+- For dependency or lockfile changes, run the production audit before push.
+  Align `docs/agents/00-architecture-bootstrap.md` and
+  `docs/agents/07b-agent-governance.md` with the manifest and lockfile.
+  Update this file alongside changes to agent governance. Stored diagram
+  projections are historical and do not require a release check.
+- Keep Astro at `7.4.7` or later for the production audit. Preserve the existing
+  audit thresholds when updating Astro or its lockfile.
 
 ## Visual Reference Work
 - Preserve Jamie's site identity while using Jose Ocando as a structural reference. Do not replace source content or brand direction with copied benchmark content.
