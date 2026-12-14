@@ -129,12 +129,20 @@ fi
 	# Bootstrap the full repo-managed environment so hook validation reflects the
 	# pinned runtime versions and required approval posture, not only the caller
 	# shell's PATH.
-	MISE_TRUST_STATUS="$(mise --cd "$REPO_ROOT" trust --show "$MISE_PATH" 2>/dev/null || true)"
-	MISE_TRUST_REPO_PATH="$REPO_ROOT"
-	if [[ "$MISE_TRUST_REPO_PATH" == "$HOME"/* ]]; then
-		MISE_TRUST_REPO_PATH="~/${MISE_TRUST_REPO_PATH#"$HOME"/}"
-	fi
-	if ! rg --fixed-strings --line-regexp --quiet "$MISE_TRUST_REPO_PATH: trusted" <<<"$MISE_TRUST_STATUS"; then
+	# Depending on its version, mise reports the project directory or the file.
+	project_config_trusted() {
+		local reported root="$REPO_ROOT"
+		reported="$(mise --cd "$root" trust --show "$MISE_PATH")" || return 1
+		if [[ "$root" == "$HOME"/* ]]; then
+			root="~/${root#"$HOME"/}"
+		fi
+		case "$reported" in
+			"$root: trusted"|"$root/.mise.toml: trusted") return 0 ;;
+			"$REPO_ROOT: trusted"|"$MISE_PATH: trusted") return 0 ;;
+			*) return 1 ;;
+		esac
+	}
+	if ! project_config_trusted; then
 		echo "Error: mise config at $MISE_PATH is not trusted"
 		echo "Fix: run 'mise trust --yes $MISE_PATH' and retry."
 		exit 1
