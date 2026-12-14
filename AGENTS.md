@@ -118,10 +118,11 @@ GitHub override: CONTRIBUTING.md | Defines portfolio branch naming, Harness chec
   focused contract test. Inspect newly visible debt before updating the
   baseline, and never use a baseline update to conceal debt introduced by the
   current delivery.
-- For dependency or lockfile changes, run the package audit and update affected
-  dependency compatibility notes in `docs/agents/00-architecture-bootstrap.md` and
-  architecture and governance documentation before push. The removed diagram
-  dependency is not a release requirement; stored projections are historical.
+- For dependency or lockfile changes, run the production audit before push.
+  Align `docs/agents/00-architecture-bootstrap.md` and
+  `docs/agents/07b-agent-governance.md` with the manifest and lockfile.
+  Update this file alongside changes to agent governance. Stored diagram
+  projections are historical and do not require a release check.
 - Keep Astro at `7.4.7` or later for the production audit. Preserve the existing
   audit thresholds when updating Astro or its lockfile.
 
