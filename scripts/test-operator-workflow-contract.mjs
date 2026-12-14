@@ -601,6 +601,73 @@ check("CircleCI publication reports upload and health failures", () => {
   }
 });
 
+check("CircleCI uses a full checkout only for the security scan", () => {
+  const config = parse(circleciConfig);
+  const sharedJob = config.jobs["run-governance-check"];
+  const checkout = sharedJob.steps.find((step) => typeof step === "object" && step.checkout);
+  assert.equal(sharedJob.parameters.checkout_method.default, "blobless");
+  assert.equal(checkout?.checkout.method, "<< parameters.checkout_method >>");
+  const governanceJobs = config.workflows["pr-pipeline"].jobs
+    .map((entry) => entry["run-governance-check"])
+    .filter(Boolean);
+  for (const job of governanceJobs) {
+    const method = job.checkout_method ?? sharedJob.parameters.checkout_method.default;
+    assert.equal(method, job.name === "security-scan" ? "full" : "blobless", job.name);
+  }
+  assert.equal(governanceJobs.filter((job) => job.name === "security-scan").length, 1);
+});
+
+check("CircleCI fetch preserves full main history for security scans", () => {
+  const config = parse(circleciConfig);
+  const fetch = config.jobs["run-governance-check"].steps
+    .find((step) => step.run?.name === "Fetch comparison base").run.command;
+  const temporary = mkdtempSync(path.join(tmpdir(), "websites-fetch-history-"));
+  const source = path.join(temporary, "source");
+  const remote = path.join(temporary, "remote.git");
+  const git = (cwd, args, input) => execFileSync("git", args, {
+    cwd, input, encoding: "utf8", stdio: ["pipe", "pipe", "pipe"],
+    env: { ...process.env, GIT_AUTHOR_NAME: "Fixture", GIT_AUTHOR_EMAIL: "fixture@example.test", GIT_COMMITTER_NAME: "Fixture", GIT_COMMITTER_EMAIL: "fixture@example.test" },
+  }).trim();
+  try {
+    mkdirSync(source);
+    git(source, ["init", "--quiet"]);
+    const tree = git(source, ["mktree"], "");
+    const oldest = git(source, ["commit-tree", tree, "-m", "oldest"]);
+    let main = oldest;
+    for (let index = 0; index < 205; index += 1) {
+      main = git(source, ["commit-tree", tree, "-p", main, "-m", `main ${index}`]);
+    }
+    const topic = git(source, ["commit-tree", tree, "-p", oldest, "-m", "topic"]);
+    git(source, ["update-ref", "refs/heads/main", main]);
+    git(source, ["update-ref", "refs/heads/topic", topic]);
+    git(temporary, ["clone", "--quiet", "--bare", source, remote]);
+
+    for (const [name, method, shallow] of [["full", "full", false], ["full-shallow", "full", true], ["blobless", "blobless", false]]) {
+      const checkout = path.join(temporary, name);
+      const options = ["clone", "--quiet", "--no-local", "--single-branch", "--branch", "topic"];
+      if (shallow) options.push("--depth=1");
+      git(temporary, [...options, remote, checkout]);
+      execFileSync("bash", ["-eo", "pipefail", "-c", fetch.replaceAll("<< parameters.checkout_method >>", method)], {
+        cwd: checkout, stdio: "pipe",
+      });
+      assert.equal(git(checkout, ["rev-parse", "refs/remotes/origin/main"]), main);
+      const mainHistory = git(checkout, ["rev-list", "refs/remotes/origin/main"]).split("\n");
+      if (method === "full") {
+        assert.equal(git(checkout, ["rev-parse", "--is-shallow-repository"]), "false");
+        assert.equal(mainHistory.length, 206);
+        assert.ok(mainHistory.includes(oldest));
+        const scanHistory = git(checkout, ["rev-list", "--all"]).split("\n");
+        assert.ok(scanHistory.includes(topic));
+        assert.equal(scanHistory.length, 207);
+      } else {
+        assert.equal(mainHistory.length, 200);
+      }
+    }
+  } finally {
+    rmSync(temporary, { recursive: true, force: true });
+  }
+});
+
 check("CircleCI security scan identifies stages and stops on scanner failure", () => {
   const config = parse(circleciConfig);
   const job = config.workflows["pr-pipeline"].jobs
