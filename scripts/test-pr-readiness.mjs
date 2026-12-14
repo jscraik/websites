@@ -88,8 +88,10 @@ test("non-zero human quorum and unknown policy fail closed", () => {
 
 test("merge clearance consumes a matching global receipt and cannot rely on artifact counts", () => {
   const head = "a".repeat(40), pr = { number: 49, headRefOid: head, headRefName: "jscraik/portfolio-polish", baseRefName: "main" };
+  const evidence = { reviewed_head: head, incremental: false, check_run_id: 7 };
+  const details = { head_sha: head, review_mode: "bot_quorum", coderabbit_completion_evidence: evidence };
   const receipt = { schema_version: "pr-readiness/v1", status: "pass", phase: "update",
-    repo: { head_sha: head, branch: pr.headRefName, base_branch: "main", root: "/fixture" }, lanes: { reviews: { status: "pass" }, required_checks: { status: "pass" } } };
+    repo: { head_sha: head, branch: pr.headRefName, base_branch: "main", root: "/fixture" }, lanes: { reviews: { status: "pass", details }, required_checks: { status: "pass" } } };
   for (const [payload, ok, expected] of [
     [receipt, true, "pass"], [receipt, false, "blocked"],
     [{ ...receipt, status: "fail" }, true, "blocked"],
@@ -108,8 +110,9 @@ test("merge clearance consumes a matching global receipt and cannot rely on arti
       assert.deepEqual(args, ["/gate/pr-readiness.py", "--phase", "update", "--check-receipt", "--expected-repo", "jscraik/websites", "--expected-pr", "49", "--expected-head", pr.headRefName, "--expected-base", "main"]);
       return { ok, stdout: payload === "malformed" ? "not JSON" : JSON.stringify(payload), output: "review recheck result" };
     };
-    checkGlobalReviewReceipt(result, pr, run, "python3", "/gate/pr-readiness.py", (target, code) => target.blockers.push(code));
+    const native = checkGlobalReviewReceipt(result, pr, run, "python3", "/gate/pr-readiness.py", (target, code) => target.blockers.push(code));
     assert.equal(result.global_review_clearance.status, expected);
+    assert.deepEqual(native, expected === "pass" ? { rabbit: evidence, codex: null } : null);
     assert.equal(result.blockers.length, expected === "pass" ? 0 : 1);
   }
 });
@@ -326,4 +329,56 @@ test("malformed ruleset detail cannot silently remove a human quorum", () => {
       (target, code) => target.blockers.push(code));
     assert.ok(result.blockers.includes("approval_policy_invalid"));
   }
+});
+
+test("Codex split receipts need both authenticated reviews from the live quorum", () => {
+  const head = "a".repeat(40), url = "https://github.com/example/site/pull/42";
+  const comment = id => ({ id, updated_at: "2026-12-14T12:00:00Z", user: { id: 5, type: "Bot", login: "chatgpt-codex-connector[bot]" },
+    html_url: `${url}#issuecomment-${id}`, body: "<!-- codex-review-receipt:v1 -->\n\nReview" });
+  const code = comment(1), security = comment(2);
+  const proof = { reviewed_head: head, code_findings: "none", security_findings: "no_findings",
+    code_receipt_url: code.html_url, security_receipt_url: security.html_url };
+  const state = { code_review: { commit_sha: head, status: "completed", has_any_findings: null, has_unresolved_findings: null } };
+  const summary = { ...comment(3), body: `<!-- codex-pull-request-review-summary -->\n<!-- codex-review-state:v1 ${JSON.stringify(state)} -->` };
+  proof.summary_url = summary.html_url;
+  proof.before = [summary, code, security];
+  const check = (entries, patch) => currentCodexCompletion([summary, ...entries], head, url, { ...proof, ...patch });
+  assert.equal(check([code, security]), code);
+  for (const entry of [code, security]) {
+    const edited = [code, security].map(item => item === entry ? { ...item, body: item.body + "\nNew finding" } : item);
+    assert.equal(check(edited), null);
+  }
+  assert.equal(check([code, security], { before: [] }), null);
+  assert.equal(check([code, { ...security, updated_at: "2026-12-14T12:01:00Z" }]), null);
+  assert.equal(check([code, security], { summary_url: code.html_url }), null);
+  assert.equal(currentCodexCompletion([code, security], head, url, proof), null);
+  const stale = { ...summary, body: summary.body.replace(head, "b".repeat(40)) };
+  assert.equal(currentCodexCompletion([stale, code, security], head, url, proof), null);
+  const editedSummary = { ...summary, body: summary.body.replaceAll("null", "false") };
+  assert.equal(currentCodexCompletion([editedSummary, code, security], head, url, proof), null);
+  assert.equal(currentCodexCompletion([editedSummary, code], head, url, proof), null);
+  const explicit = { ...proof, before: [editedSummary, code, security] };
+  assert.equal(currentCodexCompletion([editedSummary, code, security], head, url, explicit), code);
+  assert.equal(currentCodexCompletion([editedSummary, code], head, url, explicit), null);
+  for (const patch of [{ reviewed_head: "b".repeat(40) }, { security_findings: null },
+    { code_findings: "unknown" }, { security_receipt_url: code.html_url }]) {
+    assert.equal(check([code, security], patch), null);
+  }
+  for (const entries of [[code], [security], [code, security, security], [code, { ...security, user: {} }],
+    [code, { ...security, body: "unrecognised" }]]) assert.equal(check(entries), null);
+});
+
+test("native summaries require the same live bot comment and a full verified check", () => {
+  const head = "a".repeat(40), url = "https://github.com/example/site/pull/42";
+  const body = "<!-- coderabbit-ai-generated:v1 -->\n\nAutomatic review";
+  const time = "2026-12-14T10:00:00Z";
+  const entry = { id: 123, user: { id: 5, login: "coderabbitai[bot]", type: "Bot" },
+    html_url: `${url}#issuecomment-123`, body, created_at: time, updated_at: time };
+  const proof = { reviewed_head: head, summary_url: entry.html_url, summary_body: body, incremental: false, check_run_id: 7 };
+  assert.equal(currentCodeRabbitCompletion([entry], head, url, proof), entry);
+  for (const change of [{ incremental: true }, { reviewed_head: "b".repeat(40) }, { check_run_id: 0 },
+    { summary_body: body + "edited" }, { summary_url: "https://github.com/other/project/pull/1#issuecomment-123" }]) {
+    assert.equal(currentCodeRabbitCompletion([entry], head, url, { ...proof, ...change }), null);
+  }
+  assert.equal(currentCodeRabbitCompletion([entry], head, url), null);
 });
