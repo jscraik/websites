@@ -195,8 +195,8 @@ fi
 
 	if requires_pnpm_runtime_check; then
 		pnpm_node_version="$(bash "$REPO_ROOT/scripts/run-package-command.sh" pnpm exec node -v 2>/dev/null || true)"
-		if [[ "$pnpm_node_version" != "v26.3.0" ]]; then
-			echo "Error: pnpm must execute with Node v26.3.0 from the repo toolchain; got '${pnpm_node_version:-unavailable}'"
+		if [[ "$pnpm_node_version" != "v26.15.0" ]]; then
+			echo "Error: pnpm must execute with Node v26.15.0 from the repo toolchain; got '${pnpm_node_version:-unavailable}'"
 			echo "Fix: run package-manager gates through 'bash scripts/run-package-command.sh pnpm ...' or repair mise PATH ordering."
 			exit 1
 		fi

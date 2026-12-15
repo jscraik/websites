@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { assertSurfaceParity } from "./lib/jose-parity-checks.mjs";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { assertPatchedChrome, MINIMUM_CHROME_VERSION } from "./lib/patched-chrome.mjs";
@@ -52,8 +53,37 @@ assert.deepEqual(
   "identity-region masking must neutralize only pixels inside the bounded region",
 );
 
+// Runner-specific tolerances must survive reuse of the same measurement code.
+const box = { x: 0, y: 0, width: 160, height: 40, fontSize: 24, fontWeight: 400 };
+const sample = {
+  h1: box, nav: box, lead: box, draftRows: [box, box, box], authorImage: { aspectRatio: 1 },
+  cards: [box, box], identityRegions: [box, box], blocks: [box, box], sampleColor: [0, 0, 0],
+  topContaminationCount: 0, bottomContaminationCount: 0,
+};
+function compare(name, change, runner) {
+  assertSurfaceParity("fixture", name, "mobile", sample, { ...sample, ...change }, runner);
+}
+compare("blog-top", { lead: { ...box, fontWeight: 450 } }, "cdp");
+assert.throws(() => compare("blog-top", { lead: { ...box, fontWeight: 451 } }, "cdp"), /lead.fontWeight/);
+compare("blog-top", { lead: { ...box, fontWeight: 575 } }, "playwright");
+assert.throws(() => compare("blog-top", { lead: { ...box, fontWeight: 576 } }, "playwright"), /lead.fontWeight/);
+assert.throws(() => compare("blog-top", { draftRows: [] }, "cdp"), /draft rows/);
+assert.throws(() => compare("about-fun-facts", { nav: null }, "playwright"), /scrolled nav/);
+assert.throws(() => compare("about-skills", { blocks: [] }, "playwright"), /candidate blocks/);
+for (const runner of ["cdp", "playwright"]) {
+  assert.throws(() => compare("about-on-web", { bottomContaminationCount: 1 }, runner), /bottom contamination/);
+  assert.throws(() => compare("about-top", { copy: null }, runner), /about copy/);
+}
+
 for (const scriptPath of ["tests/screenshots/jose-jamie.spec.ts", "scripts/jose-parity-cdp.mjs"]) {
-  const source = readFileSync(scriptPath, "utf8");
+  const entry = readFileSync(scriptPath, "utf8");
+  const cdp = scriptPath.endsWith(".mjs");
+  const modules = ["checks", "images", "surface"];
+  const source = [entry, ...modules.map((name) => {
+    const path = "lib/jose-parity-" + name + ".mjs";
+    assert.ok(entry.includes('from "' + (cdp ? "./" : "../../scripts/") + path + '"'));
+    return readFileSync("scripts/" + path, "utf8");
+  })].join("\n");
   assert.match(source, /resolveEffectiveBackgroundRgb\(measured\.sampleBackgroundLayers\)/);
   assert.match(source, /maskPixelRegions\(reference\.data/);
   assert.match(source, /maskPixelRegions\(candidate\.data/);

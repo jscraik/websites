@@ -70,7 +70,12 @@ check("worktree instructions and parser support --prepare", () => {
   const standaloneBranch = `jscraik/${standaloneSlug}`;
   const standalonePath = path.join(tempRoot, "worktree");
   try {
-    const output = command("bash", [
+    const fixture = path.join(tempRoot, "repo");
+    const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith("GIT_")));
+    execFileSync("git", ["clone", "--quiet", "--local", "--shared", "--no-checkout", repoRoot, fixture], { env });
+    mkdirSync(path.join(fixture, "scripts"));
+    writeFileSync(path.join(fixture, "scripts/new-task.sh"), newTask);
+    const output = execFileSync("bash", [
       "scripts/new-task.sh",
       "--standalone",
       "--branch-prefix",
@@ -80,27 +85,11 @@ check("worktree instructions and parser support --prepare", () => {
       "--path",
       standalonePath,
       standaloneSlug,
-    ]);
+    ], { cwd: fixture, env, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
     assert.match(output, new RegExp(`branch: ${standaloneBranch}`));
+    const branch = execFileSync("git", ["branch", "--show-current"], { cwd: standalonePath, env, encoding: "utf8" });
+    assert.equal(branch.trim(), standaloneBranch);
   } finally {
-    if (existsSync(standalonePath)) {
-      execFileSync("git", ["worktree", "remove", "--force", standalonePath], {
-        cwd: repoRoot,
-        stdio: "ignore",
-      });
-    }
-    try {
-      execFileSync("git", ["show-ref", "--verify", "--quiet", `refs/heads/${standaloneBranch}`], {
-        cwd: repoRoot,
-        stdio: "ignore",
-      });
-      execFileSync("git", ["branch", "-D", standaloneBranch], {
-        cwd: repoRoot,
-        stdio: "ignore",
-      });
-    } catch {
-      // The helper may have rejected before creating the branch.
-    }
     rmSync(tempRoot, { force: true, recursive: true });
   }
 });

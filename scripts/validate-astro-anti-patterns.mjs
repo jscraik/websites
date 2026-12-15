@@ -80,55 +80,64 @@ function validateCssSource(relativePath, source, isAstroFile) {
   const cssBlocks = isAstroFile ? astroStyleBlocks(source) : [{ source, startIndex: 0 }];
 
   for (const block of cssBlocks) {
-    for (const match of block.source.matchAll(/transition\s*:\s*all\b/gi)) {
-      fail(relativePath, source, block.startIndex + match.index, "transition: all is forbidden; transition only the properties that should animate.");
-    }
+    checkTransitions(relativePath, source, block);
+    checkDurations(relativePath, source, block);
+    checkLayout(relativePath, source, block);
+  }
+}
 
-    for (const match of block.source.matchAll(/\btransition(?:-property)?\s*:[^;{}]*\b(?:width|height|padding|margin|top|right|bottom|left)\b/gi)) {
-      fail(
-        relativePath,
-        source,
-        block.startIndex + match.index,
-        "layout-bound transitions are forbidden; animate compositor-friendly transform or opacity instead.",
+function checkTransitions(relativePath, source, block) {
+  for (const match of block.source.matchAll(/transition\s*:\s*all\b/gi)) {
+    fail(relativePath, source, block.startIndex + match.index, "transition: all is forbidden; transition only the properties that should animate.");
+  }
+
+  for (const match of block.source.matchAll(/\btransition(?:-property)?\s*:[^;{}]*\b(?:width|height|padding|margin|top|right|bottom|left)\b/gi)) {
+    fail(
+      relativePath,
+      source,
+      block.startIndex + match.index,
+      "layout-bound transitions are forbidden; animate compositor-friendly transform or opacity instead.",
+    );
+  }
+}
+
+function checkDurations(relativePath, source, block) {
+  for (const match of block.source.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    const declarations = match[2];
+    const hasDuration = /\btransition-duration\s*:/i.test(declarations);
+    const hasExplicitProperty = /\btransition-property\s*:/i.test(declarations) || /\btransition\s*:/i.test(declarations);
+    const isReducedMotionOverride = /\btransition-duration\s*:\s*(?:0|0?\.0*1ms|1ms)\b/i.test(declarations);
+    if (hasDuration && !hasExplicitProperty && !isReducedMotionOverride) {
+      fail(relativePath, source, block.startIndex + match.index,
+        "transition-duration without transition-property defaults to all; name the properties that should animate in the same rule.",
       );
     }
+  }
+}
 
-    for (const match of block.source.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
-      const declarations = match[2];
-      const hasDuration = /\btransition-duration\s*:/i.test(declarations);
-      const hasExplicitProperty = /\btransition-property\s*:/i.test(declarations) || /\btransition\s*:/i.test(declarations);
-      const isReducedMotionOverride = /\btransition-duration\s*:\s*(?:0|0?\.0*1ms|1ms)\b/i.test(declarations);
+function checkLayout(relativePath, source, block) {
+  for (const match of block.source.matchAll(/\bwill-change\s*:/gi)) {
+    fail(
+      relativePath,
+      source,
+      block.startIndex + match.index,
+      "persistent will-change is forbidden without measured first-frame evidence; let the browser promote routine hover effects on demand.",
+    );
+  }
+  checkOverrides(relativePath, source, block);
+}
 
-      if (hasDuration && !hasExplicitProperty && !isReducedMotionOverride) {
-        fail(
-          relativePath,
-          source,
-          block.startIndex + match.index,
-          "transition-duration without transition-property defaults to all; name the properties that should animate in the same rule.",
-        );
-      }
-    }
+function checkOverrides(relativePath, source, block) {
+  for (const match of block.source.matchAll(/!important\b/g)) {
+    fail(relativePath, source, block.startIndex + match.index, "!important is forbidden; fix the cascade or use a more explicit scoped selector.");
+  }
 
-    for (const match of block.source.matchAll(/\bwill-change\s*:/gi)) {
-      fail(
-        relativePath,
-        source,
-        block.startIndex + match.index,
-        "persistent will-change is forbidden without measured first-frame evidence; let the browser promote routine hover effects on demand.",
-      );
-    }
+  for (const match of block.source.matchAll(/overflow-x\s*:\s*hidden\b/gi)) {
+    fail(relativePath, source, block.startIndex + match.index, "overflow-x: hidden is forbidden; fix the overflowing element instead of masking layout bugs.");
+  }
 
-    for (const match of block.source.matchAll(/!important\b/g)) {
-      fail(relativePath, source, block.startIndex + match.index, "!important is forbidden; fix the cascade or use a more explicit scoped selector.");
-    }
-
-    for (const match of block.source.matchAll(/overflow-x\s*:\s*hidden\b/gi)) {
-      fail(relativePath, source, block.startIndex + match.index, "overflow-x: hidden is forbidden; fix the overflowing element instead of masking layout bugs.");
-    }
-
-    for (const match of block.source.matchAll(/@media\s*\(\s*min-width\s*:\s*\d+px\s*\)/gi)) {
-      fail(relativePath, source, block.startIndex + match.index, "pixel min-width breakpoints are forbidden; use the repo breakpoint scale in rem.");
-    }
+  for (const match of block.source.matchAll(/@media\s*\(\s*min-width\s*:\s*\d+px\s*\)/gi)) {
+    fail(relativePath, source, block.startIndex + match.index, "pixel min-width breakpoints are forbidden; use the repo breakpoint scale in rem.");
   }
 }
 

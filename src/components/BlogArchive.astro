@@ -1,0 +1,381 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+type BlogEntry = CollectionEntry<"blog">;
+interface Props {
+  otherArticles: BlogEntry[];
+}
+const { otherArticles } = Astro.props;
+---
+
+<div class="blog-page-main">
+  {otherArticles.length > 0 && (
+    <section class="article-list" aria-labelledby="article-list-title">
+      <h2 id="article-list-title">Browse all articles</h2>
+      {otherArticles.map((article: BlogEntry) => (
+        <article class="blog-list-item">
+          <div>
+            <p>{article.data.category} · {article.data.date}</p>
+            <h3>{article.data.title}</h3>
+          </div>
+          <span>{article.data.summary}</span>
+          <a href={article.data.href!} aria-label={`Read article: ${article.data.title}`}>Read</a>
+        </article>
+      ))}
+    </section>
+  )}
+
+  <div class="blog-about-slot">
+    <section class="blog-about-card" aria-labelledby="blog-about-title">
+      <img
+        src="/personal/jamie-developer.webp"
+        alt="Jamie Scott Craik"
+        width="900"
+        height="900"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="blog-author-copy">
+        <h2 id="blog-about-title">About Jamie</h2>
+        <div class="text-lg w-richtext">
+          <p>
+            I am moving into professional software development through independent
+            products, developer tools, and technical writing.
+          </p>
+          <p>
+            I write from work I can inspect: the decision, the implementation,
+            the result, and the limitation that still matters.
+          </p>
+          <p>Thank you for reading.</p>
+        </div>
+        <div class="blog-contact-block">
+          <p class="eyebrow">Contact me</p>
+          <a href="mailto:jscraik@brainwav.io">jscraik@brainwav.io</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<style>
+  .article-list {
+    display: grid;
+    width: min(1100px, calc(100% - var(--space-6)));
+    max-width: 1100px;
+    margin-inline: auto;
+    margin-block: 0;
+    padding-bottom: 0;
+  }
+
+  .article-list h2 {
+    position: static;
+    width: 100%;
+    max-width: none;
+    color: rgba(61, 64, 60, 0.86);
+    font-family: var(--body-serif);
+    font-weight: var(--bds-type-display-lg-weight);
+    letter-spacing: 0;
+  }
+
+  .blog-list-item {
+    display: grid;
+    width: 100%;
+    border-top: var(--border-hairline) solid var(--border-subtle);
+  }
+
+  .blog-list-item:last-child {
+    border-bottom: var(--border-hairline) solid var(--border-subtle);
+  }
+
+  .blog-list-item > div {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .blog-list-item > div p {
+    margin: 0;
+    color: var(--bds-color-portfolio-muted);
+    font-family: var(--body-mono);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .blog-list-item h3 {
+    max-width: 360px;
+    margin: 0;
+    color: rgba(11, 15, 20, 0.82);
+    font-family: var(--body-sans);
+    font-weight: 600;
+    line-height: 1.16;
+  }
+
+  .blog-list-item > span {
+    max-width: 430px;
+    color: var(--bds-color-portfolio-muted);
+    font-family: var(--body-serif);
+    font-size: clamp(22px, 2vw, 28px);
+    font-weight: 300;
+    line-height: 1.36;
+  }
+
+  .blog-list-item > a {
+    width: fit-content;
+    padding-bottom: 3px;
+    border-bottom: 1px solid currentcolor;
+    color: var(--bds-color-portfolio-muted);
+    font-family: var(--body-mono);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .blog-about-card {
+    display: grid;
+    width: min(1100px, calc(100% - var(--space-6)));
+    max-width: 1100px;
+    margin-inline: auto;
+    margin-block: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .blog-about-card img {
+    width: 100%;
+    border-radius: var(--radius-image);
+    object-fit: cover;
+    box-shadow: 0 38px 90px rgba(0, 11, 0, 0.14);
+  }
+
+  .blog-about-card > div {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .blog-about-card h2 {
+    color: rgba(61, 64, 60, 0.86);
+    font-family: var(--body-serif);
+    font-weight: var(--bds-type-display-lg-weight);
+    letter-spacing: 0;
+  }
+
+  .blog-about-card p:not(.eyebrow) {
+    color: var(--bds-color-portfolio-muted);
+    font-family: var(--body-serif);
+    font-weight: 300;
+  }
+
+  @media (min-width: 57.5625rem) {
+    .article-list {
+      grid-template-columns: minmax(0, 1fr);
+      padding-bottom: clamp(104px, 12vh, 150px);
+    }
+
+    .article-list h2 {
+      margin: 0 0 clamp(46px, 5vh, 62px);
+      padding-bottom: clamp(34px, 4vh, 48px);
+      border-bottom: var(--border-hairline) solid var(--border-subtle);
+      font-size: clamp(48px, 4.6vw, 66px);
+      line-height: 1.02;
+    }
+
+    .blog-list-item {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(var(--space-6), 8vw, 108px);
+      padding: 0 0 clamp(54px, 6vh, 72px);
+    }
+
+    .blog-list-item h3 {
+      font-size: clamp(28px, 2.2vw, 34px);
+    }
+
+    .blog-list-item > a {
+      grid-column: 2;
+      justify-self: start;
+      margin-top: clamp(18px, 2.4vh, 30px);
+    }
+
+    .blog-about-card {
+      grid-template-columns: minmax(0, 390px) minmax(0, 500px);
+      gap: clamp(var(--space-6), 9vw, 132px);
+      align-items: start;
+      padding-bottom: clamp(112px, 15vh, 172px);
+    }
+
+    .blog-about-card img {
+      aspect-ratio: 0.75;
+      object-position: 50% 32%;
+    }
+
+    .blog-about-card h2 {
+      margin: 0 0 clamp(var(--space-4), 5vh, 54px);
+      font-size: clamp(50px, 4.6vw, 68px);
+      line-height: 1.02;
+    }
+
+    .blog-about-card p:not(.eyebrow) {
+      font-size: clamp(23px, 1.8vw, 27px);
+      line-height: 1.46;
+    }
+  }
+
+  @media (max-width: 920px) {
+    .article-list,
+    .blog-about-card {
+      width: min(100%, calc(100% - var(--space-4) - var(--space-4)));
+    }
+
+    .blog-list-item,
+    .blog-about-card {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .article-list h2 {
+      margin-bottom: var(--space-4);
+      font-size: clamp(42px, 11vw, 58px);
+    }
+
+    .blog-list-item {
+      gap: var(--space-2);
+      padding: var(--space-4) 0;
+    }
+
+    .blog-list-item > a {
+      justify-self: start;
+      margin-top: var(--space-1);
+    }
+
+    .blog-about-card {
+      gap: var(--space-5);
+      padding-bottom: var(--space-8);
+    }
+
+    .blog-about-card img {
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+    }
+  }
+
+  @media (min-width: 57.5626rem) {
+    .blog-page-main {
+      display: grid;
+      gap: calc(var(--jp-fluid-rem) * 8);
+      padding: 0 0 calc(var(--jp-fluid-rem) * 8);
+      background: var(--paper);
+    }
+
+    .article-list {
+      display: flex;
+      flex-direction: column;
+      gap: calc(var(--jp-fluid-rem) * 3.5);
+      width: min(66.1667vw, calc(var(--jp-fluid-rem) * 66.1667));
+      max-width: calc(var(--jp-fluid-rem) * 66.1667);
+      margin-inline: auto;
+      padding: 0;
+    }
+
+    .article-list h2 {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      font-size: calc(var(--jp-fluid-rem) * 3.125);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+
+    .blog-list-item {
+      display: flex;
+      flex-direction: column;
+      gap: calc(var(--jp-fluid-rem) * 1.5);
+      padding: 0 0 calc(var(--jp-fluid-rem) * 3);
+      border-top: 0;
+      border-bottom: 0;
+    }
+
+    .blog-list-item + .blog-list-item {
+      padding-top: calc(var(--jp-fluid-rem) * 1);
+    }
+
+    .blog-list-item h3 {
+      max-width: calc(var(--jp-fluid-rem) * 25);
+      font-size: calc(var(--jp-fluid-rem) * 1.25);
+      line-height: 1.4;
+    }
+
+    .blog-list-item > span {
+      max-width: calc(var(--jp-fluid-rem) * 32.333);
+      font-size: calc(var(--jp-fluid-rem) * 1.125);
+      line-height: 1.6;
+    }
+
+    .blog-list-item > a {
+      margin: 0;
+      padding-bottom: 0;
+      border-bottom: 2px solid rgba(0, 11, 0, 0.12);
+      font-size: calc(var(--jp-fluid-rem) * 0.75);
+      line-height: 1.4;
+    }
+
+    .blog-about-card {
+      display: grid;
+      grid-template-columns: 3fr 1fr 4fr;
+      column-gap: 0;
+      width: min(67.6667vw, calc(var(--jp-fluid-rem) * 67.6667));
+      max-width: calc(var(--jp-fluid-rem) * 67.6667);
+      margin-inline: auto;
+      padding: calc(var(--jp-fluid-rem) * 1) 0 calc(var(--jp-fluid-rem) * 2);
+      background: var(--paper);
+    }
+
+    .blog-about-card img {
+      grid-column: 1;
+      justify-self: center;
+      width: calc(var(--jp-fluid-rem) * 16);
+      max-width: 100%;
+      aspect-ratio: 3 / 4;
+      height: auto;
+      object-fit: cover;
+      object-position: 50% 32%;
+    }
+
+    .blog-about-card .blog-author-copy {
+      grid-column: 3;
+      display: flex;
+      flex-direction: column;
+      gap: calc(var(--jp-fluid-rem) * 2);
+      width: 100%;
+      max-width: calc(var(--jp-fluid-rem) * 32.333);
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+
+    .blog-about-card h2 {
+      margin: 0;
+      font-size: calc(var(--jp-fluid-rem) * 3.125);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+
+    .blog-about-card .text-lg {
+      display: grid;
+      gap: calc(var(--jp-fluid-rem) * 1);
+      font-size: calc(var(--jp-fluid-rem) * 1.125);
+      line-height: 1.6;
+    }
+
+    .blog-about-card .text-lg p {
+      margin: 0;
+      color: var(--bds-color-portfolio-muted);
+    }
+
+    .blog-contact-block {
+      display: grid;
+      gap: calc(var(--jp-fluid-rem) * 0.25);
+    }
+  }
+</style>

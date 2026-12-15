@@ -1,30 +1,5 @@
-# JavaScript and UI Standards
+# Portfolio browser scripts
 
-## Table of Contents
-- [4. JavaScript / TypeScript](#4-javascript--typescript)
-- [5. React Standards](#5-react-standards)
-- [6. Vite Standards](#6-vite-standards)
-- [7. Tailwind Standards](#7-tailwind-standards)
-- [8. Storybook Standards](#8-storybook-standards)
-- [Cross-cutting JS/UI rules](#cross-cutting-jsui-rules)
+Astro renders the usable initial state. Add JavaScript for actual interaction and scope initialization to its own markup. [WorkCarousel.astro](../src/components/WorkCarousel.astro) owns shared homepage and work-page card markup and controls. Use native links for navigation and buttons for actions.
 
-## 4. JavaScript / TypeScript
-- Canonical TypeScript rules live in [08-typescript.md](./08-typescript.md).
-- This index MUST NOT duplicate TypeScript policy rules.
-
-## 5. React Standards
-- Canonical React rules live in [09-web.md](./09-web.md#react).
-
-## 6. Vite Standards
-- Canonical Vite rules live in [09-web.md](./09-web.md#vite).
-
-## 7. Tailwind Standards
-- Canonical Tailwind rules live in [09-web.md](./09-web.md#tailwind).
-
-## 8. Storybook Standards
-- Canonical Storybook rules live in [09-web.md](./09-web.md#storybook).
-
-## Cross-cutting JS/UI rules
-- JS/UI standards MUST stay split by domain and MUST avoid parallel copies.
-- If a rule applies to TypeScript and web UI, it SHOULD be defined in the domain-specific module and linked here.
-- This file MUST be treated as an index and MUST NOT be treated as a second source of truth.
+Keep motion calculation and playback in [flip-motion.ts](../src/scripts/flip-motion.ts). Run `npm run test:flip` and rendered checks when interactions or reduced-motion behaviour change.

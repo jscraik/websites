@@ -14,56 +14,35 @@ export function hasPrimarySkillsBarLink(source) {
   );
 }
 
+function quotedEnd(source, start) {
+  for (let index = start + 1; index < source.length; index++) {
+    if (source[index] === "\\") index++;
+    else if (source[index] === source[start]) return index + 1;
+  }
+  return source.length;
+}
+
+function commentEnd(source, index) {
+  if (source.startsWith("//", index)) {
+    const end = source.indexOf("\n", index + 2);
+    return end < 0 ? source.length : end;
+  }
+  if (!source.startsWith("/*", index)) return index;
+  const end = source.indexOf("*/", index + 2);
+  return end < 0 ? source.length : end + 2;
+}
+
 /** Replace comments with whitespace while preserving quoted strings and source offsets. */
 function stripJavaScriptComments(source) {
   let output = "";
-  let quote = null;
-  let escaped = false;
   let index = 0;
-
   while (index < source.length) {
-    const character = source[index];
-    const next = source[index + 1];
-    if (quote) {
-      output += character;
-      if (escaped) escaped = false;
-      else if (character === "\\") escaped = true;
-      else if (character === quote) quote = null;
-      index += 1;
-      continue;
-    }
-    if (character === '"' || character === "'" || character === "`") {
-      quote = character;
-      output += character;
-      index += 1;
-      continue;
-    }
-    if (character === "/" && next === "/") {
-      output += "  ";
-      index += 2;
-      while (index < source.length && source[index] !== "\n") {
-        output += " ";
-        index += 1;
-      }
-      continue;
-    }
-    if (character === "/" && next === "*") {
-      output += "  ";
-      index += 2;
-      while (index < source.length && !(source[index] === "*" && source[index + 1] === "/")) {
-        output += source[index] === "\n" ? "\n" : " ";
-        index += 1;
-      }
-      if (index < source.length) {
-        output += "  ";
-        index += 2;
-      }
-      continue;
-    }
-    output += character;
-    index += 1;
+    const quoted = ["'", '"', "`"].includes(source[index]);
+    const end = quoted ? quotedEnd(source, index) : commentEnd(source, index);
+    const chunk = source.slice(index, end === index ? index + 1 : end);
+    output += quoted || end === index ? chunk : chunk.replace(/[^\n]/g, " ");
+    index += chunk.length;
   }
-
   return output;
 }
 
@@ -71,77 +50,42 @@ function stripJavaScriptComments(source) {
 function extractObjectBlocks(source) {
   const blocks = [];
   const starts = [];
-  let quote = null;
-  let escaped = false;
-  let depth = 0;
-
-  for (let index = 0; index < source.length; index += 1) {
+  for (let index = 0; index < source.length; index++) {
     const character = source[index];
-    if (quote) {
-      if (escaped) escaped = false;
-      else if (character === "\\") escaped = true;
-      else if (character === quote) quote = null;
-      continue;
-    }
-    if (character === '"' || character === "'") {
-      quote = character;
-      continue;
-    }
-    if (character === "{") {
-      starts.push(index);
-      depth += 1;
-      continue;
-    }
-    if (character === "}") {
+    if (character === '"' || character === "'") index = quotedEnd(source, index) - 1;
+    else if (character === "{") starts.push(index);
+    else if (character === "}") {
       const start = starts.pop();
       if (start !== undefined) blocks.push(source.slice(start, index + 1));
-      depth = Math.max(0, depth - 1);
     }
   }
-
   return blocks;
+}
+
+function readProperty(block, index, properties) {
+  const match = block.slice(index - 1).match(/^[\s,{](href|title|label|primary)\s*:\s*/);
+  if (!match) return index;
+  const key = match[1];
+  const start = index + match[0].length - 1;
+  if (key === "primary") {
+    if (/^true\s*(?=[,}])/.test(block.slice(start))) properties.primary = true;
+  } else {
+    const value = block.slice(start).match(/^["']([^"']*)["']/)?.[1];
+    if (value !== undefined) properties[key] = value;
+  }
+  return start - 1;
 }
 
 /** Read supported literal properties only at the direct object depth and name boundary. */
 function parseDirectProperties(block) {
   const properties = {};
-  let quote = null;
-  let escaped = false;
   let depth = 0;
-
-  for (let index = 0; index < block.length; index += 1) {
+  for (let index = 0; index < block.length; index++) {
     const character = block[index];
-    if (quote) {
-      if (escaped) escaped = false;
-      else if (character === "\\") escaped = true;
-      else if (character === quote) quote = null;
-      continue;
-    }
-    if (character === '"' || character === "'") {
-      quote = character;
-      continue;
-    }
-    if (character === "{") {
-      depth += 1;
-      continue;
-    }
-    if (character === "}") {
-      depth -= 1;
-      continue;
-    }
-    if (depth !== 1) continue;
-
-    const match = block.slice(index - 1).match(/^[\s,{](href|title|label|primary)\s*:\s*/);
-    if (!match) continue;
-    const key = match[1];
-    index += match[0].length - 2;
-    if (key === "primary") {
-      if (/^true\s*(?=[,}])/.test(block.slice(index + 1))) properties.primary = true;
-      continue;
-    }
-    const value = block.slice(index + 1).match(/^["']([^"']*)["']/)?.[1];
-    if (value !== undefined) properties[key] = value;
+    if (character === '"' || character === "'") index = quotedEnd(block, index) - 1;
+    else if (character === "{") depth++;
+    else if (character === "}") depth--;
+    else if (depth === 1) index = readProperty(block, index, properties);
   }
-
   return properties;
 }

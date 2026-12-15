@@ -103,9 +103,35 @@ async function validateRoute(page, baseUrl, route, viewport) {
   await page.goto(baseUrl + route, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts?.ready);
 
-  const metrics = await page.evaluate(() => {
+  const metrics = await page.evaluate(measureRoute);
+  validateContent(label, viewport, metrics);
+  validateShell(label, metrics);
+  validateTargets(label, metrics);
+  validateImages(label, metrics);
+}
+
+function measureRoute() {
     const body = document.body;
     const doc = document.documentElement;
+    function followsFlow(element, scroller) {
+      // Positioned descendants may escape clipping through another containing block.
+      for (let ancestor = element; ancestor && ancestor !== scroller; ancestor = ancestor.parentElement) {
+        if (["fixed", "absolute"].includes(getComputedStyle(ancestor).position)) return false;
+      }
+      return true;
+    }
+
+    function accessibleScroller(scroller, box) {
+      const overflow = getComputedStyle(scroller).overflowX;
+      const isContained = box.left >= 0 && box.right <= doc.clientWidth && box.width > 0;
+      const isAccessible = scroller.getAttribute("role") === "region"
+        && Boolean(scroller.getAttribute("aria-label")?.trim()) && scroller.tabIndex >= 0;
+      return isContained && isAccessible && ["auto", "scroll"].includes(overflow);
+    }
+
+    function outside(rect, box) {
+      return rect.left < box.left || rect.right > box.right || rect.top < box.top || rect.bottom > box.bottom;
+    }
     const main = document.querySelector("main");
     const shellHeader = body.classList.contains("skillsbar-demo")
       ? document.querySelector("header.demo-nav")
@@ -131,21 +157,9 @@ async function validateRoute(page, baseUrl, route, viewport) {
         const scroller = element.parentElement?.closest(".about-contributions__scroll");
         if (scroller instanceof HTMLElement) {
           const box = scroller.getBoundingClientRect();
-          const overflow = getComputedStyle(scroller).overflowX;
-          const isContained = box.left >= 0 && box.right <= doc.clientWidth && box.width > 0;
-          const isAccessible = scroller.getAttribute("role") === "region"
-            && Boolean(scroller.getAttribute("aria-label")?.trim()) && scroller.tabIndex >= 0;
-          // Positioned descendants can escape overflow clipping through another containing block.
-          let followsScrollFlow = true;
-          for (let ancestor = element; ancestor && ancestor !== scroller; ancestor = ancestor.parentElement) {
-            if (["fixed", "absolute"].includes(getComputedStyle(ancestor).position)) {
-              followsScrollFlow = false;
-              break;
-            }
-          }
-          if (!followsScrollFlow && (rect.left < box.left || rect.right > box.right
-            || rect.top < box.top || rect.bottom > box.bottom)) return true;
-          if (isContained && isAccessible && followsScrollFlow && ["auto", "scroll"].includes(overflow)) return false;
+          const follows = followsFlow(element, scroller);
+          if (!follows && outside(rect, box)) return true;
+          if (follows && accessibleScroller(scroller, box)) return false;
         }
         return rect.left < -32 || rect.right > doc.clientWidth + 2;
       })
@@ -173,8 +187,9 @@ async function validateRoute(page, baseUrl, route, viewport) {
       images,
       overflowingElements
     };
-  });
+}
 
+function validateContent(label, viewport, metrics) {
   if (metrics.overflowingElements.length > 0) {
     const offenders = metrics.overflowingElements.map((item) => "\"" + item.text + "\" [" + Math.round(item.left) + "," + Math.round(item.right) + "]").join(", ");
     failures.push(label + ": horizontal overflow outside carousel content: " + offenders + ".");
@@ -182,14 +197,22 @@ async function validateRoute(page, baseUrl, route, viewport) {
   if (metrics.bodyTextLength < 120) failures.push(label + ": rendered body text is nearly blank.");
   if (metrics.mainTop === null) failures.push(label + ": missing main landmark.");
   if (metrics.mainTop !== null && metrics.mainTop > viewport.height * 0.85) failures.push(label + ": main content starts too low in the viewport.");
+}
+
+function validateShell(label, metrics) {
   if (metrics.shellHeader === null) failures.push(label + ": missing route shell header landmark.");
   if (metrics.shellHeader && (metrics.shellHeader.width === 0 || metrics.shellHeader.height === 0)) failures.push(label + ": route shell header rendered at zero size.");
   if (metrics.shellFooter === null) failures.push(label + ": missing shared footer landmark.");
   if (metrics.shellFooter && (metrics.shellFooter.width === 0 || metrics.shellFooter.height === 0)) failures.push(label + ": shared footer rendered at zero size.");
+}
 
+function validateTargets(label, metrics) {
   for (const item of metrics.linksAndButtons) {
     if (item.tag === "button" && (item.width > 0 || item.height > 0) && (item.width < 24 || item.height < 24)) failures.push(label + ": small button target for \"" + item.text + "\" (" + Math.round(item.width) + "x" + Math.round(item.height) + ").");
   }
+}
+
+function validateImages(label, metrics) {
   for (const image of metrics.images) {
     if (image.complete && (image.width === 0 || image.height === 0)) failures.push(label + ": image rendered at zero size: " + image.src);
   }

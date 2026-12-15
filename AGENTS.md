@@ -16,7 +16,7 @@ schema_version: 2
 - For visual work, verify the affected route(s), not only the homepage hero. When a request compares against the Jose Ocando reference or site-wide presentation, inspect the relevant top-level surfaces such as /, /now, /blog, /contact, /proof, and affected work pages before closing the claim.
 
 ## Codestyle
-- For technical work, read a repository-local `CODESTYLE.md` first when it exists, then use the global Codex codestyle front door at `/Users/jamiecraik/dev/configs/codex/instructions/CODESTYLE.md` only as the fallback when the local file is unavailable.
+- For technical work, read and follow the repository-local [CODESTYLE.md](./CODESTYLE.md) and use its verification commands for the affected scope, then use the global Codex codestyle front door at `/Users/jamiecraik/dev/configs/codex/instructions/CODESTYLE.md` only as the fallback when the local file is unavailable.
 - After the front door, open only the codestyle module that matches the task surface and keep repository-specific overrides in the project override module.
 - If neither codestyle front door can be read, report codestyle guidance as blocked and continue only from discovered AGENTS.md files, local code patterns, and explicit user instructions.
 
@@ -87,6 +87,21 @@ GitHub override: CONTRIBUTING.md | Defines portfolio branch naming, Harness chec
 ## Validation
 - Run the narrowest proving check first, then widen when the change affects shared styling, route behavior, generated artifacts, or user-visible design.
 - For docs or instruction-only edits, at minimum verify the touched paths and links with rg/test -f, then run the smallest relevant repo check when practical.
+- For a Codestyle audit in Codex, set the shell tool's working directory to the
+  checkout root. Run each check in its own tool call. Use
+  `mise exec -- node --version` to confirm the contributor pin in
+  [`.mise.toml`](./.mise.toml), then run
+  `mise exec -- npm run codestyle:validate -- --fast`.
+  For built-output checks, run `mise exec -- npm run validate:source`.
+- For dependency checks, run `mise exec -- npm run audit -- --fetch-retries=0`
+  and `mise exec -- npm run audit:tooling -- --fetch-retries=0`. Use `mise exec`
+  for the project runtime in place of inline `PATH` assignments, which the
+  Codex shell hook blocks.
+- If the pinned Node is unavailable, run `mise which node` to diagnose the
+  repository's setup. If mise reports a trust or install blocker, report the
+  runtime-dependent checks as blocked. Keep CI image lookups scoped to image
+  changes and use a separate, literal registry query for each tag that needs
+  checking.
 - Use `npm run validate:fast` for ordinary Astro, source, CSS, or content edits;
   `npm run validate:source` for built-output semantics;
   `npm run test:smoke` for route output or page wiring; and
@@ -119,6 +134,8 @@ GitHub override: CONTRIBUTING.md | Defines portfolio branch naming, Harness chec
   baseline, and never use a baseline update to conceal debt introduced by the
   current delivery.
 - For dependency or lockfile changes, run the production audit before push.
+  Verify the separate Lighthouse launcher ranges with `mise exec -- npm ls chrome-launcher`
+  when updating tooling overrides.
   Align `docs/agents/00-architecture-bootstrap.md` and
   `docs/agents/07b-agent-governance.md` with the manifest and lockfile.
   Update this file alongside changes to agent governance. Stored diagram

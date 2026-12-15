@@ -1,7 +1,18 @@
+import { contrastRatio, isHexColour } from "./lib/design-system-contrast.mjs";
+import {
+  requiredTokens,
+  requiredCoverFields,
+  requiredProvenanceLabels,
+  legacyColorAliases,
+  expectedFontFamilies,
+  expectedSpacing,
+  expectedIconSizes,
+  requiredColorRoles,
+} from "./lib/design-system-expectations.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { hasPrimarySkillsBarLink } from "./lib/design-system-contract.mjs";
-import { hasDensityAwareBlogDividers } from "./lib/surface-hairline-contract.mjs";
+import { checkDesignSurfaces } from "./lib/design-system-surface-checks.mjs";
 
 const repoRoot = process.cwd();
 
@@ -25,7 +36,7 @@ try {
   tokensCss = read("src/styles/brand-tokens.css");
   tokensJson = JSON.parse(read("src/styles/brand-tokens.json"));
   globalCss = read("src/styles/global.css");
-  blogPage = read("src/pages/blog/index.astro");
+  blogPage = read("src/pages/blog/index.astro") + "\n" + read("src/components/BlogArchive.astro");
   brandGuide = read("BRAND_GUIDELINES.md");
   readme = read("README.md");
   astroConfig = read("astro.config.mjs");
@@ -35,52 +46,6 @@ try {
   console.error(`Design system validation failed to read inputs: ${error.message}`);
   process.exit(1);
 }
-
-const requiredTokens = {
-  "--bds-color-brainwav-bg": "#0b0f17",
-  "--bds-color-brainwav-surface": "#141a23",
-  "--bds-color-brainwav-surface-elevated": "#1b2230",
-  "--bds-color-brainwav-text": "#f8f8f6",
-  "--bds-color-brainwav-text-secondary": "#c5cad3",
-  "--bds-color-brainwav-muted": "#8b93a4",
-  "--bds-color-blue": "#2da8ff",
-  "--bds-color-blue-ink": "#005f99",
-  "--bds-color-orange": "#ff7a00",
-  "--bds-color-orange-ink": "#8f3a00",
-  "--bds-color-success-ink": "#0d6638",
-  "--bds-color-warning-ink": "#6f5200",
-  "--bds-color-error-ink": "#aa2727",
-  "--bds-space-000": "0px",
-  "--bds-space-050": "4px",
-  "--bds-space-100": "8px",
-  "--bds-space-150": "12px",
-  "--bds-space-200": "16px",
-  "--bds-space-300": "24px",
-  "--bds-space-400": "32px",
-  "--bds-space-600": "48px",
-  "--bds-space-800": "64px",
-  "--bds-space-1200": "96px",
-  "--bds-space-1600": "128px",
-  "--bds-radius-card": "18px",
-  "--bds-radius-button": "14px",
-  "--bds-radius-image": "20px",
-  "--bds-radius-pill": "999px",
-  "--bds-shadow-soft": "0 10px 40px rgba(0, 0, 0, 0.25)",
-  "--bds-motion-fast": "150ms",
-  "--bds-motion-normal": "250ms",
-  "--bds-motion-slow": "400ms",
-  "--bds-ease-out": "cubic-bezier(0.22, 0.61, 0.36, 1)",
-  "--bds-icon-size-xs": "16px",
-  "--bds-icon-size-sm": "20px",
-  "--bds-icon-size-md": "24px",
-  "--bds-icon-size-lg": "32px",
-  "--bds-icon-size-xl": "48px",
-  "--bds-icon-stroke-small": "1.5",
-  "--bds-icon-stroke-default": "1.75",
-  "--bds-icon-stroke-large": "2",
-  "--bds-icon-linecap": "round",
-  "--bds-icon-linejoin": "round"
-};
 
 for (const [token, value] of Object.entries(requiredTokens)) {
   addCheck(
@@ -180,26 +145,6 @@ addCheck(
     tokensJson.product_identity?.endorsement === "by brAInwav",
   "expected custom functional marks, a stock-icon boundary, and the exact endorsement"
 );
-
-const requiredCoverFields = [
-  "product_name",
-  "product_mark",
-  "hook",
-  "proof_object",
-  "proof_source_identity",
-  "caption",
-  "provenance",
-  "status",
-  "endorsement",
-  "design_system_version",
-  "design_system_source_commit"
-];
-const requiredProvenanceLabels = [
-  "LIVE PRODUCT CAPTURE",
-  "IMPLEMENTATION EXCERPT",
-  "SYSTEM DIAGRAM",
-  "CONCEPT MOCKUP · NOT RUNTIME EVIDENCE"
-];
 
 addCheck(
   "product cover master and reflow are fixed",
@@ -318,14 +263,6 @@ for (const [token, value] of Object.entries(expectedCssJsonPairs)) {
   );
 }
 
-const legacyColorAliases = [
-  "--jsc-charcoal",
-  "--jsc-sage",
-  "--jsc-ink-blue",
-  "--jsc-warm-off-white",
-  "--jsc-white"
-];
-
 for (const token of legacyColorAliases) {
   addCheck(
     "legacy alias removed " + token,
@@ -333,12 +270,6 @@ for (const token of legacyColorAliases) {
     "did not expect stale token alias " + token + " in brand-tokens.css"
   );
 }
-
-const expectedFontFamilies = {
-  display: 'Newsreader, "Iowan Old Style", Georgia, serif',
-  sans: 'Geist, Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-  mono: '"Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace'
-};
 
 for (const [role, family] of Object.entries(expectedFontFamilies)) {
   addCheck(
@@ -364,20 +295,6 @@ addCheck(
   "expected Newsreader and Geist to declare OFL-1.1 licence metadata"
 );
 
-const expectedSpacing = {
-  "000": "0px",
-  "050": "4px",
-  "100": "8px",
-  "150": "12px",
-  "200": "16px",
-  "300": "24px",
-  "400": "32px",
-  "600": "48px",
-  "800": "64px",
-  "1200": "96px",
-  "1600": "128px"
-};
-
 addCheck(
   "spacing uses a 4px base unit",
   tokensJson.spacing?.base_unit === "4px",
@@ -400,7 +317,6 @@ for (const role of ["icon_text_gap", "control_gap", "content_gap", "cluster_gap"
   );
 }
 
-const expectedIconSizes = { xs: "16px", sm: "20px", md: "24px", lg: "32px", xl: "48px" };
 for (const [size, value] of Object.entries(expectedIconSizes)) {
   addCheck(
     "token json icon size " + size,
@@ -420,19 +336,6 @@ addCheck(
   "expected a 24px outline grid with no fill and 1.5/1.75/2 stroke tiers"
 );
 
-const requiredColorRoles = {
-  "editorial.canvas": "portfolio_bg",
-  "editorial.surface": "portfolio_surface",
-  "editorial.text": "portfolio_ink",
-  "technical.canvas": "brainwav_bg",
-  "technical.surface": "brainwav_surface",
-  "technical.text": "brainwav_text",
-  "accent.evidence_on_dark": "blue",
-  "accent.evidence_on_light": "blue_ink",
-  "accent.inspection_on_dark": "orange",
-  "accent.inspection_on_light": "orange_ink"
-};
-
 for (const [pathName, expected] of Object.entries(requiredColorRoles)) {
   const [group, role] = pathName.split(".");
   addCheck(
@@ -441,22 +344,6 @@ for (const [pathName, expected] of Object.entries(requiredColorRoles)) {
     "expected color_roles." + pathName + " to reference colors." + expected
   );
 }
-
-const hexToLuminance = (hex) => {
-  const channels = hex
-    .slice(1)
-    .match(/.{2}/g)
-    .map((channel) => Number.parseInt(channel, 16) / 255)
-    .map((channel) => (channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4));
-  return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
-};
-
-const isHexColour = (value) => typeof value === "string" && /^#[0-9A-Fa-f]{6}$/.test(value);
-
-const contrastRatio = (foreground, background) => {
-  const values = [hexToLuminance(foreground), hexToLuminance(background)].sort((a, b) => b - a);
-  return (values[0] + 0.05) / (values[1] + 0.05);
-};
 
 for (const [foregroundKey, backgroundKey] of [
   ["portfolio_text", "portfolio_bg"],
@@ -482,139 +369,7 @@ for (const [foregroundKey, backgroundKey] of [
   );
 }
 
-for (const snippet of [
-  "version 1.1.0",
-  "AI-native DevRel builder",
-  "Making AI-assisted developer work inspectable.",
-  "Help developers adopt emerging AI tools with confidence.",
-  "brAInwav brings together three parts of my story",
-  "one continuous `brAInwav` in Geist Semibold",
-  "1600 × 900",
-  "LIVE PRODUCT CAPTURE",
-  "CONCEPT MOCKUP · NOT RUNTIME EVIDENCE",
-  "`proof_source_identity`",
-  "`design_system_source_commit`",
-  "`support` is optional",
-  "missing design-system source commit",
-  "behavior_proven",
-  "When evidence goes stale.",
-  "flagship " + tokensJson.positioning.flagship_product,
-  "Every step. Every fault. One glance.",
-  "A changed Skill candidate should not inherit proof that no longer belongs to it.",
-  "WCAG 2.2 AA",
-  "template_defect",
-  "Newsreader + Geist + Geist Mono",
-  "#2DA8FF",
-  "#005F99",
-  "#FF7A00",
-  "#8F3A00",
-  "4px base unit",
-  "24px reference grid",
-  "The neuron is a brand motif, not a UI icon"
-]) {
-  addCheck(
-    "brand guide documents " + snippet,
-    brandGuide.includes(snippet),
-    "expected BRAND_GUIDELINES.md to document " + snippet
-  );
-}
-
-for (const staleSnippet of ["SkillsBar", "#d8d9d2", "#2f80ff", "#ff7a1a", "#263129", "#172219", '"Iowan Old Style", "Palatino Linotype"']) {
-  addCheck(
-    "brand guide removes stale value " + staleSnippet,
-    !brandGuide.includes(staleSnippet),
-    "did not expect BRAND_GUIDELINES.md to retain stale value " + staleSnippet
-  );
-}
-
-for (const snippet of [
-  "single public portfolio front door",
-  "Version 1.1.0 of the brAInwav Design System",
-  "Making AI-assisted developer work inspectable.",
-  "The SkillsProof vertical slice is the first implementation target",
-  "not proved by the contract alone"
-]) {
-  addCheck(
-    "README documents " + snippet,
-    readme.includes(snippet),
-    "expected README.md to document " + snippet
-  );
-}
-
-addCheck(
-  "global imports token layer",
-  globalCss.startsWith('@import "./brand-tokens.css";'),
-  "expected global.css to import brand-tokens.css first"
-);
-
-const requiredGlobalSnippets = [
-  "--color-brand-blue: var(--bds-color-blue);",
-  "--color-brand-orange: var(--bds-color-orange);",
-  "--space-1: var(--bds-space-1);",
-  "--radius-card: var(--bds-radius-card);",
-  "--radius-button: var(--bds-radius-button);",
-  "--radius-image: var(--bds-radius-image);",
-  "--icon-stroke: var(--bds-icon-stroke);",
-  "/* Design system enforcement layer.",
-  "stroke-width: var(--icon-stroke);",
-  "border-radius: var(--radius-card);",
-  "border-radius: var(--radius-button);",
-  "border-radius: var(--radius-image);",
-  "font-family: var(--body-serif);",
-  "font-family: var(--body-sans);",
-  "font-family: var(--body-mono);"
-];
-
-for (const snippet of requiredGlobalSnippets) {
-  addCheck(
-    `global snippet ${snippet.slice(0, 40)}`,
-    globalCss.includes(snippet),
-    `expected global.css to contain ${snippet}`
-  );
-}
-
-const forbiddenGlobalSnippets = [
-  "Blog reference pass",
-  "Blog page final cascade guard",
-  "Blog screenshot repair",
-  "Blog page reference pass",
-  "Static Jose parity audit layer",
-  "--color-brand-blue: #2f80ff",
-  "--color-brand-orange: #ff7a1a",
-  "--color-surface-dark: #263129",
-  "--color-surface-dark-2: #172219"
-];
-
-for (const snippet of forbiddenGlobalSnippets) {
-  addCheck(
-    `forbidden snippet ${snippet}`,
-    !globalCss.includes(snippet),
-    `did not expect global.css to contain ${snippet}`
-  );
-}
-
-const requiredBlogSnippets = [
-  "font-family: var(--body-serif);",
-  "font-family: var(--body-sans);",
-  "font-family: var(--body-mono);",
-  "width: min(1100px, calc(100% - var(--space-6)));",
-  "border-radius: var(--radius-pill);",
-  "border-radius: var(--radius-image);"
-];
-
-for (const snippet of requiredBlogSnippets) {
-  addCheck(
-    `blog snippet ${snippet.slice(0, 40)}`,
-    blogPage.includes(snippet),
-    `expected blog page scoped styles to contain ${snippet}`
-  );
-}
-
-addCheck(
-  "Blog dividers use a density-aware shared hairline",
-  hasDensityAwareBlogDividers(globalCss, blogPage),
-  "expected --border-hairline to resolve to 1px normally and 0.5px at 2dppx, with Blog dividers using it"
-);
+checkDesignSurfaces({ tokensJson, brandGuide, readme, globalCss, blogPage }, addCheck);
 
 const pageFiles = fs
   .readdirSync(path.join(repoRoot, "src/pages"), { recursive: true })

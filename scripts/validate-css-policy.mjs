@@ -79,7 +79,7 @@ function policySegments(relativePath, block) {
     return sliceFromMarker(block, "/* Jose parity loop phase 25");
   }
 
-  if (relativePath === "src/pages/blog/index.astro") {
+  if (relativePath === "src/pages/blog/index.astro" || relativePath === "src/components/BlogArchive.astro") {
     return sliceFromMarker(block, "@media (min-width: 57.5626rem)");
   }
 

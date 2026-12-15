@@ -39,8 +39,18 @@ test("rejects a manifest that is not bound to the sealed policy", () => {
   );
 });
 
+async function evaluatorSource() {
+  const sources = [await readFile("scripts/evaluate-fieldcraft-scenes.mjs", "utf8")];
+  for (const name of ["measurements", "scene-checks", "images"]) {
+    const path = "./lib/fieldcraft-" + name + ".mjs";
+    assert.ok(sources[0].includes('from "' + path + '"'));
+    sources.push(await readFile("scripts/" + path, "utf8"));
+  }
+  return sources.join("\n");
+}
+
 test("the evaluator binds sealed thresholds, exact sections, and required state coverage", async () => {
-  const source = await readFile("scripts/evaluate-fieldcraft-scenes.mjs", "utf8");
+  const source = await evaluatorSource();
   assert.equal(source.includes("FIELDCRAFT_PIXEL_MISMATCH_LIMIT"), false);
   assert.match(source, /threshold: policy\.pixelmatchThreshold/);
   assert.match(source, /policy\.geometryTolerances/);
@@ -137,7 +147,7 @@ test("writes a blocked report and closes the browser when candidate navigation f
 });
 
 test("records rendering inputs, page errors, blocked visuals, and post-navigation failures", async () => {
-  const source = await readFile("scripts/evaluate-fieldcraft-scenes.mjs", "utf8");
+  const source = await evaluatorSource();
   for (const field of [
     "browserVersion",
     "operatingSystem",
@@ -171,7 +181,7 @@ test("binds evaluator artifacts to deployment identity and candidate paths", asy
     (error) => error.code === "candidate_identity_mismatch",
   );
 
-  const source = await readFile("scripts/evaluate-fieldcraft-scenes.mjs", "utf8");
+  const source = await evaluatorSource();
   assert.match(source, /maxCandidateResponses = 256/);
   assert.match(source, /maxCandidateResourceBytes = 64 \* 1024 \* 1024/);
   assert.match(source, /for \(const response of candidateResponses\)/);
@@ -180,7 +190,9 @@ test("binds evaluator artifacts to deployment identity and candidate paths", asy
   assert.match(source, /await fetch\(response\.url\(\), { redirect: "follow" }\)/);
   assert.match(source, /readBoundedBody\(streamedResponse\.body/);
   assert.match(source, /cumulativeRemaining: maxCandidateResourceBytes - candidateResourceBytes/);
-  assert.match(source, /for \(const scene of contract\.scenes\)[\s\S]*for \(const response of candidateResponses\)/);
+  const images = await readFile("scripts/lib/fieldcraft-images.mjs", "utf8");
+  assert.match(images, /for \(const scene of contract\.scenes\)/);
+  assert.match(source, /await compareScenes\(page, contract,[\s\S]*for \(const response of candidateResponses\)/);
   assert.match(source, /FIELDCRAFT_DISCOVER_CANDIDATE_ID/);
   assert.match(source, /observedCandidateId = observedCandidate\.id/);
   assert.match(source, /await mkdir\(discoveredCandidateRoot, \{ recursive: true \}\)/);

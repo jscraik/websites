@@ -13,7 +13,7 @@
 			"path": "codestyle/01-foundations.md",
 			"changedFilePatterns": ["**/*"],
 			"sourceRules": ["boy-scout", "error-handling", "file-hygiene"],
-			"requiredGates": ["pnpm lint", "pnpm typecheck"]
+			"requiredGates": ["npm run lint", "npm run typecheck"]
 		},
 		{
 			"id": "docs-config-release",
@@ -26,7 +26,7 @@
 				"docs/**",
 				"codestyle/**",
 				"contracts/**",
-				"src/templates/**"
+				"package.json"
 			],
 			"sourceRules": [
 				"commit-conventions",
@@ -35,9 +35,9 @@
 				"rule-frontmatter"
 			],
 			"requiredGates": [
-				"pnpm run coding-policy:validate",
-				"pnpm docs:lint",
-				"pnpm docs:lifecycle",
+				"npm run coding-policy:validate",
+				"npm run docs:lint",
+				"bash scripts/check-codestyle-parity.sh",
 				"bash scripts/run-harness-gate.sh docs-gate --mode required --json"
 			]
 		},
@@ -49,59 +49,54 @@
 				".github/**",
 				"contracts/**",
 				"scripts/**",
-				"src/*.ts",
-				"src/commands/**",
-				"src/lib/**",
-				"src/templates/**/*.yml",
-				"src/templates/**/*.yaml"
+				"src/**"
 			],
 			"sourceRules": ["ci-safety", "script-delegation", "stateful-artifacts"],
 			"requiredGates": [
-				"pnpm check",
-				"pnpm run quality:debt",
+				"npm run validate:fast",
+				"npm run codestyle:structure",
+				"npm run typecheck",
+				"npm run quality:debt",
 				"bash scripts/validate-codestyle.sh"
 			]
 		},
 		{
 			"id": "python",
 			"path": "codestyle/07-python.md",
-			"changedFilePatterns": ["**/*.py"],
+			"changedFilePatterns": [".mise.toml", ".circleci/config.yml", ".codex/environments/environment.toml"],
 			"sourceRules": ["script-delegation", "testing-standards"],
-			"requiredGates": ["pnpm python:types"]
+			"requiredGates": ["npm run test:operator-workflow-contract"]
 		},
 		{
 			"id": "typescript",
 			"path": "codestyle/08-typescript.md",
 			"changedFilePatterns": [
-				"src/*.ts",
-				"src/commands/**/*.ts",
-				"src/lib/**/*.ts"
+				"src/**/*.ts",
+				"src/**/*.tsx",
+				"src/**/*.mts",
+				"src/**/*.cts"
 			],
 			"sourceRules": ["code-formatting", "testing-standards"],
 			"requiredGates": [
-				"pnpm lint",
-				"pnpm typecheck",
-				"pnpm run quality:size",
-				"pnpm run quality:debt",
-				"pnpm run test:related"
+				"npm run lint",
+				"npm run typecheck",
+				"npm run quality:docstrings",
+				"npm run quality:size",
+				"npm run quality:debt",
+				"npm run test:related"
 			]
 		},
 		{
 			"id": "shell",
 			"path": "codestyle/10-shell-bash-zsh.md",
 			"changedFilePatterns": [
-				".circleci/config.yml",
-				"Makefile",
-				"scripts/check",
-				"scripts/codex-enforced",
-				"scripts/replay",
 				"scripts/*.sh",
 				"scripts/**/*.sh",
 				"**/*.sh",
 				"*.sh"
 			],
 			"sourceRules": ["script-as-black-box", "script-delegation"],
-			"requiredGates": ["pnpm run quality:scripts"]
+			"requiredGates": ["bash -n <changed-bash-script>"]
 		},
 		{
 			"id": "package-managers",
@@ -109,13 +104,11 @@
 			"changedFilePatterns": [
 				".mise.toml",
 				".npmrc",
-				".pnpmrc",
 				"package.json",
-				"pnpm-workspace.yaml",
-				"pnpm-lock.yaml"
+				"package-lock.json"
 			],
 			"sourceRules": ["dependency-management"],
-			"requiredGates": ["pnpm install --frozen-lockfile", "pnpm audit"]
+			"requiredGates": ["npm ci", "npm run audit"]
 		},
 		{
 			"id": "git-workflow",
@@ -146,7 +139,7 @@
 				"src/**/secret*"
 			],
 			"sourceRules": ["no-secrets"],
-			"requiredGates": ["pnpm audit"]
+			"requiredGates": ["npm run audit"]
 		},
 		{
 			"id": "testing",
@@ -154,16 +147,14 @@
 			"changedFilePatterns": [
 				"**/*.test.ts",
 				"**/*.spec.ts",
-				"e2e/**",
-				"test-fixtures/**",
+				"scripts/test-*.mjs",
 				"tests/**",
 				"vitest.config.ts"
 			],
 			"sourceRules": ["plugin-evals", "testing-standards"],
 			"requiredGates": [
-				"pnpm run quality:self-affirming",
-				"pnpm run test:related",
-				"pnpm test"
+				"npm run validate:fast",
+				"npm run test:related"
 			]
 		},
 		{
@@ -183,6 +174,9 @@
 	"claimBoundaries": [
 		"coding-policy.json indexes policy authority; Markdown codestyle modules remain the prose authority.",
 		"A listed gate is required only when the changed-file routing rules or module text require it.",
+		"Replace angle-bracket path placeholders with the actual changed paths; they are command templates, not literal shell redirections.",
+		"Shell syntax checks prove parsing. Use the owning command or operator contract fixture to check behavior.",
+		"The test route lists shared checks, not every focused test for the changed behavior; use package.json and AGENTS.md to select those tests and any broader site validation.",
 		"CI, PR, review, tracker, and merge-readiness truth remain separate evidence lanes."
 	]
 }

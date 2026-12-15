@@ -228,6 +228,12 @@ jobs:
             }
             export PATH="$HOME/.local/bin:$PATH"
             echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$BASH_ENV"
+            retry_cmd 3 install_mise_with_github_auth node
+            node_path="$(mise which node)"
+            node_bin_dir="$(dirname "$node_path")"
+            export PATH="$node_bin_dir:$PATH"
+            printf 'export PATH=%q:$PATH\n' "$node_bin_dir" >> "$BASH_ENV"
+            node -e 'if (!process.release.lts) process.exit(1)'
             retry_cmd 3 install_mise_with_github_auth uv
             uv_path="$(mise which uv)"
             if [[ -z "$uv_path" ]]; then
@@ -262,7 +268,7 @@ jobs:
   snyk-dependency-scan:
     docker:
       # Pinned to specific minor for reproducibility (JSC-115)
-      - image: cimg/node:26.3.0
+      - image: node:26.15.0
     resource_class: small
     steps:
       - checkout
@@ -307,7 +313,7 @@ jobs:
   publish-pages:
     docker:
       # Match the repository's Node engine and build contract.
-      - image: cimg/node:26.3.0
+      - image: node:26.15.0
     resource_class: small
     steps:
       - checkout
@@ -573,7 +579,13 @@ workflows:
       - run-governance-check:
           name: lint
           check_name: lint
-          command: npm run lint
+          command: |
+            (
+              export GITHUB_TOKEN="${GITHUB_TOKEN:-${GH_TOKEN:-${GITHUB_PERSONAL_ACCESS_TOKEN:-}}}"
+              mise install biome vale
+            )
+            npm run codestyle:foundation
+            npm run lint
           filters:
             tags:
               ignore: /.*/

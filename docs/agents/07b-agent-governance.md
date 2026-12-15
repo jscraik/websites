@@ -7,6 +7,10 @@ reached.
 
 ## Scope and handoff
 
+For tooling updates, verify the npm lockfile with both `npm run audit` and
+`npm run audit:tooling`. Use `npm ls chrome-launcher` to check the separate
+Lighthouse CI and Lighthouse dependency ranges before reporting local results.
+
 When handing off environment changes, report the tested revision, the mise
 trust scope and the outcome of the real preflight separately from fixture
 results. Keep CI, publisher access and deployment evidence separate. A local

@@ -57,7 +57,7 @@ export function collectChangedPaths({
 	modeStaged = false,
 }) {
 	if (modeAll) {
-		return splitGitPaths(runGit(repoRoot, ["ls-files"]));
+		return splitGitPaths(runGit(repoRoot, ["ls-files", "--cached", "--others", "--exclude-standard"]));
 	}
 
 	const paths = new Set();

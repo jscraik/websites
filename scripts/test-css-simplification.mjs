@@ -14,6 +14,7 @@ const layout = readFileSync("src/layouts/BaseLayout.astro", "utf8");
 const source = [
   "src/pages/index.astro",
   "src/pages/blog/index.astro",
+  "src/components/BlogArchive.astro",
   "src/pages/now.astro",
   "src/pages/work/[slug].astro",
   "src/components/SiteNav.astro",
