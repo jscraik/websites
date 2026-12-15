@@ -151,3 +151,9 @@ Playwright commands use .playwright-tmp/, .playwright-cache/, test-results/, and
 - When copy references Jose, reference capture, screenshots, or parity, run npm run validate:jose-claim-boundary before closeout.
 - Read AGENTS.md before agent-driven changes; it records repo-specific validation and evidence boundaries.
 - CircleCI is the hosted validation authority; its main-only Cloudflare Pages Direct Upload job publishes only after the required checks pass.
+
+## CircleCI governance pilot
+
+Pull requests run the native Linear linkage, risk policy, and companion-document checks alongside their existing Harness checks. The native checks read the comparison branch’s repository policy and report the base and candidate commit. Required checks stay unchanged during the pilot.
+
+The native docs job also checks policy-document frontmatter, governed lifecycle records, and policy consistency. The pull-request release rehearsal waits for both docs jobs to pass and checks the production dependency graph without publishing.
