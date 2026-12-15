@@ -63,7 +63,7 @@ function baseline(entries) {
 		schemaVersion: "code-quality-debt-baseline/v1",
 		generatedAt: "2026-07-21T00:00:00.000Z",
 		thresholds: {
-			maxFileLines: 400,
+			maxFileLines: 500,
 			maxFunctionLines: 80,
 			maxComplexity: 10,
 			maxTestFileLines: 1200,
@@ -71,6 +71,18 @@ function baseline(entries) {
 		},
 		entries,
 	};
+}
+
+function assertFileBoundary(root) {
+	const file = path.join(root, "src/size.ts");
+	for (const count of [500, 501, 500]) {
+		writeFileSync(file, "// fixture\n".repeat(count));
+		const { exitCode, report } = runDebtValidator(root);
+		assert.equal(exitCode, count === 501 ? 1 : 0, `gate status for ${count} lines`);
+		const sizes = report.newDebt.filter((entry) => entry.path === "src/size.ts");
+		assert.deepEqual(sizes.map(({ actual, max }) => [actual, max]), count === 501 ? [[501, 500]] : []);
+	}
+	rmSync(file);
 }
 
 function assertDuplicateOccurrenceContract() {
@@ -115,8 +127,6 @@ function assertDuplicateOccurrenceContract() {
 	try {
 		mkdirSync(path.join(fixtureRoot, "src"), { recursive: true });
 		mkdirSync(path.join(fixtureRoot, "contracts"), { recursive: true });
-		writeFileSync(path.join(fixtureRoot, "src/first.ts"), firstSource);
-		writeFileSync(path.join(fixtureRoot, "src/second.ts"), secondSource);
 		writeFileSync(
 			path.join(fixtureRoot, "src/interop.d.mts"),
 			"declare const interopValue: any;\n",
@@ -131,6 +141,10 @@ function assertDuplicateOccurrenceContract() {
 			env: fixtureEnvironment(),
 		});
 		assert.equal(initialized.status, 0, initialized.stderr);
+		assertFileBoundary(fixtureRoot);
+
+		writeFileSync(path.join(fixtureRoot, "src/first.ts"), firstSource);
+		writeFileSync(path.join(fixtureRoot, "src/second.ts"), secondSource);
 
 		const firstRun = runDebtValidator(fixtureRoot);
 		assert.equal(firstRun.exitCode, 1, "unbaselined duplicates must fail the gate");

@@ -6,6 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 
+import { linksToCodestyle } from "./lib/codestyle-link.mjs";
 import { collectPrBodyContractErrors, collectPrTemplateContractErrors } from "./lib/pr-template-contract.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -70,7 +71,12 @@ check("worktree instructions and parser support --prepare", () => {
   const standaloneBranch = `jscraik/${standaloneSlug}`;
   const standalonePath = path.join(tempRoot, "worktree");
   try {
-    const output = command("bash", [
+    const fixture = path.join(tempRoot, "repo");
+    const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith("GIT_")));
+    execFileSync("git", ["clone", "--quiet", "--local", "--shared", "--no-checkout", repoRoot, fixture], { env });
+    mkdirSync(path.join(fixture, "scripts"));
+    writeFileSync(path.join(fixture, "scripts/new-task.sh"), newTask);
+    const output = execFileSync("bash", [
       "scripts/new-task.sh",
       "--standalone",
       "--branch-prefix",
@@ -80,27 +86,11 @@ check("worktree instructions and parser support --prepare", () => {
       "--path",
       standalonePath,
       standaloneSlug,
-    ]);
+    ], { cwd: fixture, env, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
     assert.match(output, new RegExp(`branch: ${standaloneBranch}`));
+    const branch = execFileSync("git", ["branch", "--show-current"], { cwd: standalonePath, env, encoding: "utf8" });
+    assert.equal(branch.trim(), standaloneBranch);
   } finally {
-    if (existsSync(standalonePath)) {
-      execFileSync("git", ["worktree", "remove", "--force", standalonePath], {
-        cwd: repoRoot,
-        stdio: "ignore",
-      });
-    }
-    try {
-      execFileSync("git", ["show-ref", "--verify", "--quiet", `refs/heads/${standaloneBranch}`], {
-        cwd: repoRoot,
-        stdio: "ignore",
-      });
-      execFileSync("git", ["branch", "-D", standaloneBranch], {
-        cwd: repoRoot,
-        stdio: "ignore",
-      });
-    } catch {
-      // The helper may have rejected before creating the branch.
-    }
     rmSync(tempRoot, { force: true, recursive: true });
   }
 });
@@ -126,6 +116,27 @@ check("preflight receipt is generated runtime state, not tracked source", () => 
   const tracked = command("git", ["ls-files", ".harness/runtime/codex-preflight-status.json"]);
   assert.equal(tracked.trim(), "");
   assert.match(read("scripts/codex-preflight.sh"), /\.harness\/runtime\/codex-preflight-status\.json/);
+});
+
+const localLink = "[CODESTYLE.md](./CODESTYLE.md)";
+
+check("only a matching fence of sufficient length restores prose links", () => {
+  for (const [open, mixed] of [["```", "```~"], ["~~~", "~~~`"]]) {
+    for (const invalid of [mixed, open.slice(1), open + " text"]) {
+      assert.equal(linksToCodestyle([open, invalid, localLink, open].join("\n")), false, invalid);
+    }
+    assert.ok(linksToCodestyle([open, "example", open + open[0] + "  ", localLink].join("\r\n")));
+  }
+});
+
+check("multiline code spans hide links until the same backtick run closes", () => {
+  for (const ticks of ["`", "``"]) {
+    const other = ticks === "`" ? "``" : "`";
+    const span = [ticks + "example", other + " text", localLink, "end" + ticks].join("\n");
+    assert.equal(linksToCodestyle(span), false);
+    assert.ok(linksToCodestyle(span + " see " + localLink));
+  }
+  assert.ok(linksToCodestyle("See " + localLink));
 });
 
 check("operator contract validator accepts the repository", () => {
@@ -350,6 +361,23 @@ check("CircleCI npm auth does not expose the token in process arguments", () => 
   assert.match(circleciConfig, /printf '%s\\n' "\/\/registry\.npmjs\.org\/:_authToken=\$\{NPM_TOKEN\}"/);
   assert.doesNotMatch(circleciConfig, /AIFORUI_NPM_TOKEN|aiforui\.dev\/npm/);
   assert.doesNotMatch(circleciConfig, /npm config set[^\n]*NPM_TOKEN/);
+});
+
+check("only reviewed search CLI pins allow low download counts", () => {
+  const config = readFileSync(path.join(repoRoot, ".mise.toml"), "utf8");
+  assert.deepEqual(config.split("\n").filter((line) => line.includes("allow_low_downloads")), [
+    '"npm:@brainwav/rsearch" = { version = "0.1.6", allow_low_downloads = true }',
+    '"npm:@brainwav/wsearch-cli" = { version = "0.1.9", allow_low_downloads = true }',
+  ]);
+});
+
+check("CircleCI governance reuses the pinned Node runtime without disabling verification", () => {
+  const governance = circleciConfig.split("  run-governance-check:")[1];
+  const version = readFileSync(".mise.toml", "utf8").match(/^"node" = "([^"]+)"/m)[1];
+  assert.ok(governance.includes(`image: cimg/node:${version}`));
+  assert.ok(governance.includes(`process.versions.node !== "${version}" || !process.release.lts`));
+  assert.ok(governance.includes(`mise link node@${version} "$node_prefix"`));
+  assert.doesNotMatch(circleciConfig, /MISE_NODE_VERIFY=false|install_mise_with_github_auth node\b/);
 });
 
 check("CircleCI mise installs preserve scoped GitHub auth without logging it", () => {

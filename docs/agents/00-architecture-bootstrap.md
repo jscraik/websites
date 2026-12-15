@@ -10,6 +10,18 @@ This repository is an Astro portfolio site. Canonical implementation lives in `s
 2. Preserve unrelated dirty work and generated runtime output. The primary checkout is not a cleanup target.
 3. Treat `harness.contract.json`, `WORKFLOW.md`, hook scripts, and `scripts/new-task.sh` as one operator boundary; update their tests and documentation together when the contract changes.
 
+## Content Source Validation
+
+The public `npm run validate:content-source-boundary` command loads package
+metadata, docs and source text. Its private policy evaluates repository-backed
+content rules and returns all findings in one call. The CLI owns filesystem
+access, exit status and the private failure log. Successful runs leave the
+content tree untouched.
+
+The fast validation path applies the strict structure check and disposable
+fixtures to the real commands. Review policy changes against the public caller
+and a valid and invalid source fixture. [Module contract](../../codestyle/14-patterns.md)
+
 ## Historical Diagram Boundary
 
 Jamie retired the diagram dependency and mandatory refresh gate on 18 October
@@ -32,19 +44,25 @@ Both request version 7. The override confines 8.1.0 to that SVG processing
 chain. Check selector matching and unused rule removal when updating the pin.
 Remove it once both paths resolve a compatible version and the audit passes.
 
-The package override pins Vite to `8.1.6`, the patched `8.1` maintenance release
-for GHSA-698v-4r3x-3vcv. Keep the override and lockfile aligned until the Astro
-dependency chain resolves a patched version without it. The ordinary audit
-job rejects production advisories at low severity or higher; `audit:strict` is the separate
-high-severity dependency-scan lane. Neither threshold is waived by this pin.
+The npm lockfile resolves Astro 7.5.0, Vite 8.4.2, Undici 8.14.1 through
+Unifont, and Zod 4.6.7 through Astro. The Vite release within Astro’s supported
+range includes the fix for GHSA-698v-4r3x-3vcv, so the previous Vite 8.1.6 override
+has been removed. The ordinary audit job rejects production advisories at low
+severity or higher. `audit:strict` checks the production graph at high severity
+or higher.
 
-Astro uses the `7.4` maintenance line with a minimum of `7.4.7` for
-GHSA-mh32-jxcr-mh9f and GHSA-r3h5-4585-7x3w. The October security refresh
-updated the locked Undici, Zod and Vitest dependencies. Puppeteer
-is pinned to `25.16.0` so its BiDi dependency uses patched Zod. The scoped
-`get-uri` override selects `basic-ftp` `6.2.3` for both proxy stacks; remove
-it only when those upstream ranges admit a patched parser. Source/build
-validation and FTP adapter compatibility proof accompany these overrides.
+The Lighthouse CI dependency graph uses patched `body-parser` and `ws` release
+lines. The `puppeteer-core` 25.16.0 override lets Chromium BiDi use the patched root
+Zod. The scoped `pac-proxy-agent@9.1.0` override advances its exact `get-uri` pin
+to 8.0.2, which accepts patched `basic-ftp` 6.x. Remove that override when the
+modern proxy stack declares the fixed range itself. The get-uri override keeps
+both proxy chains on basic-ftp 6.2.6.
+
+Keep Astro at or above 7.4.7 for GHSA-mh32-jxcr-mh9f and GHSA-r3h5-4585-7x3w.
+Tooling overrides select effect 3.22.6, fast-uri 3.1.9, ip-address 10.7.7
+and qs 6.17.2. Only the older chrome-launcher ^0.13.4 request uses 0.15.2
+to remove the rimraf 3 and glob 7 chain. Lighthouse retains its 1.x launcher.
+Retire each pin once upstream resolves a patched version and both audits pass.
 
 `src/components/WorkCarousel.astro` owns the All work card markup, pointer
 feedback and controls used by both the homepage and case studies. Both callers

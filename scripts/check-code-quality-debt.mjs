@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, relative, resolve } from "node:path";
 import ts from "typescript";
+import { MAX_FILE_LINES, physicalLines } from "./lib/code-structure.mjs";
 
 const SOURCE_EXTENSIONS = /\.(astro|ts|tsx|js|jsx|mts|cts|mjs|cjs)$/;
 const TYPE_DECLARATION = /\.d\.(ts|mts|cts)$/;
@@ -11,7 +12,6 @@ const TEST_SOURCE = /([./](?:__tests__|test|tests)[./]|(?:^|\/)test-[^/]+|\.test
 const PRODUCTION_PREFIXES = ["src/", "scripts/"];
 const BASELINE_SCHEMA_VERSION = "code-quality-debt-baseline/v1";
 const REPORT_SCHEMA_VERSION = "code-quality-debt/v1";
-const MAX_FILE_LINES = 400;
 const MAX_FUNCTION_LINES = 80;
 const MAX_COMPLEXITY = 10;
 const MAX_TEST_FILE_LINES = 1_200;
@@ -69,11 +69,6 @@ function scriptKind(path) {
 		return ts.ScriptKind.JS;
 	}
 	return ts.ScriptKind.TS;
-}
-
-function countLogicalLines(sourceText) {
-	if (sourceText.length === 0) return 0;
-	return sourceText.replace(/\r?\n$/, "").split(/\r?\n/).length;
 }
 
 function lineFor(sourceFile, position) {
@@ -172,7 +167,7 @@ function debtId(debt) {
 
 function sizeAndComplexityDebt(path, sourceText, sourceFile) {
 	const debt = [];
-	const fileLines = countLogicalLines(sourceText);
+	const fileLines = physicalLines(sourceText);
 	if (isProductionFile(path) && fileLines > MAX_FILE_LINES) {
 		addDebt(debt, {
 			category: "oversized_file",
@@ -554,7 +549,7 @@ if (!baseline) {
 		`[code-quality-debt] missing baseline: ${relative(repoRoot, baselinePath)}`,
 	);
 	console.error(
-		"[code-quality-debt] run: pnpm run quality:debt -- --update-baseline",
+		"[code-quality-debt] run: npm run quality:debt -- --update-baseline",
 	);
 	process.exit(1);
 }

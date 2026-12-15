@@ -2,14 +2,14 @@
 import { existsSync, readFileSync } from "node:fs";
 import { relative, resolve } from "node:path";
 import ts from "typescript";
+import { MAX_FILE_LINES, functionComplexity, isFunctionLike, physicalLines } from "./lib/code-structure.mjs";
 import { collectChangedPaths } from "./lib/changed-files.mjs";
 
-const SOURCE_EXTENSIONS = /\.(ts|tsx|js|jsx|mts|cts)$/;
+const SOURCE_EXTENSIONS = /\.[cm]?[jt]sx?$/;
 const TYPE_DECLARATION = /\.d\.ts$/;
-const TEST_SOURCE = /([./](?:__tests__|test|tests)[./]|\.test\.|\.spec\.)/;
-const PROD_SOURCE_PREFIX = "src/";
+const TEST_SOURCE = /(^tests\/|^scripts\/test-|[./](?:__tests__|test|tests)[./]|\.test\.|\.spec\.)/;
+const SOURCE_ROOT = /^(src|scripts|tests)\//;
 const BASELINE_PATH = "contracts/code-quality-debt-baseline.json";
-const MAX_FILE_LINES = 400;
 const MAX_FUNCTION_LINES = 80;
 const MAX_COMPLEXITY = 10;
 const MAX_TEST_FILE_LINES = 1_200;
@@ -35,7 +35,7 @@ const json = args.has("--json");
 
 function isProductionSource(path) {
 	return (
-		path.startsWith(PROD_SOURCE_PREFIX) &&
+		SOURCE_ROOT.test(path) &&
 		SOURCE_EXTENSIONS.test(path) &&
 		!TYPE_DECLARATION.test(path) &&
 		!TEST_SOURCE.test(path) &&
@@ -45,7 +45,7 @@ function isProductionSource(path) {
 
 function isTestSource(path) {
 	return (
-		path.startsWith(PROD_SOURCE_PREFIX) &&
+		SOURCE_ROOT.test(path) &&
 		SOURCE_EXTENSIONS.test(path) &&
 		TEST_SOURCE.test(path) &&
 		existsSync(resolve(repoRoot, path))
@@ -59,7 +59,7 @@ function getScriptKind(path) {
 	if (path.endsWith(".jsx")) {
 		return ts.ScriptKind.JSX;
 	}
-	if (path.endsWith(".js")) {
+	if (/\.[cm]?js$/.test(path)) {
 		return ts.ScriptKind.JS;
 	}
 
@@ -94,63 +94,6 @@ function functionName(node) {
 		return parent.name.text;
 	}
 	return "<anonymous>";
-}
-
-function countLogicalLines(sourceText) {
-	if (sourceText.length === 0) {
-		return 0;
-	}
-	return sourceText.replace(/\r?\n$/, "").split(/\r?\n/).length;
-}
-
-function isFunctionLike(node) {
-	return (
-		ts.isFunctionDeclaration(node) ||
-		ts.isFunctionExpression(node) ||
-		ts.isArrowFunction(node) ||
-		ts.isMethodDeclaration(node) ||
-		ts.isConstructorDeclaration(node) ||
-		ts.isGetAccessorDeclaration(node) ||
-		ts.isSetAccessorDeclaration(node)
-	);
-}
-
-function nodeComplexityIncrement(node) {
-	if (
-		ts.isIfStatement(node) ||
-		ts.isForStatement(node) ||
-		ts.isForInStatement(node) ||
-		ts.isForOfStatement(node) ||
-		ts.isWhileStatement(node) ||
-		ts.isDoStatement(node) ||
-		ts.isCaseClause(node) ||
-		ts.isDefaultClause(node) ||
-		ts.isConditionalExpression(node) ||
-		ts.isCatchClause(node)
-	) {
-		return 1;
-	}
-	if (
-		ts.isBinaryExpression(node) &&
-		(node.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken ||
-			node.operatorToken.kind === ts.SyntaxKind.BarBarToken)
-	) {
-		return 1;
-	}
-	return 0;
-}
-
-function functionComplexity(node) {
-	let complexity = 1;
-	function visit(child) {
-		if (child !== node && isFunctionLike(child)) {
-			return;
-		}
-		complexity += nodeComplexityIncrement(child);
-		ts.forEachChild(child, visit);
-	}
-	ts.forEachChild(node, visit);
-	return complexity;
 }
 
 function debtIdForFinding(finding) {
@@ -198,7 +141,7 @@ function checkFile(path) {
 	);
 	const findings = [];
 
-	const fileLines = countLogicalLines(sourceText);
+	const fileLines = physicalLines(sourceText);
 	if (
 		fileLines > MAX_FILE_LINES &&
 		!LEGACY_PRODUCTION_FILE_LINE_ALLOWLIST.has(path)
@@ -279,7 +222,7 @@ for (const path of testFiles) {
 		continue;
 	}
 	checkedTestFiles += 1;
-	const fileLines = countLogicalLines(
+	const fileLines = physicalLines(
 		readFileSync(resolve(repoRoot, path), "utf8"),
 	);
 	if (fileLines > MAX_TEST_FILE_LINES) {

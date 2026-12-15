@@ -226,17 +226,23 @@ echo
 echo "==> codestyle:parity"
 bash "$repo_root/scripts/check-codestyle-parity.sh" --repo-root "$repo_root"
 
-if [[ "$fast_mode" -eq 0 ]]; then
-	run_required_script "check"
-	exit 0
-fi
-
 if ! is_source_harness_repo; then
 	# Downstream projects own their quality contract in package.json. Requiring
 	# the harness repository's internal script names here makes the generated
 	# pre-commit path impossible to run even when the project's actual quality
 	# and typecheck commands pass.
+	run_required_script "codestyle:foundation"
 	run_required_script "validate:fast"
+	run_required_script "check"
+	if [[ "$fast_mode" -eq 0 ]]; then
+		run_required_script "coding-policy:validate"
+		run_required_script "quality:size"
+		run_required_script "quality:debt"
+	fi
+	exit 0
+fi
+
+if [[ "$fast_mode" -eq 0 ]]; then
 	run_required_script "check"
 	exit 0
 fi

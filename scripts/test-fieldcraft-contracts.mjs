@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { readFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import jpeg from "jpeg-js";
+import { PNG } from "pngjs";
+import { compareScenes } from "./lib/fieldcraft-images.mjs";
 import {
   assertCandidateResourceIdentity,
   candidateResourceIdentity,
@@ -39,8 +44,18 @@ test("rejects a manifest that is not bound to the sealed policy", () => {
   );
 });
 
+async function evaluatorSource() {
+  const sources = [await readFile("scripts/evaluate-fieldcraft-scenes.mjs", "utf8")];
+  for (const name of ["measurements", "scene-checks", "images"]) {
+    const path = "./lib/fieldcraft-" + name + ".mjs";
+    assert.ok(sources[0].includes('from "' + path + '"'));
+    sources.push(await readFile("scripts/" + path, "utf8"));
+  }
+  return sources.join("\n");
+}
+
 test("the evaluator binds sealed thresholds, exact sections, and required state coverage", async () => {
-  const source = await readFile("scripts/evaluate-fieldcraft-scenes.mjs", "utf8");
+  const source = await evaluatorSource();
   assert.equal(source.includes("FIELDCRAFT_PIXEL_MISMATCH_LIMIT"), false);
   assert.match(source, /threshold: policy\.pixelmatchThreshold/);
   assert.match(source, /policy\.geometryTolerances/);
@@ -137,7 +152,7 @@ test("writes a blocked report and closes the browser when candidate navigation f
 });
 
 test("records rendering inputs, page errors, blocked visuals, and post-navigation failures", async () => {
-  const source = await readFile("scripts/evaluate-fieldcraft-scenes.mjs", "utf8");
+  const source = await evaluatorSource();
   for (const field of [
     "browserVersion",
     "operatingSystem",
@@ -171,7 +186,7 @@ test("binds evaluator artifacts to deployment identity and candidate paths", asy
     (error) => error.code === "candidate_identity_mismatch",
   );
 
-  const source = await readFile("scripts/evaluate-fieldcraft-scenes.mjs", "utf8");
+  const source = await evaluatorSource();
   assert.match(source, /maxCandidateResponses = 256/);
   assert.match(source, /maxCandidateResourceBytes = 64 \* 1024 \* 1024/);
   assert.match(source, /for \(const response of candidateResponses\)/);
@@ -180,7 +195,9 @@ test("binds evaluator artifacts to deployment identity and candidate paths", asy
   assert.match(source, /await fetch\(response\.url\(\), { redirect: "follow" }\)/);
   assert.match(source, /readBoundedBody\(streamedResponse\.body/);
   assert.match(source, /cumulativeRemaining: maxCandidateResourceBytes - candidateResourceBytes/);
-  assert.match(source, /for \(const scene of contract\.scenes\)[\s\S]*for \(const response of candidateResponses\)/);
+  const images = await readFile("scripts/lib/fieldcraft-images.mjs", "utf8");
+  assert.match(images, /for \(const scene of contract\.scenes\)/);
+  assert.match(source, /await compareScenes\(page, contract,[\s\S]*for \(const response of candidateResponses\)/);
   assert.match(source, /FIELDCRAFT_DISCOVER_CANDIDATE_ID/);
   assert.match(source, /observedCandidateId = observedCandidate\.id/);
   assert.match(source, /await mkdir\(discoveredCandidateRoot, \{ recursive: true \}\)/);
@@ -196,4 +213,39 @@ test("binds evaluator artifacts to deployment identity and candidate paths", asy
   assert.match(source, /candidateId,\n  observedCandidateId,\n  candidateResourceManifest,/);
   assert.match(source, /path\.join\(candidateOutputRoot, candidateName\)/);
   assert.match(source, /digestArtifact\(path\.relative\(outputRoot, candidatePath\), candidateBytes\)/);
+});
+
+test("binds both candidate screenshots when the first scene has no sealed reference", async (t) => {
+  const outputRoot = await mkdtemp(path.join(tmpdir(), "fieldcraft-visual-"));
+  t.after(() => rm(outputRoot, { recursive: true, force: true }));
+  const candidateOutputRoot = path.join(outputRoot, "candidate");
+  const referenceRoot = path.join(outputRoot, "reference");
+  await Promise.all([mkdir(candidateOutputRoot), mkdir(referenceRoot)]);
+
+  const bytes = PNG.sync.write(new PNG({ width: 1, height: 1 }));
+  await writeFile(path.join(referenceRoot, "scene-01.png"), bytes);
+  const manifest = { captures: [{
+    path: "screenshots/1280x720/scene-01.png",
+    sha256: createHash("sha256").update(bytes).digest("hex"),
+    bytes: bytes.length,
+  }] };
+  const candidateDigests = [];
+  const page = {
+    evaluate: async () => {},
+    waitForTimeout: async () => {},
+    screenshot: ({ path: file }) => writeFile(file, bytes),
+  };
+  const results = await compareScenes(page, { scenes: [{ index: 0 }, { index: 1 }] }, {
+    candidateOutputRoot, outputRoot, referenceRoot, manifest,
+    digestArtifact: (file, content) => {
+      if (file.endsWith("-candidate.png")) candidateDigests.push([file, content]);
+    },
+    policy: { pixelmatchThreshold: 0.1 },
+    mismatchLimit: 0,
+  });
+  assert.deepEqual(results.map(({ index, status }) => [index, status]), [[0, "blocked"], [1, "pass"]]);
+  assert.match(results[0].reason, /manifest omits/);
+  assert.deepEqual(candidateDigests, [0, 1].map((index) => [
+    path.join("candidate", `scene-0${index}-candidate.png`), bytes,
+  ]));
 });

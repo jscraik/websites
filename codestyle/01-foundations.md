@@ -1,68 +1,11 @@
-# Foundations and Baseline Standards
+# Source structure
 
-## Table of Contents
-- [0. Gold Production Standards (Hard Prohibitions)](#0-gold-production-standards-hard-prohibitions)
-- [1. General Principles](#1-general-principles)
-- [2. Task Orchestration (Repo-Defined)](#2-task-orchestration-repo-defined)
-- [3. Node.js Standards](#3-nodejs-standards)
+The maximum for each handwritten implementation file is 500 physical lines. Line 500 is allowed and line 501 exceeds the limit. The [shared metrics](../scripts/lib/code-structure.mjs) count blank lines and comments. A final newline adds no extra line. Cohesive short files need no padding.
 
-## 0. Gold Production Standards (Hard Prohibitions)
+Keep each function to one job, 15 physical lines, three nested control-flow levels and decision complexity 10. Codestyle permits an approved allowance for a named function of 16 to 30 lines only for a cohesive transaction, resource lifetime or error boundary. The strict checker has no such allowances. The 30-line ceiling, file limit, nesting and complexity limits cannot be waived.
 
-**ABSOLUTE PROHIBITION** — It is a policy violation to ship or describe anything as “production-ready”, “complete”, “operational”, or “fully implemented” if any of the following exist anywhere in a **production code path**:
+[`npm run codestyle:structure`](../scripts/check-codestyle-structure.mjs) applies the strict limits to the content-source CLI, its policy module, the structure checker and its metric helpers, and the design-system validator and its expectation, contrast and surface modules. Functions, methods and callbacks count from their declaration or expression through the final body line, including internal comments and blanks and excluding decorators. A final newline terminates the last line. A callback starts a fresh function measurement.
 
-- Fabricated data/entropy: `Math.random()` (or equivalent) used to fabricate data without injected seed
-- Hard-coded mock responses in production paths
-- `TODO`/`FIXME`/`HACK` comments in production paths
-- Placeholder stubs (“will be wired later”, “not implemented”, etc.)
-- Disabled features signaling gaps (`console.warn("not implemented")`, dead flags)
-- Fake metrics or synthetic telemetry presented as real
+Complexity starts at one and adds one per if, loop, case including default, catch, ternary, logical AND or logical OR. Nesting starts at zero and adds one for if, loop, switch, try, catch or ternary. A direct else-if and switch cases share the preceding if or switch level. Blocks and boolean operators add no nesting on their own.
 
-**Production code path** = any code that:
-- ships in release artifacts,
-- executes in deployed services/CLIs/apps,
-- is reachable in release builds (even behind runtime flags).
-
-**Identity & truthfulness**
-- Apps/binaries/services MUST include **service identity** in outputs, error messages, and logs (`service:"<service_name>"`).
-- Shared libraries SHOULD avoid hard-coded identity; prefer injected structured fields.
-- Status claims in UIs/logs/docs MUST be evidence-backed by code and passing checks.
-
-**Detection**
-- Pattern guards/AST-Grep/Semgrep/CI checks SHOULD fail on violations where those checks are configured in the repository.
-- Exceptions require an ADR and a time-boxed waiver (see Appendix B).
-
----
-
-## 1. General Principles
-
-- **Functional-first**: prefer pure, composable functions.
-- **Classes**: only when required by a framework or to encapsulate unavoidable state.
-- **Functions**: SHOULD be <= 40 LOC; split if readability suffers.
-- **Exports**: named exports only; no `export default`.
-  - Exception: framework conventions that require default exports (e.g., certain Next.js special files).
-- **Determinism**: no ambient randomness/time in core logic; inject seeds/clocks/IDs.
-- **Errors**: never swallow errors; add context and route to logging layer.
-- **Cancellation**: long-running work MUST accept cancellation (AbortSignal in JS/TS; cancellation tokens/channels in Rust).
-
----
-
-## 2. Task Orchestration (Repo-Defined)
-
-- Use the repo’s task runner and “smart” wrappers when provided.
-- If the repo uses an affected-only execution strategy, apply it where possible.
-- Heavy targets SHOULD be serialized where the repo defines resource discipline.
-
----
-
-## 3. Node.js Standards
-
-- Packages MUST target the repo baseline Node version (pinned).
-- JS/TS packages MUST use ESM (`"type": "module"`); avoid CJS unless a pack explicitly permits it.
-- Prefer Node standard capabilities where appropriate (test runner for small libs is allowed).
-- JSON imports MUST use import attributes where runtime requires it:
-
-  ```ts
-  import data from "./foo.json" with { type: "json" };
-  ```
-
----
+Review each function's job and caller assumptions. The checker measures syntax. The wider legacy commands keep their own scopes and thresholds. [Quality checks](./05-quality-security-ops.md)

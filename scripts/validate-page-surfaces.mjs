@@ -14,7 +14,11 @@ const tokensCss = readFileSync(tokensCssPath, "utf8");
 const aboutPagePath = process.env.PAGE_SURFACE_ABOUT_PATH ?? "src/pages/now.astro";
 const aboutPageSource = readFileSync(aboutPagePath, "utf8");
 const blogPagePath = process.env.PAGE_SURFACE_BLOG_PATH ?? "src/pages/blog/index.astro";
-const blogPageSource = readFileSync(blogPagePath, "utf8");
+const blogEntry = readFileSync(blogPagePath, "utf8");
+const blogPageSource = blogEntry.includes('import BlogArchive from "../../components/BlogArchive.astro"') &&
+  blogEntry.includes("<BlogArchive otherArticles={otherArticles} />")
+  ? blogEntry + "\n" + readFileSync("src/components/BlogArchive.astro", "utf8")
+  : blogEntry;
 
 const failures = [];
 

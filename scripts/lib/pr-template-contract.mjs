@@ -133,13 +133,22 @@ export function collectPrTemplateContractErrors(content) {
   if (!/Use `n\.a\.` with a reason/.test(visibleContent)) errors.push("PR template must define the n.a. reason convention.");
 
   errors.push(...collectRequiredSectionErrors(content, "PR template"));
+  checkTemplatePolicy(visibleContent, errors);
+  checkTemplateChecklist(visibleContent, errors);
+  checkTemplateEvidence(visibleContent, errors);
+  return errors;
+}
 
+function checkTemplatePolicy(visibleContent, errors) {
   for (const section of RETIRED_SECTIONS) {
     if (new RegExp(`^${escapeRegExp(section)}[ \\t]*$`, "m").test(visibleContent)) {
       errors.push(`PR template must not retain retired section: ${section}`);
     }
   }
+  checkBranchPolicy(visibleContent, errors);
+}
 
+function checkBranchPolicy(visibleContent, errors) {
   if (!/`jscraik\/<linear-key>-<short-description>`/.test(visibleContent)) {
     errors.push("PR template must use the Linear-linked branch policy.");
   }
@@ -149,7 +158,9 @@ export function collectPrTemplateContractErrors(content) {
   if (/jscraik\/feature\/\*/.test(visibleContent)) {
     errors.push("PR template must not retain the retired agent branch prefix.");
   }
+}
 
+function checkTemplateChecklist(visibleContent, errors) {
   const checklist = sectionBody(visibleContent, "## Checklist") ?? "";
   for (const marker of ["**(Pending)** CodeRabbit", "**(Pending)** An independent reviewer", "**(Pending)** Codex"]) {
     if (!checklist.includes(marker)) errors.push(`PR template checklist is missing status marker: ${marker}`);
@@ -160,7 +171,9 @@ export function collectPrTemplateContractErrors(content) {
   if (!/Merge is blocked until all required checks pass\./.test(checklist)) {
     errors.push("PR template checklist must keep merge blocked until required checks pass.");
   }
+}
 
+function checkTemplateEvidence(visibleContent, errors) {
   const validation = sectionBody(visibleContent, "## Validation") ?? "";
   if (!/- Command: `bash scripts\/validate-codestyle\.sh` -> pass/.test(validation)) {
     errors.push("PR template validation guidance must show codestyle command evidence.");
@@ -171,8 +184,6 @@ export function collectPrTemplateContractErrors(content) {
   if (!/\| Artifact \| Durable reference \| Schema \/ version \| Producer command \| Digest \| Replay command \| Authority \|/.test(visibleContent)) {
     errors.push("PR template must retain the durable evidence map columns.");
   }
-
-  return errors;
 }
 
 /** Return actionable contract violations for a completed PR body. */
@@ -188,40 +199,60 @@ export function collectPrBodyContractErrors(content, template) {
   if (headings.length !== REQUIRED_SECTIONS.length || headings.some((heading, index) => heading !== REQUIRED_SECTIONS[index])) {
     errors.push("PR body must use exactly the repository template sections in the declared order.");
   }
+  checkFields(structuralContent, visibleTemplate, errors);
+  checkChecklist(structuralContent, visibleTemplate, errors);
+  checkCommands(structuralContent, template, errors);
+  return errors;
+}
 
+function checkFields(structuralContent, visibleTemplate, errors) {
   for (const [section, fields] of REQUIRED_FIELDS) {
     const body = sectionBody(structuralContent, section);
     const templateBody = sectionBody(visibleTemplate, section);
     if (body === null) continue;
     for (const field of fields) {
-      const values = fieldValues(body, field);
-      if (values.length !== 1) {
-        errors.push(`PR body field ${section} / ${field} must appear exactly once.`);
-        continue;
-      }
-      const [value] = values;
-      const templateValue = templateBody === null ? null : fieldValue(templateBody, field);
-      if (value === "" && !CONDITIONALLY_ADMITTED_FIELDS.has(field)) {
-        errors.push(`PR body field ${section} / ${field} must not be empty.`);
-      }
-      const notApplicable = value.match(/^(?:n\.a\.|n\/a)(?:\s+because(?:\s+(.*))?)?$/i);
-      if (notApplicable !== null && (notApplicable[1] === undefined || !/[A-Za-z0-9]/.test(notApplicable[1]))) {
-        errors.push(`PR body field ${section} / ${field} must give a concrete reason after n.a.`);
-      }
-      if (value !== null && PLACEHOLDER_VALUE_PATTERNS.some((pattern) => pattern.test(value))) {
-        errors.push(`PR body field ${section} / ${field} must replace the template placeholder.`);
-      }
-      if (
-        value !== null &&
-        templateValue !== null &&
-        templateValue !== "" &&
-        normalizedPlaceholder(value) === normalizedPlaceholder(templateValue)
-      ) {
-        errors.push(`PR body field ${section} / ${field} must replace the template placeholder.`);
-      }
+      checkField(body, templateBody, field, section, errors);
     }
   }
+}
 
+function checkField(body, templateBody, field, section, errors) {
+  const values = fieldValues(body, field);
+  if (values.length !== 1) {
+    errors.push(`PR body field ${section} / ${field} must appear exactly once.`);
+    return;
+  }
+  const [value] = values;
+  const templateValue = templateBody === null ? null : fieldValue(templateBody, field);
+  checkReason(value, section, field, errors);
+  checkPlaceholder(value, templateValue, section, field, errors);
+}
+
+function checkReason(value, section, field, errors) {
+  if (value === "" && !CONDITIONALLY_ADMITTED_FIELDS.has(field)) {
+    errors.push(`PR body field ${section} / ${field} must not be empty.`);
+  }
+  const notApplicable = value.match(/^(?:n\.a\.|n\/a)(?:\s+because(?:\s+(.*))?)?$/i);
+  if (notApplicable !== null && (notApplicable[1] === undefined || !/[A-Za-z0-9]/.test(notApplicable[1]))) {
+    errors.push(`PR body field ${section} / ${field} must give a concrete reason after n.a.`);
+  }
+}
+
+function checkPlaceholder(value, templateValue, section, field, errors) {
+  if (value !== null && PLACEHOLDER_VALUE_PATTERNS.some((pattern) => pattern.test(value))) {
+    errors.push(`PR body field ${section} / ${field} must replace the template placeholder.`);
+  }
+  if (
+    value !== null &&
+    templateValue !== null &&
+    templateValue !== "" &&
+    normalizedPlaceholder(value) === normalizedPlaceholder(templateValue)
+  ) {
+    errors.push(`PR body field ${section} / ${field} must replace the template placeholder.`);
+  }
+}
+
+function checkChecklist(structuralContent, visibleTemplate, errors) {
   const checklistItems = (value) =>
     (sectionBody(value, "## Checklist") ?? "")
       .split("\n")
@@ -233,28 +264,29 @@ export function collectPrBodyContractErrors(content, template) {
   ) {
     errors.push("PR body checklist items must exactly match the repository template.");
   }
+}
 
+function checkCommands(structuralContent, template, errors) {
   const validation = sectionBody(structuralContent, "## Validation") ?? "";
   const templateCommandExamples = new Set(template.match(/^- Command: `[^`]+` -> [^\n]+$/gm) ?? []);
   const commandEvidence = validation
     .split("\n")
     .filter((line) => /^- Command: /.test(line) && !templateCommandExamples.has(line));
-  const hasValidOutcome = commandEvidence.some((line) => {
-    const completed = line.match(/^- Command: `([^`]*)` -> (?:pass|fail)(?: \([^\n]+\))?$/);
-    if (completed !== null) return completed[1].trim() !== "";
-    const blocked = line.match(/^- Command: `([^`]*)` -> blocked \(([^\n]*)\)$/);
-    return (
-      blocked !== null &&
-      blocked[1].trim() !== "" &&
-      blocked[2].trim() !== "" &&
-      !/^reason$/i.test(blocked[2].trim())
-    );
-  });
-  if (!hasValidOutcome) {
+  if (!commandEvidence.some(hasOutcome)) {
     errors.push("PR body validation must include an exact command with a pass, fail, or blocked outcome.");
   }
+}
 
-  return errors;
+function hasOutcome(line) {
+  const completed = line.match(/^- Command: `([^`]*)` -> (?:pass|fail)(?: \([^\n]+\))?$/);
+  if (completed !== null) return completed[1].trim() !== "";
+  const blocked = line.match(/^- Command: `([^`]*)` -> blocked \(([^\n]*)\)$/);
+  return (
+    blocked !== null &&
+    blocked[1].trim() !== "" &&
+    blocked[2].trim() !== "" &&
+    !/^reason$/i.test(blocked[2].trim())
+  );
 }
 
 export { REQUIRED_FIELDS, REQUIRED_SECTIONS };

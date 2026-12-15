@@ -7,6 +7,10 @@ reached.
 
 ## Scope and handoff
 
+For tooling updates, verify the npm lockfile with both `npm run audit` and
+`npm run audit:tooling`. Use `npm ls chrome-launcher` to check the separate
+Lighthouse CI and Lighthouse dependency ranges before reporting local results.
+
 When handing off environment changes, report the tested revision, the mise
 trust scope and the outcome of the real preflight separately from fixture
 results. Keep CI, publisher access and deployment evidence separate. A local
@@ -162,6 +166,10 @@ Social-profile generation may attach to the approved disposable `CHROME_CDP_URL`
 browser. It closes only its generated contexts and preserves the runtime owner's
 browser. Brand-token edits require actual asset regeneration and a validated
 source-bound receipt; a manual hash substitution does not prove generation.
+
+The governance executor checks Node's LTS status and version before linking
+the installed runtime into mise. Verify that both paths resolve to the same
+executable when troubleshooting setup failures.
 
 CircleCI validation and Cloudflare Pages publication are separate hosted
 evidence lanes. The `pr-pipeline` workflow validates pull requests, including

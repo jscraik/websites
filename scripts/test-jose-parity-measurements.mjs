@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { urlsFromAttributes } from "./lib/jose-reference-report.mjs";
+import { assertSurfaceParity } from "./lib/jose-parity-checks.mjs";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { assertPatchedChrome, MINIMUM_CHROME_VERSION } from "./lib/patched-chrome.mjs";
@@ -7,6 +9,15 @@ import {
   maskPixelRegions,
   resolveEffectiveBackgroundRgb,
 } from "./jose-parity-measurements.mjs";
+
+const links = [
+  "/proof", "http://example.org/", "  JaVaScript:ignored", "data:text/plain,ignored",
+  "vbscript:ignored", "mailto:test@example.org", "tel:123", "file:///ignored", "http://[",
+].map((href) => `<a href="${href}"></a>`).join("");
+assert.deepEqual(
+  urlsFromAttributes(links, "href", "https://example.org/").map((url) => url.href),
+  ["https://example.org/proof", "http://example.org/"],
+);
 
 const brandTokens = JSON.parse(readFileSync("src/styles/brand-tokens.json", "utf8"));
 assert.equal(
@@ -52,26 +63,77 @@ assert.deepEqual(
   "identity-region masking must neutralize only pixels inside the bounded region",
 );
 
+// Runner-specific tolerances must survive reuse of the same measurement code.
+const box = { x: 0, y: 0, width: 160, height: 40, fontSize: 24, fontWeight: 400 };
+const sample = {
+  h1: box, nav: box, lead: box, draftRows: [box, box, box], authorImage: { aspectRatio: 1 },
+  cards: [box, box], identityRegions: [box, box], blocks: [box, box], sampleColor: [0, 0, 0],
+  topContaminationCount: 0, bottomContaminationCount: 0,
+};
+function compare(name, change, runner) {
+  assertSurfaceParity("fixture", name, "mobile", sample, { ...sample, ...change }, runner);
+}
+compare("blog-top", { lead: { ...box, fontWeight: 450 } }, "cdp");
+assert.throws(() => compare("blog-top", { lead: { ...box, fontWeight: 451 } }, "cdp"), /lead.fontWeight/);
+compare("blog-top", { lead: { ...box, fontWeight: 575 } }, "playwright");
+assert.throws(() => compare("blog-top", { lead: { ...box, fontWeight: 576 } }, "playwright"), /lead.fontWeight/);
+assert.throws(() => compare("blog-top", { draftRows: [] }, "cdp"), /draft rows/);
+assert.throws(() => compare("about-fun-facts", { nav: null }, "playwright"), /scrolled nav/);
+assert.throws(() => compare("about-skills", { blocks: [] }, "playwright"), /candidate blocks/);
+for (const runner of ["cdp", "playwright"]) {
+  assert.throws(() => compare("about-on-web", { bottomContaminationCount: 1 }, runner), /bottom contamination/);
+  assert.throws(() => compare("about-top", { copy: null }, runner), /about copy/);
+}
+
+const clippedCard = { ...box, y: -20, height: 120 };
+const maskedFacts = { ...sample, identityRegions: [box, box, clippedCard] };
+for (const runner of ["cdp", "playwright"]) {
+  const check = (identityRegions) => assertSurfaceParity(
+    "fixture", "about-fun-facts", "mobile", maskedFacts, { ...maskedFacts, identityRegions }, runner,
+  );
+  check(maskedFacts.identityRegions);
+  assert.throws(() => check([box, box, { ...clippedCard, height: 211 }]), /identityRegion\[2\]\.height/);
+  assert.throws(() => check([box, box]), /same number of identity regions/);
+}
+
+// Run each entrypoint's actual mask selection and writeDiff call without launching a browser.
+async function assertRunnerMask(entry, scriptPath) {
+  const callSite = entry.match(/const identityRegions\s*=[\s\S]*?const diff = await writeDiff\([^\n]*\);/);
+  assert.ok(callSite, `${scriptPath}: expected an identity mask at the diff call site`);
+  const candidateBox = { ...box, x: 20 };
+  const calls = [];
+  await runInNewContext(`(async () => { ${callSite[0]} })()`, {
+    capture: { name: "about-top" },
+    referenceSurface: { identityRegions: [box] },
+    candidateSurface: { identityRegions: [candidateBox] },
+    reference: { filePath: "reference.png" },
+    candidate: { filePath: "candidate.png" },
+    outputRoot: "fixture",
+    pairName: "about-top-mobile",
+    writeDiff: (...args) => calls.push(args),
+  });
+  assert.equal(calls.length, 1, scriptPath);
+  assert.deepEqual(Array.from(calls[0][4]), [box, candidateBox], scriptPath);
+}
+
 for (const scriptPath of ["tests/screenshots/jose-jamie.spec.ts", "scripts/jose-parity-cdp.mjs"]) {
-  const source = readFileSync(scriptPath, "utf8");
+  const entry = readFileSync(scriptPath, "utf8");
+  await assertRunnerMask(entry, scriptPath);
+  const cdp = scriptPath.endsWith(".mjs");
+  const modules = ["checks", "images", "surface"];
+  const source = [entry, ...modules.map((name) => {
+    const path = "lib/jose-parity-" + name + ".mjs";
+    assert.ok(entry.includes('from "' + (cdp ? "./" : "../../scripts/") + path + '"'));
+    return readFileSync("scripts/" + path, "utf8");
+  })].join("\n");
   assert.match(source, /resolveEffectiveBackgroundRgb\(measured\.sampleBackgroundLayers\)/);
   assert.match(source, /maskPixelRegions\(reference\.data/);
   assert.match(source, /maskPixelRegions\(candidate\.data/);
-  assert.match(
-    source,
-    /\["about-top", "about-fun-facts"\]\.includes\(capture\.name\)/,
-    "About identity copy must be masked without weakening its geometry assertions",
-  );
   assert.match(source, /copy\s*(?:=|:)\s*captureName === "about-top"/);
   assert.match(source, /\.recognition-list a/);
   assert.doesNotMatch(source, /\.web-table a/);
   assert.match(source, /requireRect\("about copy", reference\.copy, candidate\.copy\)/);
   assert.match(source, /card\[0\]\.height/);
-  assert.doesNotMatch(
-    source,
-    /identityRegion[^\n]+\.height[^\n]+candidate\.identityRegions\[index\]\.height/,
-    "identity-specific copy length must not define the shared card-height contract",
-  );
   assert.doesNotMatch(source, /backgroundColor\.match/);
   assert.match(
     source,

@@ -1,0 +1,15 @@
+extends: substitution
+message: "Use '%s' in portfolio guidance in place of '%s'."
+level: error
+ignorecase: true
+swap:
+  behavior: behaviour
+  behaviors: behaviours
+  color: colour
+  colors: colours
+  labeled: labelled
+  labeling: labelling
+  organize: organise
+  recognize: recognise
+  authorized: authorised
+  authorization: authorisation

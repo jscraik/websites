@@ -1,5 +1,17 @@
 # Security and delivery governance
 
+## Dependency checks
+
+Keep mise's low-download approvals limited to the two reviewed search CLI
+versions in [the tooling policy](02-tooling-policy.md). Leave registry
+integrity and other package checks enabled.
+
+Run `mise exec -- npm run audit -- --fetch-retries=0` for production
+dependencies and `mise exec -- npm run audit:tooling -- --fetch-retries=0`
+to include development tools. Record registry failures as blocked.
+After changes to launcher overrides, run `mise exec -- npm ls chrome-launcher`
+and check that LHCI and Lighthouse each resolve their own compatible version.
+
 ## Worktree and source boundaries
 
 Keep scoped mise approval bound to the reviewed file. If its contents change,

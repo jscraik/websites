@@ -4,13 +4,11 @@ import { existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import { summarizeReviews } from "./lib/pr-review-evidence.mjs";
 import {
   checkAncestry,
   checkDirty,
   checkHumanApprovals,
-  currentCodexCompletion,
-  currentCodeRabbitCompletion,
-  currentBotReviews,
   checkGlobalReviewReceipt,
   checkScope,
   checkTrackedHead,
@@ -23,45 +21,41 @@ const SCHEMA_VERSION = "portfolio-pr-readiness/v1";
 const GH = process.env.GH_BIN || (existsSync("/opt/homebrew/bin/gh") ? "/opt/homebrew/bin/gh" : "gh");
 const GIT = process.env.GIT_BIN || (existsSync("/usr/bin/git") ? "/usr/bin/git" : "git");
 
+const stringOptions = new Map([
+  ["--phase", "phase"], ["--mode", "phase"], ["--repo", "repo"], ["--remote", "remote"],
+  ["--base", "base"], ["--head", "head"], ["--scope-file", "scopeFile"],
+]);
+
+function readOption(options, token, next) {
+  const field = stringOptions.get(token);
+  if (field) options[field] = next();
+  else if (token === "--pr") options.pr = Number.parseInt(next(), 10);
+  else if (token === "--allow-dirty") options.allowDirty.push(next());
+  else if (token === "--allow-path") options.allowPath.push(next());
+  else if (token === "--json") options.json = true;
+  else if (token === "--report-only") options.strict = false;
+  else if (token === "--strict") options.strict = true;
+  else if (token === "--help" || token === "-h") options.help = true;
+  else throw new Error(`unknown argument: ${token}`);
+}
+
 function parseArgs(argv) {
   const options = {
-    phase: null,
-    pr: null,
-    repo: null,
-    remote: "origin",
-    base: "origin/main",
-    head: "HEAD",
-    scopeFile: null,
-    allowDirty: [],
-    allowPath: [],
-    json: false,
-    strict: true,
-    help: false,
+    phase: null, pr: null, repo: null, remote: "origin", base: "origin/main", head: "HEAD",
+    scopeFile: null, allowDirty: [], allowPath: [], json: false, strict: true, help: false,
   };
-
   for (let index = 0; index < argv.length; index += 1) {
     const token = argv[index];
-    const next = () => {
+    readOption(options, token, () => {
       index += 1;
       if (index >= argv.length) throw new Error(`${token} requires a value`);
       return argv[index];
-    };
-    if (token === "--phase" || token === "--mode") options.phase = next();
-    else if (token === "--pr") options.pr = Number.parseInt(next(), 10);
-    else if (token === "--repo") options.repo = next();
-    else if (token === "--remote") options.remote = next();
-    else if (token === "--base") options.base = next();
-    else if (token === "--head") options.head = next();
-    else if (token === "--scope-file") options.scopeFile = next();
-    else if (token === "--allow-dirty") options.allowDirty.push(next());
-    else if (token === "--allow-path") options.allowPath.push(next());
-    else if (token === "--json") options.json = true;
-    else if (token === "--report-only") options.strict = false;
-    else if (token === "--strict") options.strict = true;
-    else if (token === "--help" || token === "-h") options.help = true;
-    else throw new Error(`unknown argument: ${token}`);
+    });
   }
+  return validateOptions(options);
+}
 
+function validateOptions(options) {
   if (options.pr !== null && (!Number.isInteger(options.pr) || options.pr < 1)) {
     throw new Error("--pr must be a positive pull request number");
   }
@@ -267,11 +261,6 @@ function getReviews(result, repo, number) {
   return payload.flatMap((page) => (Array.isArray(page) ? page : [page]));
 }
 
-function isBot(review) {
-  const login = review.user?.login || "";
-  return review.user?.type === "Bot" || login.endsWith("[bot]") || /coderabbit|codex|chatgpt/i.test(login);
-}
-
 function reviewComments(result, repo, number) {
   const pages = commandJson(result, GH, ["api", "--paginate", "--slurp", `repos/${repo}/issues/${number}/comments`], "Bot completion artifacts");
   if (Array.isArray(pages) && pages.every(Array.isArray)) return pages.flat();
@@ -282,38 +271,12 @@ function reviewComments(result, repo, number) {
 /** Evaluate current-head review artifacts and the separately configured human quorum. */
 function checkReviews(result, repo, pr, requiredApprovals, evidence) {
   const reviews = getReviews(result, repo, pr.number);
-  const latestByReviewer = new Map();
-  for (const review of reviews) {
-    if (review.commit_id !== pr.headRefOid) continue;
-    const reviewer = review.user?.login || review.user?.id || review.id;
-    const previous = latestByReviewer.get(reviewer);
-    if (previous && previous.state === "APPROVED" && review.state === "COMMENTED") continue;
-    if (previous && previous.state === "CHANGES_REQUESTED" && review.state === "COMMENTED") continue;
-    latestByReviewer.set(reviewer, review);
-  }
-  const current = [...latestByReviewer.values()].filter((review) => review.state !== "DISMISSED");
-  const currentCodex = currentBotReviews(current, pr.headRefOid, pr.url, "chatgpt-codex-connector[bot]");
-  const currentCodeRabbit = currentBotReviews(current, pr.headRefOid, pr.url, "coderabbitai[bot]");
-  const comments = currentCodex.length && currentCodeRabbit.length ? [] : reviewComments(result, repo, pr.number);
-  const completion = currentCodexCompletion(comments, pr.headRefOid, pr.url, { ...evidence?.codex, before: evidence?.before });
-  const rabbitCompletion = currentCodeRabbitCompletion(comments, pr.headRefOid, pr.url, evidence?.rabbit);
-  const independentApprovals = current.filter(
-    (review) => review.state === "APPROVED" && !isBot(review) && review.user?.login !== pr.author?.login,
-  );
-  result.reviews = {
-    head_sha: pr.headRefOid,
-    total: reviews.length,
-    current_head: current.map((review) => ({ login: review.user?.login, state: review.state, commit_id: review.commit_id })),
-    independent_approvals: independentApprovals.map((review) => review.user?.login),
-    required_human_approvals: requiredApprovals,
-    current_codex: currentCodex.length || (completion ? 1 : 0),
-    codex_completion_artifact: completion?.html_url ?? null,
-    current_coderabbit: currentCodeRabbit.length || (rabbitCompletion ? 1 : 0),
-    coderabbit_completion_artifact: rabbitCompletion?.html_url ?? null,
-  };
+  const { summary, independentApprovals } = summarizeReviews(reviews, pr, requiredApprovals, evidence,
+    () => reviewComments(result, repo, pr.number));
+  result.reviews = summary;
   checkHumanApprovals(result, independentApprovals, requiredApprovals, pr.headRefOid, addBlocker);
-  if (currentCodex.length === 0 && !completion) addBlocker(result, "codex_review_missing", "No Codex review artifact is attached to the current PR head", { head_sha: pr.headRefOid });
-  if (currentCodeRabbit.length === 0 && !rabbitCompletion) {
+  if (!summary.current_codex) addBlocker(result, "codex_review_missing", "No Codex review artifact is attached to the current PR head", { head_sha: pr.headRefOid });
+  if (!summary.current_coderabbit) {
     addBlocker(result, "coderabbit_review_missing", "No CodeRabbit review is attached to the current PR head", { head_sha: pr.headRefOid });
   }
 }
@@ -363,6 +326,55 @@ function humanSummary(result) {
   for (const blocker of result.blockers) console.log(`- ${blocker.code}: ${blocker.message}`);
 }
 
+function loadContext(result, options) {
+  result.repo_root = repoRoot(result);
+  const hostedMetadataRequired = options.phase === "merge" || Boolean(options.repo);
+  result.repo = hostedMetadataRequired ? inferRepo(result, options.repo) : options.repo;
+  const metadata = hostedMetadataRequired ? getRepoMetadata(result, result.repo) : { defaultBranch: localDefaultBranch(options.base, options.remote) };
+  result.default_branch = metadata.defaultBranch;
+  const pr = options.pr && result.repo ? loadHostedPr(result, result.repo, options.pr) : null;
+  if (options.phase === "merge" && !pr) addBlocker(result, "pr_unavailable", "Hosted merge readiness requires a readable PR");
+  return pr;
+}
+
+function checkLocal(result, options, pr) {
+  checkAncestry(result, pr, options, result.default_branch, run, GIT, addBlocker);
+  if (!pr) checkTrackedHead(result, options, run, GIT, addBlocker);
+  const scope = loadScope(result, options, addBlocker);
+  const changedFiles = readChangedFiles(result, options, pr, run, GIT, GH);
+  checkScope(result, scope, changedFiles, addBlocker);
+  checkDirty(result, scope, run, GIT, addBlocker);
+}
+
+function checkHosted(result, options, pr) {
+  checkStackParent(result, result.repo, pr, result.default_branch);
+  const required = requiredChecks(result, result.repo, result.default_branch, run, GH, commandJson, parseJson, addBlocker);
+  checkChecks(result, result.repo, pr, result.default_branch, required);
+  const before = options.phase === "merge" ? reviewComments(result, result.repo, pr.number) : [];
+  const evidence = options.phase === "merge"
+    ? checkGlobalReviewReceipt(result, pr, run, "python3", join(homedir(), ".codex/scripts/pr-readiness.py"), addBlocker)
+    : null;
+  checkReviews(result, result.repo, pr, required.requiredApprovals, { ...evidence, before });
+}
+
+function evaluate(options) {
+  const result = {
+    schema_version: SCHEMA_VERSION,
+    status: "pass",
+    phase: options.phase,
+    pr: options.pr,
+    repo: options.repo,
+    blockers: [],
+  };
+  const pr = loadContext(result, options);
+  checkLocal(result, options, pr);
+  if (pr && result.repo) checkHosted(result, options, pr);
+  result.status = result.blockers.length > 0 ? "blocked" : "pass";
+  if (options.json) console.log(JSON.stringify(result, null, 2));
+  else humanSummary(result);
+  if (options.strict && result.blockers.length > 0) process.exitCode = 1;
+}
+
 /** Collect local and hosted proof lanes and return a non-zero status for any blocker. */
 function main() {
   let options;
@@ -377,41 +389,7 @@ function main() {
     printHelp();
     return;
   }
-  const result = {
-    schema_version: SCHEMA_VERSION,
-    status: "pass",
-    phase: options.phase,
-    pr: options.pr,
-    repo: options.repo,
-    blockers: [],
-  };
-  result.repo_root = repoRoot(result);
-  const hostedMetadataRequired = options.phase === "merge" || Boolean(options.repo);
-  result.repo = hostedMetadataRequired ? inferRepo(result, options.repo) : options.repo;
-  const metadata = hostedMetadataRequired ? getRepoMetadata(result, result.repo) : { defaultBranch: localDefaultBranch(options.base, options.remote) };
-  result.default_branch = metadata.defaultBranch;
-  const pr = options.pr && result.repo ? loadHostedPr(result, result.repo, options.pr) : null;
-  if (options.phase === "merge" && !pr) addBlocker(result, "pr_unavailable", "Hosted merge readiness requires a readable PR");
-  checkAncestry(result, pr, options, metadata.defaultBranch, run, GIT, addBlocker);
-  if (!pr) checkTrackedHead(result, options, run, GIT, addBlocker);
-  const scope = loadScope(result, options, addBlocker);
-  const changedFiles = readChangedFiles(result, options, pr, run, GIT, GH);
-  checkScope(result, scope, changedFiles, addBlocker);
-  checkDirty(result, scope, run, GIT, addBlocker);
-  if (pr && result.repo) {
-    checkStackParent(result, result.repo, pr, metadata.defaultBranch);
-    const required = requiredChecks(result, result.repo, metadata.defaultBranch, run, GH, commandJson, parseJson, addBlocker);
-    checkChecks(result, result.repo, pr, metadata.defaultBranch, required);
-    const before = options.phase === "merge" ? reviewComments(result, result.repo, pr.number) : [];
-    const evidence = options.phase === "merge"
-      ? checkGlobalReviewReceipt(result, pr, run, "python3", join(homedir(), ".codex/scripts/pr-readiness.py"), addBlocker)
-      : null;
-    checkReviews(result, result.repo, pr, required.requiredApprovals, { ...evidence, before });
-  }
-  result.status = result.blockers.length > 0 ? "blocked" : "pass";
-  if (options.json) console.log(JSON.stringify(result, null, 2));
-  else humanSummary(result);
-  if (options.strict && result.blockers.length > 0) process.exitCode = 1;
+  evaluate(options);
 }
 
 main();
