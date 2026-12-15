@@ -2,6 +2,10 @@
 
 ## Package and runtime authority
 
+Confirm Node 26.15.0 with `mise exec -- node --version`. The foundation
+check uses Biome for selected source files and Vale for the Codestyle guides.
+Run `mise exec -- npm run codestyle:foundation` to check both.
+
 `package.json` and `package-lock.json` are the source of truth for the
 portfolio package. Run repository commands with npm from the repository root;
 do not substitute a parent pnpm or harness command contract.

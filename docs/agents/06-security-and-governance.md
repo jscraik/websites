@@ -1,5 +1,13 @@
 # Security and delivery governance
 
+## Dependency checks
+
+Run `mise exec -- npm run audit -- --fetch-retries=0` for production
+dependencies and `mise exec -- npm run audit:tooling -- --fetch-retries=0`
+to include development tools. Record registry failures as blocked.
+After changes to launcher overrides, run `mise exec -- npm ls chrome-launcher`
+and check that LHCI and Lighthouse each resolve their own compatible version.
+
 ## Worktree and source boundaries
 
 Keep scoped mise approval bound to the reviewed file. If its contents change,

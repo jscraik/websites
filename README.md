@@ -30,6 +30,11 @@ after installing dependencies. A successful site build alone does not check
 the contributor tools. See the [tooling policy](docs/agents/02-tooling-policy.md)
 if mise reports a trust error.
 
+Run `mise exec -- npm run codestyle:validate -- --fast` for formatting,
+documentation, source checks and Astro diagnostics. Omit `--fast` to check
+for growth against the repository debt baseline too. See [Codestyle](CODESTYLE.md)
+for the files covered by the strict rules.
+
 Useful local checks:
 
     ASTRO_TELEMETRY_DISABLED=1 npm run build
