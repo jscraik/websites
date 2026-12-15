@@ -83,6 +83,7 @@ test("all local script launch sites and the test fixture use the guarded boundar
     assert.doesNotMatch(source, /chromium\.launch\s*\(/, name);
   }
   const fixture = readFileSync(new URL("../tests/helpers/test.ts", import.meta.url), "utf8");
+  assert.match(fixture, /async \(\{ headless \}, use\)/);
   assert.match(fixture, /launchPatchedChrome\(chromium, \{ headless \}\)/);
   assert.match(fixture, /connectPatchedChrome\(chromium, endpoint\)/);
   assert.match(fixture, /if \(!endpoint\) await browser.close\(\)/);
