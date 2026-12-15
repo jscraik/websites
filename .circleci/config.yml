@@ -558,6 +558,7 @@ workflows:
             retry_cmd 3 uv tool install --python 3.12 --force \
               "git+https://github.com/jscraik/ralph-gold.git@5d4b57537a29c3edb566665c9482ae5ca1d49eed"
             semgrep --version
+            bash scripts/test-environment-trust.sh
             bash scripts/check-environment.sh
           filters:
             tags:

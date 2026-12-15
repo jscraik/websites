@@ -20,6 +20,19 @@ schema_version: 2
 - After the front door, open only the codestyle module that matches the task surface and keep repository-specific overrides in the project override module.
 - If neither codestyle front door can be read, report codestyle guidance as blocked and continue only from discovered AGENTS.md files, local code patterns, and explicit user instructions.
 
+## GitHub community defaults
+
+Follow the shared [code of conduct](https://github.com/jscraik/.github/blob/main/CODE_OF_CONDUCT.md),
+[security policy](https://github.com/jscraik/.github/blob/main/SECURITY.md)
+and [support guide](https://github.com/jscraik/.github/blob/main/SUPPORT.md).
+Use the local intake links for Linear work and private reports.
+
+GitHub override: .github/ISSUE_TEMPLATE/config.yml | Routes work to the portfolio Linear project and security reports to private intake | jscraik | Retire when shared intake provides both routes and disables blank issues.
+
+GitHub override: .github/PULL_REQUEST_TEMPLATE.md | Records release mode, evidence and the Linear decision used by the portfolio gates | jscraik | Retire when the gates accept the shared template with the same evidence.
+
+GitHub override: CONTRIBUTING.md | Defines portfolio branch naming, Harness checks and review artefacts | jscraik | Retire when shared contributor guidance routes contributors to these project checks.
+
 ## Project Pointers
 - `src/styles/editorial-theme.css` owns the approved charcoal portfolio theme;
   keep product demo interfaces isolated. Map artwork by content identity rather
