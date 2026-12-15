@@ -25,8 +25,12 @@ test("reports schema, module and claim errors in one pass", () => {
 	assert.deepEqual(policyChecks.validatePolicy(policy, schema), []);
 });
 
+function fixtureEnvironment() {
+	return Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith("GIT_")));
+}
+
 function invoke(script, args, cwd = process.cwd()) {
-	const result = spawnSync(process.execPath, [resolve("scripts", script), "--json", ...args], { cwd, encoding: "utf8" });
+	const result = spawnSync(process.execPath, [resolve("scripts", script), "--json", ...args], { cwd, encoding: "utf8", env: fixtureEnvironment() });
 	assert.ifError(result.error);
 	return { status: result.status, output: JSON.parse(result.stdout) };
 }
@@ -45,7 +49,7 @@ test("routes changed paths and rejects paths outside the repository", () => {
 test("size checks cover untracked tooling, including all-file runs", (t) => {
 	const root = mkdtempSync(join(tmpdir(), "size-inventory-"));
 	t.after(() => rmSync(root, { recursive: true, force: true }));
-	assert.equal(spawnSync("git", ["init", "--quiet", root]).status, 0);
+	assert.equal(spawnSync("git", ["init", "--quiet", root], { env: fixtureEnvironment() }).status, 0);
 	mkdirSync(join(root, "scripts"));
 	const file = join(root, "scripts", "fixture.mjs");
 	writeFileSync(file, "// fixture\n".repeat(501));

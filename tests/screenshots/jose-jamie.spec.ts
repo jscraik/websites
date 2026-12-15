@@ -3,7 +3,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { writeDiff } from "../../scripts/lib/jose-parity-images.mjs";
 import { readSurface } from "../../scripts/lib/jose-parity-surface.mjs";
-import { assertSurfaceParity } from "../../scripts/lib/jose-parity-checks.mjs";
+import { assertSurfaceParity, structuredSurfaceCaptures } from "../../scripts/lib/jose-parity-checks.mjs";
 import { stableScreenshotStyle } from "../helpers/visual";
 
 const referenceBaseURL = process.env.REFERENCE_BASE_URL;
@@ -102,15 +102,6 @@ const pixelRatioBudgets: Record<string, number> = {
   "blog-top-mobile": 0.17
 };
 
-const structuredSurfaceCaptures = [
-  "blog-top",
-  "about-top",
-  "about-fun-facts",
-  "about-skills",
-  "about-work-history",
-  "about-on-web"
-];
-
 test.describe("Jose and Jamie screenshot contact sheet", () => {
   test("capture paired reference and prototype frames", async ({ page }, testInfo) => {
     test.skip(!referenceBaseURL, "REFERENCE_BASE_URL environment variable must be set");
@@ -129,7 +120,7 @@ test.describe("Jose and Jamie screenshot contact sheet", () => {
         let referenceSurface: SurfaceMetrics | undefined;
         let candidateSurface: SurfaceMetrics | undefined;
 
-        if (structuredSurfaceCaptures.includes(capture.name)) {
+        if (structuredSurfaceCaptures.has(capture.name)) {
           referenceSurface = await measureSurface(page, referenceBaseURL!, capture);
           candidateSurface = await measureSurface(page, candidateBaseURL, capture);
           await writeSurfaceMetrics(pairName, referenceSurface, candidateSurface);

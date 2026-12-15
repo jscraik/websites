@@ -156,11 +156,19 @@ function checkCards({ reference, candidate, viewportName, checkDelta }) {
   }
 }
 
-function checkRegions({ reference, candidate, viewportName, checkDelta }) {
-  if (reference.identityRegions.length >= 2 && candidate.identityRegions.length >= 2) {
-    for (const index of [0, 1]) {
-      checkDelta("identityRegion[" + index + "].x", candidate.identityRegions[index].x, reference.identityRegions[index].x, viewportName === "mobile" ? 56 : 72);
-      checkDelta("identityRegion[" + index + "].width", candidate.identityRegions[index].width, reference.identityRegions[index].width, 72);
+function checkRegions({ reference, candidate, viewportName, checkDelta, failures }) {
+  const regions = reference.identityRegions;
+  if (regions.length !== candidate.identityRegions.length) {
+    failures.push("fun facts: reference and candidate must mask the same number of identity regions");
+    return;
+  }
+  for (const [index, expected] of regions.entries()) {
+    const actual = candidate.identityRegions[index];
+    const label = "identityRegion[" + index + "]";
+    checkDelta(label + ".height", actual.height, expected.height, viewportName === "mobile" ? 90 : 72);
+    if (index < 2) {
+      checkDelta(label + ".x", actual.x, expected.x, viewportName === "mobile" ? 56 : 72);
+      checkDelta(label + ".width", actual.width, expected.width, 72);
     }
   }
 }

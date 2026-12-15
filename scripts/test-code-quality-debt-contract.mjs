@@ -77,7 +77,8 @@ function assertFileBoundary(root) {
 	const file = path.join(root, "src/size.ts");
 	for (const count of [500, 501, 500]) {
 		writeFileSync(file, "// fixture\n".repeat(count));
-		const { report } = runDebtValidator(root);
+		const { exitCode, report } = runDebtValidator(root);
+		assert.equal(exitCode, count === 501 ? 1 : 0, `gate status for ${count} lines`);
 		const sizes = report.newDebt.filter((entry) => entry.path === "src/size.ts");
 		assert.deepEqual(sizes.map(({ actual, max }) => [actual, max]), count === 501 ? [[501, 500]] : []);
 	}
@@ -126,8 +127,6 @@ function assertDuplicateOccurrenceContract() {
 	try {
 		mkdirSync(path.join(fixtureRoot, "src"), { recursive: true });
 		mkdirSync(path.join(fixtureRoot, "contracts"), { recursive: true });
-		writeFileSync(path.join(fixtureRoot, "src/first.ts"), firstSource);
-		writeFileSync(path.join(fixtureRoot, "src/second.ts"), secondSource);
 		writeFileSync(
 			path.join(fixtureRoot, "src/interop.d.mts"),
 			"declare const interopValue: any;\n",
@@ -143,6 +142,9 @@ function assertDuplicateOccurrenceContract() {
 		});
 		assert.equal(initialized.status, 0, initialized.stderr);
 		assertFileBoundary(fixtureRoot);
+
+		writeFileSync(path.join(fixtureRoot, "src/first.ts"), firstSource);
+		writeFileSync(path.join(fixtureRoot, "src/second.ts"), secondSource);
 
 		const firstRun = runDebtValidator(fixtureRoot);
 		assert.equal(firstRun.exitCode, 1, "unbaselined duplicates must fail the gate");

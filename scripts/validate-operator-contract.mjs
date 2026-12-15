@@ -20,6 +20,21 @@ function rejectMatch(value, pattern, message) {
   if (pattern.test(value)) errors.push(message);
 }
 
+function linksToCodestyle(markdown) {
+  const prose = markdown
+    .replace(/<!--[\s\S]*?(?:-->|$)/g, " ")
+    .replace(/^ {0,3}(`{3,}|~{3,}).*\r?\n[\s\S]*?(?:^ {0,3}\1[`~]*[ \t]*\r?$|(?![\s\S]))/gm, "")
+    .replace(/(`+)([^\n]*?)\1/g, "code");
+  const links = prose.matchAll(/(?<![!\\])\[[^\]\n]*\]\(\s*(?:<([^<>\n]+)>|([^\s()]+))(?:\s+"[^"\n]*")?\s*\)/g);
+  const base = new URL("https://repository.invalid/repo/AGENTS.md");
+  return [...links].some(([, angle, bare]) => {
+    const destination = angle ?? bare;
+    if (/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(destination)) return false;
+    const url = URL.parse(destination.startsWith("/") ? "." + destination : destination, base);
+    return url?.origin === base.origin && url.pathname === "/repo/CODESTYLE.md";
+  });
+}
+
 const packageJson = JSON.parse(read("package.json"));
 const agents = read("AGENTS.md");
 const workflow = read("WORKFLOW.md");
@@ -42,7 +57,7 @@ if (packageJson.scripts?.["validate:pr-template"] !== "node scripts/validate-pr-
   errors.push("package.json must expose the repository PR-template validator");
 }
 requireMatch(agents, /package\.json is the source of truth/i, "AGENTS.md must identify package.json as the portfolio command authority");
-requireMatch(agents, /\[CODESTYLE\.md\]\(\.\/CODESTYLE\.md\)/, "AGENTS.md must link to the local codestyle contract");
+if (!linksToCodestyle(agents)) errors.push("AGENTS.md must link to the local codestyle contract");
 rejectMatch(agents, /There was no repo-local AGENTS\.md or CODESTYLE\.md/i, "AGENTS.md must describe the current root instruction surfaces");
 requireMatch(newTask, /--prepare/, "new-task must support the documented --prepare alias");
 requireMatch(newTask, /--bootstrap\|--prepare\)|--prepare\|--bootstrap\)/, "new-task parser must bind --prepare to bootstrap behavior");

@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { readFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import jpeg from "jpeg-js";
+import { PNG } from "pngjs";
+import { compareScenes } from "./lib/fieldcraft-images.mjs";
 import {
   assertCandidateResourceIdentity,
   candidateResourceIdentity,
@@ -208,4 +213,39 @@ test("binds evaluator artifacts to deployment identity and candidate paths", asy
   assert.match(source, /candidateId,\n  observedCandidateId,\n  candidateResourceManifest,/);
   assert.match(source, /path\.join\(candidateOutputRoot, candidateName\)/);
   assert.match(source, /digestArtifact\(path\.relative\(outputRoot, candidatePath\), candidateBytes\)/);
+});
+
+test("binds both candidate screenshots when the first scene has no sealed reference", async (t) => {
+  const outputRoot = await mkdtemp(path.join(tmpdir(), "fieldcraft-visual-"));
+  t.after(() => rm(outputRoot, { recursive: true, force: true }));
+  const candidateOutputRoot = path.join(outputRoot, "candidate");
+  const referenceRoot = path.join(outputRoot, "reference");
+  await Promise.all([mkdir(candidateOutputRoot), mkdir(referenceRoot)]);
+
+  const bytes = PNG.sync.write(new PNG({ width: 1, height: 1 }));
+  await writeFile(path.join(referenceRoot, "scene-01.png"), bytes);
+  const manifest = { captures: [{
+    path: "screenshots/1280x720/scene-01.png",
+    sha256: createHash("sha256").update(bytes).digest("hex"),
+    bytes: bytes.length,
+  }] };
+  const candidateDigests = [];
+  const page = {
+    evaluate: async () => {},
+    waitForTimeout: async () => {},
+    screenshot: ({ path: file }) => writeFile(file, bytes),
+  };
+  const results = await compareScenes(page, { scenes: [{ index: 0 }, { index: 1 }] }, {
+    candidateOutputRoot, outputRoot, referenceRoot, manifest,
+    digestArtifact: (file, content) => {
+      if (file.endsWith("-candidate.png")) candidateDigests.push([file, content]);
+    },
+    policy: { pixelmatchThreshold: 0.1 },
+    mismatchLimit: 0,
+  });
+  assert.deepEqual(results.map(({ index, status }) => [index, status]), [[0, "blocked"], [1, "pass"]]);
+  assert.match(results[0].reason, /manifest omits/);
+  assert.deepEqual(candidateDigests, [0, 1].map((index) => [
+    path.join("candidate", `scene-0${index}-candidate.png`), bytes,
+  ]));
 });
