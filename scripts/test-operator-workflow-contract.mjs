@@ -6,6 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 
+import { linksToCodestyle } from "./lib/codestyle-link.mjs";
 import { collectPrBodyContractErrors, collectPrTemplateContractErrors } from "./lib/pr-template-contract.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -115,6 +116,27 @@ check("preflight receipt is generated runtime state, not tracked source", () => 
   const tracked = command("git", ["ls-files", ".harness/runtime/codex-preflight-status.json"]);
   assert.equal(tracked.trim(), "");
   assert.match(read("scripts/codex-preflight.sh"), /\.harness\/runtime\/codex-preflight-status\.json/);
+});
+
+const localLink = "[CODESTYLE.md](./CODESTYLE.md)";
+
+check("only a matching fence of sufficient length restores prose links", () => {
+  for (const [open, mixed] of [["```", "```~"], ["~~~", "~~~`"]]) {
+    for (const invalid of [mixed, open.slice(1), open + " text"]) {
+      assert.equal(linksToCodestyle([open, invalid, localLink, open].join("\n")), false, invalid);
+    }
+    assert.ok(linksToCodestyle([open, "example", open + open[0] + "  ", localLink].join("\r\n")));
+  }
+});
+
+check("multiline code spans hide links until the same backtick run closes", () => {
+  for (const ticks of ["`", "``"]) {
+    const other = ticks === "`" ? "``" : "`";
+    const span = [ticks + "example", other + " text", localLink, "end" + ticks].join("\n");
+    assert.equal(linksToCodestyle(span), false);
+    assert.ok(linksToCodestyle(span + " see " + localLink));
+  }
+  assert.ok(linksToCodestyle("See " + localLink));
 });
 
 check("operator contract validator accepts the repository", () => {

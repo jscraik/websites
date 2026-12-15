@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { linksToCodestyle } from "./lib/codestyle-link.mjs";
 import { collectPrTemplateContractErrors } from "./lib/pr-template-contract.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -18,21 +19,6 @@ function requireMatch(value, pattern, message) {
 
 function rejectMatch(value, pattern, message) {
   if (pattern.test(value)) errors.push(message);
-}
-
-function linksToCodestyle(markdown) {
-  const prose = markdown
-    .replace(/<!--[\s\S]*?(?:-->|$)/g, " ")
-    .replace(/^ {0,3}(`{3,}|~{3,}).*\r?\n[\s\S]*?(?:^ {0,3}\1[`~]*[ \t]*\r?$|(?![\s\S]))/gm, "")
-    .replace(/(`+)([^\n]*?)\1/g, "code");
-  const links = prose.matchAll(/(?<![!\\])\[[^\]\n]*\]\(\s*(?:<([^<>\n]+)>|([^\s()]+))(?:\s+"[^"\n]*")?\s*\)/g);
-  const base = new URL("https://repository.invalid/repo/AGENTS.md");
-  return [...links].some(([, angle, bare]) => {
-    const destination = angle ?? bare;
-    if (/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(destination)) return false;
-    const url = URL.parse(destination.startsWith("/") ? "." + destination : destination, base);
-    return url?.origin === base.origin && url.pathname === "/repo/CODESTYLE.md";
-  });
 }
 
 const packageJson = JSON.parse(read("package.json"));
