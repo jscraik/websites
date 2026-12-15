@@ -25,6 +25,11 @@ The site installs without the private Lapse development inspector or an
 `@aiforui` registry credential. The Emil design skills are independent of this
 optional inspector.
 
+For a managed contributor setup, run `bash scripts/check-environment.sh`
+after installing dependencies. A successful site build alone does not check
+the contributor tools. See the [tooling policy](docs/agents/02-tooling-policy.md)
+if mise reports a trust error.
+
 Useful local checks:
 
     ASTRO_TELEMETRY_DISABLED=1 npm run build

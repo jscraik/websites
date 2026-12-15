@@ -10,6 +10,11 @@ do not substitute a parent pnpm or harness command contract.
 an environment result: record it separately from source validation and do not
 silently replace the configured runtime.
 
+From the repository root, inspect `mise --cd "$PWD" trust --show "$PWD/.mise.toml"`.
+The query must succeed and report a single trusted path for this configuration
+file or its project directory. The preflight accepts absolute paths and paths
+shortened with `~/`. A file-specific approval is sufficient.
+
 The diagram dependency and mandatory refresh gate were retired at Jamie's
 request on 18 October 2026. Neither pre-push nor environment checks require the
 generator. Keep stored captures as historical references; the legacy-named
