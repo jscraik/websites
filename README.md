@@ -34,6 +34,8 @@ Run `mise exec -- npm run codestyle:validate -- --fast` for formatting,
 documentation, source checks and Astro diagnostics. Omit `--fast` to check
 for growth against the repository debt baseline too. See [Codestyle](CODESTYLE.md)
 for the files covered by the strict rules.
+CircleCI governance jobs check the executor's Node version against the
+contributor pin before installing dependencies.
 
 Useful local checks:
 

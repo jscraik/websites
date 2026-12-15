@@ -19,10 +19,9 @@ export function urlsFromAttributes(html, attr, documentURL) {
   const urls = [];
   const pattern = new RegExp(`${attr}=["']([^"']+)["']`, "gi");
   for (const match of html.matchAll(pattern)) {
-    const raw = match[1];
-    if (raw.startsWith("mailto:") || raw.startsWith("tel:") || raw.startsWith("javascript:")) continue;
     try {
-      urls.push(new URL(raw, documentURL));
+      const url = new URL(match[1], documentURL);
+      if (url.protocol === "https:" || url.protocol === "http:") urls.push(url);
     } catch {
       // Ignore invalid authoring fragments.
     }

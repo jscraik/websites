@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { urlsFromAttributes } from "./lib/jose-reference-report.mjs";
 import { assertSurfaceParity } from "./lib/jose-parity-checks.mjs";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
@@ -8,6 +9,15 @@ import {
   maskPixelRegions,
   resolveEffectiveBackgroundRgb,
 } from "./jose-parity-measurements.mjs";
+
+const links = [
+  "/proof", "http://example.org/", "  JaVaScript:ignored", "data:text/plain,ignored",
+  "vbscript:ignored", "mailto:test@example.org", "tel:123", "file:///ignored", "http://[",
+].map((href) => `<a href="${href}"></a>`).join("");
+assert.deepEqual(
+  urlsFromAttributes(links, "href", "https://example.org/").map((url) => url.href),
+  ["https://example.org/proof", "http://example.org/"],
+);
 
 const brandTokens = JSON.parse(readFileSync("src/styles/brand-tokens.json", "utf8"));
 assert.equal(

@@ -97,6 +97,8 @@ GitHub override: CONTRIBUTING.md | Defines portfolio branch naming, Harness chec
   and `mise exec -- npm run audit:tooling -- --fetch-retries=0`. Use `mise exec`
   for the project runtime in place of inline `PATH` assignments, which the
   Codex shell hook blocks.
+- Run `npm run test:operator-workflow-contract` after changing CircleCI's
+  Node bootstrap. Keep the executor runtime and mise pin aligned.
 - If the pinned Node is unavailable, run `mise which node` to diagnose the
   repository's setup. If mise reports a trust or install blocker, report the
   runtime-dependent checks as blocked. Keep CI image lookups scoped to image

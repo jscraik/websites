@@ -341,6 +341,15 @@ check("CircleCI npm auth does not expose the token in process arguments", () => 
   assert.doesNotMatch(circleciConfig, /npm config set[^\n]*NPM_TOKEN/);
 });
 
+check("CircleCI governance reuses the pinned Node runtime without disabling verification", () => {
+  const governance = circleciConfig.split("  run-governance-check:")[1];
+  const version = readFileSync(".mise.toml", "utf8").match(/^"node" = "([^"]+)"/m)[1];
+  assert.ok(governance.includes(`image: cimg/node:${version}`));
+  assert.ok(governance.includes(`process.versions.node !== "${version}" || !process.release.lts`));
+  assert.ok(governance.includes(`mise link node@${version} "$node_prefix"`));
+  assert.doesNotMatch(circleciConfig, /MISE_NODE_VERIFY=false|install_mise_with_github_auth node\b/);
+});
+
 check("CircleCI mise installs preserve scoped GitHub auth without logging it", () => {
   const wrappers = [...circleciConfig.matchAll(/install_mise_with_github_auth\(\) \{\n([\s\S]*?)\n            \}/g)];
   assert.equal(wrappers.length, 3, "uv, full environment and security bootstrap must share the auth contract");
