@@ -16,8 +16,9 @@
 "npm:agentation-mcp" = "1.2.0"
 "npm:ctx7" = "0.4.2"
 "npm:@mermaid-js/mermaid-cli" = "11.12.0"
-"npm:@brainwav/rsearch" = "0.1.6"
-"npm:@brainwav/wsearch-cli" = "0.1.9"
+# Reviewed first-party CLI releases. Recheck provenance when changing either pin.
+"npm:@brainwav/rsearch" = { version = "0.1.6", allow_low_downloads = true }
+"npm:@brainwav/wsearch-cli" = { version = "0.1.9", allow_low_downloads = true }
 "npm:markdownlint-cli2" = "0.21.0"
 "npm:semver" = "7.7.4"
 "npm:wrangler" = "4.69.0"

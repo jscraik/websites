@@ -341,6 +341,14 @@ check("CircleCI npm auth does not expose the token in process arguments", () => 
   assert.doesNotMatch(circleciConfig, /npm config set[^\n]*NPM_TOKEN/);
 });
 
+check("only reviewed search CLI pins allow low download counts", () => {
+  const config = readFileSync(path.join(repoRoot, ".mise.toml"), "utf8");
+  assert.deepEqual(config.split("\n").filter((line) => line.includes("allow_low_downloads")), [
+    '"npm:@brainwav/rsearch" = { version = "0.1.6", allow_low_downloads = true }',
+    '"npm:@brainwav/wsearch-cli" = { version = "0.1.9", allow_low_downloads = true }',
+  ]);
+});
+
 check("CircleCI governance reuses the pinned Node runtime without disabling verification", () => {
   const governance = circleciConfig.split("  run-governance-check:")[1];
   const version = readFileSync(".mise.toml", "utf8").match(/^"node" = "([^"]+)"/m)[1];

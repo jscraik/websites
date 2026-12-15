@@ -2,6 +2,10 @@
 
 ## Dependency checks
 
+Keep mise's low-download approvals limited to the two reviewed search CLI
+versions in [the tooling policy](02-tooling-policy.md). Leave registry
+integrity and other package checks enabled.
+
 Run `mise exec -- npm run audit -- --fetch-retries=0` for production
 dependencies and `mise exec -- npm run audit:tooling -- --fetch-retries=0`
 to include development tools. Record registry failures as blocked.

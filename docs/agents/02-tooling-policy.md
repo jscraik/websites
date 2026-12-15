@@ -6,6 +6,12 @@ Confirm Node 26.15.0 with `mise exec -- node --version`. The foundation
 check uses Biome for selected source files and Vale for the Codestyle guides.
 Run `mise exec -- npm run codestyle:foundation` to check both.
 
+The full CircleCI environment installs two low-volume first-party tools,
+`@brainwav/rsearch@0.1.6` and `@brainwav/wsearch-cli@0.1.9`. Their individual
+mise entries allow low download counts so installation needs no prompt.
+Before updating either pin, verify the npm repository, CLI entry point and
+tarball integrity and update the operator contract test.
+
 `package.json` and `package-lock.json` are the source of truth for the
 portfolio package. Run repository commands with npm from the repository root;
 do not substitute a parent pnpm or harness command contract.

@@ -546,6 +546,9 @@ workflows:
             fi
             ln -sf "$SEMGREP_VENV/bin/semgrep" "$HOME/.local/bin/semgrep"
             export MISE_CARGO_BINSTALL=false
+            # Keep the prek build from competing with npm installs on the small executor.
+            export CARGO_BUILD_JOBS=1
+            export MISE_JOBS=1
             # CircleCI's small Docker executor was compiling Python from source
             # and exhausting the orb-pinning job window. Use mise's verified
             # python-build-standalone artifact instead.
