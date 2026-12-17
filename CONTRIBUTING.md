@@ -45,6 +45,13 @@ This workflow keeps delivery auditable, reversible, and consistent even for solo
 4. Do not merge until checks, reviews, and checklist items are complete.
 5. After merge, delete the remote branch and remove local worktree/branch.
 
+Use the checked-in [PR template](.github/PULL_REQUEST_TEMPLATE.md).
+[CircleCI's configuration](.circleci/config.yml) defines the validation jobs.
+Before reporting readiness, confirm which checks GitHub currently requires
+and verify their results against the published head. See
+[PR readiness](docs/agents/07b-agent-governance.md#pr-readiness) for the scope
+file, receipt and independent review requirements.
+
 ## Branch name policy
 
 - Use lower-case, kebab-case slugs.
