@@ -8,7 +8,9 @@ import { CopyButton } from "@brainwav/brand-kit/ui/copy-button"
 import { EmailField } from "@brainwav/brand-kit/ui/email-field"
 import { EnquiryForm } from "@brainwav/brand-kit/ui/enquiry-form"
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@brainwav/brand-kit/ui/item"
+import { Toaster } from "@brainwav/brand-kit/ui/toaster"
 import { ToggleGroup, ToggleGroupItem } from "@brainwav/brand-kit/ui/toggle-group"
+import { toast } from "sonner"
 
 const facts = [
   ["Which fonts do both sites use?", "Newsreader for headings and Geist for text."],
@@ -38,6 +40,45 @@ function Choice({ legend, options, value, onChange }: { legend: string; options:
         ))}
       </ToggleGroup>
     </div>
+  )
+}
+
+// Each button stands for something that really happens in an app. Nothing leaves the page.
+function Toasts() {
+  const [deleted, setDeleted] = React.useState(false)
+  const [outcome, setOutcome] = React.useState("Works")
+
+  function remove() {
+    setDeleted(true)
+    toast("Draft deleted", { id: "draft", duration: 6000, action: { label: "Undo", onClick: () => setDeleted(false) } })
+  }
+
+  function publish() {
+    const ending = outcome
+    toast.promise(new Promise((resolve, reject) => setTimeout(ending === "Works" ? resolve : reject, 1500)), {
+      id: "publish",
+      loading: "Publishing…",
+      success: "Published. This is a demo.",
+      error: "Not published. Try again.",
+    })
+  }
+
+  return (
+    <>
+      <div className="row">
+        <Button variant="outline" onClick={() => toast.success("Settings saved", { id: "save" })}>Save settings</Button>
+        <Button variant="outline" onClick={publish}>Publish</Button>
+        {deleted
+          ? <Button variant="outline" onClick={() => { setDeleted(false); toast.dismiss("draft") }}>Reset demo</Button>
+          : <Button variant="outline" onClick={remove}>Delete draft</Button>}
+      </div>
+      <p role="status">Draft: {deleted ? "deleted" : "Release notes"}</p>
+      <Choice legend="Pretend the publishing" options={["Works", "Fails"]} value={outcome} onChange={setOutcome} />
+      <div className="row">
+        <Button variant="link" className="h-auto min-h-11 whitespace-normal px-0 text-left text-foreground underline" onClick={() => toast("Saved", { description: "Press again and these pile up." })}>See what not to do: a new message every press</Button>
+      </div>
+      <Toaster />
+    </>
   )
 }
 
@@ -142,6 +183,10 @@ export default function Showcase({ chapters }: { chapters: { slug: string; name:
             <CarouselNext className="static translate-y-0 rounded-md" />
           </div>
         </Carousel>
+      </Cell>
+
+      <Cell title="Toasts" tag="New" wide use="For something that finished while you were looking elsewhere. Form errors stay beside their field. Press Save five times: still one message.">
+        <Toasts />
       </Cell>
 
       <Cell title="Status messages" tag="New" use="Colour, icon and words together." wide>

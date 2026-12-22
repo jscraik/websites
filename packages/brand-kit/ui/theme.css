@@ -25,6 +25,13 @@
   :root[data-theme="dark"], .bw-dark { --bw-line: rgb(255 255 255 / .55); --bw-muted: var(--bw-paper); }
 }
 
+/* Sonner toasts. The extra attribute outranks Sonner's own styles without !important. */
+.bw-toaster [data-sonner-toast][data-styled="true"] { background: var(--bw-surface); color: var(--bw-fg); border-color: var(--bw-line); border-radius: 16px; box-shadow: var(--bw-shadow-floating); font-family: var(--bw-sans); font-size: .875rem; }
+.bw-toaster [data-sonner-toast][data-styled="true"] [data-description] { color: var(--bw-muted); }
+.bw-toaster [data-sonner-toast][data-styled="true"] [data-button] { height: auto; min-height: 36px; padding-inline: 12px; border-radius: 8px; background: var(--bw-fg); color: var(--bw-bg); }
+.bw-toaster [data-sonner-toast][data-styled="true"] [data-close-button] { background: var(--bw-surface); color: var(--bw-fg); border-color: var(--bw-line); }
+.bw-toaster [data-sonner-toast][data-styled="true"] [data-close-button]::after { content: ""; position: absolute; inset: -12px; }
+
 /* The names shadcn/ui reads. */
 :root, .bw-dark {
   --background: var(--bw-bg); --foreground: var(--bw-fg);

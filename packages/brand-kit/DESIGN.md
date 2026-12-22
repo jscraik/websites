@@ -66,10 +66,13 @@ Chosen by Jamie on 22 December 2026. The brand kit and guide already use shared 
 | For | Use |
 |---|---|
 | Components, websites and desktop apps | [shadcn/ui](https://ui.shadcn.com/docs) |
+| Toasts | [Sonner](https://sonner.emilkowal.ski), through `ui/toaster.tsx` |
 | Motion, websites and desktop apps | [Motion](https://motion.dev/docs/quick-start) (`motion` package), only where CSS is not enough |
 | Desktop apps | [Electron](https://www.electronjs.org/docs/latest/) |
 
 - `tw-animate-css` is allowed, for the open and close movement of shadcn/ui components only.
+- Use a toast only for something that finished away from where the reader is looking. Form errors stay beside their field, and anything important stays on the page.
+- Toasts stay 4 seconds, or 6 with an Undo. Reuse an `id` so a repeated action updates one message.
 - In Electron, use the same React components, tokens and motion rules as the websites.
 - In Astro it needs React and Tailwind. Put parts that share state in one React island, with a `client:` directive if it is interactive.
 - Adding these to the live portfolio is a separate job that needs Jamie's approval.

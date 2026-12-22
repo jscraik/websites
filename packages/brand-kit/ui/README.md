@@ -13,6 +13,7 @@ import { Button } from "@brainwav/brand-kit/ui/button"
 |---|---|---|
 | `button` | An action, or a link with `asChild` | One default (orange) button per view |
 | `enquiry-form` | Asking about work | `onSubmit` must send, and throw on failure |
+| `toaster` | Saying something finished elsewhere | Mount once, then call `toast()` from `sonner` |
 | `email-field` | Collecting an address | Sends only when `onSubmit` is set |
 | `field`, `use-form` | Building another form | Errors show on leaving or sending, then clear as you type |
 | `textarea`, `checkbox` | Longer text, yes or no | Wrap a checkbox and its words in one `label` |
