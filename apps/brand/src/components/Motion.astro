@@ -1,0 +1,347 @@
+---
+// Jamie's motion rules from DESIGN.md, each one shown right and wrong.
+const curves = [
+  ["ease-out", "var(--bw-ease-out)", "Entering or leaving the screen"],
+  ["ease-in-out", "ease-in-out", "Moving or changing shape on screen"],
+  ["ease", "ease", "Hover"],
+  ["linear", "linear", "Constant motion, such as a spinner"],
+];
+const tools = ["Copy", "Save", "Share"];
+---
+<section id="motion" class="mt" aria-labelledby="motion-title">
+  <div class="show-intro">
+    <h2 id="motion-title">Motion</h2>
+    <p>Your rules, shown right and wrong. Press, hover and compare.</p>
+    <button type="button" class="mt-btn mt-slow" aria-pressed="false">Slow motion</button>
+  </div>
+  <p class="mt-calm">Reduced motion is on for this device, so things fade instead of moving.</p>
+  <div class="mt-cells">
+    <div class="mt-cell wide">
+      <h3>Which easing?</h3>
+      <p>Same distance, same time. Only the curve differs.</p>
+      <div class="mt-tracks">
+        {curves.map(([name, curve, use]) => <div class="mt-track"><span><b>{name}</b> {use}</span><div><i data-curve={curve}></i></div></div>)}
+      </div>
+      <button type="button" class="mt-btn" data-race>Play all four</button>
+    </div>
+
+    <div class="mt-cell">
+      <h3>Appearing and leaving</h3>
+      <p>Start at 95%, never at nothing. Leaving is quicker than arriving.</p>
+      <div class="mt-pair">
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-card mt-near">Saved</div></div></figure>
+        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="mt-card mt-zero">Saved</div></div></figure>
+      </div>
+      <button type="button" class="mt-btn" data-toggle aria-pressed="false">Show and hide</button>
+    </div>
+
+    <div class="mt-cell">
+      <h3>Menus grow from their button</h3>
+      <p>Set the starting point to the thing you pressed.</p>
+      <div class="mt-pair">
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage top"><span class="mt-chip">Options</span><ul class="mt-menu mt-from-button"><li>Rename</li><li>Copy link</li></ul></div></figure>
+        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage top"><span class="mt-chip">Options</span><ul class="mt-menu mt-from-middle"><li>Rename</li><li>Copy link</li></ul></div></figure>
+      </div>
+      <button type="button" class="mt-btn" data-toggle aria-pressed="false">Open and close</button>
+    </div>
+
+    <div class="mt-cell">
+      <h3>Buttons answer a press</h3>
+      <p>Shrink to 97%. You feel it more than you see it.</p>
+      <div class="mt-pair">
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><button type="button" class="mt-btn mt-fill mt-press">Press me</button></div></figure>
+        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><button type="button" class="mt-btn mt-fill">Press me</button></div></figure>
+      </div>
+    </div>
+
+    <div class="mt-cell">
+      <h3>Hover without flicker</h3>
+      <p>Move what is inside, not the thing your pointer is on. Try the bottom edge.</p>
+      <div class="mt-pair">
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-hover-child"><div class="mt-card">Hover me</div></div></div></figure>
+        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="mt-card mt-hover-self">Hover me</div></div></figure>
+      </div>
+    </div>
+
+    <div class="mt-cell">
+      <h3>Tooltips in a row</h3>
+      <p>The first one waits. Its neighbours answer at once.</p>
+      <div class="mt-pair">
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-tools" data-skip>{tools.map((t) => <button type="button" class="mt-btn">{t}<span class="mt-label" aria-hidden="true">{t} this</span></button>)}</div></div></figure>
+        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="mt-tools">{tools.map((t) => <button type="button" class="mt-btn">{t}<span class="mt-label" aria-hidden="true">{t} this</span></button>)}</div></div></figure>
+      </div>
+    </div>
+
+    <div class="mt-cell">
+      <h3>Room to tap</h3>
+      <p>The dashed line is what your finger can hit. Count your hits.</p>
+      <div class="mt-pair">
+        <figure><figcaption class="mt-do">Do: 44 px</figcaption><div class="mt-stage"><button type="button" class="mt-tiny big" aria-label="Add, large target">+</button><output>0 hits</output></div></figure>
+        <figure><figcaption class="mt-dont">Don’t: 24 px</figcaption><div class="mt-stage"><button type="button" class="mt-tiny" aria-label="Add, small target">+</button><output>0 hits</output></div></figure>
+      </div>
+    </div>
+
+    <div class="mt-cell wide">
+      <h3>A little blur hides the seam</h3>
+      <p>When two states overlap, blur joins them. Turn on slow motion to see it.</p>
+      <div class="mt-pair">
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-swap mt-blur"><span>Saving</span><span>Saved ✓</span></div></div></figure>
+        <figure><figcaption class="mt-dont">Without</figcaption><div class="mt-stage"><div class="mt-swap"><span>Saving</span><span>Saved ✓</span></div></div></figure>
+      </div>
+      <button type="button" class="mt-btn" data-toggle aria-pressed="false">Change state</button>
+    </div>
+    <div class="mt-cell wide">
+      <h3>Several things at once</h3>
+      <p>Move as little as you can, and at the same time. Press play and compare.</p>
+    </div>
+
+    <div class="mt-cell">
+      <h3>Order by importance</h3>
+      <p>The title moves first and furthest. The gaps shrink. All done in under 300 ms.</p>
+      <div class="mt-pair">
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage" data-good><div class="mt-page"><b data-part>SkillsProof</b><span data-part>Which checks passed.</span><em data-part>Read more</em><small data-part>New</small></div></div></figure>
+        <figure><figcaption class="mt-dont">Don’t: even</figcaption><div class="mt-stage"><div class="mt-page"><b data-part>SkillsProof</b><span data-part>Which checks passed.</span><em data-part>Read more</em><small data-part>New</small></div></div></figure>
+      </div>
+      <button type="button" class="mt-btn" data-play="lead">Play</button>
+    </div>
+
+    <div class="mt-cell">
+      <h3>Gaps close as things leave</h3>
+      <p>The others move up while the item fades, not after.</p>
+      <div class="mt-pair">
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage" data-good><ul class="mt-list"><li>Draft</li><li>Review</li><li>Publish</li></ul></div></figure>
+        <figure><figcaption class="mt-dont">Don’t: jump</figcaption><div class="mt-stage"><ul class="mt-list"><li>Draft</li><li>Review</li><li>Publish</li></ul></div></figure>
+      </div>
+      <button type="button" class="mt-btn" data-play="leave">Remove and put back</button>
+    </div>
+
+    <div class="mt-cell">
+      <h3>One entrance per box</h3>
+      <p>The panel arrives with its words already inside.</p>
+      <div class="mt-pair">
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage" data-good><div class="mt-panel"><span>Profile</span><span>Billing</span><span>Sign out</span></div></div></figure>
+        <figure><figcaption class="mt-dont">Don’t: twice</figcaption><div class="mt-stage"><div class="mt-panel"><span>Profile</span><span>Billing</span><span>Sign out</span></div></div></figure>
+      </div>
+      <button type="button" class="mt-btn" data-play="panel">Play</button>
+    </div>
+
+    <div class="mt-cell">
+      <h3>Swap views together</h3>
+      <p>The old view leaves while the new one arrives.</p>
+      <div class="mt-pair">
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage" data-good><div class="mt-views"><span>Checking…</span><span>All passed ✓</span></div></div></figure>
+        <figure><figcaption class="mt-dont">Don’t: queue</figcaption><div class="mt-stage"><div class="mt-views"><span>Checking…</span><span>All passed ✓</span></div></div></figure>
+      </div>
+      <button type="button" class="mt-btn" data-play="swap">Play</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const section = document.getElementById("motion")!;
+  const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const pace = () => (section.classList.contains("slow") ? 5 : 1);
+
+  section.querySelector(".mt-slow")!.addEventListener("click", (event) => {
+    (event.currentTarget as HTMLElement).setAttribute("aria-pressed", String(section.classList.toggle("slow")));
+  });
+
+  section.querySelector("[data-race]")!.addEventListener("click", () => {
+    if (still()) return;
+    section.querySelectorAll<HTMLElement>("[data-curve]").forEach((box) => {
+      box.getAnimations().forEach((a) => a.cancel());
+      const curve = box.dataset.curve!.startsWith("var") ? getComputedStyle(box).getPropertyValue("--bw-ease-out") : box.dataset.curve!;
+      // Longer than interface motion on purpose, so the curves can be compared.
+      box.animate([{ translate: "0" }, { translate: `${box.parentElement!.clientWidth - box.offsetWidth}px` }], { duration: 800 * pace(), easing: curve.trim(), fill: "forwards" });
+    });
+  });
+
+  section.querySelectorAll<HTMLButtonElement>("[data-toggle]").forEach((button) => button.addEventListener("click", () => {
+    button.setAttribute("aria-pressed", String(button.closest(".mt-cell")!.classList.toggle("on")));
+  }));
+
+  // Several things at once. Every run cancels the last, so pressing twice never stacks.
+  section.querySelectorAll<HTMLButtonElement>("[data-play]").forEach((button) => button.addEventListener("click", () => {
+    const kind = button.dataset.play, ms = (value: number) => value * pace();
+    const out = getComputedStyle(section).getPropertyValue("--bw-ease-out").trim();
+    button.closest(".mt-cell")!.querySelectorAll<HTMLElement>(".mt-stage").forEach((stage) => {
+      const good = stage.hasAttribute("data-good"), calm = still();
+      stage.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+      // Reduced motion: everything fades in together, with no movement or delay.
+      const enter = (el: Element, from: string, duration: number, delay = 0) =>
+        el.animate([{ opacity: 0, translate: calm ? "0" : from }, { opacity: 1, translate: "0" }], { duration: ms(calm ? 150 : duration), delay: calm ? 0 : ms(delay), easing: out, fill: "backwards" });
+      const leave = (el: Element, duration: number) =>
+        el.animate([{ opacity: 1, visibility: "visible" }, { opacity: 0, visibility: "visible" }], { duration: ms(duration), easing: out });
+
+      if (kind === "lead") {
+        // [delay, duration, rise]: title, text, link, then the tag, which only fades.
+        const plan = good ? [[0, 250, 12], [60, 200, 8], [100, 180, 6], [0, 150, 0]] : [[0, 300, 12], [150, 300, 12], [300, 300, 12], [450, 300, 12]];
+        stage.querySelectorAll("[data-part]").forEach((el, i) => enter(el, `0 ${plan[i][2]}px`, plan[i][1], plan[i][0]));
+      }
+      if (kind === "panel") {
+        enter(stage.querySelector(".mt-panel")!, "24px 0", 200);
+        if (!good) stage.querySelectorAll(".mt-panel span").forEach((el, i) => enter(el, "0 8px", 200, 200 + i * 100));
+      }
+      if (kind === "swap") {
+        const [from, to] = stage.querySelectorAll("span");
+        leave(from, good ? 150 : 250);
+        // Each press replays from the first view and rests on the second.
+        from.style.opacity = "0";
+        to.style.opacity = "1";
+        enter(to, "0", 200, good ? 0 : 250);
+      }
+      if (kind === "leave") {
+        const [first, ...rest] = stage.querySelectorAll<HTMLElement>("li");
+        const step = first.offsetHeight + 4, going = !first.classList.contains("gone") && !first.dataset.leaving;
+        const move = (from: number) => calm || rest.forEach((el) => el.animate([{ translate: `0 ${from}px` }, { translate: "0" }], { duration: ms(200), easing: "ease-in-out" }));
+        delete first.dataset.leaving;
+        if (!going) {
+          first.classList.remove("gone");
+          enter(first, "0", 200);
+          if (good) move(-step);
+        } else if (good) {
+          first.classList.add("gone");
+          leave(first, 150);
+          move(step);
+        } else {
+          first.dataset.leaving = "yes";
+          leave(first, 250).finished.then(() => { delete first.dataset.leaving; first.classList.add("gone"); }, () => {});
+        }
+      }
+    });
+  }));
+
+  section.querySelectorAll<HTMLElement>(".mt-tools").forEach((row) => {
+    const skip = row.hasAttribute("data-skip");
+    let timer = 0, cool = 0, warm = false;
+    const hide = () => {
+      clearTimeout(timer);
+      row.querySelectorAll("button").forEach((b) => b.classList.remove("open"));
+      cool = window.setTimeout(() => { warm = false; row.classList.remove("instant"); }, 300);
+    };
+    row.querySelectorAll("button").forEach((button) => {
+      const show = () => {
+        clearTimeout(timer); clearTimeout(cool);
+        row.querySelectorAll("button").forEach((b) => b.classList.remove("open"));
+        row.classList.toggle("instant", skip && warm);
+        timer = window.setTimeout(() => { button.classList.add("open"); warm = true; }, skip && warm ? 0 : 500);
+      };
+      button.addEventListener("pointerenter", show);
+      button.addEventListener("focus", show);
+      button.addEventListener("pointerleave", hide);
+      button.addEventListener("blur", hide);
+    });
+  });
+
+  section.querySelectorAll<HTMLButtonElement>(".mt-tiny").forEach((button) => {
+    let hits = 0;
+    button.addEventListener("click", () => { button.parentElement!.querySelector("output")!.textContent = `${++hits} ${hits === 1 ? "hit" : "hits"}`; });
+  });
+</script>
+
+<style is:global>
+  .mt { --pace: 1; border-bottom: 1px solid var(--line); }
+  .mt.slow { --pace: 5; }
+  .mt .show-intro h2 { margin: 0; font: 400 clamp(2.4rem, 6vw, 4.5rem) / 1 var(--bw-heading); letter-spacing: -.02em; }
+  .mt-calm { display: none; margin: 0; padding: 0 4vw 1rem; color: var(--body); }
+  .mt-cells { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border-top: 1px solid var(--line); }
+  .mt-cell { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 24px; background: var(--tile); }
+  .mt-cell.wide { grid-column: 1 / -1; }
+  .mt h3 { margin: 0; font: 400 1.5rem / 1.2 var(--bw-heading); }
+  .mt-cell > p { margin: 0; color: var(--body); font-size: .875rem; }
+  .mt-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: auto; }
+  .mt figure { display: grid; grid-template-rows: auto 1fr; gap: 8px; margin: 0; min-width: 0; }
+  .mt figcaption { font: .75rem var(--bw-mono); }
+  .mt-do::before { content: "✓ "; }
+  .mt-dont::before { content: "✕ "; }
+  .mt-do { color: var(--bw-ok); }
+  .mt-dont { color: var(--bw-bad); }
+  .mt-stage { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; height: 11rem; padding: 12px; background: var(--bg); font-size: .875rem; }
+  .mt-stage.top { justify-content: flex-start; }
+  .mt-btn { min-height: 44px; padding: 0 1rem; border: 0; border-radius: 8px; background: transparent; box-shadow: inset 0 0 0 1px var(--line); color: var(--fg); font: inherit; font-size: .875rem; cursor: pointer; }
+  .mt-cell > .mt-btn { align-self: flex-start; }
+  .mt-btn[aria-pressed="true"], .mt-fill { background: var(--fg); color: var(--bg); }
+  .mt-card { display: grid; place-items: center; width: min(100%, 8rem); height: 5rem; border-radius: 16px; background: var(--tile); box-shadow: var(--bw-shadow-raised); }
+  .mt-chip { display: grid; place-items: center; align-self: flex-start; min-height: 36px; padding: 0 12px; border-radius: 8px; background: var(--fg); color: var(--bg); }
+  .mt-menu { align-self: stretch; margin: 0; padding: 4px; border-radius: 16px; background: var(--tile); box-shadow: var(--bw-shadow-floating); list-style: none; }
+  .mt-menu li { padding: 8px; }
+
+  /* Hidden until its card is switched on. Exit times sit here, entry times under .on. */
+  .mt-near, .mt-zero, .mt-menu { opacity: 0; visibility: hidden; }
+  .mt .on :is(.mt-near, .mt-zero, .mt-menu) { opacity: 1; visibility: visible; scale: 1; }
+  .mt-from-button { transform-origin: top left; }
+  .mt-from-middle { transform-origin: center; }
+  .mt-swap { display: grid; font: 400 1.5rem var(--bw-heading); text-align: center; }
+  .mt-swap span { grid-area: 1 / 1; }
+  .mt-swap span + span, .mt .on .mt-swap span:first-child { opacity: 0; }
+  .mt .on .mt-swap span + span { opacity: 1; }
+
+  .mt-page { display: grid; justify-items: start; gap: 6px; text-align: left; }
+  .mt-page b { font: 400 1.5rem var(--bw-heading); }
+  .mt-page span { color: var(--body); }
+  .mt-page em { padding: 4px 10px; border-radius: 8px; background: var(--fg); color: var(--bg); font-style: normal; }
+  .mt-page small { padding: 2px 8px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--line); }
+  .mt-list { position: relative; align-self: stretch; display: grid; gap: 4px; margin: auto 0; padding: 0; list-style: none; min-height: 8.5rem; align-content: start; }
+  .mt-list li { display: flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 8px; background: var(--tile); box-shadow: var(--bw-shadow-raised); }
+  .mt-list li.gone { position: absolute; top: 0; left: 0; right: 0; visibility: hidden; }
+  .mt-panel { align-self: stretch; display: grid; padding: 4px; border-radius: 16px; background: var(--tile); box-shadow: var(--bw-shadow-floating); }
+  .mt-panel span { padding: 8px; }
+  .mt-views { display: grid; text-align: center; font: 400 1.25rem var(--bw-heading); }
+  .mt-views span { grid-area: 1 / 1; }
+  .mt-views span + span { opacity: 0; }
+
+  .mt-tracks { display: grid; gap: 12px; }
+  .mt-track { display: grid; grid-template-columns: 20rem minmax(0, 1fr); align-items: center; gap: 16px; font-size: .875rem; }
+  .mt-track span { color: var(--body); }
+  .mt-track b { display: inline-block; min-width: 6.5rem; color: var(--fg); font: .8rem var(--bw-mono); }
+  .mt-track div { overflow: hidden; background: var(--bg); }
+  .mt-track i { display: block; width: 32px; height: 32px; background: var(--fg); }
+
+  .mt-tools { display: flex; gap: 4px; }
+  .mt-tools .mt-btn { position: relative; padding: 0 .6rem; }
+  .mt-label { position: absolute; bottom: calc(100% + 8px); left: 50%; translate: -50% 0; padding: 4px 8px; border-radius: 8px; background: var(--fg); color: var(--bg); font-size: .75rem; white-space: nowrap; pointer-events: none; opacity: 0; transform-origin: bottom center; }
+  .mt-tools button.open .mt-label { opacity: 1; scale: 1; }
+
+  .mt-tiny { position: relative; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 8px; background: var(--fg); color: var(--bg); cursor: pointer; }
+  .mt-tiny::after { content: ""; position: absolute; inset: 0; outline: 1px dashed var(--focus); }
+  .mt-tiny.big::after { inset: -10px; }
+  .mt-tiny:active { scale: .97; }
+
+  .mt-press:active { scale: .97; }
+  .mt-hover-child { display: grid; place-items: center; width: min(100%, 8rem); }
+  @media (hover: hover) and (pointer: fine) {
+    .mt-hover-child:hover .mt-card, .mt-hover-self:hover { translate: 0 -24px; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .mt-near { scale: .95; }
+    .mt-zero { scale: 0; }
+    .mt-menu { scale: .9; }
+    .mt-label { scale: .95; }
+    .mt-near, .mt-zero, .mt-menu { transition: opacity calc(150ms * var(--pace)) var(--bw-ease-out), scale calc(150ms * var(--pace)) var(--bw-ease-out), visibility calc(150ms * var(--pace)); }
+    .mt .on :is(.mt-near, .mt-zero, .mt-menu) { transition-duration: calc(200ms * var(--pace)); }
+    .mt-press { transition: scale calc(120ms * var(--pace)) var(--bw-ease-out); }
+    .mt-hover-child .mt-card, .mt-hover-self { transition: translate calc(150ms * var(--pace)) ease; }
+    .mt-label { transition: opacity calc(150ms * var(--pace)) var(--bw-ease-out), scale calc(150ms * var(--pace)) var(--bw-ease-out); }
+    .mt .instant .mt-label { transition: none; }
+  }
+  @media (prefers-reduced-motion: no-preference), (prefers-reduced-motion: reduce) {
+    .mt-swap span { transition: opacity calc(200ms * var(--pace)) ease-in-out, filter calc(200ms * var(--pace)) ease-in-out; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .mt-blur span + span, .mt .on .mt-blur span:first-child { filter: blur(2px); }
+    .mt .on .mt-blur span + span { filter: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mt-calm { display: block; }
+    .mt-near, .mt-zero, .mt-menu { transition: opacity 150ms ease, visibility 150ms; }
+  }
+  @media (max-width: 64rem) { .mt-cells { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 48rem) {
+    .mt-cell { padding: 16px; }
+    .mt-track { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .mt-tools { flex-direction: column; }
+    .mt-label { left: auto; right: calc(100% + 4px); bottom: 10px; translate: 0 0; }
+    .mt-stage { padding: 8px; }
+  }
+</style>

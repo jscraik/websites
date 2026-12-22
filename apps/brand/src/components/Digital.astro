@@ -31,7 +31,7 @@ const N = 8;
   <div class="moves">
     <div><button type="button" data-move="ease">Ease-out</button><div><i class="box" data-ease="cubic-bezier(.22,.61,.36,1)"></i><p>ease-out: fast start, gentle stop</p><i class="box dim" data-ease="linear"></i><p>linear: same speed, feels robotic</p></div></div>
     <div><button type="button" data-move="acc" aria-expanded="false">Accordion</button><div><p>height opens and closes</p><div class="fold"><div><p>Stacked sections that open and close.</p></div></div></div></div>
-    <div><button type="button" data-move="stagger">Stagger</button><div><div class="four"><i></i><i></i><i></i><i></i></div><p>one after another, 50 ms apart</p></div></div>
+    <div><button type="button" data-move="stagger">Stagger</button><div><div class="four"><i></i><i></i><i></i><i></i></div><p>one after another, each gap shorter than the last</p></div></div>
     <div><button type="button" data-move="fade">Crossfade</button><div><div class="fade"><span>Next required</span><span>Checks passed</span></div><p>one dissolves into the other</p></div></div>
     <div><button type="button" class="press">Press and hold</button><div><p>press feedback: it shrinks slightly, so it feels pushed</p></div></div>
   </div>
@@ -68,7 +68,7 @@ const N = 8;
     if (kind === "fade") row.classList.toggle("open");
     if (still()) return;
     if (kind === "ease") row.querySelectorAll<HTMLElement>(".box").forEach((box) => box.animate([{ translate: "0" }, { translate: `${box.parentElement!.clientWidth - box.offsetWidth}px` }], { duration: 900, easing: box.dataset.ease /* slow on purpose, to show the curve */ }));
-    if (kind === "stagger") row.querySelectorAll("i").forEach((box, i) => box.animate([{ opacity: 0, translate: "0 8px" }, { opacity: 1, translate: "0" }], { duration: 250, delay: i * 50, easing, fill: "backwards" }));
+    if (kind === "stagger") row.querySelectorAll("i").forEach((box, i) => { box.getAnimations().forEach((a) => a.cancel()); box.animate([{ opacity: 0, translate: `0 ${[12, 8, 8, 6][i]}px` }, { opacity: 1, translate: "0" }], { duration: 180, delay: [0, 50, 85, 110][i], easing, fill: "backwards" }); });
   }));
 </script>
 

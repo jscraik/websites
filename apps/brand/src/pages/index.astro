@@ -4,6 +4,7 @@ import { Content, getHeadings } from "@brainwav/brand-kit/guide";
 import Showcase from "../components/Showcase";
 import Foundations from "../components/Foundations.astro";
 import Digital from "../components/Digital.astro";
+import Motion from "../components/Motion.astro";
 import { Moon, Sun } from "lucide-react";
 import neuron from "@brainwav/brand-kit/assets/brainwav.png";
 import "@brainwav/brand-kit/tokens.css";
@@ -55,6 +56,7 @@ const tiles = [
       <hr />
       <nav aria-label="Other sections">
         <a href="#foundations" onclick="this.closest('[popover]').hidePopover()">Foundations</a>
+        <a href="#motion" onclick="this.closest('[popover]').hidePopover()">Motion</a>
         <a href="#components" onclick="this.closest('[popover]').hidePopover()">Components</a>
       </nav>
     </div>
@@ -97,6 +99,7 @@ const tiles = [
       <article class="bw-reading"><Content /></article>
       <Digital />
       <Foundations />
+      <Motion />
       <section id="components" class="show" aria-labelledby="components-title">
         <div class="show-intro">
           <h2 id="components-title">Components</h2>
