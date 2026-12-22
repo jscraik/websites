@@ -9,14 +9,14 @@ colors:
   editorial-title: "#141414"
   editorial-body: "#4a4a4a"
   editorial-accent: "#9a4208"
-  editorial-accent-secondary: "#1d656d"
+  editorial-accent-secondary: "#005f99"
   # Technical: brainwav.io (dark)
   technical-canvas: "#0f0f0f"
-  technical-surface: "#292929"
-  technical-title: "#f5f5f5"
+  technical-surface: "#1c1c1c"
+  technical-title: "#fafaf8"
   technical-body: "#d6d6d6"
   technical-accent: "#fd7b33"
-  technical-accent-secondary: "#56b4be"
+  technical-accent-secondary: "#2da8ff"
   technical-on-accent: "#0f0f0f"
 typography:
   heading-editorial: { fontFamily: Newsreader, fontWeight: 400, lineHeight: 1.1 }
@@ -110,9 +110,9 @@ Every pair below passes 4.5:1 for normal text.
 | body | Paragraphs and labels |
 | accent | One action or emphasis per view |
 | accent-secondary | Links and diagrams that must differ from the accent |
-| technical-on-accent | Text on an orange or teal fill |
+| technical-on-accent | Text on an orange or blue fill |
 
-- On light pages, never use `#fd7b33` or `#56b4be` for text. Use the editorial accent roles.
+- On light pages, never use `#fd7b33` or `#2da8ff` for text. Use the editorial accent roles.
 - The technical theme is dark. Jamie has seen it in the prototype but has not approved it on its own.
 
 ### Layout
@@ -194,7 +194,7 @@ Jamie supplied these on 22 December 2026.
 ### Lines, focus and width
 
 - Dividers and grid rules: 1 px and faint, ink at 12% (`rgb(20 20 20 / .12)`) on editorial pages. Chosen by Jamie on 22 December 2026. The technical value is not decided. A border that is the only sign of a control still needs 3:1.
-- Focus outline: 2 px solid `#1d656d` on editorial pages, `#56b4be` on technical ones, offset 4 px.
+- Focus outline: 2 px solid `#005f99` on editorial pages, `#2da8ff` on technical ones, offset 4 px.
 - Page width: 1280 px at most. Reading text: 65 characters at most. Two columns from 900 px.
 
 ### Small text and the opening heading

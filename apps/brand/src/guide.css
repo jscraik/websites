@@ -116,7 +116,7 @@ td, th { padding: .65rem; border-bottom: 1px solid; text-align: left; min-width:
 .demo b { display: inline-block; background: var(--bw-ai-orange); color: var(--bw-ink); padding: .65rem; border-radius: 8px; }
 .swatches { display: flex; flex-wrap: wrap; }
 .swatches b { flex: 1; padding: 2rem 1rem; box-shadow: inset 0 0 0 1px var(--bw-outline); }
-.swatches b:nth-child(2) { background: var(--bw-teal); }
+.swatches b:nth-child(2) { background: var(--bw-blue); }
 .swatches b:nth-child(3) { background: var(--bw-ai-orange); }
 .swatches b:last-child { background: var(--bw-ink); color: var(--bw-paper); }
 article h3 { font-size: 1.4rem; margin-top: 2.5rem; }
@@ -182,3 +182,30 @@ article h1 { letter-spacing: -.02em; }
   :root { --line: rgb(20 20 20 / .55); --body: var(--fg); }
   :root[data-theme="dark"] { --line: rgb(255 255 255 / .55); --body: var(--fg); }
 }
+
+/* Colour carries the chapters, after the Dropbox guide: each tile and its opening share one brand colour. */
+.mosaic a.f, article > h2:nth-of-type(1), article > h2:nth-of-type(1) + h1 { --c: var(--bw-deep); --on: var(--bw-paper); }
+.mosaic a.sign-tile, article > h2:nth-of-type(2), article > h2:nth-of-type(2) + h1 { --c: var(--bw-blue); --on: var(--bw-ink); }
+.mosaic a.logo-tile, article > h2:nth-of-type(3), article > h2:nth-of-type(3) + h1 { --c: var(--bw-slate); --on: var(--bw-paper); }
+.mosaic a.colour, article > h2:nth-of-type(4), article > h2:nth-of-type(4) + h1 { --c: var(--bw-ink); --on: var(--bw-paper); }
+.mosaic a.type, article > h2:nth-of-type(5), article > h2:nth-of-type(5) + h1 { --c: var(--bw-ai-orange); --on: var(--bw-ink); }
+.mosaic a.voice-tile, article > h2:nth-of-type(6), article > h2:nth-of-type(6) + h1 { --c: var(--bw-slate); --on: var(--bw-paper); }
+.mosaic a.msg-tile, article > h2:nth-of-type(7), article > h2:nth-of-type(7) + h1 { --c: var(--bw-blue); --on: var(--bw-ink); }
+.mosaic a.web-tile, article > h2:nth-of-type(8), article > h2:nth-of-type(8) + h1 { --c: var(--bw-blue); --on: var(--bw-ink); }
+.mosaic a.print-tile, article > h2:nth-of-type(9), article > h2:nth-of-type(9) + h1 { --c: var(--bw-ink); --on: var(--bw-paper); }
+.mosaic a.log-tile, article > h2:nth-of-type(10), article > h2:nth-of-type(10) + h1 { --c: var(--bw-ai-orange); --on: var(--bw-ink); }
+.mosaic a[class] { background: var(--c); color: var(--on); --line: color-mix(in srgb, currentColor 45%, transparent); }
+.mosaic a.colour { color: var(--fg); }
+.colour .t { background: var(--c); color: var(--on); }
+.mosaic a .sp em, .mosaic a .sp > span, .voice-tile s { color: inherit; }
+.mosaic a .t { font-weight: 600; }
+.web-tile .sp > div { background: var(--bw-paper); color: var(--bw-ink); }
+.web-tile .sp > div span { color: var(--bw-ink); }
+.print-tile .front { background: var(--bw-paper); }
+.print-tile .front .bw-ai, .print-tile .front em { color: var(--bw-ai-orange); }
+article > h2:nth-of-type(n), article > h2 + h1 { background: var(--c); color: var(--on); border: 0; box-shadow: 0 0 0 100vmax var(--c); clip-path: inset(0 -100vmax); }
+article > h2:nth-of-type(n) { margin: 5rem 0 0; padding: 4rem 0 0; font: 600 1rem/1.4 var(--bw-sans); }
+article > h2 + h1 { margin: 0 0 3rem; padding: 2rem 0 4rem; font-size: clamp(2.75rem, 7vw, 5.5rem); line-height: 1.02; letter-spacing: -.025em; }
+.mosaic a:focus-visible { outline-color: currentColor; }
+/* The ink swatch sits on an ink tile, so it needs an edge. */
+.colour i.dark { box-shadow: inset 0 0 0 1px var(--bw-white-55); }

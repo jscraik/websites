@@ -65,12 +65,12 @@ Use a distinct product symbol. Inspect it at 24 and 48 px. If none exists, label
 ## 04 / Colour
 # Orange carries the emphasis.
 
-<div class="swatches"><b>Paper</b><b>Teal</b><b>Orange</b><b>Ink</b></div>
+<div class="swatches"><b>Paper</b><b>Blue</b><b>Orange</b><b>Ink</b></div>
 
 | Role | Hex | RGB | CMYK estimate | Use |
 |---|---|---|---|---|
 | Paper | #fafaf8 | 250 250 248 | 0 0 1 2 | Reading surface |
-| Teal | #56b4be | 86 180 190 | 55 5 0 25 | Links on Ink, diagrams |
+| Blue | #2da8ff | 45 168 255 | 82 34 0 0 | Links on Ink, diagrams |
 | Orange | #fd7b33 | 253 123 51 | 0 51 80 1 | AI detail, action fill |
 | Ink | #141414 | 20 20 20 | 0 0 0 92 | Text and dark field |
 | Deep | #0f0f0f | 15 15 15 | 0 0 0 94 | Supporting dark canvas |
@@ -79,7 +79,7 @@ Use a distinct product symbol. Inspect it at 24 and 48 px. If none exists, label
 Keep the four core colours first. Reserve the 2023 orange (#f5793b) for archived layouts. Use #fd7b33 for new work.
 
 ### Pair by contrast
-Ink gives **17.63:1** against Paper, **7.60:1** against Teal and **7.07:1** against Orange. On Paper, underline links in Ink. Teal (2.32:1) and Orange (2.49:1) need an Ink outline for meaningful shapes on Paper. Never pair the accents for text.
+Ink gives **17.63:1** against Paper, **7.16:1** against Blue and **7.07:1** against Orange. On Paper, underline links in Ink. Blue (2.46:1) and Orange (2.49:1) need an Ink outline for meaningful shapes on Paper. Never pair the accents for text.
 
 Use 4.5:1 for normal text and 3:1 for large text and control boundaries as minimum targets. Label states in words. Check focus and hover in context.
 
@@ -91,19 +91,19 @@ Use 4.5:1 for normal text and 3:1 for large text and control boundaries as minim
 
 Each family runs from 100 (darkest) to 1200 (lightest). A hex code marks a colour that was already chosen; the other steps are proposed. The 2023 orange is left out because it is only for archived layouts.
 
-<div class="ramps" role="img" aria-label="Grey, orange, teal, green, red and yellow colour scales from step 100 to 1200">
+<div class="ramps" role="img" aria-label="Grey, orange, blue, green, red and yellow colour scales from step 100 to 1200">
 <div class="ramp head"><span></span><i>100</i><i>200</i><i>300</i><i>400</i><i>500</i><i>600</i><i>700</i><i>800</i><i>900</i><i>1000</i><i>1100</i><i>1200</i></div>
 <div class="ramp"><span>Grey</span><i style="background:var(--bw-gray-100)" class="chosen">#0f0f0f</i><i style="background:var(--bw-gray-200)" class="chosen">#141414</i><i style="background:var(--bw-gray-300)"></i><i style="background:var(--bw-gray-400)" class="chosen">#292929</i><i style="background:var(--bw-gray-500)"></i><i style="background:var(--bw-gray-600)" class="chosen">#424242</i><i style="background:var(--bw-gray-700)" class="chosen">#4a4a4a</i><i style="background:var(--bw-gray-800)"></i><i style="background:var(--bw-gray-900)" class="chosen light">#d6d6d6</i><i style="background:var(--bw-gray-1000)" class="chosen light">#f0f0ed</i><i style="background:var(--bw-gray-1100)" class="chosen light">#f5f5f5</i><i style="background:var(--bw-gray-1200)" class="chosen light">#fafaf8</i></div>
 <div class="ramp"><span>Orange</span><i style="background:var(--bw-orange-100)"></i><i style="background:var(--bw-orange-200)"></i><i style="background:var(--bw-orange-300)"></i><i style="background:var(--bw-orange-400)"></i><i style="background:var(--bw-orange-500)"></i><i style="background:var(--bw-orange-600)"></i><i style="background:var(--bw-orange-700)" class="chosen">#9a4208</i><i style="background:var(--bw-orange-800)"></i><i style="background:var(--bw-orange-900)" class="chosen light">#fd7b33</i><i style="background:var(--bw-orange-1000)"></i><i style="background:var(--bw-orange-1100)"></i><i style="background:var(--bw-orange-1200)"></i></div>
-<div class="ramp"><span>Teal</span><i style="background:var(--bw-teal-100)"></i><i style="background:var(--bw-teal-200)"></i><i style="background:var(--bw-teal-300)"></i><i style="background:var(--bw-teal-400)"></i><i style="background:var(--bw-teal-500)"></i><i style="background:var(--bw-teal-600)"></i><i style="background:var(--bw-teal-700)" class="chosen">#1d656d</i><i style="background:var(--bw-teal-800)"></i><i style="background:var(--bw-teal-900)" class="chosen light">#56b4be</i><i style="background:var(--bw-teal-1000)"></i><i style="background:var(--bw-teal-1100)"></i><i style="background:var(--bw-teal-1200)"></i></div>
+<div class="ramp"><span>Blue</span><i style="background:var(--bw-blue-100)"></i><i style="background:var(--bw-blue-200)"></i><i style="background:var(--bw-blue-300)"></i><i style="background:var(--bw-blue-400)"></i><i style="background:var(--bw-blue-500)"></i><i style="background:var(--bw-blue-600)"></i><i style="background:var(--bw-blue-700)" class="chosen">#005f99</i><i style="background:var(--bw-blue-800)"></i><i style="background:var(--bw-blue-900)" class="chosen light">#2da8ff</i><i style="background:var(--bw-blue-1000)"></i><i style="background:var(--bw-blue-1100)"></i><i style="background:var(--bw-blue-1200)"></i></div>
 <div class="ramp"><span>Green</span><i style="background:var(--bw-green-100)"></i><i style="background:var(--bw-green-200)"></i><i style="background:var(--bw-green-300)"></i><i style="background:var(--bw-green-400)"></i><i style="background:var(--bw-green-500)"></i><i style="background:var(--bw-green-600)"></i><i style="background:var(--bw-green-700)"></i><i style="background:var(--bw-green-800)"></i><i style="background:var(--bw-green-900)"></i><i style="background:var(--bw-green-1000)"></i><i style="background:var(--bw-green-1100)"></i><i style="background:var(--bw-green-1200)"></i></div>
 <div class="ramp"><span>Red</span><i style="background:var(--bw-red-100)"></i><i style="background:var(--bw-red-200)"></i><i style="background:var(--bw-red-300)"></i><i style="background:var(--bw-red-400)"></i><i style="background:var(--bw-red-500)"></i><i style="background:var(--bw-red-600)"></i><i style="background:var(--bw-red-700)"></i><i style="background:var(--bw-red-800)"></i><i style="background:var(--bw-red-900)"></i><i style="background:var(--bw-red-1000)"></i><i style="background:var(--bw-red-1100)"></i><i style="background:var(--bw-red-1200)"></i></div>
 <div class="ramp"><span>Yellow</span><i style="background:var(--bw-yellow-100)"></i><i style="background:var(--bw-yellow-200)"></i><i style="background:var(--bw-yellow-300)"></i><i style="background:var(--bw-yellow-400)"></i><i style="background:var(--bw-yellow-500)"></i><i style="background:var(--bw-yellow-600)"></i><i style="background:var(--bw-yellow-700)"></i><i style="background:var(--bw-yellow-800)"></i><i style="background:var(--bw-yellow-900)"></i><i style="background:var(--bw-yellow-1000)"></i><i style="background:var(--bw-yellow-1100)"></i><i style="background:var(--bw-yellow-1200)"></i></div>
 </div>
 
-Green means success, red means error and yellow means warning. They use the same steps as orange and teal. Always pair them with an icon and words, never colour alone.
+Green means success, red means error and yellow means warning. They use the same steps as orange and blue. Always pair them with an icon and words, never colour alone.
 
-| Use | Grey | Orange | Teal |
+| Use | Grey | Orange | Blue |
 |---|---|---|---|
 | Text on paper | 200 titles, 700 body | 700 | 700 |
 | Text on ink | 1100 or 1200 | 900 | 900 |
@@ -249,7 +249,7 @@ Use 16:9. Give the cover a square artwork area and a separate title. Set titles 
 > **Local checks passed. The installed build is still untested.**\
 > Show the version and the check output. End with who will test the installed build.
 
-**Before printing**   Proof the orange, thin teal lines and smallest text at actual size. Keep the raster artwork within its available resolution. At 300 ppi, the supplied PNG spans about 87 mm.
+**Before printing**   Proof the orange, thin blue lines and smallest text at actual size. Keep the raster artwork within its available resolution. At 300 ppi, the supplied PNG spans about 87 mm.
 
 ## 10 / Handover
 # Leave a useful last line.

@@ -11,12 +11,12 @@
 /* Light by default; dark on data-theme="dark" or .bw-dark. */
 :root {
   --bw-fg: var(--bw-ink); --bw-bg: var(--bw-paper); --bw-surface: var(--bw-white); --bw-surface-2: var(--bw-gray-1000);
-  --bw-muted: var(--bw-gray-700); --bw-line: var(--bw-ink-12); --bw-focus: var(--bw-teal-700);
+  --bw-muted: var(--bw-gray-700); --bw-line: var(--bw-ink-12); --bw-focus: var(--bw-blue-700);
   --bw-ok: var(--bw-green-700); --bw-bad: var(--bw-red-700); --bw-warn: var(--bw-yellow-700);
 }
 :root[data-theme="dark"], .bw-dark {
   --bw-fg: var(--bw-paper); --bw-bg: var(--bw-ink); --bw-surface: var(--bw-charcoal-1); --bw-surface-2: var(--bw-charcoal-2);
-  --bw-muted: var(--bw-gray-900); --bw-line: var(--bw-white-12); --bw-focus: var(--bw-teal);
+  --bw-muted: var(--bw-gray-900); --bw-line: var(--bw-white-12); --bw-focus: var(--bw-blue);
   --bw-ok: var(--bw-green-900); --bw-bad: var(--bw-red-900); --bw-warn: var(--bw-yellow-900);
 }
 

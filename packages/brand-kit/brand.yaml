@@ -46,11 +46,11 @@ artwork:
     square_mm: 50
   clear_space: square 1/16 width outside, text 0.5em
 visual:
-  palette_status: editorial paper and ink chosen 2026-12-22; orange and teal from the owner; supporting neutrals from 2023 references
+  palette_status: editorial paper and ink chosen 2026-12-22; orange and blue from the owner; supporting neutrals from 2023 references
   ink: '#141414'
   paper: '#fafaf8'
   ai_orange: '#fd7b33'
-  teal: '#56b4be'
+  blue: '#2da8ff'
   mono_stack:
   - Geist Mono
   - ui-monospace
