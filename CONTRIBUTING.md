@@ -43,6 +43,8 @@ This workflow keeps delivery auditable, reversible, and consistent even for solo
 
 Use the checked-in [PR template](.github/PULL_REQUEST_TEMPLATE.md).
 [CircleCI's configuration](.circleci/config.yml) defines the validation jobs.
+For changes in `apps/brand` or `packages/brand-kit`, run `npm run brand:check` as you
+work and `npm run test:brand` before pushing. The `brand-guide` job runs the same tests.
 Before reporting readiness, confirm which checks GitHub currently requires
 and verify their results against the published head. See
 [PR readiness](docs/agents/07b-agent-governance.md#pr-readiness) for the scope

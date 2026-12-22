@@ -177,6 +177,6 @@ Playwright commands use .playwright-tmp/, .playwright-cache/, test-results/, and
 
 ## CircleCI governance pilot
 
-CircleCI runs native risk and companion-document checks on pull requests. The native docs gate also runs on main and must succeed before production publication.
+CircleCI runs native risk and companion-document checks on pull requests. The native docs gate also runs on main and must succeed before production publication. The pull-request `brand-guide` job tests the private guide with `npm run test:brand`; it does not gate the portfolio release.
 
 The native docs job also checks policy-document frontmatter, governed lifecycle records, and policy consistency. The pull-request release rehearsal waits for both docs jobs to pass and checks the production dependency graph without publishing.
