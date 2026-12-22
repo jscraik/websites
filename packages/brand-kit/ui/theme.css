@@ -20,6 +20,11 @@
   --bw-ok: var(--bw-green-900); --bw-bad: var(--bw-red-900); --bw-warn: var(--bw-yellow-900);
 }
 
+@media (prefers-contrast: more) {
+  :root { --bw-line: rgb(20 20 20 / .55); --bw-muted: var(--bw-ink); }
+  :root[data-theme="dark"], .bw-dark { --bw-line: rgb(255 255 255 / .55); --bw-muted: var(--bw-paper); }
+}
+
 /* The names shadcn/ui reads. */
 :root, .bw-dark {
   --background: var(--bw-bg); --foreground: var(--bw-fg);

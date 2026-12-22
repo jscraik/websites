@@ -41,7 +41,17 @@ const tiles = [
     <meta name="robots" content="noindex,nofollow" />
     <title>brAInwav | Brand guide</title>
     <script is:inline>
-      try { if (localStorage.getItem("bw-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch {}
+      // A choice made with the button wins; otherwise follow the device.
+      {
+        let saved;
+        try { saved = localStorage.getItem("bw-theme"); } catch {}
+        const device = matchMedia("(prefers-color-scheme: dark)");
+        document.documentElement.dataset.theme = saved || (device.matches ? "dark" : "light");
+        device.addEventListener("change", () => {
+          try { if (localStorage.getItem("bw-theme")) return; } catch {}
+          document.documentElement.dataset.theme = device.matches ? "dark" : "light";
+        });
+      }
     </script>
   </head>
   <body>
@@ -112,6 +122,19 @@ const tiles = [
       // iOS only shows :active styles once the page listens for touches.
       document.addEventListener("touchstart", () => {}, { passive: true });
       const root = document.documentElement, theme = document.querySelector(".theme");
+      // Mark the section you are reading each time the contents menu opens.
+      document.getElementById("toc").addEventListener("beforetoggle", (event) => {
+        if (event.newState !== "open") return;
+        let here, nearest = -Infinity;
+        for (const link of event.target.querySelectorAll("a")) {
+          link.removeAttribute("aria-current");
+          const section = document.getElementById(link.hash.slice(1));
+          if (!section) continue;
+          const top = section.getBoundingClientRect().top;
+          if (top <= 160 && top > nearest) { nearest = top; here = link; }
+        }
+        here?.setAttribute("aria-current", "location");
+      });
       theme.addEventListener("click", () => {
         const dark = root.dataset.theme !== "dark";
         // Swap every colour at once; each control has its own timing and would trail behind.

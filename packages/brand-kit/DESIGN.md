@@ -180,6 +180,10 @@ Jamie supplied these on 22 December 2026.
 - Prices and other number columns use `tabular-nums`.
 - Truncate with `text-overflow: ellipsis`, not typed dots.
 - Uppercase labels get looser letter spacing.
+- Headings of 40 px and up tighten by about 0.02em; body text is not tracked.
+- Large surfaces such as tiles shrink to 99% on press, not 97%.
+- Follow the device's light or dark setting until the reader picks one.
+- When the device asks for more contrast, strengthen lines and muted text.
 - Give each font a fallback with a similar x-height and weight, so loading does not shift the layout. The current fallbacks have not been measured.
 - Underline links only. Emphasise other text with weight or colour.
 - Use bold for emphasis in the interface. Keep italic for citations and stress in prose.
