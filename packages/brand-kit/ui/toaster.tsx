@@ -5,7 +5,6 @@ import { Toaster as Sonner, type ToasterProps } from "sonner"
 export function Toaster(props: ToasterProps) {
   return (
     <Sonner
-      className="bw-toaster"
       position="bottom-right"
       duration={4000}
       closeButton
@@ -17,6 +16,7 @@ export function Toaster(props: ToasterProps) {
         loading: <Loader2Icon size={16} className="motion-safe:animate-spin" />,
       }}
       {...props}
+      className={["bw-toaster", props.className].filter(Boolean).join(" ")}
     />
   )
 }

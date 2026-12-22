@@ -89,6 +89,18 @@ function Carousel({
     [scrollPrev, scrollNext]
   )
 
+  // A drag release settles with animation. Under reduced motion, jump to the slide it chose.
+  React.useEffect(() => {
+    if (!api) return
+    const settle = () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) api.scrollTo(api.selectedScrollSnap(), true)
+    }
+    api.on("pointerUp", settle)
+    return () => {
+      api.off("pointerUp", settle)
+    }
+  }, [api])
+
   React.useEffect(() => {
     if (!api || !setApi) return
     setApi(api)

@@ -53,13 +53,19 @@ function Toasts() {
     toast("Draft deleted", { id: "draft", duration: 6000, action: { label: "Undo", onClick: () => setDeleted(false) } })
   }
 
+  const publishing = React.useRef(false)
+
   function publish() {
+    // One at a time, so an earlier result can never overwrite a newer one.
+    if (publishing.current) return
+    publishing.current = true
     const ending = outcome
     toast.promise(new Promise((resolve, reject) => setTimeout(ending === "Works" ? resolve : reject, 1500)), {
       id: "publish",
       loading: "Publishing…",
       success: "Published. This is a demo.",
       error: "Not published. Try again.",
+      finally: () => { publishing.current = false },
     })
   }
 

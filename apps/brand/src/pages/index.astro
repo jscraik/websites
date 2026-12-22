@@ -46,8 +46,11 @@ const tiles = [
         let saved;
         try { saved = localStorage.getItem("bw-theme"); } catch {}
         const device = matchMedia("(prefers-color-scheme: dark)");
+        // Also remembered on the page, for browsers that block storage.
+        document.addEventListener("click", (event) => { if (event.target.closest(".theme")) saved = "chosen"; }, true);
         document.documentElement.dataset.theme = saved || (device.matches ? "dark" : "light");
         device.addEventListener("change", () => {
+          if (saved) return;
           try { if (localStorage.getItem("bw-theme")) return; } catch {}
           document.documentElement.dataset.theme = device.matches ? "dark" : "light";
         });

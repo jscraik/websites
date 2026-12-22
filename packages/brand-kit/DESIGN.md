@@ -86,7 +86,7 @@ Chosen by Jamie on 22 December 2026.
 - Depth: only things that sit on top (a card object, menu or dialog) get a shadow: `--bw-shadow-raised`, or `--bw-shadow-floating` for menus and dialogs. Layout tiles stay flat, and dividers stay lines. Form fields keep a visible border.
 - On dark surfaces (`.bw-dark`) the shadow tokens become a thin light ring.
 - Images get a 1 px outline with `--bw-outline`.
-- The brand website has a Dark mode switch. It starts light and remembers the choice. Its dark surface shades are proposed, not yet judged.
+- The brand website has a Dark mode switch. It follows the device until the reader picks, then remembers the choice. Its dark surface shades are proposed, not yet judged.
 - A rounded shape inside another, with their corners close: outer radius = inner radius + the gap between them. A control inside a card keeps 8 px, so the card takes the larger radius.
 - Icons are [Lucide](https://lucide.dev), with a text label.
 - One opening heading per page may run up to 88 px. Other headings follow the proposed scale in [`brand.yaml`](brand.yaml): H1 40-56, H2 28-36, H3 20-24, body 16-18 px.
