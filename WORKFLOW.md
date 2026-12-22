@@ -6,28 +6,16 @@ checkout or a substitute for Git branch and worktree state.
 
 ## 1. Establish a task worktree
 
-Keep the primary checkout untouched when it has unclassified changes. Linear is
-the task authority: use the issue's generated branch name, or create the same
-lower-case identifier shape before making a worktree.
+Keep the primary checkout untouched when it has unclassified changes.
+Create one worktree per task with a lower-case slug.
 
 ```sh
-bash scripts/new-task.sh --prepare --branch-prefix jscraik jsc-123-task-slug
+bash scripts/new-task.sh --prepare task-slug
 ```
 
-`--bootstrap` remains a compatible alias for existing automation. The helper
-fetches the requested base, creates one branch/worktree pair, and runs the
-repository bootstrap. If bootstrap fails, it removes only the worktree and
-branch it just created.
-
-Do not link a pull request to an unrelated or closed issue. Normal issue-linked
-delivery branches and PRs must carry the Linear issue identifier for the work
-actually being delivered. Standalone review-remediation PRs may use
-`jscraik/<short-description>` when the body records a concrete Linear `n/a`
-reason. Pass `--standalone` to the task helper for this explicit workflow:
-
-```sh
-bash scripts/new-task.sh --prepare --standalone --branch-prefix jscraik standalone-remediation
-```
+`--bootstrap` remains a compatible alias. The helper fetches the base,
+creates the branch and worktree, and bootstraps the checkout. Link a relevant
+Linear issue when one exists.
 
 Before switching, merging, or fast-forwarding a checkout, inspect collisions:
 

@@ -18,7 +18,7 @@ module CircleCIDocs
   DATES = %w[created last_reviewed].freeze
   BRANCH_ONLY = { 'branches' => { 'only' => 'main' }, 'tags' => { 'ignore' => '/.*/' } }.freeze
   PR_ONLY = { 'branches' => { 'ignore' => 'main' }, 'tags' => { 'ignore' => '/.*/' } }.freeze
-  PUBLISH_REQUIRES = %w[dependency-scan orb-pinning docs-gate lint typecheck test audit check memory security-scan].freeze
+  PUBLISH_REQUIRES = %w[dependency-scan orb-pinning native-docs-gate lint typecheck test audit check memory security-scan].freeze
 
   def self.assert(condition, message)
     raise ArgumentError, message unless condition
@@ -177,7 +177,7 @@ module CircleCIDocs
     surfaces = policy.fetch('docsGatePolicy').fetch('surfaces').select { |doc| doc.fetch('requiredFor').include?('workflow_authority') }
     errors.concat(provider_errors((ROOT_DOCS + surfaces.map { |doc| doc.fetch('path') }).uniq, expected))
     errors.concat(manager_errors(policy))
-    check = workflow_jobs(config).fetch('check')
+    check = production_graph(config).fetch('check')
     errors << 'CircleCI required check must depend on successful typecheck' unless check['requires'] == ['typecheck']
     errors
   end
@@ -194,6 +194,10 @@ module CircleCIDocs
   def self.production_graph(config)
     jobs = workflow_jobs(config)
     publish = jobs.fetch('publish-pages')
+    native = jobs.fetch('native-docs-gate')
+    assert(native['check'] == 'docs' && native['filters'] == { 'tags' => { 'ignore' => '/.*/' } },
+           'Native docs must run on branches including main and exclude tags')
+    assert(!native.key?('context'), 'Native docs must run without a production context')
     release = jobs.fetch('release-portfolio')
     assert(publish['filters'] == BRANCH_ONLY && release['filters'] == BRANCH_ONLY, 'Production requires main and excludes tags')
     assert(publish['requires'] == PUBLISH_REQUIRES, 'Production publisher must keep all success-only prerequisites')
@@ -204,11 +208,9 @@ module CircleCIDocs
   def self.rehearse(config)
     jobs = production_graph(config)
     rehearsal = jobs.fetch('native-docs-release-rehearsal')
-    native = jobs.fetch('native-docs-gate')
     assert(rehearsal['filters'] == PR_ONLY && !rehearsal.key?('context'), 'Rehearsal must be PR-only with no context')
-    assert(rehearsal['requires'] == %w[docs-gate native-docs-gate], 'Rehearsal requires both successful docs checks')
-    assert(native['check'] == 'docs' && native['filters'] == PR_ONLY, 'Native docs must participate in the PR rehearsal')
-    proposed = jobs.fetch('publish-pages').fetch('requires').map { |name| name == 'docs-gate' ? 'native-docs-gate' : name }
+    assert(rehearsal['requires'] == ['native-docs-gate'], 'Rehearsal requires successful native docs')
+    proposed = jobs.fetch('publish-pages').fetch('requires')
     outcomes = proposed.map { |name| [name, 'success'] }.to_h
     %w[failed canceled unauthorized].each do |status|
       failed = outcomes.merge('native-docs-gate' => status)

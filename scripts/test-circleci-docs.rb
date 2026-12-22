@@ -69,7 +69,7 @@ end
 
 config_path = File.expand_path('../.circleci/config.yml', __dir__)
 config = YAML.safe_load(File.read(config_path), aliases: true)
-check(CircleCIDocs.rehearse(config).nil?, 'production graph and proposed release dependency pass')
+check(CircleCIDocs.rehearse(config).nil?, 'production graph and native release dependency pass')
 workflow = YAML.safe_load(<<~YAML)
   workflows:
     pr-pipeline:
@@ -85,6 +85,11 @@ workflow.dig('workflows', 'pr-pipeline', 'jobs') << 'typecheck'
 rejects('bare and named workflow jobs cannot share a name', 'Duplicate CircleCI workflow job name') do
   CircleCIDocs.workflow_jobs(workflow)
 end
+native = CircleCIDocs.workflow_jobs(config).fetch('native-docs-gate')
+original_filters = native['filters']
+native['filters'] = CircleCIDocs::PR_ONLY
+rejects('production rejects a docs job that skips main', 'including main') { CircleCIDocs.rehearse(config) }
+native['filters'] = original_filters
 publish = CircleCIDocs.workflow_jobs(config).fetch('publish-pages')
-publish['requires'] = publish['requires'].map { |name| name == 'docs-gate' ? { name => %w[success failed] } : name }
+publish['requires'] = publish['requires'].map { |name| name == 'native-docs-gate' ? { name => %w[success failed] } : name }
 rejects('production cannot bypass failed docs', 'success-only') { CircleCIDocs.rehearse(config) }

@@ -49,7 +49,6 @@ const renderFlow = read("scripts/validate-render-flow.mjs");
 const contract = JSON.parse(read("harness.contract.json"));
 const contributing = read("CONTRIBUTING.md");
 const codexEnforced = read("scripts/codex-enforced");
-const standaloneRemediationPolicy = /standalone review-remediation PRs may use\s+`jscraik\/<short-description>`\s+when the body records a concrete Linear `n\/a`\s+reason/i;
 
 check("portfolio instructions identify the npm package authority", () => {
   assert.equal(packageJson.name, "brainwav-io");
@@ -180,9 +179,9 @@ check("PR template follows the current maintainer evidence contract", () => {
   assert.match(hiddenChecklistErrors.join("\n"), /checklist is missing status marker: \*\*\(Pending\)\*\* Codex/i);
 
   const hiddenBranchPolicyErrors = collectPrTemplateContractErrors(
-    pullRequestTemplate.replace("standalone review-remediation PRs may use `jscraik/<short-description>` when the body records a concrete Linear `n/a` reason", "<!-- standalone review-remediation PRs may use `jscraik/<short-description>` when the body records a concrete Linear `n/a` reason -->")
+    pullRequestTemplate.replace("- [ ] Branch name uses a dedicated lower-case task slug.", "")
   );
-  assert.match(hiddenBranchPolicyErrors.join("\n"), /standalone remediation branch exception/i);
+  assert.match(hiddenBranchPolicyErrors.join("\n"), /dedicated task branch/i);
 
   const hiddenCodestyleEvidenceErrors = collectPrTemplateContractErrors(
     pullRequestTemplate.replace(
@@ -233,7 +232,7 @@ check("PR body validation follows the repository template contract", () => {
   const placeholderValue = validBody.replace("- Problem: verified value", "- Problem: n.a. because reason");
   assert.match(collectPrBodyContractErrors(placeholderValue, pullRequestTemplate).join("\n"), /replace the template placeholder/i);
 
-  const slashPlaceholderValue = validBody.replace("- Linear reference: verified value", "- Linear reference: n/a because reason");
+  const slashPlaceholderValue = validBody.replace("- Plan IDs: verified value", "- Plan IDs: n/a because reason");
   assert.match(collectPrBodyContractErrors(slashPlaceholderValue, pullRequestTemplate).join("\n"), /replace the template placeholder/i);
 
   for (const incompleteReason of [
@@ -247,8 +246,8 @@ check("PR body validation follows the repository template contract", () => {
     "n/a because ---",
   ]) {
     const incompleteNotApplicable = validBody.replace(
-      "- Linear reference: verified value",
-      `- Linear reference: ${incompleteReason}`,
+      "- Plan IDs: verified value",
+      `- Plan IDs: ${incompleteReason}`,
     );
     assert.match(collectPrBodyContractErrors(incompleteNotApplicable, pullRequestTemplate).join("\n"), /concrete reason after n\.a\./i);
   }
@@ -432,20 +431,12 @@ check("render-flow validation protects route shell landmarks", () => {
   assert.match(renderFlow, /connectOverCDP/);
 });
 
-check("Linear branch policy uses the supported single-segment prefix", () => {
+check("Issue keys are optional in delivery branches and PRs", () => {
   assert.equal(contract.issueTrackingPolicy?.provider, "linear");
-  assert.equal(contract.issueTrackingPolicy?.branchPrefix, "jscraik");
-  assert.doesNotMatch(contract.issueTrackingPolicy?.branchPrefix ?? "", /\//);
-  assert.match(workflow, /Linear issue/i);
-  assert.match(contributing, /jscraik\/<linear-key>-<short-description>/);
-  assert.match(contributing, standaloneRemediationPolicy);
-  assert.match(workflow, standaloneRemediationPolicy);
-  assert.match(workflow, /new-task\.sh --prepare --standalone --branch-prefix jscraik/);
-  assert.match(contributing, /new-task\.sh --prepare --standalone --branch-prefix jscraik/);
-  assert.match(codexEnforced, /WORKTREE_BRANCH_PREFIX="\$\{WORKTREE_BRANCH_PREFIX:-jscraik\}"/);
-  assert.match(pullRequestTemplate, /jscraik\/<linear-key>-<short-description>/);
-  assert.match(pullRequestTemplate, standaloneRemediationPolicy);
-  assert.doesNotMatch(pullRequestTemplate, /jscraik\/feature\/\*/);
+  assert.equal(contract.issueTrackingPolicy?.requireBranchIssueKey, false);
+  assert.equal(contract.issueTrackingPolicy?.requirePrIssueKey, false);
+  assert.match(workflow, /new-task\.sh --prepare task-slug/);
+  assert.match(pullRequestTemplate, /Branch name uses a dedicated lower-case task slug/);
 });
 
 check("required agent governance surfaces describe portfolio operations", () => {
@@ -470,9 +461,9 @@ check("CircleCI retains check labels and success-only Astro dependency", () => {
     return [options.name ?? job, { job, ...options }];
   }));
   assert.deepEqual(Object.keys(byName).sort(), [
-    "pr-template", "linear-gate", "risk-policy-gate", "dependency-scan",
-    "orb-pinning", "docs-gate", "lint", "typecheck", "test", "audit",
-    "native-linear-gate", "native-risk-policy-gate", "native-docs-gate", "native-docs-release-rehearsal",
+    "pr-template", "dependency-scan",
+    "orb-pinning", "lint", "typecheck", "test", "audit",
+    "native-risk-policy-gate", "native-docs-gate", "native-docs-release-rehearsal",
     "check", "memory", "security-scan", "snyk-dependency-scan", "publish-pages", "release-portfolio",
   ].sort());
   assert.equal(jobs.length, Object.keys(byName).length);
@@ -494,7 +485,7 @@ check("CircleCI retains check labels and success-only Astro dependency", () => {
     assert.ok(byName["security-scan"].command.includes(scanner));
   }
   assert.deepEqual(byName["publish-pages"].requires, [
-    "dependency-scan", "orb-pinning", "docs-gate", "lint", "typecheck",
+    "dependency-scan", "orb-pinning", "native-docs-gate", "lint", "typecheck",
     "test", "audit", "check", "memory", "security-scan",
   ]);
   assert.deepEqual(byName["publish-pages"].filters, { branches: { only: "main" }, tags: { ignore: "/.*/" } });

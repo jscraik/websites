@@ -46,17 +46,14 @@ worktree, or a prior review do not prove current hosted checks, current-head
 review, resolved conversations, or merge state.
 
 The Linear project URL is synchronized across the Harness contract, package
-metadata, and GitHub issue intake. A standalone review-remediation PR may keep
-the `jscraik/` branch prefix without an issue key when its body records a
-concrete Linear `n/a` reason; issue-linked delivery still uses the generated
-`jscraik/<linear-key>-<short-description>` branch.
+metadata, and GitHub issue intake. Issue linkage is optional for branches and PRs.
 
 For the solo-maintainer workflow, use the hosted human approval quorum. When
 that quorum is zero, no independent current-head human approval is required.
 A non-zero quorum requires that many independent current-head human approvals.
 A waiver of any other requirement needs an explicit policy exception and does
 not become an independent approval. Keep current local validation, hosted checks,
-review artifacts, Linear linkage, and merge readiness as distinct evidence
+review artifacts and merge readiness as distinct evidence
 lanes.
 
 Codex's authenticated current-head completion summary is a supported review
