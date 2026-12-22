@@ -12,7 +12,10 @@ import { Button } from "@brainwav/brand-kit/ui/button"
 | File | Use it for | Note |
 |---|---|---|
 | `button` | An action, or a link with `asChild` | One default (orange) button per view |
-| `email-field` | Collecting an address | Sends only when `action` is set |
+| `enquiry-form` | Asking about work | `onSubmit` must send, and throw on failure |
+| `email-field` | Collecting an address | Sends only when `onSubmit` is set |
+| `field`, `use-form` | Building another form | Errors show on leaving or sending, then clear as you type |
+| `textarea`, `checkbox` | Longer text, yes or no | Wrap a checkbox and its words in one `label` |
 | `copy-button` | Copying a short piece of text | |
 | `input`, `label` | Other form fields | Every input needs a label |
 | `accordion` | A short answer shown in place | Not for content people must not miss |

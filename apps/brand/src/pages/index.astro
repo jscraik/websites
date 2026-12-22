@@ -2,6 +2,9 @@
 import { getImage } from "astro:assets";
 import { Content, getHeadings } from "@brainwav/brand-kit/guide";
 import Showcase from "../components/Showcase";
+import Foundations from "../components/Foundations.astro";
+import Digital from "../components/Digital.astro";
+import { Moon, Sun } from "lucide-react";
 import neuron from "@brainwav/brand-kit/assets/brainwav.png";
 import "@brainwav/brand-kit/tokens.css";
 import "@brainwav/brand-kit/theme.css";
@@ -50,8 +53,12 @@ const tiles = [
     <header>
       <a href="#top">br<span class="bw-ai">AI</span>nwav</a>
       <span>Brand guide · Working edition</span>
+      <a class="jump wide-only" href="#foundations">Foundations</a>
       <a class="jump" href="#components">Components</a>
-      <button type="button" class="theme" aria-pressed="false">Dark mode</button>
+      <button type="button" class="theme">
+        <span class="to-dark"><Moon aria-hidden="true" size={16} />Dark mode</span>
+        <span class="to-light"><Sun aria-hidden="true" size={16} />Light mode</span>
+      </button>
     </header>
     <main id="top">
       <nav class="mosaic" aria-label="Guide chapters">
@@ -78,22 +85,22 @@ const tiles = [
           </a>
         ))}
       </nav>
+      <Foundations />
       <section id="components" class="show" aria-labelledby="components-title">
         <div class="show-intro">
           <h2 id="components-title">Components</h2>
-          <p>shadcn/ui in your brand. “Portfolio” means jscraik.com already has this pattern; “New” is proposed for brainwav.io.</p>
+          <p>Try each one. “Portfolio” means jscraik.com already has the pattern; “New” is proposed for brainwav.io.</p>
         </div>
         <Showcase client:load chapters={chapters} />
       </section>
       <article class="bw-reading"><Content /></article>
+      <Digital />
     </main>
     <script is:inline>
       const root = document.documentElement, theme = document.querySelector(".theme");
-      theme.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
       theme.addEventListener("click", () => {
         const dark = root.dataset.theme !== "dark";
         root.dataset.theme = dark ? "dark" : "light";
-        theme.setAttribute("aria-pressed", String(dark));
         try { localStorage.setItem("bw-theme", root.dataset.theme); } catch {}
       });
     </script>

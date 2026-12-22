@@ -121,12 +121,48 @@ Every pair below passes 4.5:1 for normal text.
 - Spacing steps in px: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128.
 - Page gutter: `clamp(24px, 5vw, 64px)`.
 
+### Icons
+
+- Lucide, 2 px line on a 24 px grid. 16 px in buttons, 18 px in links, 24 px on a row of its own.
+
 ### Motion
 
-These values are what the portfolio already uses.
+Jamie supplied these rules on 22 December 2026. They replace the earlier 400 ms entrance and single easing curve.
 
-- Durations: 150 ms for feedback, 250 ms for changes, 400 ms for larger entrances.
-- Easing: `cubic-bezier(0.22, 0.61, 0.36, 1)`.
+**Easing: ask in this order.**
+
+| The change | Easing |
+|---|---|
+| Entering or leaving the screen | `ease-out` (`--bw-ease-out`) |
+| Moving or morphing on screen | `ease-in-out` |
+| Hover | `ease` |
+| Constant motion, such as a spinner | `linear` |
+| Anything else | `ease-out` |
+
+**Duration.**
+
+| Element | Duration |
+|---|---|
+| Micro-interactions | 100-150 ms |
+| Tooltips, dropdowns, other standard UI | 150-250 ms |
+| Modals and drawers | 200-300 ms |
+
+- UI animation stays under 300 ms. A demonstration that exists to show a curve may run longer.
+- Larger elements and longer distances take longer. Exits are about 20% faster than entrances.
+
+**Practical fixes.**
+
+| Problem | Fix |
+|---|---|
+| A button feels unresponsive | `scale(0.97)` on `:active` |
+| Something appears from nowhere | Start at `scale(0.95)`, never `scale(0)` |
+| Movement shakes | `will-change: transform`, only once you see it |
+| Hover flickers | Move a child, not the hovered element |
+| A popover grows from the wrong place | Set `transform-origin` to its trigger |
+| Tooltips in a row feel slow | No delay or animation after the first |
+| A small button is hard to tap | 44 px hit area, with a pseudo-element if needed |
+| It still feels off | A blur under 20 px to mask the change |
+
 - Keep titles still on hover. Move the content inside the frame.
 - With reduced motion, remove movement. Everything must work without hover.
 
@@ -135,6 +171,18 @@ These values are what the portfolio already uses.
 - Use a shared shadcn/ui component from [`ui/`](ui/README.md) first. For anything interactive they do not cover, add the shadcn/ui component there. Use a plain `a` or `button` where that is all it is.
 - Do not add another UI or animation library, or build a custom control, without Jamie's approval.
 - Every control works by keyboard, with a visible focus outline and a 44 px touch target.
+
+### Text details
+
+Jamie supplied these on 22 December 2026.
+
+- Body text is 65 characters wide at most.
+- Prices and other number columns use `tabular-nums`.
+- Truncate with `text-overflow: ellipsis`, not typed dots.
+- Uppercase labels get looser letter spacing.
+- Give each font a fallback with a similar x-height and weight, so loading does not shift the layout. The current fallbacks have not been measured.
+- Underline links only. Emphasise other text with weight or colour.
+- Use bold for emphasis in the interface. Keep italic for citations and stress in prose.
 
 ### Lines, focus and width
 

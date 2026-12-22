@@ -18,7 +18,7 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
   return (
     <>
       <Button variant="outline" onClick={copy}>
-        {result === "Copied" ? <CheckIcon /> : <CopyIcon />}
+        {result === "Copied" ? <CheckIcon className="animate-in zoom-in-95 duration-150" /> : <CopyIcon />}
         {result || label}
       </Button>
       <span className="sr-only" role="status">{result}</span>

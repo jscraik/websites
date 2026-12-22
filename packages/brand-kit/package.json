@@ -8,7 +8,10 @@
     "./theme.css": "./ui/theme.css",
     "./guide": "./BRAND-GUIDE.md",
     "./assets/*": "./assets/*",
-    "./ui/*": "./ui/*.tsx"
+    "./ui/use-form": "./ui/use-form.ts",
+    "./ui/*": "./ui/*.tsx",
+    "./design": "./DESIGN.md",
+    "./taste": "./taste/DIRECTION.md"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",

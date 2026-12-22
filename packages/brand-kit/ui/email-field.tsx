@@ -1,35 +1,44 @@
-import * as React from "react"
+import { CircleCheckIcon, LoaderCircleIcon } from "lucide-react"
 import { Button } from "./button"
+import { Field } from "./field"
 import { Input } from "./input"
-import { Label } from "./label"
+import { emailError, useForm, useReady } from "./use-form"
 
-/* Without `action` nothing is sent: the field only checks the address. */
-export function EmailField({ label = "Email address", button = "Check email", note = "", action }: { label?: string; button?: string; note?: string; action?: string }) {
-  const id = React.useId()
-  // With no action, pressing before React loads would put the address in the URL.
-  const [ready, setReady] = React.useState(false)
-  React.useEffect(() => setReady(true), [])
-  const [state, setState] = React.useState<"idle" | "ok" | "bad">("idle")
-
-  function submit(event: React.FormEvent<HTMLFormElement>) {
-    const field = event.currentTarget.elements.namedItem("email") as HTMLInputElement
-    const ok = field.validity.valid && /\.[^@.]+$/.test(field.value)
-    if (!ok || !action) event.preventDefault()
-    setState(ok ? "ok" : "bad")
-  }
-
-  const message = state === "bad" ? "Enter an email address like name@example.com."
-    : state === "ok" ? (action ? "Sending…" : "That address looks right. Nothing was sent.")
-    : note
+/* Without `onSubmit` nothing is sent: the field only checks the address. */
+export function EmailField({ label = "Email address", button = "Check email", hint, done = "That address looks right. Nothing was sent.", onSubmit }: {
+  label?: string
+  button?: string
+  hint?: string
+  done?: string
+  onSubmit?: (email: string) => unknown
+}) {
+  const form = useForm({
+    initial: { email: "" },
+    validate: ({ email }): { email?: string } => (emailError(email) ? { email: emailError(email) } : {}),
+    onSubmit: ({ email }) => onSubmit?.(email.trim()),
+  })
+  const ready = useReady()
+  const sending = form.status === "sending"
 
   return (
-    <form action={action} method={action ? "post" : undefined} noValidate onSubmit={submit} className="grid gap-2">
-      <Label htmlFor={id}>{label}</Label>
-      <div className="flex flex-wrap gap-3">
-        <Input id={id} name="email" type="email" autoComplete="email" required aria-invalid={state === "bad"} aria-describedby={`${id}-message`} className="min-w-48 flex-1 bg-card" />
-        <Button type="submit" disabled={!action && !ready}>{button}</Button>
-      </div>
-      <p id={`${id}-message`} role="status" className={state === "bad" ? "text-sm text-destructive" : state === "ok" ? "text-sm text-success" : "text-sm text-muted-foreground"}>{message}</p>
+    <form noValidate onSubmit={form.submit} className="grid gap-2">
+      <Field label={label} hint={hint} error={form.error("email")}>
+        {(control) => (
+          <div className="flex flex-wrap gap-3">
+            <Input {...control} name="email" type="email" autoComplete="email" autoCapitalize="none" spellCheck={false}
+              value={form.values.email} onChange={(event) => form.set("email", event.target.value)} onBlur={() => form.blur("email")}
+              className="min-w-48 flex-1 bg-card" />
+            <Button type="submit" disabled={!ready || sending} className="min-w-32">
+              {sending && <LoaderCircleIcon className="animate-spin" />}
+              {sending ? "Sending…" : button}
+            </Button>
+          </div>
+        )}
+      </Field>
+      <p role="status" className="min-h-5 text-sm text-success">
+        {form.status === "sent" && <><CircleCheckIcon aria-hidden className="mr-1.5 inline size-4 align-[-3px]" />{done}</>}
+        {form.status === "failed" && <span className="text-destructive">That didn’t send. Try again.</span>}
+      </p>
     </form>
   )
 }

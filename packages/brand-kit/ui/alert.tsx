@@ -7,11 +7,11 @@ const alertVariants = cva(
   {
     variants: {
       variant: {
-        success: "bg-card text-success",
-        warning: "bg-card text-warning",
+        success: "bg-[color-mix(in_oklch,currentColor_8%,var(--card))] border-current/30 text-success",
+        warning: "bg-[color-mix(in_oklch,currentColor_8%,var(--card))] border-current/30 text-warning",
         default: "bg-card text-card-foreground",
         destructive:
-          "bg-card text-destructive *:data-[slot=alert-description]:text-destructive/90 [&>svg]:text-current",
+          "bg-[color-mix(in_oklch,currentColor_8%,var(--card))] border-current/30 text-destructive *:data-[slot=alert-description]:text-destructive/90 [&>svg]:text-current",
       },
     },
     defaultVariants: {
