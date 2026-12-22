@@ -12,6 +12,8 @@ colors:
   deep: "#0f0f0f"
   slate: "#424242"
   white: "#fff"
+  # Only behind the supplied artwork, which is painted on pure black. Not a brand colour.
+  artwork-black: "#000"
   charcoal-1: "#1c1c1c"
   charcoal-2: "#242424"
   ink-12: "rgb(20 20 20 / .12)"

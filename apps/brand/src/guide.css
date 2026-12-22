@@ -19,7 +19,7 @@ header > span { font-size: var(--bw-text-label); color: var(--body); }
 .lead { grid-column: 1 / span 3; grid-row: 1 / span 2; container-type: inline-size; display: flex; flex-direction: column; justify-content: center; gap: 1.25rem; padding: 0 clamp(28px, 3vw, 56px); background: var(--bg); }
 .lead h1 { margin: 0; font: 400 clamp(var(--bw-text-h1), 11.4cqw, var(--bw-text-display)) / 1.02 var(--bw-heading); letter-spacing: -.025em; text-wrap: balance; }
 .lead p { margin: 0; max-width: 40ch; color: var(--body); }
-.art { grid-column: 4 / span 3; grid-row: 1 / span 2; background: #000 center / contain no-repeat; } /* The artwork is painted on pure black. */
+.art { grid-column: 4 / span 3; grid-row: 1 / span 2; background: var(--bw-artwork-black) center / contain no-repeat; }
 .mosaic::after { content: ""; grid-column: 5; grid-row: 5; background: var(--bg); }
 .mosaic a { container-type: size; display: flex; flex-direction: column; justify-content: space-between; gap: .5rem; min-width: 0; overflow: hidden; padding: 24px; background: var(--tile); color: var(--fg); text-decoration: none; }
 .mosaic a:focus-visible { outline-offset: -4px; }

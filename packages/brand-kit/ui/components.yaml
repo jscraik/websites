@@ -150,7 +150,7 @@ input:
     </>
 
 item:
-  use: A short list where each row has a title and one line about it.
+  use: A short list where each row has a title and one line about it. Use `size="flush"` when the rows should line up with the text around them.
   limits:
     description-lines: 2
   not:

@@ -1,6 +1,8 @@
 import { useEffect, useState, type ReactNode } from "react"
 import { Button } from "@brainwav/brand-kit/ui/button"
 import { Input } from "@brainwav/brand-kit/ui/input"
+import { Label } from "@brainwav/brand-kit/ui/label"
+import { Toggle } from "@brainwav/brand-kit/ui/toggle"
 import "./practice.css"
 
 function Options({ title, values, value, change }: {
@@ -96,7 +98,7 @@ function Spacing() {
   const [guides, setGuides] = useState(false)
   return <Study title="Which label belongs to which value?" hint="Compare equal gaps with the proposed 4 px gap inside a group and 24 px between groups. Show the gaps to see where that space goes.">
     <Options title="Vertical gaps" values={["12 / 12 px", "4 / 24 px", "8 / 48 px"]} value={gap} change={change} />
-    <label className="try-check"><input type="checkbox" checked={guides} onChange={e => setGuides(e.target.checked)} />Show gaps</label>
+    <Toggle variant="outline" className="w-fit" pressed={guides} onPressedChange={setGuides}>Show gaps</Toggle>
     <dl className="try-sheet try-gaps" data-guides={guides}>
       {["Project", "Version", "Last check"].map((label, i) => <div key={label} style={{ marginTop: i ? [12, 24, 48][gap] : 0 }}>
         <dt>{label}</dt><dd style={{ marginTop: [12, 4, 8][gap] }}>{["Skills SDK", "1.2.0", "Today at 09:15"][i]}</dd>
@@ -162,7 +164,7 @@ function VersionForm({ mode, delay }: { mode: number, delay: number }) {
       e.preventDefault()
       if (!pending) check(delay ? 3000 : 600)
     }}>
-      <label htmlFor="sample-version">Version</label>
+      <Label htmlFor="sample-version">Version</Label>
       <div><Input id="sample-version" value={version} readOnly={pending} aria-invalid={phase === "error"}
         aria-describedby="sample-result" onChange={e => edit(e.target.value)} />
         <Button type="submit" disabled={pending}>{pending && mode ? "Checking…" : "Check"}</Button>

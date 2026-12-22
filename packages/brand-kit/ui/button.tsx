@@ -25,6 +25,10 @@ const buttonVariants = cva(
         icon: "size-11",
       },
     },
+    // A text link sits flush with the words around it, and may wrap.
+    compoundVariants: [
+      { variant: "link", size: "default", class: "h-auto min-h-11 px-0 has-[>svg]:px-0 text-left whitespace-normal" },
+    ],
     defaultVariants: {
       variant: "default",
       size: "default",

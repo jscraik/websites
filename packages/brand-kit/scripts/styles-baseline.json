@@ -1,7 +1,1 @@
-{
-  "apps/brand/src/components/Practice.tsx | plain-control | <input type=checkbox>": 1,
-  "apps/brand/src/components/Practice.tsx | plain-control | <label>": 1,
-  "apps/brand/src/components/Showcase.tsx | restyled-component | <Button> h-auto whitespace-normal px-0 text-left text-foreground underline": 1,
-  "apps/brand/src/components/Showcase.tsx | restyled-component | <Item> px-0 text-foreground no-underline": 1,
-  "apps/brand/src/guide.css | typed-colour | #000": 1
-}
+{}

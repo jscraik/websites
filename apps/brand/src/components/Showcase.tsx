@@ -81,7 +81,7 @@ function Toasts() {
       <p role="status">Draft: {deleted ? "deleted" : "Release notes"}</p>
       <Choice legend="Pretend the publishing" options={["Works", "Fails"]} value={outcome} onChange={setOutcome} />
       <div className="row">
-        <Button variant="link" className="h-auto min-h-11 whitespace-normal px-0 text-left text-foreground underline" onClick={() => toast("Saved", { description: "Press again and these pile up." })}>See what not to do: a new message every press</Button>
+        <Button variant="link" onClick={() => toast("Saved", { description: "Press again and these pile up." })}>See what not to do: a new message every press</Button>
       </div>
       <Toaster />
     </>
@@ -164,7 +164,7 @@ export default function Showcase({ chapters }: { chapters: { slug: string; name:
         <ItemGroup>
           {[["#04--colour", "Pick a colour", "Scales and pairs"], ["#05--type-and-imagery", "Set the type", "Newsreader and Geist"]].map(([href, title, note]) => (
             <div key={href} role="listitem">
-              <Item asChild className="px-0 text-foreground no-underline">
+              <Item asChild size="flush">
                 <a href={href}>
                   <ItemContent><ItemTitle>{title}</ItemTitle><ItemDescription>{note}</ItemDescription></ItemContent>
                   <ItemActions><ArrowRightIcon className="size-4" /></ItemActions>

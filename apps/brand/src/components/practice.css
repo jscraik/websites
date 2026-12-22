@@ -4,8 +4,8 @@
 .try-example { display: grid; gap: 16px; min-width: 0; grid-template-columns: minmax(0, 1fr); }
 .try-options { padding: 0; margin: 0; border: none; min-width: 0; }
 .try-options legend, .try-study dt, .try-study small { padding: 0; font-size: var(--bw-text-label); color: var(--bw-muted); }
-.try-options label, .try-check { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; padding-right: 24px; cursor: pointer; }
-.try-options input, .try-check input, .try-slider input { accent-color: var(--bw-focus); margin: 0; cursor: pointer; }
+.try-options label { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; padding-right: 24px; cursor: pointer; }
+.try-options input, .try-slider input { accent-color: var(--bw-focus); margin: 0; cursor: pointer; }
 .try-options label:has(:checked) { font-weight: 600; }
 .try-sheet, .try-list, .try-actions { background: var(--bw-surface); padding: 24px; margin: 0; }
 .try-study .try-sheet p { max-width: none; }
