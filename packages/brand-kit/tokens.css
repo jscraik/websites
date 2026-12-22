@@ -1,0 +1,21 @@
+@font-face{font-family:"Montserrat";font-weight:500;font-display:swap;src:url(assets/montserrat-latin-500-normal.woff2) format("woff2")}@font-face{font-family:"Roboto Slab";font-weight:700;font-display:swap;src:url(assets/roboto-slab-latin-700-normal.woff2) format("woff2")}
+:root {
+  --bw-ink:#292929;
+  --bw-paper:#f5f5f5;
+  --bw-ai-orange:#fd7b33;
+  --bw-teal:#56b4be;
+  --bw-deep:#0f0f0f;
+  --bw-slate:#424242;
+  --bw-heading:"Roboto Slab",Georgia,serif;
+  --bw-sans:Montserrat,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --bw-mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+.bw-reading {background:var(--bw-paper);color:var(--bw-ink);font:500 1rem/1.55 var(--bw-sans)}
+.bw-reading a {color:var(--bw-ink);text-decoration:underline}
+.bw-dark {background:var(--bw-ink);color:var(--bw-paper)}
+.bw-dark a {color:var(--bw-teal)}
+.bw-dark .bw-ai {color:var(--bw-ai-orange)}
+.bw-action {background:var(--bw-ai-orange);color:var(--bw-ink);border:2px solid currentColor;padding:.6em 1em;font-weight:500}
+.bw-dark .bw-action {color:var(--bw-ink)}
+
+.bw-reading :is(h1,h2,h3) {font-family:var(--bw-heading);font-weight:700}

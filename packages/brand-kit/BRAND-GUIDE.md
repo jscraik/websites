@@ -1,0 +1,205 @@
+# Build with AI. Know what worked.
+
+Brand field guide   /   0.5   /   Working edition
+
+![brAInwav](assets/brainwav.png)
+
+Jamie Scott Craik
+
+## 01 / Purpose
+# Come back to work you can follow.
+
+You open yesterday’s pull request. The last message says “done”. Which version passed? Did anyone try the installed plugin? Where do you start?
+
+brAInwav makes developer tools for that moment. Use this guide when writing a README, designing a screen or handing work to the next person. Start with the job. Pick one result the reader can check.
+
+### Mission
+Help people who build software with AI recover the thread, direct the work and check what changed.
+
+### Vision
+A developer can return after a week away and make the next decision without replaying a conversation.
+
+### Five principles
+- **Resilience.** Leave a starting point for someone who had to stop.
+- **Originality.** Begin with a problem you’ve seen first-hand.
+- **Passion.** Explain what made the awkward case worth exploring.
+- **Quality.** Name the version, environment and check.
+- **Accessibility.** Use readable type and give every meaningful colour a label.
+
+**Personality**   Curious, precise, candid, patient, practical.
+
+## 02 / Positioning
+# A job worth putting our name to
+
+For developers working across AI sessions, code reviews and releases, brAInwav builds tools that connect a decision to the work behind it. Someone returning to a project can see what changed, inspect the evidence and choose the next step.
+
+### Does the product belong?
+It should help someone resume, direct or verify software work. Write the sentence “After using it, I can …” and point to the screen, file or command that makes the sentence true. If all you can say is “it uses AI”, keep working on the description.
+
+### How to sign it
+| Relationship | First public mention | After that |
+|---|---|---|
+| Owned product | Skills SDK by brAInwav | Skills SDK |
+| Owned integration | Product name by brAInwav | Put tested compatibility on its own line. |
+| Third-party or coursework | Keep the author’s title | Credit a contribution only by agreement. |
+| Ownership unclear | Keep the existing name | Ask Jamie before adding a byline. |
+
+**Keep identifiers stable.** Preserve package names, commands, domains, repositories and URLs exactly. Check name conflicts before launch. A display name grants no endorsement or permission to use a vendor mark.
+
+## 03 / Artwork
+# Give the neuron room.
+
+![brAInwav](assets/brainwav.png)
+
+### Large placements
+Use the supplied 1024 × 1024 PNG intact on a cover, About page or launch graphic. Keep the dark field. Allow one sixteenth of its width outside every edge. At 320 px, that means 20 px clear.
+
+### Narrow placements
+Below 320 px wide or 50 mm in print, set **brAInwav** as live text. Use Montserrat Medium at 18 px or larger on screen with half an em clear. On Ink, colour only AI orange. On Paper, use solid Ink.
+
+### At icon size
+Use a distinct product symbol. Inspect it at 24 and 48 px. If none exists, label the product in text. No separate stacked, reversed or icon artwork has been approved.
+
+**Avoid** stretching, cropping branches, adding shadows, outlining letters, recolouring the image or extracting AI as a badge. These size and spacing limits are proposed starting points. Proof the smallest use.
+
+## 04 / Colour
+# Orange carries the emphasis.
+
+<div class="swatches"><b>Paper</b><b>Teal</b><b>Orange</b><b>Ink</b></div>
+
+| Role | Hex | RGB | CMYK estimate | Use |
+|---|---|---|---|---|
+| Paper | #f5f5f5 | 245 245 245 | 0 0 0 4 | Reading surface |
+| Teal | #56b4be | 86 180 190 | 55 5 0 25 | Links on Ink, diagrams |
+| Orange | #fd7b33 | 253 123 51 | 0 51 80 1 | AI detail, action fill |
+| Ink | #292929 | 41 41 41 | 0 0 0 84 | Text and dark field |
+| Deep | #0f0f0f | 15 15 15 | 0 0 0 94 | Supporting dark canvas |
+| Slate | #424242 | 66 66 66 | 0 0 0 74 | Supporting panel with Paper text |
+
+Keep the four core colours first. Reserve the 2023 orange (#f5793b) for archived layouts. Use #fd7b33 for new work.
+
+### Pair by contrast
+Ink gives **13.34:1** against Paper, **6.00:1** against Teal and **5.58:1** against Orange. On Paper, underline links in Ink. Teal (2.22:1) and Orange (2.39:1) need an Ink outline for meaningful shapes on Paper. Never pair the accents for text.
+
+Use 4.5:1 for normal text and 3:1 for large text and control boundaries as minimum targets. Label states in words. Check focus and hover in context.
+
+**Artwork exception**   Keep the supplied image intact. Its blue glow belongs to that image. Use the core palette for new layouts.
+
+**Print**   CMYK numbers are rough conversions. Ask the printer to proof against the stock and profile. No Pantone matches are specified.
+
+## 05 / Type and imagery
+# Let the result lead.
+
+| Level | Family and weight | Screen size | Line height | Job |
+|---|---|---|---|---|
+| H1 | Roboto Slab 700 | 40–56 px | 1.1 | One outcome |
+| H2 | Roboto Slab 700 | 28–36 px | 1.2 | A new task |
+| H3 | Roboto Slab 700 | 20–24 px | 1.3 | A step |
+| Body | Montserrat 500 | 16–18 px | 1.55 | Explanation |
+| Caption | Montserrat 500 | 14–16 px | 1.45 | Scope and source |
+| Label | Montserrat 500 | 14–16 px | 1.3 | Action or state |
+
+Set titles and headings in Roboto Slab Bold, with Georgia or serif as fallback. Set subtitles and paragraphs in Montserrat Medium. Fall back to system-ui, -apple-system, Segoe UI, Arial or sans-serif. Keep normal tracking, with up to −0.02em on large titles. Aim for 60–75 characters per line. Let headings wrap at narrow widths.
+
+Use ui-monospace, SFMono-Regular, Consolas or monospace at 400 or 600 for commands, paths and versions. Keep code copyable.
+
+### Show the work
+Choose one readable screenshot with sample data or a naturally lit photo of a real workspace. Crop distractions and remove private details. On Ink, use teal branching lines to explain a relationship, with a word at each endpoint. Draw icons on a 24 px grid with a 2 px stroke and a text label. Skip robot faces, stock handshakes and decorative code.
+
+## 06 / Voice
+# Write for someone picking this up tomorrow.
+
+Sound like a colleague who has just checked the work and saved you a place to start.
+
+| Quality | Use | Avoid |
+|---|---|---|
+| Direct | The package check passed locally. | Validation has been performed. |
+| Precise | The installed copy still needs a test. | Everything works. |
+| Helpful | Open the report and check the file path. | Invalid input. |
+| Honest | I couldn’t reproduce it on this version. | Fixed for everyone. |
+| Human | You can pick up at step 3. | Reinitiate the workflow. |
+
+**Tone by situation.** Be curious in a tutorial, brief in a review, calm when something breaks and quietly pleased in a release note. Use “I” for Jamie’s own observations and “you” for the reader’s choices.
+
+**House style.** Use British English and sentence case. Aim for 10–20 words per sentence. Use full stops and natural contractions. Spell out one to nine in prose. Use digits for counts in results, dates, steps and versions. Keep literal error text unchanged.
+
+**Support.** Ask for one detail at a time. “Which version is installed? We can compare it with the one you tested.”
+
+**Errors.** Offer a recovery step. “Choose a folder that contains SKILL.md.” Keep humour out of errors and lost-work messages. Prefer active verbs and skip false urgency.
+
+**Prefer**   pick up, check, compare, inspect, show, change, reproduce, local, pending, next step.
+
+**Avoid**   unlock, seamless, frictionless, revolutionary, effortless, magical, supercharge, cutting-edge, game-changing, guaranteed.
+
+## 07 / Messaging
+# Build with AI. Know what worked.
+
+Working tagline for a cover or homepage. Use it once. In a product listing, lead with the task instead.
+
+### Core message
+You can pick up an AI-assisted change and see what still needs checking.
+
+### What makes that credible?
+| Promise | Evidence to show | Sample copy |
+|---|---|---|
+| Resume the work | Last decision and open step | The draft is saved. Start with the two unanswered questions. |
+| Direct the change | Preview or explicit choice | Review the file list before you apply the changes. |
+| Check the result | A report tied to a version | The local checks passed. The hosted run is still pending. |
+
+### Product copy
+**Skills SDK by brAInwav**\
+Check an Agent Skills package without running it or changing its files. Inspect the package and save a versioned receipt locally.
+
+**PR Shepherd by brAInwav**\
+See which checks still need attention before you merge.
+
+Use the bylines only for confirmed owned products. Verify each capability against the version being described. A passing check alone gives no authority to merge.
+
+## 08 / Digital
+# One decision per screen
+
+<div class="demo"><strong>br<span>AI</span>nwav</strong>　 /　 Skills SDK<h2>Check a skill before you run it.</h2><p>Validate the package structure locally. The files stay unchanged.</p><b>Read the quick start</b></div>
+
+**Website.** Keep the live name in the header. Put one action beside the benefit. Use Ink on Orange, underline secondary links and keep keyboard focus visible. On mobile, stack the action below the copy.
+
+**Social.** Use a product symbol for a product account. For a parent account, preview the full square under the platform mask and use a text profile name if it clips. Pair one cropped example with a short caption and useful alt text.
+
+> A local pass answers one question. Did the installed copy behave the same way? Here’s how to check both.
+
+**Email.** Start with the outcome in a plain text header. Give one next action and sign “Jamie Scott Craik · brAInwav”. Use a link to the relevant guide in place of an image footer.
+
+## 09 / Print and presentations
+# Make the evidence readable.
+
+### Business card
+Use an 85 × 55 mm landscape card. Leave 5 mm inside the trim. Set the name in 14 pt Roboto Slab Bold, then Jamie Scott Craik and one verified contact route in 10 pt. Keep the reverse for the working line. Use a live wordmark on the front.
+
+### Letterhead
+On A4, leave 20 mm margins. Put brAInwav at top left and the date at top right. Set the subject above 11–12 pt body copy. Put contact details and page number in the footer. Keep the same order in a selectable-text PDF.
+
+### Presentations
+Use 16:9. Give the cover a square artwork area and a separate title. Set titles at 36–48 pt, body at 24–30 pt and captions at 18 pt or larger. Move detailed logs to a linked appendix. Use one claim and one piece of evidence per slide.
+
+> **Local checks passed. The installed build is still untested.**\
+> Show the version and the check output. End with who will test the installed build.
+
+**Before printing**   Proof the orange, thin teal lines and smallest text at actual size. Keep the raster artwork within its available resolution. At 300 ppi, the supplied PNG spans about 87 mm.
+
+## 10 / Handover
+# Leave a useful last line.
+
+> **Example handover**\
+> I changed the package description. The local check passed against the edited files. The installed plugin still shows the old wording. Next, compare its version with the package I tested.
+
+### Before sharing
+- Confirm ownership and spell brAInwav exactly. Preserve every technical identifier.
+- Name the job and give the reader one clear next action.
+- Tie results to the version and environment checked. Separate local, installed, hosted and released states.
+- Keep personal history private unless Jamie chooses the wording and audience.
+- Use intact artwork or live text. Check the smallest crop and the actual contrast.
+- Remove private data. Confirm permission for vendor marks, claims and publication.
+
+### Files and decisions
+Jamie Scott Craik owns brand decisions. Send questions to Jamie through the existing project review channel with the placement, draft and decision needed.
+
+Start with **brand.yaml** for settings and **tokens.css** for web styles. Use **assets/brainwav.png** for new layouts. The original JPEG remains in **assets/brainwav-original.jpg**. Record changes with the owner, date and a proof. This edition proposes working defaults.

@@ -4,6 +4,17 @@ This repository contains the source configured with [jscraik.com](https://jscrai
 
 Jamie’s working career direction is customer-facing AI workflow delivery and developer experience. The promise is `Making AI-assisted developer work inspectable.` Role labels remain provisional, and the site is not permitted to claim employment, affiliation, external adoption, production readiness, or outcome evidence that source repositories do not establish. The existing AI-native DevRel article remains a historical position piece rather than a fixed job-title claim.
 
+## Local npm workspaces
+
+Run `npm ci` at the repository root with the pinned Node version. The root remains the public portfolio. Its `npm run dev`, `npm run build` and `dist/` paths stay unchanged.
+
+| Workspace | Purpose | Root command |
+| --- | --- | --- |
+| [apps/brand](apps/brand/README.md) | Private brAInwav guide preview on port 4322 | `npm run dev:brand` |
+| [packages/brand-kit](packages/brand-kit) | Draft guide, tokens, fonts, licences and supplied artwork | `npm run test:brand` |
+
+Run `npm run build:all` to build both sites locally. The preview writes to `apps/brand/dist/`. Keep that directory separate from the portfolio upload. The draft kit has no authority over the canonical contract below.
+
 ## Canonical Brand Contract
 
 Version 1.1.0 of the brAInwav Design System projects the accepted `jamie-brain-brand-system/v1` decision dated 2026-07-15.

@@ -1,0 +1,22 @@
+# brAInwav working context
+
+Jamie Scott Craik makes tools for developers working with AI. The recurring problem is coming back to a change and working out which decisions still stand. Use the reader’s next decision as the starting point.
+
+The name has a personal origin. Leave that account with Jamie. Ask separately for permission and wording for a particular audience.
+
+## Copy patterns
+
+- README opening — What can I do? What changes on my machine? Where is the smallest example?
+- Review — Which revision did I inspect? What passed? What still needs a decision?
+- Recovery — What was saved? Where can I resume? What is safe to retry?
+- Release — Which version is available, where, and how can someone check it?
+
+## Decision record
+
+Record the owner, date, audience, placement, exact name, identifiers to preserve, evidence for the claim, smallest rendered size, contrast result and outstanding approval.
+
+## Version 0.5
+
+The PNG replaces the smaller JPEG for new placements. The four colours are Jamie’s. Type sizes, spacing, print estimates and messaging are proposals. No new marks, ownership transfers or publication approvals are implied. Keep the CSS, guide and YAML aligned when revising.
+
+The plugin example illustrates a user problem. Do not present it as Jamie’s founding experience. The five principles adapt the reference brand for software work.

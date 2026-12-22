@@ -1,0 +1,35 @@
+---
+import { Content, getHeadings } from "@brainwav/brand-kit/guide";
+import "@brainwav/brand-kit/tokens.css";
+import "../guide.css";
+
+const chapters = getHeadings().filter(({ depth }) => depth === 2);
+const symbols = ["?", "↗", "AI", "●", "Aa", "“”", "!", "@", "#", "✓"];
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>brAInwav | Brand guide</title>
+  </head>
+  <body>
+    <header class="bw-dark">
+      <a href="#contents">br<span class="bw-ai">AI</span>nwav</a>
+      <span>Brand guide · Working edition</span>
+      <a href="#contents">Contents ↑</a>
+    </header>
+    <main>
+      <nav id="contents" aria-label="Guide chapters">
+        {chapters.map(({ slug, text }, i) => (
+          <a href={`#${slug}`}>
+            {text}
+            <span aria-hidden="true">{symbols[i]}</span>
+          </a>
+        ))}
+      </nav>
+      <article class="bw-reading"><Content /></article>
+    </main>
+  </body>
+</html>

@@ -2,6 +2,7 @@
   "name": "brainwav-io",
   "version": "0.1.0",
   "private": true,
+  "workspaces": ["apps/*", "packages/*"],
   "bugs": {
     "url": "https://linear.app/jscraik/project/harness-cockpit-routing-7e06204c08ff"
   },
@@ -12,6 +13,10 @@
   "scripts": {
     "test:flip": "vitest run src/scripts/flip.test.ts",
     "dev": "astro dev",
+    "dev:brand": "npm run dev --workspace @brainwav/brand",
+    "build:brand": "npm run build --workspace @brainwav/brand",
+    "build:all": "npm run build && npm run build --workspaces --if-present",
+    "test:brand": "npm run build:brand && npm test --workspace @brainwav/brand",
     "check": "astro check",
     "lint": "npm run validate:fast",
     "fmt": "npm run fmt:check -- --write",
