@@ -6,6 +6,9 @@ import { Label } from "./label"
 /* Without `action` nothing is sent: the field only checks the address. */
 export function EmailField({ label = "Email address", button = "Check email", note = "", action }: { label?: string; button?: string; note?: string; action?: string }) {
   const id = React.useId()
+  // With no action, pressing before React loads would put the address in the URL.
+  const [ready, setReady] = React.useState(false)
+  React.useEffect(() => setReady(true), [])
   const [state, setState] = React.useState<"idle" | "ok" | "bad">("idle")
 
   function submit(event: React.FormEvent<HTMLFormElement>) {
@@ -24,7 +27,7 @@ export function EmailField({ label = "Email address", button = "Check email", no
       <Label htmlFor={id}>{label}</Label>
       <div className="flex flex-wrap gap-3">
         <Input id={id} name="email" type="email" autoComplete="email" required aria-invalid={state === "bad"} aria-describedby={`${id}-message`} className="min-w-48 flex-1 bg-card" />
-        <Button type="submit">{button}</Button>
+        <Button type="submit" disabled={!action && !ready}>{button}</Button>
       </div>
       <p id={`${id}-message`} role="status" className={state === "bad" ? "text-sm text-destructive" : state === "ok" ? "text-sm text-success" : "text-sm text-muted-foreground"}>{message}</p>
     </form>

@@ -85,12 +85,14 @@ export default function Showcase({ chapters }: { chapters: { slug: string; name:
       <Cell title="Start here links" tag="Portfolio">
         <ItemGroup>
           {[["#04--colour", "Pick a colour", "Scales and pairs"], ["#05--type-and-imagery", "Set the type", "Newsreader and Geist"]].map(([href, title, note]) => (
-            <Item key={href} asChild role="listitem" className="px-0 text-foreground no-underline">
-              <a href={href}>
-                <ItemContent><ItemTitle>{title}</ItemTitle><ItemDescription>{note}</ItemDescription></ItemContent>
-                <ItemActions><ArrowRightIcon className="size-4" /></ItemActions>
-              </a>
-            </Item>
+            <div key={href} role="listitem">
+              <Item asChild className="px-0 text-foreground no-underline">
+                <a href={href}>
+                  <ItemContent><ItemTitle>{title}</ItemTitle><ItemDescription>{note}</ItemDescription></ItemContent>
+                  <ItemActions><ArrowRightIcon className="size-4" /></ItemActions>
+                </a>
+              </Item>
+            </div>
           ))}
         </ItemGroup>
       </Cell>
@@ -105,14 +107,15 @@ export default function Showcase({ chapters }: { chapters: { slug: string; name:
             ))}
           </CarouselContent>
           <div className="row between">
-            <CarouselPrevious className="static size-11 translate-y-0 rounded-md" />
-            <CarouselNext className="static size-11 translate-y-0 rounded-md" />
+            <CarouselPrevious className="static translate-y-0 rounded-md" />
+            <CarouselNext className="static translate-y-0 rounded-md" />
           </div>
         </Carousel>
       </Cell>
 
       <Cell title="Status messages" tag="New" wide>
         <div className="row">
+          {/* "note", not the default "alert": static samples should not be announced on load. */}
           <Alert role="note" variant="success" className="w-auto"><CheckIcon /><AlertTitle>Passed: local checks</AlertTitle></Alert>
           <Alert role="note" variant="destructive" className="w-auto"><XIcon /><AlertTitle>Failed: installed build</AlertTitle></Alert>
           <Alert role="note" variant="warning" className="w-auto"><AlertTriangleIcon /><AlertTitle>Untested: Safari</AlertTitle></Alert>

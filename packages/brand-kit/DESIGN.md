@@ -61,7 +61,7 @@ typography:
 
 ### Libraries
 
-Chosen by Jamie on 22 December 2026. None is installed yet.
+Chosen by Jamie on 22 December 2026. The brand kit and guide already use shared shadcn/ui copies with React and Tailwind. Motion and Electron are not installed, and the portfolio uses none of these copies.
 
 | For | Use |
 |---|---|

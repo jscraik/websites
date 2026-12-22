@@ -16,7 +16,7 @@ import { Button } from "@brainwav/brand-kit/ui/button"
 | `copy-button` | Copying a short piece of text | |
 | `input`, `label` | Other form fields | Every input needs a label |
 | `accordion` | A short answer shown in place | Not for content people must not miss |
-| `toggle-group` | Switching views in place | Use links to go to another page |
+| `toggle-group` | Switching views in place | Use links to go to another page. The group’s `variant` and `size` override an item’s own |
 | `item` | A few next steps | |
 | `carousel` | A row that scrolls sideways | |
 | `alert` | A result, said in words with an icon | |
