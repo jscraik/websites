@@ -72,7 +72,8 @@ GitHub override: CONTRIBUTING.md | Defines portfolio branch naming, Harness chec
   `pages-production` publication workflow; pair that contract with
   `docs/decisions/2026-08-02-circleci-cloudflare-pages-direct-upload.md` and
   keep CircleCI context, Cloudflare custom-domain, and local artifact claims
-  separate.
+  separate. Keep the publish job's jq prerequisite before source validation;
+  exercise its no-network bootstrap fixture with `ruby scripts/test-circleci-docs.rb`.
 - Linear is the repository issue authority. Keep the active project URL
   synchronized across `harness.contract.json`, `package.json` (`bugs.url`),
   and `.github/ISSUE_TEMPLATE/config.yml`; standalone review-remediation PRs

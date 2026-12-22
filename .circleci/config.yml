@@ -320,6 +320,15 @@ jobs:
           name: Install dependencies
           command: npm ci
       - run:
+          name: Ensure jq available for production validation
+          command: |
+            set -euo pipefail
+            if ! command -v jq >/dev/null 2>&1; then
+              apt-get update
+              apt-get install -y --no-install-recommends jq
+            fi
+            jq --version
+      - run:
           name: Validate and build production artifact
           command: ASTRO_TELEMETRY_DISABLED=1 npm run validate:source
       - run:
