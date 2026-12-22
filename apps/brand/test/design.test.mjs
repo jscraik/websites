@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 import { parse } from "yaml";
-import { build, readDesign, stale } from "../../../packages/brand-kit/scripts/theme.mjs";
+import { build, contrast, readDesign, stale } from "../../../packages/brand-kit/scripts/theme.mjs";
 
 test("tokens, theme and colour chapter match DESIGN.md", () => {
   assert.deepEqual(stale(), [], "Change the value in DESIGN.md, then run npm run brand:theme");
@@ -46,5 +46,22 @@ test("buttons and toggles have no size under 44 px", () => {
     const sizes = [...source.match(/size: \{([\s\S]*?)\n      \}/)[1].matchAll(/"(?:h|size)-(\d+)\b/g)].map((match) => match[1] * 4);
     assert.ok(sizes.length, `${file} has sizes`);
     for (const size of sizes) assert.ok(size >= 44, `${file} has a ${size} px size`);
+  }
+});
+
+test("white text on the delete button stays readable, at rest and on hover", () => {
+  const source = readFileSync(new URL("../../../packages/brand-kit/ui/button.tsx", import.meta.url), "utf8");
+  const classes = source.match(/destructive:\s*"([^"]+)"/)[1].split(" ");
+  const strength = (name) => {
+    const found = classes.find((item) => item.replace(/\/\d+$/, "") === name);
+    assert.ok(found, `The delete button needs ${name}`);
+    return Number(found.split("/")[1] ?? 100) / 100;
+  };
+  const { colors, scales } = readDesign();
+  const mix = (top, under, amount) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(top.slice(i, i + 2), 16) * amount + parseInt(under.slice(i, i + 2), 16) * (1 - amount)).toString(16).padStart(2, "0")).join("");
+  for (const [name, red, page] of [["bg-destructive", scales.red[700], colors.paper], ["hover:bg-destructive", scales.red[700], colors.paper],
+    ["dark:bg-destructive", scales.red[900], colors["charcoal-2"]], ["dark:hover:bg-destructive", scales.red[900], colors["charcoal-2"]]]) {
+    const ratio = contrast("#ffffff", mix(red, page, strength(name)));
+    assert.ok(ratio >= 4.5, `${name} gives ${ratio}:1`);
   }
 });
