@@ -250,3 +250,5 @@ verifies the dependency on a pull request without a production context.
 
 Run `node --test scripts/test-circleci-governance.mjs` and
 `ruby scripts/test-circleci-docs.rb` to check the rules and release graph.
+
+For dependency changes, inspect the advisory OSV job and its artifact on the candidate run. The existing npm audit jobs continue to run.
