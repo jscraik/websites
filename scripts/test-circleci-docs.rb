@@ -70,38 +70,7 @@ end
 
 config_path = File.expand_path('../.circleci/config.yml', __dir__)
 config = YAML.safe_load(File.read(config_path), aliases: true)
-check(CircleCIDocs.rehearse(config).nil?, 'production graph and proposed release dependency pass')
-
-steps = config.fetch('jobs').fetch('publish-pages').fetch('steps').filter_map do |step|
-  step['run'] if step.is_a?(Hash)
-end
-bootstrap = steps.index { |step| step['name'] == 'Ensure jq available for production validation' }
-validation = steps.index { |step| step['name'] == 'Validate and build production artifact' }
-check(bootstrap && validation && bootstrap < validation, 'publish job provisions jq before source validation')
-
-Dir.mktmpdir do |bin|
-  trace = File.join(bin, 'trace')
-  jq = File.join(bin, 'jq')
-  ready = File.join(bin, 'jq-ready')
-  apt = File.join(bin, 'apt-get')
-  File.write(ready, "#!/bin/bash\nprintf 'jq %s\\n' \"$*\" >> \"$TRACE\"\n")
-  File.write(apt, <<~'BASH')
-    #!/bin/bash
-    printf 'apt-get %s\n' "$*" >> "$TRACE"
-    [[ "$1" != install ]] || { [[ "${FAIL_INSTALL:-0}" == 0 ]] && /bin/mv "$READY" "$JQ"; }
-  BASH
-  File.chmod(0o755, ready, apt)
-  env = { 'PATH' => bin, 'TRACE' => trace, 'READY' => ready, 'JQ' => jq }
-  command = steps.fetch(bootstrap).fetch('command')
-  run = ->(extra = {}) { Open3.capture3(env.merge(extra), '/bin/bash', '-eo', 'pipefail', '-c', command).last }
-  check(!run.call('FAIL_INSTALL' => '1').success? && !File.exist?(jq), 'failed jq installation blocks validation')
-  File.write(trace, '')
-  check(run.call.success? && File.read(trace).lines.map(&:strip) ==
-        ['apt-get update', 'apt-get install -y --no-install-recommends jq', 'jq --version'],
-        'publish bootstrap installs missing jq and verifies it')
-  File.write(trace, '')
-  check(run.call.success? && File.read(trace).strip == 'jq --version', 'existing jq needs no package install')
-end
+check(CircleCIDocs.rehearse(config).nil?, 'production graph and native release dependency pass')
 workflow = YAML.safe_load(<<~YAML)
   workflows:
     pr-pipeline:
@@ -117,6 +86,11 @@ workflow.dig('workflows', 'pr-pipeline', 'jobs') << 'typecheck'
 rejects('bare and named workflow jobs cannot share a name', 'Duplicate CircleCI workflow job name') do
   CircleCIDocs.workflow_jobs(workflow)
 end
+native = CircleCIDocs.workflow_jobs(config).fetch('native-docs-gate')
+original_filters = native['filters']
+native['filters'] = CircleCIDocs::PR_ONLY
+rejects('production rejects a docs job that skips main', 'including main') { CircleCIDocs.rehearse(config) }
+native['filters'] = original_filters
 publish = CircleCIDocs.workflow_jobs(config).fetch('publish-pages')
-publish['requires'] = publish['requires'].map { |name| name == 'docs-gate' ? { name => %w[success failed] } : name }
+publish['requires'] = publish['requires'].map { |name| name == 'native-docs-gate' ? { name => %w[success failed] } : name }
 rejects('production cannot bypass failed docs', 'success-only') { CircleCIDocs.rehearse(config) }

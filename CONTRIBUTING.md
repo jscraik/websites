@@ -34,12 +34,8 @@ This workflow keeps delivery auditable, reversible, and consistent even for solo
 
 ## Branching and PR rule
 
-1. Create a dedicated branch/worktree for each task:
-   - Agent-created branch: `git switch -c jscraik/<linear-key>-<short-description>`
-   - Agent-created worktree: `git worktree add ../tmp-worktree -b jscraik/<linear-key>-<short-description>`
-   - Standalone review-remediation PRs may use `jscraik/<short-description>` when the body records a concrete Linear `n/a` reason.
-     Use `bash scripts/new-task.sh --prepare --standalone --branch-prefix jscraik <short-description>` for that workflow.
-   - Human-authored branch prefixes (when not using the Linear-linked `jscraik/` prefix): `feat/`, `fix/`, `docs/`, `refactor/`, `chore/`, `test/`
+1. Create a dedicated branch and worktree with a lower-case task slug.
+   Use `bash scripts/new-task.sh --prepare <task-slug>` for repository bootstrap.
 2. Keep commits small and focused.
 3. Open a PR to merge into `main`.
 4. Do not merge until checks, reviews, and checklist items are complete.
@@ -55,9 +51,7 @@ file, receipt and independent review requirements.
 ## Branch name policy
 
 - Use lower-case, kebab-case slugs.
-- Issue-linked agent-created branches must use `jscraik/<linear-key>-<short-description>` with a lower-case Linear key such as `jsc-123`.
-- Standalone review-remediation PRs may use `jscraik/<short-description>` when the body records a concrete Linear `n/a` reason.
-- Human-authored branches may use: `feat/`, `fix/`, `docs/`, `refactor/`, `chore/`, `test/`.
+- Issue links are optional. When there is a relevant Linear issue, reference it in the PR.
 - Avoid `main`-like names and do not include secrets or issue-pii.
 
 ## Required pre-merge gates
@@ -153,8 +147,8 @@ Recommended policy:
 - Repo-local launches should prefer `./scripts/codex-enforced` so preflight failures are recorded into repo-scoped learn state.
 - `scripts/codex-enforced` should guard `main` by auto-creating a dedicated task worktree (via `scripts/new-task.sh --bootstrap`) before launching Codex for feature work.
 - Use `./scripts/codex-learn analyze` and `./scripts/codex-learn apply` to inspect repo-scoped failure patterns and write override files into `.harness/memory/`.
-- Start new work with `bash scripts/new-task.sh <issue-key>-<slug>`, then enter the generated worktree and continue there.
-- Use `bash scripts/new-task.sh --bootstrap <issue-key>-<slug>` when you want to create and bootstrap the worktree in one command.
+- Start new work with `bash scripts/new-task.sh <task-slug>`, then enter the generated worktree and continue there.
+- Use `bash scripts/new-task.sh --bootstrap <task-slug>` when you want to create and bootstrap the worktree in one command.
 - Use `bash scripts/validate-codestyle.sh --fast` during iteration for focused codestyle validation.
 - When executable behavior changes, run the smallest real code path that exercises the exact production code touched before claiming verification.
 - Prefer production functions, classes, CLI commands, shell scripts, validators, or routes directly. If no existing test covers the path, create a temporary reproduction harness under `codex-scripts/`, keep it gitignored, and import or invoke production code instead of copying implementation into the harness.
@@ -231,10 +225,6 @@ If a required review artifact is missing, block merge until it is added or expli
 
 Configure GitHub branch protection (or rulesets) on `main`:
 
-- Bootstrap baseline via harness:
-  - `harness branch-protect --owner <owner> --repo <repo>`
-- Token resolution for `branch-protect`:
-  - `--token <PAT>` or env `GITHUB_TOKEN` / `GITHUB_PERSONAL_ACCESS_TOKEN`
 - Require pull request before merge.
 - Allow `0` required reviewers for solo-maintainer repositories.
 - Dismiss stale approvals when new commits are pushed.
@@ -242,22 +232,8 @@ Configure GitHub branch protection (or rulesets) on `main`:
 - Restrict branch deletions.
 - Block force pushes.
 - Require linear history.
-- Require status checks:
-  - `pr-template`
-  - `linear-gate`
-  - `risk-policy-gate`
-  - `dependency-scan`
-  - `orb-pinning`
-  - `consistency-drift-health`
-  - `docs-gate`
-  - `lint`
-  - `typecheck`
-  - `test`
-  - `audit`
-  - `check`
-  - `memory`
-  - `security-scan`
-  - `CodeRabbit`
+- Require the current app-bound status checks `ci/circleci: check` and
+  `semgrep-cloud-platform/scan`.
 - Require branches to be up to date before merge.
 - Require code quality results with severity `all`.
 - In public repositories, require `CodeQL` code scanning results with `high_or_higher` security alerts and `errors` alerts thresholds.
@@ -266,8 +242,12 @@ Configure GitHub branch protection (or rulesets) on `main`:
 - Configure required checks workflows to run on both `pull_request` and `merge_group` when using merge queue.
 - Block direct pushes to `main`.
 
-## Native CircleCI governance pilot
+## Native CircleCI governance
 
-On a pull request, `native-linear-gate` checks issue linkage and the configured intake routes, `native-risk-policy-gate` applies the current medium risk ceiling, and `native-docs-gate` checks companion documentation. Review all three job results on the same candidate as the existing jobs before proposing a cutover. With Ruby available for YAML parsing, run the focused rule tests with `node --test scripts/test-circleci-governance.mjs`.
+On pull requests, `native-risk-policy-gate` applies the medium risk ceiling.
+`native-docs-gate` checks companion documentation on pull requests and main.
+The production publisher requires that job to succeed. The release rehearsal
+verifies the dependency on a pull request without a production context.
 
-Run the docs policy and production dependency fixtures with `ruby scripts/test-circleci-docs.rb`. On CircleCI, `native-docs-release-rehearsal` verifies the main-only, success-only release dependency without a production context. The existing `docs-gate` still guards the production publisher.
+Run `node --test scripts/test-circleci-governance.mjs` and
+`ruby scripts/test-circleci-docs.rb` to check the rules and release graph.

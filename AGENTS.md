@@ -72,16 +72,10 @@ GitHub override: CONTRIBUTING.md | Defines portfolio branch naming, Harness chec
   `pages-production` publication workflow; pair that contract with
   `docs/decisions/2026-08-02-circleci-cloudflare-pages-direct-upload.md` and
   keep CircleCI context, Cloudflare custom-domain, and local artifact claims
-  separate. Keep the publish job's jq prerequisite before source validation;
-  exercise its no-network bootstrap fixture with `ruby scripts/test-circleci-docs.rb`.
-- Linear is the repository issue authority. Keep the active project URL
-  synchronized across `harness.contract.json`, `package.json` (`bugs.url`),
-  and `.github/ISSUE_TEMPLATE/config.yml`; standalone review-remediation PRs
-  may use the `jscraik/` prefix without an issue key only when their body
-  records a concrete Linear `n/a` reason. The Harness contract keeps branch
-  and PR issue-key enforcement enabled for normal delivery; `linear-gate`
-  skips those linkage checks only after the PR body explicitly classifies the
-  work as standalone/untracked with that concrete reason.
+  separate.
+- Linear remains the issue intake route. Keep its project URL synchronized across
+  `harness.contract.json`, `package.json` (`bugs.url`), and
+  `.github/ISSUE_TEMPLATE/config.yml`. Task branches and PRs can be created without an issue key.
 - `.codex/skills/` contains explicitly pinned workflow skills; review their source
   commit before treating a skill addition as project governance.
 - Read `docs/agents/07b-agent-governance.md` when selecting delegation,
@@ -167,8 +161,9 @@ GitHub override: CONTRIBUTING.md | Defines portfolio branch naming, Harness chec
 
 - When explaining something to the user, use the `visualize` skill when a diagram materially improves the explanation.
 
-## CircleCI governance pilot
+## CircleCI governance
 
-Use the `native-linear-gate`, `native-risk-policy-gate`, and `native-docs-gate` results as parallel evidence during the migration. Keep the current required checks and existing Harness jobs until the replacements have been verified on a live pull request.
-
-For docs coverage changes, verify `native-docs-gate` and `native-docs-release-rehearsal` on the same hosted head. The rehearsal has no production context and leaves the production dependency on `docs-gate`.
+CircleCI runs `native-risk-policy-gate` on pull requests and `native-docs-gate`
+on pull requests and main. Production publication depends on successful native
+docs validation. The PR-only release rehearsal verifies this dependency without
+a production context.

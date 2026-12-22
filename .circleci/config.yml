@@ -27,7 +27,7 @@ jobs:
     parameters:
       check:
         type: enum
-        enum: [linear, risk, docs, release]
+        enum: [risk, docs, release]
     steps:
       - checkout
       - run:
@@ -421,53 +421,6 @@ workflows:
             tags:
               ignore: /.*/
 
-      - run-governance-check:
-          name: linear-gate
-          check_name: linear-gate
-          requires:
-            - pr-template
-          command: |
-            export GH_BIN="${HARNESS_GH_BIN:-${GH_BIN:-gh}}"
-            pr_ref="$(HARNESS_CIRCLECI_PR_REF_CHECK_NAME=linear-gate GH_BIN="$GH_BIN" bash scripts/resolve-circleci-pr-ref.sh)"
-            pr_metadata="$(GH_BIN="$GH_BIN" bash scripts/read-circleci-pr-metadata.sh "$pr_ref")"
-            branch_name="$(printf '%s\n' "$pr_metadata" | jq -r '.headRefName // ""')"
-            pr_title="$(printf '%s\n' "$pr_metadata" | jq -r '.title // ""')"
-            pr_body="$(printf '%s\n' "$pr_metadata" | jq -r '.body // ""')"
-            bash scripts/run-harness-gate.sh linear-gate \
-              --branch "$branch_name" \
-              --pr-title "$pr_title" \
-              --pr-body "$pr_body" \
-              --json
-          filters:
-            branches:
-              ignore: main
-            tags:
-              ignore: /.*/
-
-      - run-governance-check:
-          name: risk-policy-gate
-          check_name: risk-policy-gate
-          requires:
-            - pr-template
-            - linear-gate
-
-          command: bash scripts/run-harness-gate.sh policy-gate --max-tier medium --json
-
-          filters:
-            branches:
-              ignore: main
-            tags:
-              ignore: /.*/
-      - run-native-governance:
-          name: native-linear-gate
-          check: linear
-          requires:
-            - pr-template
-          filters:
-            branches:
-              ignore: main
-            tags:
-              ignore: /.*/
       - run-native-governance:
           name: native-risk-policy-gate
           check: risk
@@ -480,15 +433,12 @@ workflows:
           name: native-docs-gate
           check: docs
           filters:
-            branches:
-              ignore: main
             tags:
               ignore: /.*/
       - run-native-governance:
           name: native-docs-release-rehearsal
           check: release
           requires:
-            - docs-gate
             - native-docs-gate
           filters:
             branches:
@@ -575,13 +525,6 @@ workflows:
             semgrep --version
             bash scripts/test-environment-trust.sh
             bash scripts/check-environment.sh
-          filters:
-            tags:
-              ignore: /.*/
-      - run-governance-check:
-          name: docs-gate
-          check_name: docs-gate
-          command: bash scripts/run-harness-gate.sh docs-gate --mode required --json
           filters:
             tags:
               ignore: /.*/
@@ -695,7 +638,7 @@ workflows:
           requires:
             - dependency-scan
             - orb-pinning
-            - docs-gate
+            - native-docs-gate
             - lint
             - typecheck
             - test
