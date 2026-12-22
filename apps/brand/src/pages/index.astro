@@ -1,10 +1,33 @@
 ---
+import { getImage } from "astro:assets";
 import { Content, getHeadings } from "@brainwav/brand-kit/guide";
+import Showcase from "../components/Showcase";
+import neuron from "@brainwav/brand-kit/assets/brainwav.png";
 import "@brainwav/brand-kit/tokens.css";
+import "@brainwav/brand-kit/theme.css";
 import "../guide.css";
+import "../components/showcase.css";
 
-const chapters = getHeadings().filter(({ depth }) => depth === 2);
-const symbols = ["?", "↗", "AI", "●", "Aa", "“”", "!", "@", "#", "✓"];
+const art = await getImage({ src: neuron, width: 900, format: "webp" });
+const chapters = getHeadings().filter(({ depth }) => depth === 2).map(({ slug, text }) => ({ slug, name: text.replace(/^\d+ \/ /, "") }));
+
+// Tile order is reading order; each entry is one chapter's specimen and place in the grid.
+const tiles = [
+  ["Purpose", "f"],
+  ["Colour", "bleed colour"],
+  ["Type and imagery", "type"],
+  ["Voice", "white voice-tile"],
+  ["Artwork", "logo-tile"],
+  ["Positioning", "sign-tile"],
+  ["Messaging", "soft msg-tile"],
+  ["Digital", "w web-tile"],
+  ["Print and presentations", "w print-tile"],
+  ["Handover", "w white log-tile"],
+].map(([name, kind]) => {
+  const chapter = chapters.find((c) => c.name === name);
+  if (!chapter) throw new Error(`The guide has no chapter called ${name}`);
+  return { ...chapter, kind };
+});
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -13,23 +36,66 @@ const symbols = ["?", "↗", "AI", "●", "Aa", "“”", "!", "@", "#", "✓"];
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex,nofollow" />
     <title>brAInwav | Brand guide</title>
+    <script is:inline>
+      try { if (localStorage.getItem("bw-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch {}
+    </script>
   </head>
   <body>
-    <header class="bw-dark">
-      <a href="#contents">br<span class="bw-ai">AI</span>nwav</a>
+    <aside class="rail">
+      <button type="button" popovertarget="toc">Contents</button>
+    </aside>
+    <nav id="toc" popover aria-label="All chapters">
+      {chapters.map(({ slug, name }) => <a href={`#${slug}`} onclick="this.parentElement.hidePopover()">{name}</a>)}
+    </nav>
+    <header>
+      <a href="#top">br<span class="bw-ai">AI</span>nwav</a>
       <span>Brand guide · Working edition</span>
-      <a href="#contents">Contents ↑</a>
+      <a class="jump" href="#components">Components</a>
+      <button type="button" class="theme" aria-pressed="false">Dark mode</button>
     </header>
-    <main>
-      <nav id="contents" aria-label="Guide chapters">
-        {chapters.map(({ slug, text }, i) => (
-          <a href={`#${slug}`}>
-            {text}
-            <span aria-hidden="true">{symbols[i]}</span>
+    <main id="top">
+      <nav class="mosaic" aria-label="Guide chapters">
+        <div class="lead">
+          <h1>Build with AI.<br />Know what worked.</h1>
+          <p>One foundation for Jamie’s portfolio and the brAInwav studio. Pick a chapter.</p>
+        </div>
+        <div class="art" aria-hidden="true" style={`background-image:url(${art.src})`}></div>
+        {tiles.map(({ slug, name, kind }) => (
+          <a class={kind} href={`#${slug}`}>
+            <span class="t">{name}</span>
+            <div class="sp" aria-hidden="true">
+              {name === "Purpose" && <span class="verbs">Resume.<br />Direct.<br />Verify.</span>}
+              {name === "Colour" && ["#FD7B33", "#56B4BE", "#FAFAF8", "#141414"].map((hex) => <i style={`background:${hex}`} class={hex === "#141414" ? "dark" : ""}>{hex}</i>)}
+              {name === "Type and imagery" && <><b>Aa</b><small>Newsreader<br />Geist</small></>}
+              {name === "Voice" && <><s>Everything works.</s><strong>The installed copy still needs a test.</strong></>}
+              {name === "Artwork" && <span class="mark">br<em>AI</em>nwav</span>}
+              {name === "Positioning" && <><strong>Skills SDK</strong><span>by brAInwav</span></>}
+              {name === "Messaging" && <>Know<br />what<br />worked.</>}
+              {name === "Digital" && <div><strong>Check a skill before you run it.</strong><span>Read the quick start</span></div>}
+              {name === "Print and presentations" && <><div class="back">Build with AI.<br />Know what worked.</div><div class="front"><b>br<em>AI</em>nwav</b>Jamie Scott Craik</div></>}
+              {name === "Handover" && <><span>✓ Local checks passed</span><span>○ Installed build untested</span><span>→ Next: compare versions</span></>}
+            </div>
           </a>
         ))}
       </nav>
+      <section id="components" class="show" aria-labelledby="components-title">
+        <div class="show-intro">
+          <h2 id="components-title">Components</h2>
+          <p>shadcn/ui in your brand. “Portfolio” means jscraik.com already has this pattern; “New” is proposed for brainwav.io.</p>
+        </div>
+        <Showcase client:load chapters={chapters} />
+      </section>
       <article class="bw-reading"><Content /></article>
     </main>
+    <script is:inline>
+      const root = document.documentElement, theme = document.querySelector(".theme");
+      theme.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
+      theme.addEventListener("click", () => {
+        const dark = root.dataset.theme !== "dark";
+        root.dataset.theme = dark ? "dark" : "light";
+        theme.setAttribute("aria-pressed", String(dark));
+        try { localStorage.setItem("bw-theme", root.dataset.theme); } catch {}
+      });
+    </script>
   </body>
 </html>

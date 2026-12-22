@@ -1,0 +1,121 @@
+# Taste library
+
+Jamie’s selections · 22 December 2026 · 27 studies
+
+Use this catalogue to find a reference and check what the evidence supports. [DIRECTION.md](DIRECTION.md) explains how to apply the studies to a page or tool. The [design decisions](../DESIGN.md) record Jamie’s choices and proposals. The [brand guide](../BRAND-GUIDE.md) and [CSS tokens](../tokens.css) describe the kit.
+
+## What Jamie has chosen
+
+The design document is a draft. Its **Decided** section records these choices.
+
+| Context | Direction | Type |
+| --- | --- | --- |
+| jscraik.com | Light editorial portfolio and career story, restrained and personal | Newsreader 400 for headings |
+| brainwav.io | Technical studio and business, with more colour, play and interaction | Newsreader 650 for headings |
+| Both | Square blocks and grids, 8px control corners, labelled Lucide icons | Geist for text, navigation, controls and dense lists. Geist Mono for code, commands, versions and status |
+
+One opening heading may reach 88px. The much larger examples below illustrate proportion. Roboto Slab and Montserrat have been retired. Jamie also rejected the branching node diagram. FLORA remains useful for studying how to explain a process with actual inputs and outputs.
+
+**Colour and scope.** The Mosaic prototype established the light editorial direction. The design draft records editorial paper `#fafaf8` and ink `#141414`. The shared CSS and brand settings use the same pair. The existing charcoal portfolio is a separate implementation. The dark technical theme, accent assignments and motion timings remain proposals.
+
+## How to read the evidence
+
+- **Selection.** Jamie’s four screenshots identify 21 saved sites and four web apps. Mobbin and Retool each appear twice, once for the site and once for the working interface. Jamie supplied the two portfolios separately.
+- **Earlier notes.** The original draft drew on site thumbnails, three search results per app and separate portfolio observations. These preserve details from earlier versions. The matched public Mobbin links in each study may show a different frame.
+- **Direct measurements.** The follow-up examined page structure, computed type and element positions in Safari at 1024px wide for both portfolios and 20 of the 21 sites. These samples cover individual elements at one width. They cannot establish responsive behaviour, timing or how a gesture feels.
+- **Limited previews.** The Mobbin connector returned internal errors. Runner and the four app previews were blank in the public captures. Runner’s colours and lettering come from the earlier notes. Jamie’s screenshots show Mobbin’s own saved lists directly. The remaining app studies combine earlier observations, listing labels and product guides. A guide can confirm a workflow without establishing the app’s styling.
+
+## Reference catalogue
+
+Each study links to its source and offers a possible application. The numbers follow the [detailed studies](DIRECTION.md#reference-library) and carry no ranking.
+
+### Personal portfolios
+
+| Study | Detail worth revisiting |
+| --- | --- |
+| [01 · Jose Ocando](DIRECTION.md#01--jose-ocando--let-the-visitor-curate-the-view) | Near-white gallery, fine columns and loosely placed images. Search and filters give a second route into the work. |
+| [02 · Josh Puckett](DIRECTION.md#02--josh-puckett--make-a-sentence-do-the-work-of-a-thumbnail) | Grey prose and bright names in one narrow column on near-black. A line of text can identify a project. |
+
+### Saved sites
+
+| Study | Detail worth revisiting |
+| --- | --- |
+| [03 · Mobbin](DIRECTION.md#03--mobbin--mobbin--scale-through-type-then-through-evidence) | A centred introduction opens into a much wider preview of the collection. |
+| [04 · Resend](DIRECTION.md#04--resend--mobbin--make-a-technical-service-feel-tangible) | A two-line serif statement shares black space with one dimensional object. |
+| [05 · AI in Design Report 2026](DIRECTION.md#05--ai-in-design-report-2026--mobbin--give-a-long-document-a-memorable-spine) | Orange panel and collage in the notes. Separate numbered indexes for chapters and company studies in the live sample. |
+| [06 · Shopify Design](DIRECTION.md#06--shopify-design--mobbin--treat-line-breaks-as-composition) | Large, tightly set lines above a short explanation. Staged objects give the white space scale. |
+| [07 · SpaceXSI](DIRECTION.md#07--spacexsi--mobbin--let-the-subject-set-the-scale) | Earlier pale columns and a later black canvas share a restrained headline and clear text edge. |
+| [08 · Taxi Studio](DIRECTION.md#08--taxi-studio--mobbin--cut-from-performance-to-explanation) | The notes show dark capitals and a mascot. The live page pairs a full opening video with a light serif statement on cream. |
+| [09 · Ethiack](DIRECTION.md#09--ethiack--mobbin--use-the-corners-of-a-shared-scene) | A pixel city map in the notes. Bright green type and a pale explanation occupy opposite corners of the live canvas. |
+| [10 · Akai](DIRECTION.md#10--akai--mobbin--zoom-from-atmosphere-to-procedure) | A soft ring in the notes gives way to a workflow broken into steps, systems and frequency. |
+| [11 · baked.design](DIRECTION.md#11--bakeddesign--mobbin--let-uneven-work-share-a-rhythm) | A wall of work alternates with empty space. Equal widths hold images of different heights together. |
+| [12 · basement.studio](DIRECTION.md#12--basementstudio--mobbin--make-the-change-of-pace-unmistakable) | An immersive room leads into a tightly set statement and a plain work index. |
+| [13 · Metalab](DIRECTION.md#13--metalab--mobbin--balance-spectacle-with-a-human-detail) | An abstract glossy form and delicate lettering contrast with project names and local times. |
+| [14 · Dropbox Brand Guidelines](DIRECTION.md#14--dropbox-brand-guidelines--mobbin--let-navigation-demonstrate-the-identity) | Large coloured chapter links, a side rail and a visible grid demonstrate the identity as readers browse. |
+| [15 · Rox](DIRECTION.md#15--rox--mobbin--move-from-a-person-to-evidence) | A person on film, a quotation and a ruled logo table offer different kinds of evidence. |
+| [16 · Taste Labs](DIRECTION.md#16--taste-labs--mobbin--change-the-emphasis-without-changing-the-type) | A fan of artefacts on dark in the notes. The live introduction changes emphasis through width and brightness. |
+| [17 · Orchid](DIRECTION.md#17--orchid--mobbin--build-intimacy-through-a-familiar-situation) | Overlapping image cards, a quotation given room and examples drawn from everyday life. |
+| [18 · Runner](DIRECTION.md#18--runner--make-a-dark-page-feel-warm) | Deep rust, fine serif lettering and column rules. The whole field supplies warmth. |
+| [19 · Vercel](DIRECTION.md#19--vercel--mobbin--technical-precision-through-alignment) | White grid and spectrum glow in the notes. The live dark version centres the canvas and aligns tasks to the left. |
+| [20 · OpenAI](DIRECTION.md#20--openai--mobbin--edit-the-collection-through-proportion) | Side navigation and gradient artwork in the notes. A wide lead image and smaller squares signal editorial priority. |
+| [21 · FLORA](DIRECTION.md#21--flora--mobbin--show-the-relationship-between-artefacts) | Connected images on a dark canvas make a creative process visible. The newer introduction pairs Exposure with Geist. |
+| [22 · Retool](DIRECTION.md#22--retool--mobbin--put-a-useful-starting-point-within-reach) | A working prompt in the notes and an inset video in the live sample offer different introductions to the product. |
+| [23 · Chronicle](DIRECTION.md#23--chronicle--mobbin--make-the-output-the-sales-pitch) | A stable widescreen frame lets the reader compare different kinds of presentation. |
+
+### Web apps
+
+| Study | Detail worth revisiting |
+| --- | --- |
+| [24 · Mobbin](DIRECTION.md#24--mobbin--switch-from-recognition-to-retrieval) | A searchable list sits over a dimmed grid. Colour lives in the marks, with a quiet Saved control on each row. |
+| [25 · Retool](DIRECTION.md#25--retool--make-dense-controls-predictable) | Compact tables, a labelled create menu and blue emphasis in the notes. The editor keeps properties beside the selected object. |
+| [26 · ElevenLabs](DIRECTION.md#26--elevenlabs--give-the-preview-priority) | A light surface and black action leave room for media. Voice and model choices precede generation and listening. |
+| [27 · Expensify](DIRECTION.md#27--expensify--make-a-recurring-chore-easier-to-resume) | Warm off-white, serif titles, green emphasis and drawings in the notes. Saved searches help people return to a task. |
+
+### Jose Ocando across pages
+
+The earlier notes cover more than the measured [Work gallery](https://www.joseocando.com/work). The [stored July reference](../../../docs/reference/jose-ocando/README.md) remains the portfolio’s structural baseline.
+
+| Page | What stands out | Reuse | Do not copy |
+|---|---|---|---|
+| Home | Short serif statement beside a grey paragraph, then a row of tall work screenshots | State who you are once, then show the work large | The statement and layout proportions |
+| About | Large serif title over two text columns | A readable personal story without decoration | His biography structure word for word |
+| About | A portrait built from his own phrases | One personal, expressive moment on a calm page | The word portrait itself |
+| About | Work history as ruled rows: employer, role, description, dates | Fits an experience and qualifications page | Exact column widths |
+| Inspiration | A wall of clipped references with search and filters | A browsable form for this library | His references; they are his taste |
+| Work | Hairline columns, images placed loosely, a floating search pill | Search and filter for projects | The drag canvas |
+| Footer | Link columns and a large stacked name | End each page with a confident signature | His lockup |
+
+## Typography evidence
+
+The samples below pair a specific lead element with supporting text. Each pair gives font size and line height in CSS pixels. Compare the change in emphasis within a row. The elements serve different purposes across rows.
+
+| Study | Lead element | Supporting text |
+| --- | --- | --- |
+| 01 Jose Ocando · Work | Gallery title · Ashcroft 88/88 | Instruction · Geist 15/24 |
+| 02 Josh Puckett | Handle · Allo 24/36 | Opening paragraph · Allo 16/26 |
+| 03 Mobbin | Heading · Saans 60/60 | Explanation · Saans 20/26 |
+| 04 Resend | Heading · Domaine 96/96 | Explanation · Inter 18/27 |
+| 06 Shopify Design | Statement · AntiqueLegacy ≈169/118 | Supporting line · AntiqueLegacy 20/22 |
+| 07 SpaceXSI | Heading · Greek Tau 32/40 | Explanation · Greek Tau 20/32 |
+| 16 Taste Labs | Introduction · Matter 32/40 | Wider paragraph · Matter 32/40 |
+| 21 FLORA | Heading · Exposure ≈45/46 | Explanation · Geist 19/28 |
+
+Josh uses a modest size change. Jose makes the title nearly six times the size of the instruction. Taste Labs changes the width and brightness while keeping the size constant. These are three useful ways to establish a reading order.
+
+### Earlier 18-site survey
+
+The original survey sampled homepages and Jose’s About page. Its categories are preserved here so the counts cited in DIRECTION.md remain traceable. The later sample found Allo in Josh’s opening paragraph, AntiqueLegacy in Shopify’s supporting line and FK Grotesk in Ethiack’s opening heading. Use the named element above or the individual study for those observations.
+
+| Pattern | Sites (heading / body) |
+|---|---|
+| One sans family (7) | Vercel (Geist), basement.studio (Geist), Chronicle (Diatype), baked.design (Inter), Mobbin (Saans), OpenAI (OpenAI Sans), Retool (Saans / system) |
+| Serif or flared display with a sans (6) | Resend (Domaine / Inter), Jose (Ashcroft / Geist), Metalab (PP Eiko / Basis Grotesque), FLORA (Exposure / Geist), Rox (Season Mix / system), Expensify (New Kansas / Expensify Neue) |
+| Two different sans (3) | Dropbox (Sharp Grotesk / Atlas Grotesk), ElevenLabs (Waldenburg / Inter), Ethiack (FK Raster / FK Grotesk) |
+| Other (2) | Josh Puckett (Allo / Signifier), Shopify Design (AntiqueLegacy / not clear) |
+
+## What to compare next
+
+- **Reading.** Compare Josh’s linked prose with Jose’s image-led gallery. Which helps someone distinguish these particular projects?
+- **Browsing.** Try the [six-row comparison](DIRECTION.md#the-next-comparison-worth-making) for project names. Geist remains the dense-list default. The open question concerns names acting as editorial titles.
+- **Working.** Use the [interaction studies](DIRECTION.md#how-it-might-feel-in-the-hand) to judge repeated selection, interruption and returning to the same item. The Emil-inspired examples are proposals.
+- **Priorities.** Jamie has yet to rank the references. A useful shortlist would identify one example each for reading, browsing and working, with a reason for each choice.

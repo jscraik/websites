@@ -1,0 +1,286 @@
+# Jamie’s design taste
+
+Working direction · 22 December 2026 · Companion to the [reference notes](README.md)
+
+**Give the work the loudest voice.** I want to know where to look straight away, then find a detail worth staying for. In a project list, that might be a beautifully set name and a sentence that makes me curious. In a tool, it’s the moment I change something and see exactly what happened.
+
+That’s a proposed first-person brief. Jamie chose the references. The interpretation is open to revision.
+
+## What the saves have in common
+
+Two names appear in both saved lists. **Mobbin and Retool** are useful because each has to do two different jobs. A site can spend space introducing one idea. Inside the product, that same space might be better spent showing six more results or keeping the selected item beside its controls.
+
+That also explains how [Josh Puckett’s project list](https://joshpuckett.me/) and the image-led [Jose Ocando Work page](https://www.joseocando.com/work) described in the notes can belong together. Both make it easy to pick a project. The deciding question is **what will help someone choose?** A sentence can distinguish two utilities faster than two screenshots of terminals. A crop can distinguish two visual projects faster than two paragraphs.
+
+## Three ways to apply it
+
+| Reader’s job | Start with | Give space to | Keep quiet |
+| --- | --- | --- | --- |
+| Read or get to know me | A specific sentence in my own voice | A short text column, named links, a clear break before the next thought | Dates, categories, navigation |
+| Browse or judge work | A recognisable piece of the result and its name | A generous crop when appearance matters, aligned rows when comparison matters | Frames, repeated labels, case-study links |
+| Make or change something | The current object, its state and the next useful action | The editor, preview, results or table | Global navigation, setup, infrequent commands |
+
+Use all three within one product if the job changes. A project page can open like a gallery, read like an essay and contain a working tool.
+
+### A worked example · SkillsBar
+
+- **In the index** — “SkillsBar · Inspect installed skills from the menu bar.” Put the name and sentence on one link. Omit the thumbnail if it would only show an illegible menu.
+- **On the project page** — Open with the menu expanded and a skill selected. Crop tightly enough to read its name. Caption the decision behind the visible detail. Follow with a short account of what Jamie built and what remains unresolved.
+- **In the demo** — Let someone choose another skill and see the inspector update in place. Keep the selected row visible, label fixture data and preserve keyboard focus. On a phone, let the detail view open separately with a clear way back to the same row.
+
+These are design examples, not claims about shipped behaviour.
+
+## What makes it feel right
+
+**Type carries the personality.** Jamie chose Newsreader for headings and Geist for text on both sites, on 22 December 2026. Use Newsreader for a personal statement and Geist for controls and dense lists. Give the title room before adding weight: regular on editorial pages, 650 on technical ones. The local notes group seven examples under one sans family and six under a serif or flared display paired with sans, so project names set in Geist remain worth a try.
+
+**Space changes pace.** Put the generous gap between the introduction and the work. Keep the project name close to its description. Let neighbouring rows share an edge. Add a fine rule where the eye needs help tracking across a row. Remove it if the alignment already does the job.
+
+**Colour has an owner.** Start the editorial study on the kit’s paper and ink. If the work is colourful, leave the surrounding page quiet. If the work is mostly text, try a single large field of colour at a chapter break. Inside a tool, reserve emphasis for action and state. Pair status colour with words or a symbol. Keep orange and teal from competing with the selected object.
+
+**A surprise earns its place by explaining something.** A diagram that changes when you select an input can be the whole visual identity of a technical page. A decorative glow behind every example soon becomes wallpaper. For repeated actions, favour immediate feedback. Ensure the result is understandable with motion reduced and without hover.
+
+**Write like the person who made it.** Lead with what changed, who did it and why it mattered. In [Ocando’s aro case study](https://www.joseocando.com/work/aro), the account distinguishes the studio’s remit from his own contribution. Borrow that clarity. When a result hasn’t been measured, show the decision or the working example.
+
+## How it might feel in the hand
+
+*Design studies informed by Emil AI for UI · Interaction Details.* These are comparisons to try. The saved images tell us which designs Jamie likes. They leave the timing and behaviour open.
+
+### Reading · A link in a paragraph
+
+Picture a line naming three projects. Run the pointer across the sentence on the way to the last one. In one version, each name opens a preview as you pass. In the other, the underline responds straight away and a preview appears only if you linger.
+
+**My pick for an essay** is simpler still. Keep the underline and let the sentence do the work. A preview has a stronger case in a visual index, where seeing the project could change which link you choose. Try reading the sentence again after the interaction. How quickly do you find your place?
+
+### Browsing · A row of work
+
+Compare a whole tile lifting on hover with a still title and a small change inside the image crop. Move slowly along the edge, then quickly across three projects. Does the effect flicker, leave a trail or make the title harder to follow?
+
+**My pick for the portfolio** is the still title. Give the artwork room to move within its frame. Keep the link easy to identify by keyboard and touch, even if the image stays completely still. The same idea works with the portfolio’s static navigation.
+
+### Working · A SkillsBar selection
+
+Open the inspector and choose three skills quickly, then return to the first. Compare a fresh panel entrance on every selection with a fixed panel whose contents change in place. Watch the skill name, selected row and keyboard focus together.
+
+**My pick for the demo** is to spend any movement on showing where the inspector opens. Once it’s open, let each selection take effect immediately. With the pointer parked over another row, can you still move by keyboard without losing the selection? On a phone, can you scroll past a row without opening it?
+
+### Where a little theatre belongs
+
+Imagine a case study about a tool that turns a messy input into an organised result. A draggable comparison could make that transformation memorable. Try the same story with two stills and a caption. If dragging helps you see exactly what changed, that’s a reason to keep it. If the caption explains it faster, give the stills more space. Either version should make sense before the first gesture.
+
+## Reference library
+
+The studies follow the order in Jamie’s screenshots after the two personal portfolios. Each separates the example from a possible use in Jamie’s work. The suggestions are design judgements. They remain open to correction.
+
+**Reading the measurements.** The live samples use a 1024px-wide Safari viewport. Type pairs such as 24/36 give computed font size and line height in CSS pixels. Dimensions describe individual elements at that width, sometimes inside layered or animated layouts. They explain relationships and carry no requirement to reproduce a value. The [brand guide](../BRAND-GUIDE.md) and [tokens](../tokens.css) own implementation choices.
+
+## The two portfolios
+
+### 01 · [Jose Ocando](https://www.joseocando.com/work) — Let the visitor curate the view
+
+**Look closely.** The current gallery pairs a near-white ground (#fbfcfb) and almost-black ink with grey instructions. The title is set in Ashcroft at 88/88, weight 200, with slightly tightened spacing. The instruction beneath uses Geist at 15/24. The title occupies almost six times the type size but the small sentence does the practical work. The navigation even gives the designer’s role a place beside his name.
+
+**How it unfolds.** The page invites dragging and opening details, then offers search by project or client and filters for company and category. The [reference notes](README.md) describe loose images against fine columns. That tension gives a visitor two ways in, wandering by eye or finding a known piece. The homepage’s tall crops, About’s text portrait and ruled history, Inspiration’s collection and the stacked signature at the end are separate ideas from those notes. Each gives a different kind of content its own shape.
+
+**For Jamie.** Let a colourful piece break the reading column while its caption returns to the same left edge as the text. Offer a straightforward linked index alongside a visual collection. For About, one personal artefact could sit above a matter-of-fact experience list. Keep the drag canvas and typographic portrait specific to Jose.
+
+### 02 · [Josh Puckett](https://joshpuckett.me/) — Make a sentence do the work of a thumbnail
+
+**Look closely.** At 1024px, a 548px column leaves 238px on either side. The handle is 24/36 at weight 600. The opening paragraph is 16/26 at 420. Both measured as Allo, despite the older survey listing Signifier for body copy. Off-white against #0a0a0a marks the name. Grey (#a3a3a3) lets the surrounding explanation recede. The difference in size is only 1.5×.
+
+**How it unfolds.** Links sit inside the biography. Projects and writing follow as named entries with compact descriptions. The short rules in the notes mark a change of subject. The range of things made, from a type specimen to a lamp, supplies the variety. The same textual treatment lets small experiments sit comfortably beside substantial work.
+
+**For Jamie.** Try a Now or experiments page with a single readable measure. Give each project a precise noun and an active verb. “SkillsBar · Inspect installed skills from the menu bar” tells enough of the story to earn a click. If two descriptions remain interchangeable, rewrite them before introducing images.
+
+## The 21 saved sites
+
+### 03 · [Mobbin](https://mobbin.com) · [Mobbin](https://mobbin.com/explore/sections/2c52def4-6537-44aa-af28-f41a995a3812) — Scale through type, then through evidence
+
+The opening puts a centred 536px-wide Saans heading (60/60, weight 652) over a narrower grey explanation (20/26). A 904px-wide media area follows below. The page grows sideways as it moves from claim to demonstration. Navigation and sign-up sit outside that progression.
+
+**Take for the library.** Give the collection a short, confident introduction and a much wider first row of real examples. Use an accurate count or update date when it helps someone judge coverage. A big heading earns its space when the next view proves it.
+
+### 04 · [Resend](https://resend.com) · [Mobbin](https://mobbin.com/explore/sections/c3fcd0ad-c561-4afc-bd9b-2e90ec52f3df) — Make a technical service feel tangible
+
+On black, a left-aligned 480px text column starts 88px in. Domaine at 96/96 breaks a compact statement over two lines. Inter at 18/27 takes over for the practical explanation. The right-hand canvas is 392px wide, with light and floor imagery behind it. The dimensional object in the notes has a setting, so it reads as something with weight. The next choices include getting started and copying instructions for an agent.
+
+**Take for a developer product.** Pair a plain statement of purpose with one object that belongs to the product. A legible inspector and its output could occupy the right side. Keep a direct route to documentation or a usable example. Avoid inheriting the cube, lighting rig or exact split.
+
+### 05 · [AI in Design Report 2026](https://stateofaidesign.com) · [Mobbin](https://mobbin.com/explore/sections/9c3f760d-b931-4c36-babe-47c339c29fcf) — Give a long document a memorable spine
+
+Beausite Classic Medium at 120/114 with −7.2px letter spacing makes a compact title block. The same family also appears at 12/12 for publication details. The menu groups Tools, Craft and Teams separately from numbered company studies. The earlier orange panel and collage read like a cover. The numbered contents explain how to get inside it.
+
+**Take for a report.** Give the cover permission to be loud. Repeat chapter numbers, short names and a stable alignment in the contents and chapter openings. Give case studies a distinct sequence so readers can jump directly to evidence. Reserve the exceptionally tight spacing for a tested display setting.
+
+### 06 · [Shopify Design](https://shopify.design) · [Mobbin](https://mobbin.com/explore/sections/1335283f-2f58-4396-85c6-952e470da69d) — Treat line breaks as composition
+
+At this width the two-line statement fills the available width. AntiqueLegacy is approximately 169/118 at weight 500, with letters drawn close together. The supporting thought uses the same family at 20/22 in a centred 410px measure. A small live label and media introduce a change of pace. The staged objects in the notes give scale to the surrounding white space.
+
+**Take for a launch.** Write a phrase with a natural break and compose the two lines around it. Let an actual object or demonstration follow as the next beat. Check the longest words at narrow widths. The unusually short line height depends on the exact letterforms.
+
+### 07 · [SpaceXSI](https://spacexsi.com) · [Mobbin](https://mobbin.com/explore/sections/c246f5cd-405c-4db4-a275-46ec7c558115) — Let the subject set the scale
+
+The saved notes describe pale columns. The matching live proposition sits on black with white Greek Tau, a 32/40 heading, 20/32 explanation and a full-width 1024 × 575 canvas. The title and paragraph share a 24px left inset, although the paragraph occupies only about half the width. An enterprise visitor and a developer can choose different paths from the navigation.
+
+**Take for a technical overview.** Keep the opening line modest when a diagram needs the width. Align the first explanation with the title, allow the illustration to reach the edges and give distinct audiences named destinations. The compelling relationship survives a complete change of palette.
+
+### 08 · [Taxi Studio](https://taxistudio.com) · [Mobbin](https://mobbin.com/explore/sections/0f055504-f760-4ba6-95c6-4143e832b1c9) — Cut from performance to explanation
+
+The first video fills the 1024 × 636 viewport. A later statement in light Lust Text, roughly 67/73, spans 924px on warm cream (#faf4eb). A consent layer was present, so the underlying measurements are more useful than a first impression of the overlay. The dark condensed lettering and mascot in the draft describe a different moment from the cream and serif passage.
+
+**Take for a showcase.** Follow a visually busy project sequence with a spacious, almost poster-sized sentence about the decision behind it. A still image should also work as the opening. Let the project supply its own character, including any illustration.
+
+### 09 · [Ethiack](https://ethiack.com) · [Mobbin](https://mobbin.com/explore/sections/b5703dcf-25cd-47ef-8dab-a3f4cb31e91d) — Use the corners of a shared scene
+
+A 422px headline and a 266px paragraph start at the same height on opposite sides of a full-width canvas. The light-cut FK Grotesk heading measures about 49/49 with tight tracking. Bright green (#5eff88) and pale mint sit against deep blue-green (#0b191b). The map and pixel markers in the notes give the wide gap between those blocks a purpose.
+
+**Take for a system diagram.** Place the question in one corner and a compact interpretation in the other. Leave the central relationship visible. Use text labels and shapes to identify important states. Stack the explanation below the scene when the two corners would collide. The distinctive green belongs to this reference.
+
+### 10 · [Akai](https://www.akai.run) · [Mobbin](https://mobbin.com/explore/sections/60787d3b-09d5-4c84-9593-baba23ad6e83) — Zoom from atmosphere to procedure
+
+A centred, roughly 396px-wide Geist Sans line at 38/36 sits over layered canvases on warm near-black. The original notes call out a soft ring. The workflow example changes scale dramatically. Tiny Geist Mono labels identify step count, systems and frequency, while departments in the navigation translate the abstract premise into familiar jobs.
+
+**Take for an automation case study.** Introduce the result in ordinary language, then show the actual sequence with input, steps and output. A small run summary can make the process credible. Use the kit’s readable label sizes even where the reference uses 9px metadata.
+
+### 11 · [baked.design](https://www.baked.design) · [Mobbin](https://mobbin.com/explore/sections/475ee9fd-b0f0-483a-9a23-990eb2999da3) — Let uneven work share a rhythm
+
+A narrow, centred 360px introduction in Inter 15/22 sits above project media. Several assets measure 250px across but range from 156px to 313px tall. A project label uses Inter 20/24, weight 600. The white ground and subdued text leave the visual density to the work. The draft describes a striking alternation between a crowded wall and an almost empty passage.
+
+**Take for selected work.** Choose one dimension to hold steady. Keep a common width and allow portrait, square and wide work to retain their natural ratios. Follow a dense selection with space for one project and a reason for choosing it. Keep reading order intelligible when the columns collapse.
+
+### 12 · [basement.studio](https://basement.studio) · [Mobbin](https://mobbin.com/explore/sections/28a88d90-f813-478b-bb89-336dbe1e48a0) — Make the change of pace unmistakable
+
+Two canvas layers fill the opening viewport. The next statement begins just below it at y=652, 16px from the edge. Geist 600 at 87/78 with tight tracking fills 908px. A smaller 20/20 paragraph keeps the same weight. The immersive room described in the notes gives way to an emphatic typographic voice. Counts beside Showcase and Blog make the collection’s scale explicit.
+
+**Take for an experimental project.** Let one scene occupy the opening when exploring the scene is the point. Follow it with a frank explanation and a direct route to the projects. Keep those routes available while the scene loads. The contrast between immersion and a dependable index is more portable than the room itself.
+
+### 13 · [Metalab](https://www.metalab.com) · [Mobbin](https://mobbin.com/explore/sections/3e24cd34-ebbc-457e-84c6-33f869130747) — Balance spectacle with a human detail
+
+The live page combines a black field, repeated wordmark layers, project names, an All Work route and city abbreviations with local times. It also stages viewport-sized images. The earlier study pairs a glossy abstract form with PP Eiko and Basis Grotesque. A single delicate line against a reflective object is the opposite typographic move to basement’s dense block of Geist.
+
+**Take for a studio introduction.** Give a large image one short, carefully positioned line. Offset its scale with a small truthful detail, perhaps where the work happened or when the last release shipped. A clock only makes sense where time and place matter. Keep a plain route to the full work list.
+
+### 14 · [Dropbox Brand Guidelines](https://brand.dropbox.com) · [Mobbin](https://mobbin.com/explore/sections/334c15aa-b0aa-437d-a68b-1e7feef8279b) — Let navigation demonstrate the identity
+
+The guide puts a statement about the brand alongside graphic examples. Sharp Grotesk at 36/43 and weight 700 gives a chapter its voice. Atlas Grotesk at 14/22 handles explanation. The grid, side rail and large coloured destinations in the notes make the identity visible before the reader reaches the individual specifications.
+
+**Take for the private guide.** Give every chapter a useful specimen. Typography could open on a real title and paragraph, colour on an actual action against paper and ink, and logo on its smallest usable application. Keep names and navigation positions consistent so a returning reader can skip the introduction. Use the kit’s own colours and artwork.
+
+### 15 · [Rox](https://www.rox.com) · [Mobbin](https://mobbin.com/explore/sections/d782a049-a330-49eb-a953-18c62348433f) — Move from a person to evidence
+
+A 1024 × 591 video and image share the same bounds over a warm off-white page. Near-white Season Mix text measures 52/62, while the announcement uses 14px system type. Quotes and report links offer routes into supporting evidence. The person on film and ruled logo table in the notes tell different parts of the story, individual experience and breadth of adoption.
+
+**Take for a case study.** Give a real participant’s words space, with permission and attribution, then let a compact table carry the scope, evidence and limitations. If there is no testimony, put a documented observation there. Check legibility against the brightest part of any footage.
+
+### 16 · [Taste Labs](https://tastelabs.com) · [Mobbin](https://mobbin.com/explore/sections/72f28f77-caec-4aa0-b8eb-cbb59b1e4a68) — Change the emphasis without changing the type
+
+A full-viewport video sits behind a narrow, low-set introduction. Matter at 32/40 and weight 400 appears again in a wider paragraph below. The shift from near-white to grey and from 424px to 587px changes the voice without a jump in font size. The fan of artefacts in the original study suggests a collection you could leaf through.
+
+**Take for a reference collection.** Start with a small selection whose edges hint at other pieces. Follow it with a complete searchable list. A change of measure and contrast can separate the opening thought from the explanation. Keep every title accessible without having to uncover the stack.
+
+### 17 · [Orchid](https://orchid.ai) · [Mobbin](https://mobbin.com/explore/sections/a6499d21-0071-4ba4-af17-b39fa129771d) — Build intimacy through a familiar situation
+
+The nearly white page uses dark navy for its introduction and a softer Lausanne paragraph at 16/24 across 520px. A group of closely offset images sits below. The page describes ordinary situations, including a flight check-in, so the reader can imagine the assistant acting. The earlier notes single out a solitary quotation between images.
+
+**Take for a personal tool.** Show one recognisable moment, the exact help offered and what the user can decide next. Let the caption sound like a person. Space around a short quotation can make it feel more personal than a row of endorsements.
+
+### 18 · [Runner](https://mobbin.com/explore/sections/e9da0ac8-a2a0-4306-b99c-d17f7ef3e2df) — Make a dark page feel warm
+
+The reference notes describe a deep rust field, fine serif lettering and column rules. The useful distinction is where colour sits. The whole surface establishes the mood, so the rules can be quiet and the letterforms can stay light. A warm field would frame the subject of individual customer conversations quite differently from the instrument-like green of Ethiack.
+
+**Take for a chapter opening.** Try one warm, uninterrupted plane behind a short statement, then carry the column alignment into the next neutral section. Allow long explanations to return to ink on paper. Treat the hue as a study, with no new brand swatch implied.
+
+### 19 · [Vercel](https://vercel.com) · [Mobbin](https://mobbin.com/explore/sections/918111cc-0e15-4a62-942b-57715e278a2a) — Technical precision through alignment
+
+The light ruled grid and spectrum glow in the notes differ from the live dark opening. Here a 696 × 464 image and canvas share the same centre, while a 64/64 regular Geist Sans title starts 24px from the edge. A 14/20 report notice, deployment entry point and sales route have separate jobs. The canvas and title occupy different alignment systems.
+
+**Take for technical pages.** Centre the demonstration if symmetry helps explain it. Keep tasks and documentation on a predictable text edge. A limited area of light or colour can reveal the relationship between components. Leave the rest of the page easy to scan.
+
+### 20 · [OpenAI](https://openai.com) · [Mobbin](https://mobbin.com/explore/sections/2bbc707f-df83-4b85-b0f2-87f43e596557) — Edit the collection through proportion
+
+In the release area, a 714 × 402 lead image begins at x=32. A 222px square video sits beside it at x=770, leaving a 24px gutter. A second square follows down that narrower column. Release type, date and reading time share a compact 14/20 OpenAI Sans treatment. The sidebar and soft artwork in the original notes describe a separate navigation and image treatment.
+
+**Take for writing and releases.** Use a wide lead story when there is a real editorial choice to make. Give supporting stories a shared thumbnail size and predictable metadata. When entries are equally important, return to even rows. Hierarchy should tell the truth about what deserves attention.
+
+### 21 · [FLORA](https://flora.ai) · [Mobbin](https://mobbin.com/explore/sections/7d155f9d-4dd1-4dca-8cf6-1755dd00e3b1) — Show the relationship between artefacts
+
+The current introduction centres a 45/46 Exposure heading within 526px and lets the Geist explanation extend slightly wider, at 19/28. A full-width image sits behind it. The saved canvas study shows the more distinctive idea, images linked across a dark workspace. The [canvas description](https://flora.ai/canvas) explains why those connections matter across different media.
+
+**Take for process work.** Show the input, one consequential edit and the result together. Label what changed at the connection. For a narrow view, stack the same sequence in reading order. If the connection conveys nothing, two large images with captions will tell the story more clearly.
+
+### 22 · [Retool](https://retool.com) · [Mobbin](https://mobbin.com/explore/sections/e086c44d-6365-469c-860a-0450b25241df) — Put a useful starting point within reach
+
+The earlier centred prompt invites someone to try a task. The live layout sampled a different proposition, with a 967px-wide video inset by 28px, an almost-black ground, pale 64/67 Saans at weight 300 and much smaller 14/21 labels. The navigation separates use cases, audiences and ways to get started. Both versions have room for a substantial first action.
+
+**Take for a demo page.** Offer a meaningful preset such as “Inspect an installed skill” with clearly identified sample data. Let someone see a result before asking them to understand the whole tool. Only present an editable field when the page can respond to what they enter.
+
+### 23 · [Chronicle](https://chroniclehq.com) · [Mobbin](https://mobbin.com/explore/sections/6985d6b3-5a76-490b-8082-b723bdb5d232) — Make the output the sales pitch
+
+A set of 847 × 477 slide images shares the same position, inset about 88px on a pale ground. Sales proposals, research reports and project plans give the eye concrete subjects. The survey identifies Diatype. The key shape here is the stable widescreen frame. It keeps attention on what changes inside the example.
+
+**Take for a product showcase.** Keep the frame, scale and control positions fixed while swapping genuine examples. Name each by the task it helps complete. Give the first example a useful standalone state. Avoid automatic changes that take a slide away mid-read.
+
+## The four web apps
+
+### 24 · [Mobbin](https://mobbin.com/explore/screens/0e726a6b-f532-4b27-92ca-0190ed10080e) — Switch from recognition to retrieval
+
+**Directly visible in Jamie’s screenshots.** A dimmed image grid stays behind a charcoal dialog. The title is centred independently of the circular close control. A wide, recessed search field precedes a single list. Every row repeats three anchors, a rounded square mark, a bright name above a quieter description and an outlined Saved control at the far right. Colour concentrates in the marks. Long descriptions wrap. Four apps get a short dialog. The 21-site collection scrolls below the search field.
+
+**What to carry over.** Let visual browsing and precise lookup share the same collection. The [public explorer](https://mobbin.com/explore/web/screens) offers another clue, varied screen previews under one shared introduction. For Jamie’s library, keep the search term, scroll position and selected reference when returning from a detail. A filled primary button on every row would overwhelm the names.
+
+### 25 · [Retool](https://mobbin.com/explore/screens/429d7efe-7cea-4774-8d8c-f8083f9a02d3) — Make dense controls predictable
+
+The Mobbin dashboard entry identifies navigation, creation and resource choices. The notes describe compact tables, a named create menu and blue emphasis. In a separate view, the [classic editor](https://docs.retool.com/classic-apps/concepts/ide) arranges components in frames on a grid with a right panel for creating and editing them. A dashboard helps someone choose a starting point. The editor keeps the object and its properties in view together.
+
+**What to carry over.** For SkillsBar, keep names in a stable list, distinguish the selected item and align repeated inspector values. Put the action that affects the selection beside it. Keep a broader create command outside that local group. A new selection should never leave the old item’s controls looking active.
+
+### 26 · [ElevenLabs](https://mobbin.com/explore/screens/7ff9a377-ad1a-4f30-b589-6bd7aa41fb24) — Give the preview priority
+
+The Mobbin home entry identifies side navigation, cards and an avatar. The notes describe light surfaces, a black action and generous room for media. The [speech guide](https://elevenlabs.io/docs/eleven-creative/playground/text-to-speech) separates voice choice, model and settings from entering text and generating audio. The interesting hierarchy is between configuring, making and judging. Listening is part of the work.
+
+**What to carry over.** In a generator or preview tool, keep the source and last result available for comparison. Group occasional settings to one side and locate the repeat action near the output. While a replacement is pending, distinguish the old result from the new request. Give errors a retry path that preserves the input.
+
+### 27 · [Expensify](https://mobbin.com/explore/screens/d47f7c6a-f51e-452a-803a-204416df1574) — Make a recurring chore easier to resume
+
+The linked Mobbin example concerns feedback. The earlier notes describe warm off-white, serif titles, a green action and friendly drawing. The [reports guide](https://help.expensify.com/articles/new-expensify/reports-and-expenses/Using-Reports-in-New-Expensify) adds the practical half of the reference. People can filter by status or date, choose columns and save searches. Each return visit can start closer to the unresolved item.
+
+**What to carry over.** Use a welcoming title and a useful empty state on first visit. Once records exist, let aligned values, labelled statuses and a retained filter take over. In a review queue, distinguish “Nothing needs review” from “No results for this filter” and offer the appropriate next step. Keep illustrations clear of the comparison area.
+
+## How the references work together
+
+| When designing… | Start with | Borrow a second idea | Where to stop |
+| --- | --- | --- | --- |
+| A personal introduction | Josh’s specific, linked prose | Jose’s change in scale before the first work sample | When the reader can name the person and pick a project |
+| A project archive | Baked’s common image width | Mobbin’s searchable list and Jose’s filters | Before browsing requires a gesture or a thumbnail for every item |
+| A case study | Taxi’s change from spectacle to explanation | FLORA’s visible sequence and Rox’s evidence | When the contribution, decision and outcome are clear |
+| A developer landing page | Resend’s split between purpose and object | Akai’s run summary and Retool’s useful first action | Before the decorative scene competes with the demo |
+| A publication or brand guide | The report’s numbered chapters | Dropbox’s specimens and OpenAI’s lead story | When readers can find a rule and see it applied |
+| A working tool | Retool’s selection and inspector | ElevenLabs’ result comparison and Expensify’s remembered view | When the next action stays obvious on the tenth visit |
+
+### Choices that depend on the content
+
+- **Names or pictures?** Lead with a sentence when the difference is behaviour. Lead with a crop when the difference is appearance. Mix them only when each answers a different question.
+- **How much colour?** Runner suggests a whole coloured chapter, Ethiack a colour-coded scene, Mobbin a field of neutral controls around colourful content. Decide which layer owns the colour before adding an accent.
+- **How much personality?** Shopify spends its energy on the headline, Metalab on a form, basement on a place and Josh on the projects themselves. Pick the most revealing of those for the opening. Leave room for the work to change the pace.
+- **Where does movement help?** A transformation can explain a process. A fixed frame can make differences easier to compare. For repeated selection, judge the design by how quickly the newest result can be read.
+
+## How to review a design
+
+1. Read only the project names and first lines. Can you tell the projects apart?
+2. Hide the logo. Which detail could only belong to this project? If nothing remains, improve the example before adding decoration.
+3. Try the longest title, an empty result and a full list. Can you still see what matters and what to do next?
+4. At phone width, check that the useful part of the work survives the crop. Replace a tiny desktop overview with a legible detail when needed.
+5. Try the main action once, then ten times. Which detail helps on the first attempt and gets in the way by the tenth?
+6. Change your mind halfway through. Reverse direction, move off a pressed control or close a detail view. Where do you land?
+7. Repeat with a keyboard, touch and reduced motion. Can you still tell what’s available, what changed and how to get back?
+
+### The next comparison worth making
+
+The font pair is settled. What remains open is which face sets project names in a list. Use six adjacent rows with real names and sentences. Set the names in Newsreader, then in Geist, keeping the sentences in Geist. Keep whichever lets you tell the projects apart faster.
+
+## Evidence and limits
+
+- Jamie’s four screenshots establish 21 site choices and four web apps. Retool and Mobbin each appear twice because their sites and working interfaces solve different problems. The two portfolio URLs bring the total to 27 studies.
+- Both portfolios and 20 site homepages were sampled directly in Safari on 22 December 2026 using page structure, computed styles and element positions. Live versions can differ from the saved editions. The links labelled Mobbin lead to public examples matched by name. The exact originally saved frames are unknown.
+- The Mobbin connector returned internal errors. The public Runner and app pages exposed labels but their preview areas were blank in the captured views. Runner’s visual treatment therefore comes from the [earlier notes](README.md). App studies use those notes, Jamie’s visible Mobbin interface, public listings and linked product guides. Guide typography has not been attributed to app screens.
+- No timed motion, touch behaviour or mobile layout was verified. The interaction comparisons above are proposals. This study does not change the portfolio theme, brand assets or stored visual baseline.

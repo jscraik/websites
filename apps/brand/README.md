@@ -8,14 +8,14 @@ Edit [the guide](../../packages/brand-kit/BRAND-GUIDE.md) and [design settings](
 
 The current index links to ten sections in the existing field guide. The proposed nine chapters below reorganise those sections for an interactive edition. The Dropbox brand site inspired the navigation concept. Use brAInwav artwork, type and copy throughout.
 
-1. **Foundation** — Introduce the working line “Build with AI. Know what worked.” Connect the actions Resume, Direct and Verify with a teal path and orange points.
+1. **Foundation** — Introduce the working line “Build with AI. Know what worked.” Set the actions Resume, Direct and Verify in large heading type.
 2. **Story** — Follow an example change from local check to installed copy. Keep illustrative scenarios separate from founder history.
 3. **Voice** — Switch between vague status updates and precise, useful alternatives.
 4. **Logo** — Compare backgrounds, exclusion zones and live wordmark sizes. Offer the intact PNG.
 5. **Colour** — Copy HEX, RGB and CSS tokens. Compare contrast for foreground and background pairs.
-6. **Typography** — Edit a sample and adjust size and leading for Roboto Slab Bold and Montserrat Medium.
+6. **Typography** — Edit a sample and adjust size and leading for Newsreader and Geist.
 7. **Iconography** — Test line icons with labels at 24 and 48 px.
-8. **Motion** — Demonstrate a signal travelling along a branch. Provide a static equivalent for reduced motion.
+8. **Motion** — Demonstrate the chosen timings on a real control. Provide a static equivalent for reduced motion.
 9. **Applications** — Preview documentation, product listings, social graphics and slides using sample data.
 
 ## Delivery sequence

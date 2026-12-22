@@ -55,7 +55,7 @@ It should help someone resume, direct or verify software work. Write the sentenc
 Use the supplied 1024 × 1024 PNG intact on a cover, About page or launch graphic. Keep the dark field. Allow one sixteenth of its width outside every edge. At 320 px, that means 20 px clear.
 
 ### Narrow placements
-Below 320 px wide or 50 mm in print, set **brAInwav** as live text. Use Montserrat Medium at 18 px or larger on screen with half an em clear. On Ink, colour only AI orange. On Paper, use solid Ink.
+Below 320 px wide or 50 mm in print, set **brAInwav** as live text. Use Geist SemiBold at 18 px or larger on screen with half an em clear. On Ink, colour only AI orange. On Paper, use solid Ink.
 
 ### At icon size
 Use a distinct product symbol. Inspect it at 24 and 48 px. If none exists, label the product in text. No separate stacked, reversed or icon artwork has been approved.
@@ -69,17 +69,17 @@ Use a distinct product symbol. Inspect it at 24 and 48 px. If none exists, label
 
 | Role | Hex | RGB | CMYK estimate | Use |
 |---|---|---|---|---|
-| Paper | #f5f5f5 | 245 245 245 | 0 0 0 4 | Reading surface |
+| Paper | #fafaf8 | 250 250 248 | 0 0 1 2 | Reading surface |
 | Teal | #56b4be | 86 180 190 | 55 5 0 25 | Links on Ink, diagrams |
 | Orange | #fd7b33 | 253 123 51 | 0 51 80 1 | AI detail, action fill |
-| Ink | #292929 | 41 41 41 | 0 0 0 84 | Text and dark field |
+| Ink | #141414 | 20 20 20 | 0 0 0 92 | Text and dark field |
 | Deep | #0f0f0f | 15 15 15 | 0 0 0 94 | Supporting dark canvas |
 | Slate | #424242 | 66 66 66 | 0 0 0 74 | Supporting panel with Paper text |
 
 Keep the four core colours first. Reserve the 2023 orange (#f5793b) for archived layouts. Use #fd7b33 for new work.
 
 ### Pair by contrast
-Ink gives **13.34:1** against Paper, **6.00:1** against Teal and **5.58:1** against Orange. On Paper, underline links in Ink. Teal (2.22:1) and Orange (2.39:1) need an Ink outline for meaningful shapes on Paper. Never pair the accents for text.
+Ink gives **17.63:1** against Paper, **7.60:1** against Teal and **7.07:1** against Orange. On Paper, underline links in Ink. Teal (2.32:1) and Orange (2.49:1) need an Ink outline for meaningful shapes on Paper. Never pair the accents for text.
 
 Use 4.5:1 for normal text and 3:1 for large text and control boundaries as minimum targets. Label states in words. Check focus and hover in context.
 
@@ -87,24 +87,47 @@ Use 4.5:1 for normal text and 3:1 for large text and control boundaries as minim
 
 **Print**   CMYK numbers are rough conversions. Ask the printer to proof against the stock and profile. No Pantone matches are specified.
 
+### Scales
+
+Each family runs from 100 (darkest) to 1200 (lightest). A hex code marks a colour that was already chosen; the other steps are proposed. The 2023 orange is left out because it is only for archived layouts.
+
+<div class="ramps" role="img" aria-label="Grey, orange, teal, green, red and yellow colour scales from step 100 to 1200">
+<div class="ramp head"><span></span><i>100</i><i>200</i><i>300</i><i>400</i><i>500</i><i>600</i><i>700</i><i>800</i><i>900</i><i>1000</i><i>1100</i><i>1200</i></div>
+<div class="ramp"><span>Grey</span><i style="background:var(--bw-gray-100)" class="chosen">#0f0f0f</i><i style="background:var(--bw-gray-200)" class="chosen">#141414</i><i style="background:var(--bw-gray-300)"></i><i style="background:var(--bw-gray-400)" class="chosen">#292929</i><i style="background:var(--bw-gray-500)"></i><i style="background:var(--bw-gray-600)" class="chosen">#424242</i><i style="background:var(--bw-gray-700)" class="chosen">#4a4a4a</i><i style="background:var(--bw-gray-800)"></i><i style="background:var(--bw-gray-900)" class="chosen light">#d6d6d6</i><i style="background:var(--bw-gray-1000)" class="chosen light">#f0f0ed</i><i style="background:var(--bw-gray-1100)" class="chosen light">#f5f5f5</i><i style="background:var(--bw-gray-1200)" class="chosen light">#fafaf8</i></div>
+<div class="ramp"><span>Orange</span><i style="background:var(--bw-orange-100)"></i><i style="background:var(--bw-orange-200)"></i><i style="background:var(--bw-orange-300)"></i><i style="background:var(--bw-orange-400)"></i><i style="background:var(--bw-orange-500)"></i><i style="background:var(--bw-orange-600)"></i><i style="background:var(--bw-orange-700)" class="chosen">#9a4208</i><i style="background:var(--bw-orange-800)"></i><i style="background:var(--bw-orange-900)" class="chosen light">#fd7b33</i><i style="background:var(--bw-orange-1000)"></i><i style="background:var(--bw-orange-1100)"></i><i style="background:var(--bw-orange-1200)"></i></div>
+<div class="ramp"><span>Teal</span><i style="background:var(--bw-teal-100)"></i><i style="background:var(--bw-teal-200)"></i><i style="background:var(--bw-teal-300)"></i><i style="background:var(--bw-teal-400)"></i><i style="background:var(--bw-teal-500)"></i><i style="background:var(--bw-teal-600)"></i><i style="background:var(--bw-teal-700)" class="chosen">#1d656d</i><i style="background:var(--bw-teal-800)"></i><i style="background:var(--bw-teal-900)" class="chosen light">#56b4be</i><i style="background:var(--bw-teal-1000)"></i><i style="background:var(--bw-teal-1100)"></i><i style="background:var(--bw-teal-1200)"></i></div>
+<div class="ramp"><span>Green</span><i style="background:var(--bw-green-100)"></i><i style="background:var(--bw-green-200)"></i><i style="background:var(--bw-green-300)"></i><i style="background:var(--bw-green-400)"></i><i style="background:var(--bw-green-500)"></i><i style="background:var(--bw-green-600)"></i><i style="background:var(--bw-green-700)"></i><i style="background:var(--bw-green-800)"></i><i style="background:var(--bw-green-900)"></i><i style="background:var(--bw-green-1000)"></i><i style="background:var(--bw-green-1100)"></i><i style="background:var(--bw-green-1200)"></i></div>
+<div class="ramp"><span>Red</span><i style="background:var(--bw-red-100)"></i><i style="background:var(--bw-red-200)"></i><i style="background:var(--bw-red-300)"></i><i style="background:var(--bw-red-400)"></i><i style="background:var(--bw-red-500)"></i><i style="background:var(--bw-red-600)"></i><i style="background:var(--bw-red-700)"></i><i style="background:var(--bw-red-800)"></i><i style="background:var(--bw-red-900)"></i><i style="background:var(--bw-red-1000)"></i><i style="background:var(--bw-red-1100)"></i><i style="background:var(--bw-red-1200)"></i></div>
+<div class="ramp"><span>Yellow</span><i style="background:var(--bw-yellow-100)"></i><i style="background:var(--bw-yellow-200)"></i><i style="background:var(--bw-yellow-300)"></i><i style="background:var(--bw-yellow-400)"></i><i style="background:var(--bw-yellow-500)"></i><i style="background:var(--bw-yellow-600)"></i><i style="background:var(--bw-yellow-700)"></i><i style="background:var(--bw-yellow-800)"></i><i style="background:var(--bw-yellow-900)"></i><i style="background:var(--bw-yellow-1000)"></i><i style="background:var(--bw-yellow-1100)"></i><i style="background:var(--bw-yellow-1200)"></i></div>
+</div>
+
+Green means success, red means error and yellow means warning. They use the same steps as orange and teal. Always pair them with an icon and words, never colour alone.
+
+| Use | Grey | Orange | Teal |
+|---|---|---|---|
+| Text on paper | 200 titles, 700 body | 700 | 700 |
+| Text on ink | 1100 or 1200 | 900 | 900 |
+| Fill behind ink text | 1100 | 900 | 900 |
+| Dark surfaces | 100 to 400 | 200 to 400 | 200 to 400 |
+
 ## 05 / Type and imagery
 # Let the result lead.
 
 | Level | Family and weight | Screen size | Line height | Job |
 |---|---|---|---|---|
-| H1 | Roboto Slab 700 | 40–56 px | 1.1 | One outcome |
-| H2 | Roboto Slab 700 | 28–36 px | 1.2 | A new task |
-| H3 | Roboto Slab 700 | 20–24 px | 1.3 | A step |
-| Body | Montserrat 500 | 16–18 px | 1.55 | Explanation |
-| Caption | Montserrat 500 | 14–16 px | 1.45 | Scope and source |
-| Label | Montserrat 500 | 14–16 px | 1.3 | Action or state |
+| H1 | Newsreader 400 | 40–56 px | 1.1 | One outcome |
+| H2 | Newsreader 400 | 28–36 px | 1.2 | A new task |
+| H3 | Newsreader 400 | 20–24 px | 1.3 | A step |
+| Body | Geist 400 | 16–18 px | 1.55 | Explanation |
+| Caption | Geist 400 | 14–16 px | 1.45 | Scope and source |
+| Label | Geist 400 | 14–16 px | 1.3 | Action or state |
 
-Set titles and headings in Roboto Slab Bold, with Georgia or serif as fallback. Set subtitles and paragraphs in Montserrat Medium. Fall back to system-ui, -apple-system, Segoe UI, Arial or sans-serif. Keep normal tracking, with up to −0.02em on large titles. Aim for 60–75 characters per line. Let headings wrap at narrow widths.
+Set titles and headings in Newsreader, with Georgia or serif as fallback. Use Regular on editorial pages and weight 650 on technical ones. Set subtitles and paragraphs in Geist Regular. Fall back to system-ui, -apple-system, Segoe UI, Arial or sans-serif. Keep normal tracking, with up to −0.02em on large titles. Aim for 60–75 characters per line. Let headings wrap at narrow widths.
 
-Use ui-monospace, SFMono-Regular, Consolas or monospace at 400 or 600 for commands, paths and versions. Keep code copyable.
+Use Geist Mono, with ui-monospace, SFMono-Regular, Consolas or monospace as fallbacks, at 400 or 600 for commands, paths and versions. Keep code copyable.
 
 ### Show the work
-Choose one readable screenshot with sample data or a naturally lit photo of a real workspace. Crop distractions and remove private details. On Ink, use teal branching lines to explain a relationship, with a word at each endpoint. Draw icons on a 24 px grid with a 2 px stroke and a text label. Skip robot faces, stock handshakes and decorative code.
+Choose one readable screenshot with sample data or a naturally lit photo of a real workspace. Crop distractions and remove private details. Use [Lucide](https://lucide.dev) icons, with a text label. Skip robot faces, stock handshakes and decorative code.
 
 ## 06 / Voice
 # Write for someone picking this up tomorrow.
@@ -168,11 +191,54 @@ Use the bylines only for confirmed owned products. Verify each capability agains
 
 **Email.** Start with the outcome in a plain text header. Give one next action and sign “Jamie Scott Craik · brAInwav”. Use a link to the relevant guide in place of an image footer.
 
+### Design words
+
+Use these when asking an agent for a change. Each names one part of a page.
+
+| Word | What it means | Say this |
+|---|---|---|
+| Hierarchy | Which elements read as most important | "The heading should stand out more than everything else." |
+| Type scale | The fixed set of font sizes | "Use a size from the scale for this title." |
+| Leading | The space between lines of text | "Add more leading to this paragraph." |
+| Negative space | The empty area around elements | "Give the heading more negative space." |
+| Tag | A standalone label that categorises content; a badge is attached to another element | "These are only labels, so don't make them look clickable." |
+| Accordion | Stacked sections that open and close | "Show the detail in an accordion." |
+| Grid | Columns that organise the layout | "Line these blocks up on the grid." |
+| Contrast ratio | How far text stands out from its background; body text needs 4.5:1 | "Check this orange text reaches 4.5:1." |
+
+### Engineering words
+
+Use these when a page does something odd.
+
+| Word | What it means |
+|---|---|
+| Static site generation (SSG) | Pages are pre-built once at deploy time and served as ready-made HTML. |
+| Hydration | JavaScript attaches behavior to server-rendered HTML so it becomes interactive. |
+| Progressive enhancement | The page works without JavaScript; scripts layer the richer experience on top. |
+| Semantic HTML | Using elements for what they mean (button, nav, h1) so browsers and assistive tech understand the page. |
+| Focus management | Deliberately moving keyboard focus — into a dialog when it opens, back to the trigger when it closes. |
+| Layout shift | Content jumps around as images, fonts, or data load in, moving what the user was about to click. |
+| Hit area | The region that responds to a tap or click, often padded larger than the visible element. |
+| Breakpoint | A viewport width at which the layout changes. |
+
+### Animation words
+
+Use these when asking for movement, or for less of it.
+
+| Word | What it means |
+|---|---|
+| `ease-out` | Starts fast and decelerates to a gentle stop; feels responsive; the workhorse for elements entering or exiting the screen. |
+| Accordion / Collapse | A section animates its height open and closed to show or hide content. |
+| Stagger | Sequencing a group's animations with incremental delays to create a cascade; varied by importance so it doesn't feel mechanical. |
+| Crossfade | One view dissolves out while the next dissolves in with a brief overlap, often with a small directional shift and blur; communicates change without the weight of a slide. |
+| Press / Tap feedback | Briefly shrinking a control (`scale(0.97)`) on press so it feels physically depressed; felt, not seen. |
+| Reduced motion | Honoring the user's `prefers-reduced-motion` preference by making animations gentler (opacity/color, no movement) — not deleting them outright. |
+
 ## 09 / Print and presentations
 # Make the evidence readable.
 
 ### Business card
-Use an 85 × 55 mm landscape card. Leave 5 mm inside the trim. Set the name in 14 pt Roboto Slab Bold, then Jamie Scott Craik and one verified contact route in 10 pt. Keep the reverse for the working line. Use a live wordmark on the front.
+Use an 85 × 55 mm landscape card. Leave 5 mm inside the trim. Set the name in 14 pt Newsreader SemiBold, then Jamie Scott Craik and one verified contact route in 10 pt. Keep the reverse for the working line. Use a live wordmark on the front.
 
 ### Letterhead
 On A4, leave 20 mm margins. Put brAInwav at top left and the date at top right. Set the subject above 11–12 pt body copy. Put contact details and page number in the footer. Keep the same order in a selectable-text PDF.

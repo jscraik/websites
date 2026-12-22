@@ -46,12 +46,13 @@ artwork:
     square_mm: 50
   clear_space: square 1/16 width outside, text 0.5em
 visual:
-  palette_status: four owner colours plus two supporting neutrals from 2023 references
-  ink: '#292929'
-  paper: '#f5f5f5'
+  palette_status: editorial paper and ink chosen 2026-12-22; orange and teal from the owner; supporting neutrals from 2023 references
+  ink: '#141414'
+  paper: '#fafaf8'
   ai_orange: '#fd7b33'
   teal: '#56b4be'
   mono_stack:
+  - Geist Mono
   - ui-monospace
   - SFMono-Regular
   - Consolas
@@ -60,35 +61,36 @@ visual:
     h1:
     - 40
     - 56
-    - 700
+    - 400
     h2:
     - 28
     - 36
-    - 700
+    - 400
     h3:
     - 20
     - 24
-    - 700
+    - 400
     body:
     - 16
     - 18
-    - 500
+    - 400
     caption:
     - 14
     - 16
-    - 500
+    - 400
     label:
     - 14
     - 16
-    - 500
+    - 400
   reading_pair:
   - ink
   - paper
   orange_on_paper: accent_only
   accent_role: emphasis_or_diagram
-  typography_status: 2023 brand references
+  typography_status: chosen by Jamie on 2026-12-22
+  technical_heading_weight: 650
   font_stack:
-  - Montserrat
+  - Geist
   - system-ui
   - -apple-system
   - Segoe UI
@@ -102,7 +104,7 @@ visual:
   deep: '#0f0f0f'
   slate: '#424242'
   heading_stack:
-  - Roboto Slab
+  - Newsreader
   - Georgia
   - serif
   supporting_neutrals:

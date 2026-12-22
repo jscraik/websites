@@ -1,0 +1,124 @@
+import * as React from "react"
+import { AlertTriangleIcon, ArrowRightIcon, CheckIcon, XIcon } from "lucide-react"
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@brainwav/brand-kit/ui/accordion"
+import { Alert, AlertTitle } from "@brainwav/brand-kit/ui/alert"
+import { Button } from "@brainwav/brand-kit/ui/button"
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@brainwav/brand-kit/ui/carousel"
+import { CopyButton } from "@brainwav/brand-kit/ui/copy-button"
+import { EmailField } from "@brainwav/brand-kit/ui/email-field"
+import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@brainwav/brand-kit/ui/item"
+import { ToggleGroup, ToggleGroupItem } from "@brainwav/brand-kit/ui/toggle-group"
+
+const facts = [
+  ["Which fonts do both sites use?", "Newsreader for headings and Geist for text."],
+  ["When does something get a shadow?", "Only when it sits on top: a card, a menu or a dialog. Layout tiles stay flat."],
+]
+
+function Cell({ title, tag, wide, children }: { title: string; tag: string; wide?: boolean; children: React.ReactNode }) {
+  return (
+    <div className={wide ? "cell wide" : "cell"}>
+      <h3>{title} <small>{tag}</small></h3>
+      {children}
+    </div>
+  )
+}
+
+function Choice({ legend, options, value, onChange }: { legend: string; options: string[]; value: string; onChange: (value: string) => void }) {
+  return (
+    <div className="grid gap-2">
+      <p className="note">{legend}</p>
+      <ToggleGroup type="single" spacing={1} value={value} onValueChange={(next) => next && onChange(next)} aria-label={legend} className="flex-wrap">
+        {options.map((option) => (
+          <ToggleGroupItem key={option} value={option} className="cursor-pointer bg-muted text-foreground data-[state=on]:bg-foreground data-[state=on]:text-background">{option}</ToggleGroupItem>
+        ))}
+      </ToggleGroup>
+    </div>
+  )
+}
+
+export default function Showcase({ chapters }: { chapters: { slug: string; name: string }[] }) {
+  const [save, setSave] = React.useState("Idle")
+  const [section, setSection] = React.useState("Work")
+
+  return (
+    <div className="show-grid">
+      <Cell title="Type" tag="Portfolio" wide>
+        <p className="spec"><span>Page title</span><b>Check a skill before you run it.</b><code>Newsreader 400</code></p>
+        <p className="spec"><span>Body</span><em>Validate the package structure locally. The files stay unchanged.</em><code>Geist 400 · 16px</code></p>
+      </Cell>
+
+      <Cell title="Button" tag="Portfolio">
+        <div className="row">
+          <Button className="min-w-36" aria-busy={save === "Saving"}>{{ Idle: "Save changes", Saving: "Saving…", Saved: "Saved ✓" }[save]}</Button>
+          <Button variant="outline">Change email</Button>
+          <Button variant="secondary" disabled>Reset progress</Button>
+          <Button variant="link" className="text-foreground underline" asChild><a href="#top">Back to top <ArrowRightIcon /></a></Button>
+        </div>
+        <Choice legend="Show the first button as" options={["Idle", "Saving", "Saved"]} value={save} onChange={setSave} />
+      </Cell>
+
+      <Cell title="Email field" tag="New">
+        <EmailField note="This is a demo. Nothing is sent." />
+      </Cell>
+
+      <Cell title="Copy quote" tag="Portfolio">
+        <blockquote className="quote">Build with AI. Know what worked.</blockquote>
+        <div className="row"><CopyButton text="Build with AI. Know what worked." /></div>
+      </Cell>
+
+      <Cell title="Detail in place" tag="Portfolio">
+        <Accordion type="multiple">
+          {facts.map(([question, answer]) => (
+            <AccordionItem key={question} value={question}>
+              <AccordionTrigger>{question}</AccordionTrigger>
+              <AccordionContent className="text-base text-muted-foreground">{answer}</AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </Cell>
+
+      <Cell title="Segmented" tag="Portfolio">
+        <Choice legend="Section" options={["Work", "About", "Blog"]} value={section} onChange={setSection} />
+        <p role="status">Showing {section}.</p>
+      </Cell>
+
+      <Cell title="Start here links" tag="Portfolio">
+        <ItemGroup>
+          {[["#04--colour", "Pick a colour", "Scales and pairs"], ["#05--type-and-imagery", "Set the type", "Newsreader and Geist"]].map(([href, title, note]) => (
+            <Item key={href} asChild role="listitem" className="px-0 text-foreground no-underline">
+              <a href={href}>
+                <ItemContent><ItemTitle>{title}</ItemTitle><ItemDescription>{note}</ItemDescription></ItemContent>
+                <ItemActions><ArrowRightIcon className="size-4" /></ItemActions>
+              </a>
+            </Item>
+          ))}
+        </ItemGroup>
+      </Cell>
+
+      <Cell title="Carousel" tag="Portfolio" wide>
+        <Carousel opts={{ align: "start" }} aria-label="Guide chapters">
+          <CarouselContent>
+            {chapters.map(({ slug, name }, index) => (
+              <CarouselItem key={slug} className="basis-56">
+                <a className="slide" href={`#${slug}`}><code>{String(index + 1).padStart(2, "0")}</code>{name}</a>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <div className="row between">
+            <CarouselPrevious className="static size-11 translate-y-0 rounded-md" />
+            <CarouselNext className="static size-11 translate-y-0 rounded-md" />
+          </div>
+        </Carousel>
+      </Cell>
+
+      <Cell title="Status messages" tag="New" wide>
+        <div className="row">
+          <Alert role="note" variant="success" className="w-auto"><CheckIcon /><AlertTitle>Passed: local checks</AlertTitle></Alert>
+          <Alert role="note" variant="destructive" className="w-auto"><XIcon /><AlertTitle>Failed: installed build</AlertTitle></Alert>
+          <Alert role="note" variant="warning" className="w-auto"><AlertTriangleIcon /><AlertTitle>Untested: Safari</AlertTitle></Alert>
+        </div>
+        <p className="note">Sample messages that show the style, not real results.</p>
+      </Cell>
+    </div>
+  )
+}

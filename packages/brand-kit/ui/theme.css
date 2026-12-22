@@ -1,0 +1,53 @@
+/* shadcn/ui wired to the brand colours. Import once per site.
+   Tailwind's preflight is left out so it does not restyle existing pages. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "tw-animate-css";
+@import "../tokens.css";
+@source "./";
+@custom-variant dark (&:is([data-theme="dark"] *, .bw-dark *));
+
+/* Light by default; dark on data-theme="dark" or .bw-dark. */
+:root {
+  --bw-fg: var(--bw-ink); --bw-bg: var(--bw-paper); --bw-surface: #fff; --bw-surface-2: #f0f0ed;
+  --bw-muted: #4a4a4a; --bw-line: rgb(20 20 20 / .12); --bw-focus: #1d656d;
+  --bw-ok: var(--bw-green-700); --bw-bad: var(--bw-red-700); --bw-warn: var(--bw-yellow-700);
+}
+:root[data-theme="dark"], .bw-dark {
+  --bw-fg: var(--bw-paper); --bw-bg: var(--bw-ink); --bw-surface: #1c1c1c; --bw-surface-2: #242424;
+  --bw-muted: #d6d6d6; --bw-line: rgb(255 255 255 / .12); --bw-focus: var(--bw-teal);
+  --bw-ok: var(--bw-green-900); --bw-bad: var(--bw-red-900); --bw-warn: var(--bw-yellow-900);
+}
+
+/* The names shadcn/ui reads. */
+:root, .bw-dark {
+  --background: var(--bw-bg); --foreground: var(--bw-fg);
+  --card: var(--bw-surface); --card-foreground: var(--bw-fg);
+  --primary: var(--bw-ai-orange); --primary-foreground: #141414;
+  --secondary: var(--bw-surface-2); --secondary-foreground: var(--bw-fg);
+  --muted: var(--bw-surface-2); --muted-foreground: var(--bw-muted);
+  --accent: var(--bw-surface-2); --accent-foreground: var(--bw-fg);
+  --destructive: var(--bw-bad); --success: var(--bw-ok); --warning: var(--bw-warn);
+  --border: var(--bw-line); --input: var(--bw-muted); --ring: var(--bw-focus);
+}
+
+@theme inline {
+  --color-background: var(--background); --color-foreground: var(--foreground);
+  --color-card: var(--card); --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary); --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted); --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent); --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive); --color-success: var(--success); --color-warning: var(--warning);
+  --color-border: var(--border); --color-input: var(--input); --color-ring: var(--ring);
+  --radius-sm: 8px; --radius-md: 8px; --radius-lg: 8px;
+  --font-sans: var(--bw-sans); --font-mono: var(--bw-mono);
+}
+
+/* The small part of a reset that shadcn/ui needs, limited to its own elements. */
+@layer base {
+  [data-slot], [data-slot] * { box-sizing: border-box; border: 0 solid var(--border); }
+  button[data-slot], input[data-slot] { margin: 0; padding: 0; background: transparent; color: inherit; font: inherit; }
+  [data-slot="accordion-item"] h3 { margin: 0; }
+}

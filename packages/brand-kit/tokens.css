@@ -1,16 +1,98 @@
-@font-face{font-family:"Montserrat";font-weight:500;font-display:swap;src:url(assets/montserrat-latin-500-normal.woff2) format("woff2")}@font-face{font-family:"Roboto Slab";font-weight:700;font-display:swap;src:url(assets/roboto-slab-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Newsreader";font-weight:200 800;font-display:swap;src:url(assets/newsreader-variable.woff2) format("woff2")}
+@font-face{font-family:"Geist";font-weight:100 900;font-display:swap;src:url(assets/geist-variable.woff2) format("woff2")}
+@font-face{font-family:"Geist Mono";font-weight:100 900;font-display:swap;src:url(assets/geist-mono-variable.woff2) format("woff2")}
 :root {
-  --bw-ink:#292929;
-  --bw-paper:#f5f5f5;
+  --bw-ink:#141414;
+  --bw-paper:#fafaf8;
   --bw-ai-orange:#fd7b33;
   --bw-teal:#56b4be;
   --bw-deep:#0f0f0f;
   --bw-slate:#424242;
-  --bw-heading:"Roboto Slab",Georgia,serif;
-  --bw-sans:Montserrat,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-  --bw-mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  /* 100-1200 scales, proposed. Dark to light, one hue each. Chosen colours sit on named steps. */
+  --bw-gray-100:var(--bw-deep);
+  --bw-gray-200:var(--bw-ink);
+  --bw-gray-300:oklch(0.235 0 0);
+  --bw-gray-400:#292929;
+  --bw-gray-500:oklch(0.33 0 0);
+  --bw-gray-600:var(--bw-slate);
+  --bw-gray-700:#4a4a4a;
+  --bw-gray-800:oklch(0.54 0 0);
+  --bw-gray-900:#d6d6d6;
+  --bw-gray-1000:#f0f0ed;
+  --bw-gray-1100:#f5f5f5;
+  --bw-gray-1200:var(--bw-paper);
+  --bw-orange-100:oklch(0.18 0.025 46.2);
+  --bw-orange-200:oklch(0.215 0.039 46.2);
+  --bw-orange-300:oklch(0.265 0.064 46.2);
+  --bw-orange-400:oklch(0.31 0.084 46.2);
+  --bw-orange-500:oklch(0.36 0.1 46.2);
+  --bw-orange-600:oklch(0.42 0.117 46.2);
+  --bw-orange-700:#9a4208;
+  --bw-orange-800:oklch(0.6 0.153 46.2);
+  --bw-orange-900:var(--bw-ai-orange);
+  --bw-orange-1000:oklch(0.78 0.138 46.2);
+  --bw-orange-1100:oklch(0.86 0.081 46.2);
+  --bw-orange-1200:oklch(0.94 0.032 46.2);
+  --bw-teal-100:oklch(0.18 0.013 205);
+  --bw-teal-200:oklch(0.215 0.02 205);
+  --bw-teal-300:oklch(0.265 0.032 205);
+  --bw-teal-400:oklch(0.31 0.042 205);
+  --bw-teal-500:oklch(0.36 0.05 205);
+  --bw-teal-600:oklch(0.42 0.059 205);
+  --bw-teal-700:#1d656d;
+  --bw-teal-800:oklch(0.58 0.077 205);
+  --bw-teal-900:var(--bw-teal);
+  --bw-teal-1000:oklch(0.78 0.074 205);
+  --bw-teal-1100:oklch(0.86 0.05 205);
+  --bw-teal-1200:oklch(0.94 0.023 205);
+  /* Status: green success, red error, yellow warning. Proposed. */
+  --bw-green-100:oklch(0.18 0.021 145);
+  --bw-green-200:oklch(0.215 0.033 145);
+  --bw-green-300:oklch(0.265 0.054 145);
+  --bw-green-400:oklch(0.31 0.07 145);
+  --bw-green-500:oklch(0.36 0.084 145);
+  --bw-green-600:oklch(0.42 0.099 145);
+  --bw-green-700:oklch(0.5 0.12 145);
+  --bw-green-800:oklch(0.6 0.132 145);
+  --bw-green-900:oklch(0.7 0.15 145);
+  --bw-green-1000:oklch(0.78 0.123 145);
+  --bw-green-1100:oklch(0.86 0.083 145);
+  --bw-green-1200:oklch(0.94 0.039 145);
+  --bw-red-100:oklch(0.18 0.027 22);
+  --bw-red-200:oklch(0.215 0.042 22);
+  --bw-red-300:oklch(0.265 0.068 22);
+  --bw-red-400:oklch(0.31 0.089 22);
+  --bw-red-500:oklch(0.36 0.106 22);
+  --bw-red-600:oklch(0.42 0.125 22);
+  --bw-red-700:oklch(0.5 0.152 22);
+  --bw-red-800:oklch(0.6 0.167 22);
+  --bw-red-900:oklch(0.7 0.19 22);
+  --bw-red-1000:oklch(0.78 0.128 22);
+  --bw-red-1100:oklch(0.86 0.074 22);
+  --bw-red-1200:oklch(0.94 0.029 22);
+  --bw-yellow-100:oklch(0.18 0.022 90);
+  --bw-yellow-200:oklch(0.215 0.035 90);
+  --bw-yellow-300:oklch(0.265 0.054 90);
+  --bw-yellow-400:oklch(0.31 0.063 90);
+  --bw-yellow-500:oklch(0.36 0.074 90);
+  --bw-yellow-600:oklch(0.42 0.086 90);
+  --bw-yellow-700:oklch(0.5 0.102 90);
+  --bw-yellow-800:oklch(0.65 0.133 90);
+  --bw-yellow-900:oklch(0.85 0.16 90);
+  --bw-yellow-1000:oklch(0.89 0.131 90);
+  --bw-yellow-1100:oklch(0.92 0.088 90);
+  --bw-yellow-1200:oklch(0.96 0.042 90);
+  /* Depth, for things that sit on top: cards, menus, dialogs. */
+  --bw-shadow-raised:0 0 0 1px rgb(0 0 0 / .05),0 2px 4px rgb(0 0 0 / .06),0 12px 24px -8px rgb(0 0 0 / .14);
+  --bw-shadow-floating:0 0 0 1px rgb(0 0 0 / .05),0 4px 8px rgb(0 0 0 / .06),0 24px 48px -12px rgb(0 0 0 / .2);
+  --bw-outline:rgb(0 0 0 / .1);
+  --bw-heading:Newsreader,Georgia,serif;
+  --bw-sans:Geist,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --bw-mono:"Geist Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
 }
-.bw-reading {background:var(--bw-paper);color:var(--bw-ink);font:500 1rem/1.55 var(--bw-sans)}
+.bw-reading {background:var(--bw-paper);color:var(--bw-ink);font:400 1rem/1.55 var(--bw-sans)}
+/* On dark surfaces shadows cannot be seen, so a thin light ring replaces them. */
+.bw-dark {--bw-shadow-raised:0 0 0 1px rgb(255 255 255 / .09);--bw-shadow-floating:0 0 0 1px rgb(255 255 255 / .12);--bw-outline:rgb(255 255 255 / .1)}
 .bw-reading a {color:var(--bw-ink);text-decoration:underline}
 .bw-dark {background:var(--bw-ink);color:var(--bw-paper)}
 .bw-dark a {color:var(--bw-teal)}
@@ -18,4 +100,4 @@
 .bw-action {background:var(--bw-ai-orange);color:var(--bw-ink);border:2px solid currentColor;padding:.6em 1em;font-weight:500}
 .bw-dark .bw-action {color:var(--bw-ink)}
 
-.bw-reading :is(h1,h2,h3) {font-family:var(--bw-heading);font-weight:700}
+.bw-reading :is(h1,h2,h3) {font-family:var(--bw-heading);font-weight:400}
