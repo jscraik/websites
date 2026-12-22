@@ -128,7 +128,7 @@ Every pair below passes 4.5:1 for normal text.
 
 - Lucide, 2 px line on a 24 px grid. 16 px in buttons, 18 px in links, 24 px on a row of its own.
 
-### Motion
+### Motion rules
 
 Jamie supplied these rules on 22 December 2026. They replace the earlier 400 ms entrance and single easing curve.
 
@@ -150,7 +150,7 @@ Jamie supplied these rules on 22 December 2026. They replace the earlier 400 ms 
 | Tooltips, dropdowns, other standard UI | 150-250 ms |
 | Modals and drawers | 200-300 ms |
 
-- UI animation stays under 300 ms. A demonstration that exists to show a curve may run longer.
+- UI animation lasts up to and including 300 ms. A demonstration that exists to show a curve may run longer.
 - Larger elements and longer distances take longer. Exits are about 20% faster than entrances.
 
 **Practical fixes.**
@@ -169,7 +169,7 @@ Jamie supplied these rules on 22 December 2026. They replace the earlier 400 ms 
 - Keep titles still on hover. Move the content inside the frame.
 - With reduced motion, remove movement. Everything must work without hover.
 
-### Components
+### Component rules
 
 - Use a shared shadcn/ui component from [`ui/`](ui/README.md) first. For anything interactive they do not cover, add the shadcn/ui component there. Use a plain `a` or `button` where that is all it is.
 - Do not add another UI or animation library, or build a custom control, without Jamie's approval.
@@ -214,6 +214,18 @@ Jamie supplied these on 22 December 2026.
 - Owned products confirmed by Jamie: **Skills SDK** and **SkillsProof**. Do not add "by brAInwav" to any other name without asking.
 - If a screenshot is missing, show text. Never draw a stand-in that could pass for the product's interface. Ask for the image.
 - Keep supplied project text as written, and report spelling that is not British.
+
+## Suggested workflow for a screen
+
+1. **Decide.** Name the reader, the task and one thing to leave out. If the direction is unclear, compare three layouts with the same content. Ask Jamie to choose when the decision affects the brand.
+2. **Build.** Use one or two relevant skills at a time. Start with the shared component for the main task. Inspect the result before changing type, spacing or motion.
+3. **Compare.** Change one variable. Record the task, alternatives, observation and reason to keep, reject or retry the change. Label the recommendation as proposed until Jamie decides.
+4. **Review.** Test the screen with a keyboard, long names, empty data, errors and slow responses. Then check the whole flow in both themes, with reduced motion and on a phone. Record any checks still outstanding.
+5. **Present.** Compare three stills before recording. Pick the one that shows what the reader can do. Open with that benefit, show the result and credit the work accurately. Label sample data.
+
+### Checking the private guide
+
+Run `npm run test:brand` from the repository root. The guide uses the semantic roles in `ui/theme.css` for its working light and dark themes. The site palettes above describe separate design targets. Add raw colours to `tokens.css`, map each role in both themes and use the role in components.
 
 ## Before you hand over
 

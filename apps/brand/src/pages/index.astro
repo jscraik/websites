@@ -5,6 +5,7 @@ import Showcase from "../components/Showcase";
 import Foundations from "../components/Foundations.astro";
 import Digital from "../components/Digital.astro";
 import Motion from "../components/Motion.astro";
+import Practice, { ComponentPractice } from "../components/Practice";
 import { Moon, Sun } from "lucide-react";
 import neuron from "@brainwav/brand-kit/assets/brainwav.png";
 import "@brainwav/brand-kit/tokens.css";
@@ -69,6 +70,9 @@ const tiles = [
       <hr />
       <nav aria-label="Other sections">
         <a href="#foundations" onclick="this.closest('[popover]').hidePopover()">Foundations</a>
+        <a href="#typography" onclick="this.closest('[popover]').hidePopover()">Typography</a>
+        <a href="#colour-lab" onclick="this.closest('[popover]').hidePopover()">Colour comparisons</a>
+        <a href="#spacing-lab" onclick="this.closest('[popover]').hidePopover()">Spacing</a>
         <a href="#motion" onclick="this.closest('[popover]').hidePopover()">Motion</a>
         <a href="#components" onclick="this.closest('[popover]').hidePopover()">Components</a>
       </nav>
@@ -112,12 +116,14 @@ const tiles = [
       <article class="bw-reading"><Content /></article>
       <Digital />
       <Foundations />
+      <Practice client:load />
       <Motion />
       <section id="components" class="show" aria-labelledby="components-title">
         <div class="show-intro">
           <h2 id="components-title">Components</h2>
           <p>Try each one. “Portfolio” means jscraik.com already has the pattern; “New” is proposed for brainwav.io.</p>
         </div>
+        <ComponentPractice client:load />
         <Showcase client:load chapters={chapters} />
       </section>
     </main>

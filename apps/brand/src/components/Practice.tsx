@@ -1,0 +1,194 @@
+import { useEffect, useState, type ReactNode } from "react"
+import { Button } from "@brainwav/brand-kit/ui/button"
+import { Input } from "@brainwav/brand-kit/ui/input"
+import "./practice.css"
+
+function Options({ title, values, value, change }: {
+  title: string, values: string[], value: number, change: (index: number) => void
+}) {
+  const name = "study-" + title.toLowerCase().replaceAll(" ", "-")
+  return <fieldset className="try-options"><legend>{title}</legend>
+    {values.map((label, index) => <label key={label}>
+      <input type="radio" name={name} checked={value === index} onChange={() => change(index)} />
+      {label}
+    </label>)}
+  </fieldset>
+}
+
+function Study({ title, hint, children }: { title: string, hint: string, children: ReactNode }) {
+  return <div className="try-study">
+    <div><h3>{title}</h3><p>{hint}</p></div>
+    <div className="try-example">{children}</div>
+  </div>
+}
+
+function Chapter({ id, title, children }: { id: string, title: string, children: ReactNode }) {
+  return <section className="show try-chapter" id={id} aria-labelledby={id + "-title"}>
+    <div className="show-intro"><h2 id={id + "-title"}>{title}</h2></div>
+    {children}
+  </section>
+}
+
+function Hierarchy() {
+  const [style, change] = useState(1)
+  return <Study title="Which line do you read first?" hint="Give the project name the most space. Switch between the two heading weights and watch how the same words sit above the description.">
+    <Options title="Heading" values={["Body style", "Editorial · 400", "Technical · 650"]} value={style} change={change} />
+    <div className="try-sheet" data-type={style}>
+      <div className="try-title">Skills SDK</div>
+      <p>Check a skill before you run it.</p>
+      <code>skills-sdk</code>
+    </div>
+  </Study>
+}
+
+function Measure() {
+  const [width, change] = useState(1)
+  return <Study title="Find the next line" hint="Read the paragraph twice. At 65ch the column is capped at 65 zero widths. On a narrow screen both settings may fill the available space.">
+    <Options title="Column width" values={["32ch", "65ch", "Full width"]} value={width} change={change} />
+    <div className="try-sheet"><p style={{ maxWidth: ["32ch", "65ch", "none"][width] }}>
+      You ran the checks yesterday. This morning the installed copy has a different version number.
+      Compare the two versions before you repeat the test. Keep the result beside the version you checked so the next person can see which copy passed.
+    </p></div>
+  </Study>
+}
+
+function Projects() {
+  const [face, change] = useState(0)
+  const rows = ["Skills SDK", "SkillsProof", "SkillsBar", "PixelPals", "rSearch", "Dots"]
+  return <Study title="Scan six project names" hint="Find PixelPals in a 304 px list. Keep the order, size and weight fixed. Which face makes the names easier to distinguish?">
+    <Options title="Project names" values={["Geist", "Newsreader"]} value={face} change={change} />
+    <ol className="try-list" data-serif={face === 1}>
+      {rows.map((name, index) => <li key={name}><code>0{index + 1}</code>{name}</li>)}
+    </ol>
+  </Study>
+}
+
+function Status() {
+  const [state, change] = useState(0)
+  const [cue, setCue] = useState(1)
+  const [role, symbol, message] = [
+    ["ok", "✓", "Checks passed"], ["warn", "!", "Installed copy untested"], ["bad", "×", "Version mismatch"],
+  ][state]
+  return <Study title="Can you tell what happened?" hint="Choose a result, then hide the words. Try the guide’s light and dark modes. The same role draws its colour from a different step in each theme.">
+    <Options title="Sample result" values={["Success", "Warning", "Error"]} value={state} change={change} />
+    <Options title="Status cue" values={["Colour alone", "Symbol and text"]} value={cue} change={setCue} />
+    <div className="try-sheet"><code>--bw-{role}</code>
+      <div className="try-status" role="status" style={{ color: "var(--bw-" + role + ")" }}>
+        <span aria-hidden="true">{cue ? symbol : "●"}</span><span className={cue ? "" : "try-hidden"}>{message}</span>
+      </div>
+    </div>
+  </Study>
+}
+
+function Accent() {
+  const [mode, change] = useState(1)
+  return <Study title="Where would you start?" hint="When every action is orange, three choices compete. Keep the main action prominent and let the other two sit back. These are label samples.">
+    <Options title="Emphasis" values={["All three", "One action"]} value={mode} change={change} />
+    <div className="try-actions" data-single={mode === 1}>
+      <span>Run checks</span><span>View log</span><span>Cancel</span>
+    </div>
+    <code>--primary / --primary-foreground</code>
+  </Study>
+}
+
+function Spacing() {
+  const [gap, change] = useState(1)
+  const [guides, setGuides] = useState(false)
+  return <Study title="Which label belongs to which value?" hint="Compare equal gaps with the proposed 4 px gap inside a group and 24 px between groups. Show the gaps to see where that space goes.">
+    <Options title="Vertical gaps" values={["12 / 12 px", "4 / 24 px", "8 / 48 px"]} value={gap} change={change} />
+    <label className="try-check"><input type="checkbox" checked={guides} onChange={e => setGuides(e.target.checked)} />Show gaps</label>
+    <dl className="try-sheet try-gaps" data-guides={guides}>
+      {["Project", "Version", "Last check"].map((label, i) => <div key={label} style={{ marginTop: i ? [12, 24, 48][gap] : 0 }}>
+        <dt>{label}</dt><dd style={{ marginTop: [12, 4, 8][gap] }}>{["Skills SDK", "1.2.0", "Today at 09:15"][i]}</dd>
+      </div>)}
+    </dl>
+  </Study>
+}
+
+function Gutter() {
+  const [step, change] = useState(1)
+  const size = [8, 24, 32, 48, 64][step]
+  return <Study title="How much room is left for the title?" hint="Move the edges in a 480 px frame. The proposed page gutter starts at 24 px. Watch where the last word wraps.">
+    <label className="try-slider">Gutter · {size} px per side
+      <input type="range" min="0" max="4" value={step} aria-valuetext={size + " pixels"} onChange={e => change(e.target.valueAsNumber)} />
+    </label>
+    <div className="try-frame" style={{ paddingInline: size }}><div>Check the installed version</div></div>
+  </Study>
+}
+
+export default function Practice() {
+  return <>
+    <Chapter id="typography" title="Typography"><Hierarchy /><Measure /><Projects /></Chapter>
+    <Chapter id="colour-lab" title="Colour"><Status /><Accent /></Chapter>
+    <Chapter id="spacing-lab" title="Spacing"><Spacing /><Gutter /></Chapter>
+  </>
+}
+
+function Inspector() {
+  const [sample, change] = useState(1)
+  const [wrap, setWrap] = useState(1)
+  return <Study title="Keep the version in sight" hint="Switch between sample lists. Try the long name in each layout. With an empty list, check whether the text explains what to do next.">
+    <Options title="Sample list" values={["Short name", "Long name", "Empty"]} value={sample} change={change} />
+    <Options title="Layout" values={["Single line", "Allow wrapping"]} value={wrap} change={setWrap} />
+    <div className="try-sheet try-inspector" role="status" data-wrap={wrap === 1}>
+      {sample === 2 ? <p>No skills installed. Choose a skill from the library to get started.</p> : <>
+        <span>{sample === 0 ? "review" : "review-accessibility-before-publishing-a-release"}</span>
+        <code>v1.2.0</code>
+      </>}
+    </div>
+  </Study>
+}
+
+function useVersionCheck() {
+  const [phase, setPhase] = useState("idle")
+  const [version, setVersion] = useState("")
+  const [duration, setDuration] = useState(0)
+  useEffect(() => {
+    if (phase !== "pending") return
+    const timer = setTimeout(() => setPhase("done"), duration)
+    return () => clearTimeout(timer)
+  }, [phase, duration])
+  function check(ms: number) {
+    setDuration(ms)
+    setPhase(/^\d+\.\d+\.\d+$/.test(version.trim()) ? "pending" : "error")
+  }
+  return { phase, version, check, edit(value: string) { setVersion(value); setPhase("idle") } }
+}
+
+function VersionForm({ mode, delay }: { mode: number, delay: number }) {
+  const { phase, version, check, edit } = useVersionCheck()
+  const pending = phase === "pending"
+  return <form className="try-sheet try-form" onSubmit={e => {
+      e.preventDefault()
+      if (!pending) check(delay ? 3000 : 600)
+    }}>
+      <label htmlFor="sample-version">Version</label>
+      <div><Input id="sample-version" value={version} readOnly={pending} aria-invalid={phase === "error"}
+        aria-describedby="sample-result" onChange={e => edit(e.target.value)} />
+        <Button type="submit" disabled={pending}>{pending && mode ? "Checking…" : "Check"}</Button>
+      </div>
+      <VersionResult phase={phase} mode={mode} />
+      <small>Example only. Nothing leaves this page.</small>
+    </form>
+}
+
+function VersionResult({ phase, mode }: { phase: string, mode: number }) {
+  return <p role="status" id="sample-result" data-reserve={mode === 1}>
+    {phase === "error" && "Enter three numbers separated by dots, e.g. 1.2.0."}
+    {phase === "pending" && <span className={mode ? "" : "try-hidden"}>Checking the version format…</span>}
+    {phase === "done" && "✓ Version format accepted."}
+  </p>
+}
+
+export function ComponentPractice() {
+  const [mode, change] = useState(1)
+  const [delay, setDelay] = useState(0)
+  return <>
+    <Inspector />
+    <Study title="Try a version check" hint="Local simulation. Submit a blank value, then try 1.2.0 with Enter. Compare the space below the field and the feedback during a slow check.">
+      <Options title="Feedback" values={["Late message", "Reserved space"]} value={mode} change={change} />
+      <Options title="Response time" values={["600 ms", "3 seconds"]} value={delay} change={setDelay} />
+      <VersionForm mode={mode} delay={delay} />
+    </Study>
+  </>
+}

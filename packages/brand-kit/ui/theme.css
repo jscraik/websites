@@ -10,19 +10,19 @@
 
 /* Light by default; dark on data-theme="dark" or .bw-dark. */
 :root {
-  --bw-fg: var(--bw-ink); --bw-bg: var(--bw-paper); --bw-surface: #fff; --bw-surface-2: #f0f0ed;
-  --bw-muted: #4a4a4a; --bw-line: rgb(20 20 20 / .12); --bw-focus: #1d656d;
+  --bw-fg: var(--bw-ink); --bw-bg: var(--bw-paper); --bw-surface: var(--bw-white); --bw-surface-2: var(--bw-gray-1000);
+  --bw-muted: var(--bw-gray-700); --bw-line: var(--bw-ink-12); --bw-focus: var(--bw-teal-700);
   --bw-ok: var(--bw-green-700); --bw-bad: var(--bw-red-700); --bw-warn: var(--bw-yellow-700);
 }
 :root[data-theme="dark"], .bw-dark {
-  --bw-fg: var(--bw-paper); --bw-bg: var(--bw-ink); --bw-surface: #1c1c1c; --bw-surface-2: #242424;
-  --bw-muted: #d6d6d6; --bw-line: rgb(255 255 255 / .12); --bw-focus: var(--bw-teal);
+  --bw-fg: var(--bw-paper); --bw-bg: var(--bw-ink); --bw-surface: var(--bw-charcoal-1); --bw-surface-2: var(--bw-charcoal-2);
+  --bw-muted: var(--bw-gray-900); --bw-line: var(--bw-white-12); --bw-focus: var(--bw-teal);
   --bw-ok: var(--bw-green-900); --bw-bad: var(--bw-red-900); --bw-warn: var(--bw-yellow-900);
 }
 
 @media (prefers-contrast: more) {
-  :root { --bw-line: rgb(20 20 20 / .55); --bw-muted: var(--bw-ink); }
-  :root[data-theme="dark"], .bw-dark { --bw-line: rgb(255 255 255 / .55); --bw-muted: var(--bw-paper); }
+  :root { --bw-line: var(--bw-ink-55); --bw-muted: var(--bw-ink); }
+  :root[data-theme="dark"], .bw-dark { --bw-line: var(--bw-white-55); --bw-muted: var(--bw-paper); }
 }
 
 /* Sonner toasts. The extra attribute outranks Sonner's own styles without !important. */
@@ -36,7 +36,7 @@
 :root, .bw-dark {
   --background: var(--bw-bg); --foreground: var(--bw-fg);
   --card: var(--bw-surface); --card-foreground: var(--bw-fg);
-  --primary: var(--bw-ai-orange); --primary-foreground: #141414;
+  --primary: var(--bw-ai-orange); --primary-foreground: var(--bw-ink);
   --secondary: var(--bw-surface-2); --secondary-foreground: var(--bw-fg);
   --muted: var(--bw-surface-2); --muted-foreground: var(--bw-muted);
   --accent: var(--bw-surface-2); --accent-foreground: var(--bw-fg);

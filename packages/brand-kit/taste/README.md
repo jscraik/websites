@@ -16,7 +16,7 @@ The design document is a draft. Its **Decided** section records these choices.
 
 One opening heading may reach 88px. The much larger examples below illustrate proportion. Roboto Slab and Montserrat have been retired. Jamie also rejected the branching node diagram. FLORA remains useful for studying how to explain a process with actual inputs and outputs.
 
-**Colour and scope.** The Mosaic prototype established the light editorial direction. The design draft records editorial paper `#fafaf8` and ink `#141414`. The shared CSS and brand settings use the same pair. The existing charcoal portfolio is a separate implementation. The dark technical theme, accent assignments and motion timings remain proposals.
+**Colour and scope.** The Mosaic prototype established the light editorial direction. The design draft records editorial paper `#fafaf8` and ink `#141414`. The shared CSS and brand settings use the same pair. The existing charcoal portfolio is a separate implementation. The dark technical theme and accent assignments remain proposals. Jamie supplied the motion timings in DESIGN.md. The guide treats 300 ms as the inclusive upper limit for drawers and modals.
 
 ## How to read the evidence
 

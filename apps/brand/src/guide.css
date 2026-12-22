@@ -1,7 +1,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 400 1rem/1.55 var(--bw-sans); }
-:root { color-scheme: light; --bg: var(--bw-paper); --fg: var(--bw-ink); --tile: #fff; --tile-2: #f0f0ed; --tile-3: #e8e8e4; --line: rgb(20 20 20 / .12); --body: #4a4a4a; --accent-ink: #9a4208; --focus: #1d656d; }
-:root[data-theme="dark"] { color-scheme: dark; --bg: var(--bw-ink); --fg: var(--bw-paper); --tile: #1c1c1c; --tile-2: #242424; --tile-3: #2e2e2e; --line: rgb(255 255 255 / .12); --body: #d6d6d6; --accent-ink: var(--bw-ai-orange); --focus: var(--bw-teal);
+:root { color-scheme: light; --bg: var(--bw-bg); --fg: var(--bw-fg); --tile: var(--bw-surface); --tile-2: var(--bw-surface-2); --tile-3: #e8e8e4; --line: var(--bw-line); --body: var(--bw-muted); --accent-ink: var(--bw-orange-700); --focus: var(--bw-focus); }
+:root[data-theme="dark"] { color-scheme: dark; --tile-3: #2e2e2e; --accent-ink: var(--bw-ai-orange);
   --bw-shadow-raised: 0 0 0 1px rgb(255 255 255 / .09); --bw-shadow-floating: 0 0 0 1px rgb(255 255 255 / .12); --bw-outline: rgb(255 255 255 / .1); }
 html { scroll-padding-top: 5rem; }
 body { padding-left: 3.5rem; }

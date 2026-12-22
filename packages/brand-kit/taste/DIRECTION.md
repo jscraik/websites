@@ -2,7 +2,7 @@
 
 Working direction · 22 December 2026 · Companion to the [reference notes](README.md)
 
-**Give the work the loudest voice.** I want to know where to look straight away, then find a detail worth staying for. In a project list, that might be a beautifully set name and a sentence that makes me curious. In a tool, it’s the moment I change something and see exactly what happened.
+**Proposed direction.** I want to know where to look straight away, then find a detail worth staying for. In a project list, that might be a beautifully set name and a sentence that makes me curious. In a tool, it’s the moment I change something and see exactly what happened.
 
 That’s a proposed first-person brief. Jamie chose the references. The interpretation is open to revision.
 
@@ -32,11 +32,11 @@ These are design examples, not claims about shipped behaviour.
 
 ## What makes it feel right
 
-**Type carries the personality.** Jamie chose Newsreader for headings and Geist for text on both sites, on 22 December 2026. Use Newsreader for a personal statement and Geist for controls and dense lists. Give the title room before adding weight: regular on editorial pages, 650 on technical ones. The local notes group seven examples under one sans family and six under a serif or flared display paired with sans, so project names set in Geist remain worth a try.
+**Type carries the personality.** Jamie chose Newsreader for headings and Geist for text on both sites, on 22 December 2026. Use Newsreader for a personal statement and Geist for controls and dense lists. Give the title room before adding weight: regular on editorial pages, 650 on technical ones. The local notes group seven examples under one sans family and six under a serif or flared display paired with sans, but those counts cannot tell us how quickly readers scan a list. Compare six names in a 304 px column, changing only the typeface.
 
 **Space changes pace.** Put the generous gap between the introduction and the work. Keep the project name close to its description. Let neighbouring rows share an edge. Add a fine rule where the eye needs help tracking across a row. Remove it if the alignment already does the job.
 
-**Colour has an owner.** Start the editorial study on the kit’s paper and ink. If the work is colourful, leave the surrounding page quiet. If the work is mostly text, try a single large field of colour at a chapter break. Inside a tool, reserve emphasis for action and state. Pair status colour with words or a symbol. Keep orange and teal from competing with the selected object.
+**Colour around the work.** Start the editorial study on the kit’s paper and ink. If the work is colourful, leave the surrounding page quiet. If the work is mostly text, try a single large field of colour at a chapter break. Inside a tool, reserve emphasis for action and state. Pair status colour with words or a symbol. Keep orange and teal from competing with the selected object.
 
 **A surprise earns its place by explaining something.** A diagram that changes when you select an input can be the whole visual identity of a technical page. A decorative glow behind every example soon becomes wallpaper. For repeated actions, favour immediate feedback. Ensure the result is understandable with motion reduced and without hover.
 
@@ -50,19 +50,19 @@ These are design examples, not claims about shipped behaviour.
 
 Picture a line naming three projects. Run the pointer across the sentence on the way to the last one. In one version, each name opens a preview as you pass. In the other, the underline responds straight away and a preview appears only if you linger.
 
-**My pick for an essay** is simpler still. Keep the underline and let the sentence do the work. A preview has a stronger case in a visual index, where seeing the project could change which link you choose. Try reading the sentence again after the interaction. How quickly do you find your place?
+**Essay study.** Keep the underline and let the sentence do the work. A preview has a stronger case in a visual index, where seeing the project could change which link you choose. Try reading the sentence again after the interaction. How quickly do you find your place?
 
 ### Browsing · A row of work
 
 Compare a whole tile lifting on hover with a still title and a small change inside the image crop. Move slowly along the edge, then quickly across three projects. Does the effect flicker, leave a trail or make the title harder to follow?
 
-**My pick for the portfolio** is the still title. Give the artwork room to move within its frame. Keep the link easy to identify by keyboard and touch, even if the image stays completely still. The same idea works with the portfolio’s static navigation.
+**Portfolio study.** Keep the title still. Give the artwork room to move within its frame. Keep the link easy to identify by keyboard and touch, even if the image stays completely still. The same idea works with the portfolio’s static navigation.
 
 ### Working · A SkillsBar selection
 
 Open the inspector and choose three skills quickly, then return to the first. Compare a fresh panel entrance on every selection with a fixed panel whose contents change in place. Watch the skill name, selected row and keyboard focus together.
 
-**My pick for the demo** is to spend any movement on showing where the inspector opens. Once it’s open, let each selection take effect immediately. With the pointer parked over another row, can you still move by keyboard without losing the selection? On a phone, can you scroll past a row without opening it?
+**Demo study.** Show where the inspector opens. Once it’s open, let each selection take effect immediately. With the pointer parked over another row, can you still move by keyboard without losing the selection? On a phone, can you scroll past a row without opening it?
 
 ### Where a little theatre belongs
 
@@ -122,7 +122,7 @@ At this width the two-line statement fills the available width. AntiqueLegacy is
 
 The saved notes describe pale columns. The matching live proposition sits on black with white Greek Tau, a 32/40 heading, 20/32 explanation and a full-width 1024 × 575 canvas. The title and paragraph share a 24px left inset, although the paragraph occupies only about half the width. An enterprise visitor and a developer can choose different paths from the navigation.
 
-**Take for a technical overview.** Keep the opening line modest when a diagram needs the width. Align the first explanation with the title, allow the illustration to reach the edges and give distinct audiences named destinations. The compelling relationship survives a complete change of palette.
+**Take for a technical overview.** Keep the opening line modest when a diagram needs the width. Align the first explanation with the title, allow the illustration to reach the edges and give distinct audiences named destinations.
 
 ### 08 · [Taxi Studio](https://taxistudio.com) · [Mobbin](https://mobbin.com/explore/sections/0f055504-f760-4ba6-95c6-4143e832b1c9) — Cut from performance to explanation
 
@@ -200,7 +200,7 @@ The light ruled grid and spectrum glow in the notes differ from the live dark op
 
 In the release area, a 714 × 402 lead image begins at x=32. A 222px square video sits beside it at x=770, leaving a 24px gutter. A second square follows down that narrower column. Release type, date and reading time share a compact 14/20 OpenAI Sans treatment. The sidebar and soft artwork in the original notes describe a separate navigation and image treatment.
 
-**Take for writing and releases.** Use a wide lead story when there is a real editorial choice to make. Give supporting stories a shared thumbnail size and predictable metadata. When entries are equally important, return to even rows. Hierarchy should tell the truth about what deserves attention.
+**Take for writing and releases.** Use a wide lead story when there is a real editorial choice to make. Give supporting stories a shared thumbnail size and predictable metadata. When entries are equally important, return to even rows.
 
 ### 21 · [FLORA](https://flora.ai) · [Mobbin](https://mobbin.com/explore/sections/7d155f9d-4dd1-4dca-8cf6-1755dd00e3b1) — Show the relationship between artefacts
 
