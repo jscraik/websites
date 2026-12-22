@@ -129,7 +129,7 @@ export default function Showcase({ chapters }: { chapters: { slug: string; name:
       </Cell>
 
       <Cell title="Carousel" tag="Portfolio" use="Drag, swipe or use the arrows." wide>
-        <Carousel opts={{ align: "start", breakpoints: { "(prefers-reduced-motion: reduce)": { duration: 0 } } }} aria-label="Guide chapters">
+        <Carousel opts={{ align: "start", skipSnaps: true, breakpoints: { "(prefers-reduced-motion: reduce)": { duration: 0 } } }} aria-label="Guide chapters">
           <CarouselContent>
             {chapters.map(({ slug, name }, index) => (
               <CarouselItem key={slug} className="basis-56">

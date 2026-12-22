@@ -47,14 +47,23 @@ const tiles = [
     <aside class="rail">
       <button type="button" popovertarget="toc">Contents</button>
     </aside>
-    <nav id="toc" popover aria-label="All chapters">
-      {chapters.map(({ slug, name }) => <a href={`#${slug}`} onclick="this.parentElement.hidePopover()">{name}</a>)}
-    </nav>
+    <div id="toc" popover>
+      <button type="button" class="toc-close" popovertarget="toc" popovertargetaction="hide">Close</button>
+      <nav aria-label="All chapters">
+        {chapters.map(({ slug, name }) => <a href={`#${slug}`} onclick="this.closest('[popover]').hidePopover()">{name}</a>)}
+      </nav>
+      <hr />
+      <nav aria-label="Other sections">
+        <a href="#foundations" onclick="this.closest('[popover]').hidePopover()">Foundations</a>
+        <a href="#components" onclick="this.closest('[popover]').hidePopover()">Components</a>
+      </nav>
+    </div>
     <header>
       <a href="#top">br<span class="bw-ai">AI</span>nwav</a>
       <span>Brand guide · Working edition</span>
       <a class="jump wide-only" href="#foundations">Foundations</a>
       <a class="jump" href="#components">Components</a>
+      <button type="button" class="contents" popovertarget="toc">Contents</button>
       <button type="button" class="theme">
         <span class="to-dark"><Moon aria-hidden="true" size={16} />Dark mode</span>
         <span class="to-light"><Sun aria-hidden="true" size={16} />Light mode</span>
@@ -85,6 +94,8 @@ const tiles = [
           </a>
         ))}
       </nav>
+      <article class="bw-reading"><Content /></article>
+      <Digital />
       <Foundations />
       <section id="components" class="show" aria-labelledby="components-title">
         <div class="show-intro">
@@ -93,14 +104,18 @@ const tiles = [
         </div>
         <Showcase client:load chapters={chapters} />
       </section>
-      <article class="bw-reading"><Content /></article>
-      <Digital />
     </main>
     <script is:inline>
+      // iOS only shows :active styles once the page listens for touches.
+      document.addEventListener("touchstart", () => {}, { passive: true });
       const root = document.documentElement, theme = document.querySelector(".theme");
       theme.addEventListener("click", () => {
         const dark = root.dataset.theme !== "dark";
+        // Swap every colour at once; each control has its own timing and would trail behind.
+        root.classList.add("switching");
         root.dataset.theme = dark ? "dark" : "light";
+        getComputedStyle(root).color;
+        requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("switching")));
         try { localStorage.setItem("bw-theme", root.dataset.theme); } catch {}
       });
     </script>

@@ -139,3 +139,35 @@ td, th { border-bottom-color: var(--line); }
 .swatches b:first-child { background: #fafaf8; color: #141414; }
 .swatches b:nth-child(2), .swatches b:nth-child(3) { color: #141414; }
 @media (max-width: 64rem) { header a.wide-only { display: none; } }
+
+/* Finish */
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+a, button, summary { touch-action: manipulation; }
+.switching, .switching * { transition: none !important; }
+.theme:active, .contents:active, .rail button:active { scale: .97; }
+header .contents { display: none; min-height: 44px; padding: 0 .65rem; border: 0; border-radius: 8px; background: var(--fg); color: var(--bg); font: inherit; font-size: .8rem; cursor: pointer; }
+#toc hr { margin: .5rem 0; border: 0; border-top: 1px solid var(--line); }
+@media (prefers-reduced-motion: no-preference) {
+  .theme, .contents, .rail button { transition: scale 150ms ease-out; }
+  /* The chapter drawer: in at 200ms, out a little faster. */
+  #toc { translate: -8px 0; opacity: 0; transition: translate 160ms var(--bw-ease-out), opacity 160ms var(--bw-ease-out), display 160ms allow-discrete, overlay 160ms allow-discrete; }
+  #toc:popover-open { translate: 0 0; opacity: 1; transition-duration: 200ms; }
+  @starting-style { #toc:popover-open { translate: -8px 0; opacity: 0; } }
+}
+/* On a phone the side rail would take a seventh of the screen, so Contents moves to the header. */
+@media (max-width: 48rem) {
+  body { padding-left: 0; }
+  .rail, header a.jump { display: none; }
+  header .contents { display: inline-flex; align-items: center; margin-left: auto; }
+  #toc { left: 0; }
+}
+
+/* The chapters come first, so a rule marks where the foundations begin. */
+.fd { border-top: 1px solid var(--line); }
+
+/* The chapter menu scrolls by itself and closes from inside. */
+#toc { overscroll-behavior: contain; }
+.toc-close { display: block; min-height: 44px; margin-left: auto; padding: 0 1rem; border: 0; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--line); background: transparent; color: var(--fg); font: inherit; font-size: .875rem; cursor: pointer; }
+.toc-close:active { scale: .97; }
