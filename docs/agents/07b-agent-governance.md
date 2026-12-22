@@ -189,3 +189,10 @@ domain, or hosted deployment is ready.
 Compare the new CircleCI checks with the existing jobs at the same PR head. A green run covers the candidate it evaluated. Before retiring the old docs job, verify companion updates and account for its metadata, lifecycle, contradiction and release-path checks. Keep the existing required checks during the pilot.
 
 The native docs pilot checks companion documents, metadata, lifecycle and policy consistency. Use the companion release rehearsal to verify the production dependency graph on the same pull-request head. The current production docs prerequisite and GitHub required checks still apply.
+
+## Brand workspace dependencies
+
+The brand guide workspace adds React, Tailwind CSS and shadcn/ui support. The
+portfolio build does not consume them. After changing these packages or the
+SVGO override pins, run `npm run test:brand`, `npm run build` and both
+dependency audits.

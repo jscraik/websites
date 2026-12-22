@@ -11,6 +11,10 @@ schema_version: 2
 
 Use root npm workspaces for the private guide in `apps/brand` and draft assets in `packages/brand-kit`. Keep the published portfolio at the root. Check the preview with `npm run test:brand` and keep its output out of the portfolio release.
 
+Read `packages/brand-kit/DESIGN.md` before building brand or studio pages. The
+guide uses React and Tailwind for the shared shadcn/ui copies in
+`packages/brand-kit/ui`; the published portfolio does not consume them.
+
 ## Operating Posture
 - Read current files before editing. This checkout often has active portfolio-parity work in progress; preserve unrelated dirty or untracked changes.
 - Prefer repository scripts and stored artifacts over memory or visual impressions. Do not claim visual parity, CI state, hosted readiness, or PR state without checking that lane in the same closeout window.
