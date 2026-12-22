@@ -12,7 +12,7 @@ const REQUIRED_FIELDS = new Map([
   ["## Summary", ["Problem", "Change", "Why this approach", "Intended outcome", "Out of scope", "Reviewer focus", "Risk and rollback"]],
   ["## Release boundary", ["Release mode", "Completion condition", "Deferred work", "Stronger-proof condition"]],
   ["## Behavior proof", ["Before", "After", "Environment or operator path", "Verification steps", "Evidence after fix", "Untested paths and limitations"]],
-  ["## Change details", ["Plan IDs", "Linear reference", "Linked issue relationship", "Completed work", "Affected surfaces", "Documentation impact", "SemVer impact", "Acceptance trace", "Runtime impact", "Deferred work", "Validation evidence", "Review artifacts", "Pattern scope inventory", "Meta-behavior proof", "Repeated-error research", "Durable evidence map", "Learning / reinforcement"]],
+  ["## Change details", ["Plan IDs", "Completed work", "Affected surfaces", "Documentation impact", "SemVer impact", "Acceptance trace", "Runtime impact", "Deferred work", "Validation evidence", "Review artifacts", "Pattern scope inventory", "Meta-behavior proof", "Repeated-error research", "Durable evidence map", "Learning / reinforcement"]],
   ["## Validation", ["Regression coverage", "Untested or blocked paths"]],
   ["## Review and closeout", ["CodeRabbit", "Independent reviewer evidence", "Codex", "CodeRabbit Semgrep", "User-facing impact", "Remaining findings or waivers", "Current blockers"]],
 ]);
@@ -27,8 +27,6 @@ const RETIRED_SECTIONS = [
   "## Notes",
 ];
 
-const STANDALONE_REMEDIATION_POLICY =
-  /standalone review-remediation PRs may use\s+`jscraik\/<short-description>`\s+when the body records a concrete Linear `n\/a` reason/i;
 const PLACEHOLDER_VALUE_PATTERNS = [
   /^(?:n\.a\.|n\/a)\s+because\s+reason[.!]?$/i,
 ];
@@ -145,23 +143,13 @@ function checkTemplatePolicy(visibleContent, errors) {
       errors.push(`PR template must not retain retired section: ${section}`);
     }
   }
-  checkBranchPolicy(visibleContent, errors);
-}
-
-function checkBranchPolicy(visibleContent, errors) {
-  if (!/`jscraik\/<linear-key>-<short-description>`/.test(visibleContent)) {
-    errors.push("PR template must use the Linear-linked branch policy.");
-  }
-  if (!STANDALONE_REMEDIATION_POLICY.test(visibleContent)) {
-    errors.push("PR template must document the standalone remediation branch exception.");
-  }
-  if (/jscraik\/feature\/\*/.test(visibleContent)) {
-    errors.push("PR template must not retain the retired agent branch prefix.");
-  }
 }
 
 function checkTemplateChecklist(visibleContent, errors) {
   const checklist = sectionBody(visibleContent, "## Checklist") ?? "";
+  if (!checklist.includes("Branch name uses a dedicated lower-case task slug.")) {
+    errors.push("PR template checklist must require a dedicated task branch.");
+  }
   for (const marker of ["**(Pending)** CodeRabbit", "**(Pending)** An independent reviewer", "**(Pending)** Codex"]) {
     if (!checklist.includes(marker)) errors.push(`PR template checklist is missing status marker: ${marker}`);
   }

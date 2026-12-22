@@ -53,8 +53,6 @@ run, state the blocker and the nearest fallback.
 ## Change details
 
 - Plan IDs:
-- Linear reference:
-- Linked issue relationship:
 - Completed work:
 - Affected surfaces:
 - Documentation impact:
@@ -80,7 +78,7 @@ run, state the blocker and the nearest fallback.
 ## Checklist
 
 - [ ] I did not push directly to `main`; this PR is from a dedicated branch.
-- [ ] Branch name follows policy (`jscraik/<linear-key>-<short-description>` for issue-linked delivery; standalone review-remediation PRs may use `jscraik/<short-description>` when the body records a concrete Linear `n/a` reason).
+- [ ] Branch name uses a dedicated lower-case task slug.
 - [ ] I ran the required validation for the changed surfaces and recorded every outcome below.
 - [ ] **(Pending)** CodeRabbit review completed and findings handled or explicitly waived.
 - [ ] **(Pending)** An independent reviewer performed the review outside the coding agent.

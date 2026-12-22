@@ -64,7 +64,7 @@ The portfolio content validator checks required metadata, proof fields, local li
 
 CircleCI's `pr-template` job validates the hosted PR body against the current checked-in template through `npm run validate:pr-template`; the repository template, validator fixtures, and hosted invocation form one versioned contract.
 
-Linear is the issue authority for repository governance. `harness.contract.json`, `package.json` (`bugs.url`), and `.github/ISSUE_TEMPLATE/config.yml` point at the active Harness cockpit routing project. Standalone review-remediation PRs may use the `jscraik/` branch prefix without an issue key when their body records a concrete Linear `n/a` reason; issue-linked delivery branches continue to use `jscraik/<linear-key>-<short-description>`.
+Linear remains the issue intake route. Task branches and PRs can be created without a Linear issue.
 
 For agent/worktree operation, use `bash scripts/new-task.sh --prepare <task-slug>` and run `bash scripts/preflight-branch-transition.sh --target origin/main --format json` before branch movement. The preflight only reports local untracked-path collisions; it never cleans, stashes, or overwrites them.
 
@@ -177,6 +177,6 @@ Playwright commands use .playwright-tmp/, .playwright-cache/, test-results/, and
 
 ## CircleCI governance pilot
 
-Pull requests run the native Linear linkage, risk policy, and companion-document checks alongside their existing Harness checks. The native checks read the comparison branch’s repository policy and report the base and candidate commit. Required checks stay unchanged during the pilot.
+CircleCI runs native risk and companion-document checks on pull requests. The native docs gate also runs on main and must succeed before production publication.
 
 The native docs job also checks policy-document frontmatter, governed lifecycle records, and policy consistency. The pull-request release rehearsal waits for both docs jobs to pass and checks the production dependency graph without publishing.

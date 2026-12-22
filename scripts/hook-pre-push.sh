@@ -13,7 +13,7 @@ unset_git_context_env() {
 
 bash ./scripts/check-validation-locks.sh
 
-bash ./scripts/run-harness-gate.sh docs-gate --mode required --json
+bash ./scripts/run-package-command.sh node ./scripts/check-circleci-governance.mjs docs
 
 node ./scripts/validate-operator-contract.mjs
 npm run check:git-worktree-authority
