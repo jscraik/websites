@@ -1,0 +1,122 @@
+schema_version: 1
+version: 0.5.0
+status: working proposal
+brand:
+  display_name: brAInwav
+  owner: Jamie Scott Craik
+  language: en-GB
+  working_tagline: Build with AI. Know what worked.
+  tagline_status: proposed
+  product_fit:
+  - recover context
+  - understand or direct AI-assisted work
+  - verify the result
+  principles:
+  - Resilience
+  - Originality
+  - Passion
+  - Quality
+  - Accessibility
+naming:
+  owned_first_mention: '{product} by brAInwav'
+  later_mentions: '{product}'
+  vendor_compatibility: separate_line_only_when_verified
+  third_party_ownership_claims: false
+  preserve_identifiers:
+  - repository
+  - package
+  - cli_command
+  - domain
+  - url
+artwork:
+  supplied_reference: assets/brainwav.png
+  legacy_reference: assets/brainwav-original.jpg
+  use_on:
+  - about_page
+  - cover
+  - launch_graphic
+  narrow_header: text_wordmark
+  small_app_icon: product_specific_symbol
+  preserve_original_background: true
+  approved_alternate_marks: []
+  measurements_status: proposed
+  minimum_logo_size:
+    square_px: 320
+    text_css_px: 18
+    square_mm: 50
+  clear_space: square 1/16 width outside, text 0.5em
+visual:
+  palette_status: four owner colours plus two supporting neutrals from 2023 references
+  ink: '#292929'
+  paper: '#f5f5f5'
+  ai_orange: '#fd7b33'
+  teal: '#56b4be'
+  mono_stack:
+  - ui-monospace
+  - SFMono-Regular
+  - Consolas
+  - monospace
+  type_scale_px_min_max_weight:
+    h1:
+    - 40
+    - 56
+    - 700
+    h2:
+    - 28
+    - 36
+    - 700
+    h3:
+    - 20
+    - 24
+    - 700
+    body:
+    - 16
+    - 18
+    - 500
+    caption:
+    - 14
+    - 16
+    - 500
+    label:
+    - 14
+    - 16
+    - 500
+  reading_pair:
+  - ink
+  - paper
+  orange_on_paper: accent_only
+  accent_role: emphasis_or_diagram
+  typography_status: 2023 brand references
+  font_stack:
+  - Montserrat
+  - system-ui
+  - -apple-system
+  - Segoe UI
+  - Arial
+  - sans-serif
+  verify_contrast_on_render: true
+  icon_review_sizes_px:
+  - 24
+  - 48
+  use_colour_as_only_signal: false
+  deep: '#0f0f0f'
+  slate: '#424242'
+  heading_stack:
+  - Roboto Slab
+  - Georgia
+  - serif
+  supporting_neutrals:
+  - deep
+  - slate
+voice:
+  style: Plain British English. Lead with outcome, evidence and limits.
+  founder_story: explicit_opt_in_only
+  unsupported_claims: prohibited
+  handover:
+  - change
+  - check and environment
+  - open question
+  - next action
+legacy:
+  orange_2023: '#f5793b'
+  use: archived layouts only

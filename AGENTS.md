@@ -9,6 +9,8 @@ schema_version: 2
 - This repo is an Astro portfolio/proof site. Treat source, scripts, stored reference captures, generated screenshots, and package scripts as the local evidence surfaces.
 - This checkout has root `AGENTS.md` and `CODESTYLE.md`; a deeper `AGENTS.md` overrides this guidance only inside its own subtree.
 
+Use root npm workspaces for the private guide in `apps/brand` and draft assets in `packages/brand-kit`. Keep the published portfolio at the root. Check the preview with `npm run test:brand` and keep its output out of the portfolio release.
+
 ## Operating Posture
 - Read current files before editing. This checkout often has active portfolio-parity work in progress; preserve unrelated dirty or untracked changes.
 - Prefer repository scripts and stored artifacts over memory or visual impressions. Do not claim visual parity, CI state, hosted readiness, or PR state without checking that lane in the same closeout window.

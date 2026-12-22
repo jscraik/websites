@@ -29,6 +29,14 @@ For portfolio operator work, keep task code in a dedicated worktree and retain
 the primary checkout for its owner. A reviewer may identify findings, but the
 coordinator owns scope reconciliation, validation evidence, and delivery.
 
+## Local brand preview
+
+For changes in `apps/brand` or `packages/brand-kit`, run `npm run test:brand`
+from the root. Report the guide checks separately from portfolio validation.
+When the root workspace or lockfile changes, build both with `npm run build:all`.
+Keep `apps/brand/dist/` out of the root portfolio release. The npm private
+flag prevents package publication but the source is visible in the public repo.
+
 ## PR readiness
 
 PR readiness is a separate hosted lane. Before creating or updating a pull

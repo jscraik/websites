@@ -4,6 +4,10 @@
 
 This repository is an Astro portfolio site. Canonical implementation lives in `src/`, while `scripts/` provides the release, validation, and operator workflow contract. `package.json` is the source of truth for the supported command surface.
 
+## Workspace boundary
+
+The repository root owns the portfolio and the single npm lockfile. The private Astro preview in `apps/brand` consumes `@brainwav/brand-kit` from `packages/brand-kit`. Run `npm run test:brand` for its built output. Only root `dist/` belongs to the portfolio release.
+
 ## Read Before Changing Shared Workflow
 
 1. Read `AGENTS.md`, `package.json`, and the specific script you intend to change.
