@@ -29,7 +29,7 @@ export function EmailField({ label = "Email address", button = "Check email", hi
               value={form.values.email} onChange={(event) => form.set("email", event.target.value)} onBlur={() => form.blur("email")}
               className="min-w-48 flex-1 bg-card" />
             <Button type="submit" disabled={!ready || sending} className="min-w-32">
-              {sending && <LoaderCircleIcon className="animate-spin" />}
+              {sending && <LoaderCircleIcon className="motion-safe:animate-spin" />}
               {sending ? "Sending…" : button}
             </Button>
           </div>

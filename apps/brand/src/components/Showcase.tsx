@@ -113,7 +113,7 @@ export default function Showcase({ chapters }: { chapters: { slug: string; name:
       <Cell title="Button" tag="Portfolio" use="One orange action per view. Press Save to watch it work.">
         <div className="row">
           <Button className="min-w-40" data-save aria-busy={save === "Saving"} onClick={runSave}>
-            {save === "Saving" && <Loader2Icon className="animate-spin" />}
+            {save === "Saving" && <Loader2Icon className="motion-safe:animate-spin" />}
             {save === "Saved" && <CheckIcon className="animate-in zoom-in-95 duration-150" />}
             {{ Idle: "Save changes", Saving: "Saving…", Saved: "Saved" }[save]}
           </Button>

@@ -29,7 +29,7 @@ export function useForm<T extends Record<string, string | boolean>>({ initial, v
     event.preventDefault()
     if (sending.current) return
     const form = event.currentTarget
-    const wrong = Object.keys(errors) as (keyof T)[]
+    const wrong = (Object.keys(errors) as (keyof T)[]).filter((name) => errors[name])
     if (wrong.length) {
       setShown((current) => ({ ...current, ...Object.fromEntries(wrong.map((name) => [name, true])) }))
       const first = Array.from(form.elements).find((el) => wrong.includes(el.getAttribute("name") as keyof T))

@@ -136,11 +136,11 @@ Jamie supplied these rules on 22 December 2026. They replace the earlier 400 ms 
 
 | The change | Easing |
 |---|---|
-| Entering or leaving the screen | `ease-out` (`--bw-ease-out`) |
+| Entering or leaving the screen | `--bw-ease-out` |
 | Moving or morphing on screen | `ease-in-out` |
 | Hover | `ease` |
 | Constant motion, such as a spinner | `linear` |
-| Anything else | `ease-out` |
+| Anything else | `--bw-ease-out` |
 
 **Duration.**
 

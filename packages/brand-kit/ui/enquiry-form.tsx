@@ -63,7 +63,7 @@ export function EnquiryForm({ onSubmit, defaultValues, done = "Thanks. Your mess
       </label>
       <div className="flex flex-wrap items-center gap-4">
         <Button type="submit" disabled={!ready || sending} className="min-w-40">
-          {sending ? <LoaderCircleIcon className="animate-spin" /> : <SendIcon />}
+          {sending ? <LoaderCircleIcon className="motion-safe:animate-spin" /> : <SendIcon />}
           {sending ? "Sending…" : "Send message"}
         </Button>
         <p role="status" className="text-sm">

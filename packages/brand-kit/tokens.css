@@ -93,7 +93,7 @@
 }
 .bw-reading {background:var(--bw-paper);color:var(--bw-ink);font:400 1rem/1.55 var(--bw-sans)}
 /* On dark surfaces shadows cannot be seen, so a thin light ring replaces them. */
-.bw-dark {--bw-shadow-raised:0 0 0 1px rgb(255 255 255 / .09);--bw-shadow-floating:0 0 0 1px rgb(255 255 255 / .12);--bw-outline:rgb(255 255 255 / .1)}
+.bw-dark,[data-theme="dark"] {--bw-shadow-raised:0 0 0 1px rgb(255 255 255 / .09);--bw-shadow-floating:0 0 0 1px rgb(255 255 255 / .12);--bw-outline:rgb(255 255 255 / .1)}
 .bw-reading a {color:var(--bw-ink);text-decoration:underline}
 .bw-dark {background:var(--bw-ink);color:var(--bw-paper)}
 .bw-dark a {color:var(--bw-teal)}

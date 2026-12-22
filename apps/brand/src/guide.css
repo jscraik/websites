@@ -146,7 +146,7 @@ h1, h2, h3 { text-wrap: balance; }
 p, li { text-wrap: pretty; }
 a, button, summary { touch-action: manipulation; }
 .switching, .switching * { transition: none !important; }
-.theme:active, .contents:active, .rail button:active { scale: .97; }
+@media (prefers-reduced-motion: no-preference) { .theme:active, .contents:active, .rail button:active { scale: .97; } }
 header .contents { display: none; min-height: 44px; padding: 0 .65rem; border: 0; border-radius: 8px; background: var(--fg); color: var(--bg); font: inherit; font-size: .8rem; cursor: pointer; }
 #toc hr { margin: .5rem 0; border: 0; border-top: 1px solid var(--line); }
 @media (prefers-reduced-motion: no-preference) {
@@ -170,10 +170,10 @@ header .contents { display: none; min-height: 44px; padding: 0 .65rem; border: 0
 /* The chapter menu scrolls by itself and closes from inside. */
 #toc { overscroll-behavior: contain; }
 .toc-close { display: block; min-height: 44px; margin-left: auto; padding: 0 1rem; border: 0; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--line); background: transparent; color: var(--fg); font: inherit; font-size: .875rem; cursor: pointer; }
-.toc-close:active { scale: .97; }
+@media (prefers-reduced-motion: no-preference) { .toc-close:active { scale: .97; } }
 
 /* Tiles are large, so they shrink less than buttons do. */
-.mosaic a:active { scale: .99; }
+@media (prefers-reduced-motion: no-preference) { .mosaic a:active { scale: .99; } }
 @media (prefers-reduced-motion: no-preference) { .mosaic a { transition: scale 150ms var(--bw-ease-out); } }
 #toc a { padding-inline: .5rem; border-radius: 8px; }
 #toc a[aria-current] { background: var(--tile); font-weight: 700; }

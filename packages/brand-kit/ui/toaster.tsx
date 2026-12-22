@@ -14,7 +14,7 @@ export function Toaster(props: ToasterProps) {
         error: <XIcon size={16} className="text-(--bw-bad)" />,
         warning: <AlertTriangleIcon size={16} className="text-(--bw-warn)" />,
         info: <InfoIcon size={16} />,
-        loading: <Loader2Icon size={16} className="animate-spin" />,
+        loading: <Loader2Icon size={16} className="motion-safe:animate-spin" />,
       }}
       {...props}
     />
