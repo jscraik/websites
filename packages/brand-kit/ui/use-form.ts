@@ -66,5 +66,5 @@ export function useReady() {
 
 export const emailError = (value: string) =>
   !value.trim() ? "Enter your email address."
-    : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()) ? undefined
+    : /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(value.trim()) ? undefined
     : "Enter an email address like name@example.com."
