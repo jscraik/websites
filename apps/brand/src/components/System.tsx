@@ -32,7 +32,7 @@ function Sample({ ink, surface, theme }: { ink: string; surface: string; theme: 
   return (
     <td ref={ref} style={{ color: `var(${ink})`, background: `var(${surface})` }} className="p-3 text-sm">
       Check a skill before you run it.
-      <span className="block font-mono text-xs">{ratio ? `${ratio.toFixed(1)}:1${ratio < 4.5 ? " ✕ too faint" : ""}` : "…"}</span>
+      <span className="block font-mono text-label">{ratio ? `${ratio.toFixed(1)}:1${ratio < 4.5 ? " ✕ too faint" : ""}` : "…"}</span>
     </td>
   )
 }

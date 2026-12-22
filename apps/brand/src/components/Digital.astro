@@ -73,14 +73,14 @@ const N = 8;
 </script>
 
 <style is:global>
-  .dg { display: grid; gap: 1.5rem; margin: 1.5rem 0 2rem; font: 400 .9rem / 1.5 var(--bw-sans); }
+  .dg { display: grid; gap: 1.5rem; margin: 1.5rem 0 2rem; font: 400 var(--bw-text-label) / 1.5 var(--bw-sans); }
   .dg p { margin: 0; max-width: none; font: inherit; }
   .spec-card { display: grid; gap: 1rem; margin: 0; padding: clamp(16px, 4vw, 32px); border-radius: 16px; background: var(--tile); box-shadow: var(--bw-shadow-raised); }
-  .dg .big { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; font: 400 clamp(2.5rem, 7vw, 3.5rem) / 1 var(--bw-heading); }
-  .dg .name { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; font: 400 1.75rem / 1.2 var(--bw-heading); }
+  .dg .big { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; font: 400 var(--bw-text-h1) / 1 var(--bw-heading); }
+  .dg .name { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; font: 400 var(--bw-text-h2) / 1.2 var(--bw-heading); }
   .dg .text { color: var(--body); line-height: 1.7; }
-  .dg .pin { display: inline-flex; align-items: center; gap: .5rem; color: var(--focus); font: 500 .85rem var(--bw-sans); letter-spacing: 0; }
-  .dg .pin b { display: grid; flex: none; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--fg); color: var(--bg); font-size: .75rem; }
+  .dg .pin { display: inline-flex; align-items: center; gap: .5rem; color: var(--focus); font: 500 var(--bw-text-label) var(--bw-sans); letter-spacing: 0; }
+  .dg .pin b { display: grid; flex: none; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--fg); color: var(--bg); font-size: var(--bw-text-label); }
   .dg .space { display: grid; place-items: center; min-height: 4.5rem; border: 1px dashed var(--focus); }
   .dg .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; padding-top: 1rem; border-top: 1px solid var(--body); }
   .dg .cols > div { display: grid; align-content: start; gap: .9rem; }
@@ -91,7 +91,7 @@ const N = 8;
   .dg .cells { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; padding: 1px; background: var(--body); }
   .dg .cells button { aspect-ratio: 2 / 1.1; min-height: 44px; padding: 0; border: 0; background: var(--tile); cursor: pointer; }
   .dg .cells button[aria-pressed="true"] { background: var(--tile-2); box-shadow: inset 0 0 0 3px var(--accent-ink); }
-  .dg .next { color: var(--accent-ink); font-size: 1rem; }
+  .dg .next { color: var(--accent-ink); font-size: var(--bw-text-body); }
   .dg .moves { border-radius: 16px; background: var(--tile); box-shadow: var(--bw-shadow-raised); }
   .dg .moves > div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); align-items: center; gap: 1.5rem; padding: 20px; }
   .dg .moves > div + div { border-top: 1px solid var(--line); }
@@ -100,12 +100,12 @@ const N = 8;
   .dg .moves .press:active { scale: .92; }
   /* Holding it should press it, not select its words or open a menu. */
   .dg .moves .press { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-  .dg .moves p { color: var(--body); font-size: .85rem; }
+  .dg .moves p { color: var(--body); font-size: var(--bw-text-label); }
   .dg .box { display: block; width: 3rem; height: 3rem; margin-bottom: 4px; background: var(--fg); }
   .dg .box.dim { margin-top: 8px; background: var(--body); opacity: .6; }
   .dg .four { display: grid; grid-template-columns: repeat(4, minmax(0, 6rem)); gap: 8px; margin-bottom: 4px; }
   .dg .four i { height: 3.5rem; box-shadow: inset 0 0 0 1px var(--fg); }
-  .dg .fade { display: grid; font-size: 1.1rem; }
+  .dg .fade { display: grid; font-size: var(--bw-text-body); }
   .dg .fade span { grid-area: 1 / 1; }
   .dg .fade span + span, .dg .moves .open .fade span:first-child { opacity: 0; }
   .dg .moves .open .fade span + span { opacity: 1; }
