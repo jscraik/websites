@@ -86,20 +86,18 @@ header > span { font-size: .875rem; color: var(--body); }
   header > span { display: none; }
   .web-tile .sp { margin-bottom: -14px; }
 }
-/* Colour scales */
-.ramps { display: grid; gap: 12px; margin: 2rem 0; padding: 1.5rem 1rem; background: var(--bw-deep); color: var(--bw-paper); }
+/* The six brand colours, each at its exact value. */
+.six { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 2rem 0; }
+.six b { display: flex; flex-direction: column; justify-content: space-between; min-height: 11rem; padding: 1rem; box-shadow: inset 0 0 0 1px var(--line); }
+.six span { font: 400 .875rem var(--bw-mono); }
+@media (max-width: 48rem) { .six { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Colour variants, dark to light. */
+.ramps { display: grid; gap: 12px; margin: 2rem 0; }
 .ramp { display: grid; grid-template-columns: 4rem repeat(12, minmax(0, 1fr)); align-items: center; }
 .ramp span { font-size: .875rem; }
-.ramp i { display: flex; align-items: center; justify-content: center; height: 3.5rem; font-style: normal; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1); }
-.ramp.head i { height: auto; box-shadow: none; font: .75rem var(--bw-mono); }
-.ramp i.chosen { writing-mode: vertical-rl; font: .75rem var(--bw-mono); }
-.ramp i.light { color: #141414; }
-@media (max-width: 48rem) {
-  .ramps { padding: 1rem .5rem; }
-  .ramp { grid-template-columns: 3rem repeat(12, minmax(0, 1fr)); }
-  .ramp i.chosen { font-size: .625rem; }
-  .ramp.head i { writing-mode: vertical-rl; font-size: .6875rem; }
-}
+.ramp i { display: flex; align-items: center; justify-content: center; height: 5rem; font: normal .75rem var(--bw-mono); writing-mode: vertical-rl; box-shadow: inset 0 0 0 1px var(--line); }
+.ramp.head i { height: auto; writing-mode: horizontal-tb; box-shadow: none; }
+@media (max-width: 48rem) { .ramp { grid-template-columns: 3rem repeat(12, minmax(0, 1fr)); } .ramp.head i { writing-mode: vertical-rl; } .ramp i { font-size: .625rem; } }
 article > h1:first-child { display: none; }
 /* The opening grid already shows the artwork on wide screens. */
 @media (min-width: 64.01rem) {
