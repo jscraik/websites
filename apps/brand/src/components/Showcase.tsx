@@ -76,7 +76,7 @@ function Toasts() {
         <Button variant="outline" onClick={publish}>Publish</Button>
         {deleted
           ? <Button variant="outline" onClick={() => { setDeleted(false); toast.dismiss("draft") }}>Reset demo</Button>
-          : <Button variant="outline" onClick={remove}>Delete draft</Button>}
+          : <Button variant="destructive" onClick={remove}>Delete draft</Button>}
       </div>
       <p role="status">Draft: {deleted ? "deleted" : "Release notes"}</p>
       <Choice legend="Pretend the publishing" options={["Works", "Fails"]} value={outcome} onChange={setOutcome} />
@@ -116,7 +116,7 @@ export default function Showcase({ chapters }: { chapters: { slug: string; name:
         <p className="spec"><span>Body</span><em>Validate the package structure locally. The files stay unchanged.</em><code>Geist 400 · 16px</code></p>
       </Cell>
 
-      <Cell title="Button" tag="Portfolio" use="One orange action per view. Press Save to watch it work.">
+      <Cell title="Button" tag="Portfolio" use="One orange action per view. Red is only for deleting. Press Save to watch it work.">
         <div className="row">
           <Button className="min-w-40" data-save aria-busy={save === "Saving"} onClick={runSave}>
             {save === "Saving" && <Loader2Icon className="motion-safe:animate-spin" />}
@@ -125,6 +125,7 @@ export default function Showcase({ chapters }: { chapters: { slug: string; name:
           </Button>
           <Button variant="outline">Change email</Button>
           <Button variant="secondary" disabled>Reset progress</Button>
+          <Button variant="destructive">Delete project</Button>
           <Button variant="link" asChild><a href="#top">Back to top <ArrowRightIcon /></a></Button>
         </div>
         <Choice legend="Show the first button as" options={["Idle", "Saving", "Saved"]} value={save} onChange={show} />
