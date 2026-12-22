@@ -36,7 +36,7 @@ These are design examples, not claims about shipped behaviour.
 
 **Space changes pace.** Put the generous gap between the introduction and the work. Keep the project name close to its description. Let neighbouring rows share an edge. Add a fine rule where the eye needs help tracking across a row. Remove it if the alignment already does the job.
 
-**Colour around the work.** Start the editorial study on the kit’s paper and ink. If the work is colourful, leave the surrounding page quiet. If the work is mostly text, try a single large field of colour at a chapter break. Inside a tool, reserve emphasis for action and state. Pair status colour with words or a symbol. Keep orange and teal from competing with the selected object.
+**Colour around the work.** Start the editorial study on the kit’s paper and ink. If the work is colourful, leave the surrounding page quiet. If the work is mostly text, try a single large field of colour at a chapter break. Inside a tool, reserve emphasis for action and state. Pair status colour with words or a symbol. Keep orange and blue from competing with the selected object.
 
 **A surprise earns its place by explaining something.** A diagram that changes when you select an input can be the whole visual identity of a technical page. A decorative glow behind every example soon becomes wallpaper. For repeated actions, favour immediate feedback. Ensure the result is understandable with motion reduced and without hover.
 
@@ -246,6 +246,30 @@ The linked Mobbin example concerns feedback. The earlier notes describe warm off
 
 **What to carry over.** Use a welcoming title and a useful empty state on first visit. Once records exist, let aligned values, labelled statuses and a retained filter take over. In a review queue, distinguish “Nothing needs review” from “No results for this filter” and offer the appropriate next step. Keep illustrations clear of the comparison area.
 
+## Technical documentation
+
+### 28 · [AI for UI skills catalogue](https://aiforui.dev/learn/skills)
+
+**Two ways to find a skill.** The left column gives returning readers a compact list of names. The main area groups the same material by when someone would use it. A small number, a heading and a sentence introduce each group beside a pair of illustrated cards. The sidebar answers “Where’s the one I know?” while the cards answer “What would help me next?”
+
+**A quiet page with a luminous detail.** A small monitor mark sits at one end of a wide header, with plain text links at the other. Below it, a bright, tightly set two-line sans heading shares a left edge with a muted monospace date, a short explanation and a copyable command. Faint lines of example prompts fade into the near-black space beside the title. The clearest blue fragments suggest what the tools do. The foreground still makes sense if the entire background disappears.
+
+**What gives the cards character.** Each image has a fine outer rim and a darker inset screen. Close horizontal lines suggest an old monitor. The cyan strokes have a crisp centre and a soft halo, with ample darkness around them. Stacked sheets and a balance share that drawing style while describing different ideas. The glow stops at the picture. Names and descriptions sit on a plain surface beneath it.
+
+**For Jamie’s technical library.** Try a task-led index alongside a short list for repeat visits. Give each subject a small original illustration drawn from the work. For example, a stack of overlapping windows could represent comparing builds. Keep ordinary controls recognisable with labelled Lucide icons. Use the kit’s type and square grid, and explore the screen texture inside the artwork. The reference’s cyan, rounded frames and sans heading remain choices specific to this example.
+
+### 29 · [AI for UI workflow lesson](https://aiforui.dev/learn/workflows/how-i-work/building-the-skills-pages)
+
+**Show two kinds of location.** The left navigation highlights the whole lesson with a charcoal row. The right outline marks the current passage with brighter text and a short white stroke on a fine vertical line. Blue and violet labels distinguish new and updated material. The eye can tell which page is open, how far through it the reader is and what changed elsewhere.
+
+**Let the example widen the page.** The paragraphs have loose leading, soft white text and generous margins. The five drawings spread across one dark panel about 1.4 times the width of the prose in the supplied screenshot. There are no individual boxes between them. The following paragraph returns to the original measure. That change in width signals when to stop reading and look closely.
+
+**Give the drawings a verb.** A cracked panel, a hammer over a button and a loose list row each suggest a different way an interface might fail. The lesson describes hover or tap playback. Further down, a single monospace prompt sits above two equal comparison panes with subdued labels. The page text also identifies pause and slow-motion controls. Those choices let the reader inspect a small difference at their own pace.
+
+**For a SkillsBar case study.** Show the same long skill name in two equal inspectors. Change only how the name wraps, keeping the data, type size and panel width constant. Let someone see where the version label lands in each example. If movement adds useful information, offer replay by keyboard and touch and keep the final states legible when motion is reduced.
+
+**What connects the two pages.** The catalogue gives each idea its own screen because each leads somewhere different. The lesson puts five ideas on one screen because the reader is comparing them. That distinction is useful even on a light page with no glow.
+
 ## How the references work together
 
 | When designing… | Start with | Borrow a second idea | Where to stop |
@@ -256,6 +280,7 @@ The linked Mobbin example concerns feedback. The earlier notes describe warm off
 | A developer landing page | Resend’s split between purpose and object | Akai’s run summary and Retool’s useful first action | Before the decorative scene competes with the demo |
 | A publication or brand guide | The report’s numbered chapters | Dropbox’s specimens and OpenAI’s lead story | When readers can find a rule and see it applied |
 | A working tool | Retool’s selection and inspector | ElevenLabs’ result comparison and Expensify’s remembered view | When the next action stays obvious on the tenth visit |
+| Technical documentation | AI for UI’s task groups and lesson outline | Josh’s narrow prose and Chronicle’s stable example frame | When a reader can find a task, inspect the difference and resume reading |
 
 ### Choices that depend on the content
 
@@ -280,7 +305,8 @@ The font pair is settled. What remains open is which face sets project names in 
 
 ## Evidence and limits
 
-- Jamie’s four screenshots establish 21 site choices and four web apps. Retool and Mobbin each appear twice because their sites and working interfaces solve different problems. The two portfolio URLs bring the total to 27 studies.
+- Jamie selected 21 sites and four web apps on Mobbin, two personal portfolios and two AI for UI pages, giving 29 studies. Retool and Mobbin each appear twice because their sites and working interfaces solve different problems.
+- Studies 28 and 29 use Jamie’s desktop screenshots and accompanying page text. The approximate panel width compares visible proportions in the lesson screenshot. The described playback controls were not tested.
 - Both portfolios and 20 site homepages were sampled directly in Safari on 22 December 2026 using page structure, computed styles and element positions. Live versions can differ from the saved editions. The links labelled Mobbin lead to public examples matched by name. The exact originally saved frames are unknown.
 - The Mobbin connector returned internal errors. The public Runner and app pages exposed labels but their preview areas were blank in the captured views. Runner’s visual treatment therefore comes from the [earlier notes](README.md). App studies use those notes, Jamie’s visible Mobbin interface, public listings and linked product guides. Guide typography has not been attributed to app screens.
 - No timed motion, touch behaviour or mobile layout was verified. The interaction comparisons above are proposals. This study does not change the portfolio theme, brand assets or stored visual baseline.

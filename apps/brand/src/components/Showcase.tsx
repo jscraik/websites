@@ -34,9 +34,9 @@ function Choice({ legend, options, value, onChange }: { legend: string; options:
   return (
     <div className="grid gap-2">
       <p className="note">{legend}</p>
-      <ToggleGroup type="single" spacing={1} value={value} onValueChange={(next) => next && onChange(next)} aria-label={legend} className="flex-wrap">
+      <ToggleGroup type="single" variant="filled" spacing={1} value={value} onValueChange={(next) => next && onChange(next)} aria-label={legend} className="flex-wrap">
         {options.map((option) => (
-          <ToggleGroupItem key={option} value={option} className="cursor-pointer bg-muted text-foreground data-[state=on]:bg-foreground data-[state=on]:text-background">{option}</ToggleGroupItem>
+          <ToggleGroupItem key={option} value={option}>{option}</ToggleGroupItem>
         ))}
       </ToggleGroup>
     </div>
@@ -125,7 +125,7 @@ export default function Showcase({ chapters }: { chapters: { slug: string; name:
           </Button>
           <Button variant="outline">Change email</Button>
           <Button variant="secondary" disabled>Reset progress</Button>
-          <Button variant="link" className="text-foreground underline" asChild><a href="#top">Back to top <ArrowRightIcon /></a></Button>
+          <Button variant="link" asChild><a href="#top">Back to top <ArrowRightIcon /></a></Button>
         </div>
         <Choice legend="Show the first button as" options={["Idle", "Saving", "Saved"]} value={save} onChange={show} />
       </Cell>
@@ -149,7 +149,7 @@ export default function Showcase({ chapters }: { chapters: { slug: string; name:
           {facts.map(([question, answer]) => (
             <AccordionItem key={question} value={question}>
               <AccordionTrigger>{question}</AccordionTrigger>
-              <AccordionContent className="text-base text-muted-foreground">{answer}</AccordionContent>
+              <AccordionContent>{answer}</AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>
@@ -185,8 +185,8 @@ export default function Showcase({ chapters }: { chapters: { slug: string; name:
             ))}
           </CarouselContent>
           <div className="row end">
-            <CarouselPrevious className="static translate-y-0 rounded-md" />
-            <CarouselNext className="static translate-y-0 rounded-md" />
+            <CarouselPrevious className="static translate-y-0" />
+            <CarouselNext className="static translate-y-0" />
           </div>
         </Carousel>
       </Cell>

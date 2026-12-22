@@ -546,6 +546,16 @@ workflows:
           filters:
             tags:
               ignore: /.*/
+      # The private guide reports on its own, so it cannot hold up the portfolio.
+      - run-governance-check:
+          name: brand-guide
+          check_name: brand-guide
+          command: npm run test:brand
+          filters:
+            branches:
+              ignore: main
+            tags:
+              ignore: /.*/
       - run-governance-check:
           name: audit
           check_name: audit

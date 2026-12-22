@@ -47,66 +47,18 @@ artwork:
   clear_space: square 1/16 width outside, text 0.5em
 visual:
   palette_status: editorial paper and ink chosen 2026-12-22; orange and blue from the owner; supporting neutrals from 2023 references
-  ink: '#141414'
-  paper: '#fafaf8'
-  ai_orange: '#fd7b33'
-  blue: '#2da8ff'
-  mono_stack:
-  - Geist Mono
-  - ui-monospace
-  - SFMono-Regular
-  - Consolas
-  - monospace
-  type_scale_px_min_max_weight:
-    h1:
-    - 40
-    - 56
-    - 400
-    h2:
-    - 28
-    - 36
-    - 400
-    h3:
-    - 20
-    - 24
-    - 400
-    body:
-    - 16
-    - 18
-    - 400
-    caption:
-    - 14
-    - 16
-    - 400
-    label:
-    - 14
-    - 16
-    - 400
+  values: DESIGN.md
   reading_pair:
   - ink
   - paper
   orange_on_paper: accent_only
   accent_role: emphasis_or_diagram
   typography_status: chosen by Jamie on 2026-12-22
-  technical_heading_weight: 650
-  font_stack:
-  - Geist
-  - system-ui
-  - -apple-system
-  - Segoe UI
-  - Arial
-  - sans-serif
   verify_contrast_on_render: true
   icon_review_sizes_px:
   - 24
   - 48
   use_colour_as_only_signal: false
-  deep: '#0f0f0f'
-  slate: '#424242'
-  heading_stack:
-  - Newsreader
-  - Georgia
-  - serif
   supporting_neutrals:
   - deep
   - slate

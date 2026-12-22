@@ -4,10 +4,12 @@ import * as React from "react"
 export type Errors<T> = Partial<Record<keyof T, string>>
 type Status = "idle" | "sending" | "sent" | "failed"
 
-export function useForm<T extends Record<string, string | boolean>>({ initial, validate, onSubmit }: {
+export function useForm<T extends Record<string, string | boolean>>({ initial, validate, onSubmit, keep = false }: {
   initial: T
   validate: (values: T) => Errors<T>
   onSubmit: (values: T) => unknown
+  /* For settings: what was saved stays in the form. */
+  keep?: boolean
 }) {
   const [values, setValues] = React.useState(initial)
   const [shown, setShown] = React.useState<Partial<Record<keyof T, boolean>>>({})
@@ -41,7 +43,7 @@ export function useForm<T extends Record<string, string | boolean>>({ initial, v
     try {
       await onSubmit(values)
       // Clear what was sent, so it cannot go twice. Anything typed since then stays.
-      setValues((current) => (current === values ? initial : current))
+      if (!keep) setValues((current) => (current === values ? initial : current))
       setShown({})
       setStatus("sent")
     } catch {

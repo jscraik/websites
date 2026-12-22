@@ -1,28 +1,152 @@
 ---
-version: alpha
+version: beta
 name: brAInwav
 description: One set of design decisions for jscraik.com (editorial) and brainwav.io (technical).
+# The only place design values are written. After a change, run: npm run brand:theme
+# "{name}" points at another colour in this file.
 colors:
-  # Editorial: jscraik.com (light)
-  editorial-canvas: "#fafaf8"
-  editorial-surface: "#f0f0ed"
-  editorial-title: "#141414"
-  editorial-body: "#4a4a4a"
-  editorial-accent: "#9a4208"
-  editorial-accent-secondary: "#005f99"
-  # Technical: brainwav.io (dark)
-  technical-canvas: "#0f0f0f"
-  technical-surface: "#1c1c1c"
-  technical-title: "#fafaf8"
-  technical-body: "#d6d6d6"
-  technical-accent: "#fd7b33"
-  technical-accent-secondary: "#2da8ff"
-  technical-on-accent: "#0f0f0f"
-typography:
-  heading-editorial: { fontFamily: Newsreader, fontWeight: 400, lineHeight: 1.1 }
-  heading-technical: { fontFamily: Newsreader, fontWeight: 650, lineHeight: 1.1 }
-  body: { fontFamily: Geist, fontWeight: 400, fontSize: 1rem, lineHeight: 1.55 }
-  code: { fontFamily: Geist Mono, fontWeight: 400 }
+  ink: "#141414"
+  paper: "#fafaf8"
+  ai-orange: "#fd7b33"
+  blue: "#2da8ff"
+  deep: "#0f0f0f"
+  slate: "#424242"
+  white: "#fff"
+  charcoal-1: "#1c1c1c"
+  charcoal-2: "#242424"
+  ink-12: "rgb(20 20 20 / .12)"
+  white-12: "rgb(255 255 255 / .12)"
+  ink-55: "rgb(20 20 20 / .55)"
+  white-55: "rgb(255 255 255 / .55)"
+# The six brand colours, as the guide shows them.
+brand:
+  - { name: Orange, token: ai-orange, on: ink, use: "AI detail, action fill" }
+  - { name: Blue, token: blue, on: ink, use: "Links on Ink, diagrams" }
+  - { name: Ink, token: ink, on: paper, use: "Text and dark field" }
+  - { name: Deep, token: deep, on: paper, use: "Supporting dark canvas" }
+  - { name: Slate, token: slate, on: paper, use: "Supporting panel with Paper text" }
+  - { name: Paper, token: paper, on: ink, use: "Reading surface" }
+# Variants, dark to light. 700 is the text partner on light pages; 900 is the chosen colour.
+scales:
+  gray:
+    100: "{deep}"
+    200: "{ink}"
+    300: "oklch(0.235 0 0)"
+    400: "#292929"
+    500: "oklch(0.33 0 0)"
+    600: "{slate}"
+    700: "#4a4a4a"
+    800: "oklch(0.54 0 0)"
+    900: "#d6d6d6"
+    1000: "#f0f0ed"
+    1100: "#f5f5f5"
+    1200: "{paper}"
+  orange:
+    100: "oklch(0.18 0.025 46.2)"
+    200: "oklch(0.215 0.039 46.2)"
+    300: "oklch(0.265 0.064 46.2)"
+    400: "oklch(0.31 0.084 46.2)"
+    500: "oklch(0.36 0.1 46.2)"
+    600: "oklch(0.42 0.117 46.2)"
+    700: "#9a4208"
+    800: "oklch(0.6 0.153 46.2)"
+    900: "{ai-orange}"
+    1000: "oklch(0.78 0.138 46.2)"
+    1100: "oklch(0.86 0.081 46.2)"
+    1200: "oklch(0.94 0.032 46.2)"
+  blue:
+    100: "oklch(0.18 0.026 245.4)"
+    200: "oklch(0.215 0.039 245.4)"
+    300: "oklch(0.265 0.062 245.4)"
+    400: "oklch(0.31 0.079 245.4)"
+    500: "oklch(0.36 0.091 245.4)"
+    600: "oklch(0.42 0.106 245.4)"
+    700: "#005f99"
+    800: "oklch(0.6 0.151 245.4)"
+    900: "{blue}"
+    1000: "oklch(0.78 0.119 245.4)"
+    1100: "oklch(0.86 0.073 245.4)"
+    1200: "oklch(0.94 0.030 245.4)"
+  green:
+    100: "oklch(0.180 0.027 155.0)"
+    200: "oklch(0.225 0.041 155.0)"
+    300: "oklch(0.270 0.065 155.0)"
+    400: "oklch(0.315 0.078 155.0)"
+    500: "oklch(0.360 0.089 155.0)"
+    600: "oklch(0.405 0.100 155.0)"
+    700: "#0d6638"
+    800: "oklch(0.605 0.140 155.0)"
+    900: "#35d07f"
+    1000: "oklch(0.827 0.129 155.0)"
+    1100: "oklch(0.893 0.086 155.0)"
+    1200: "oklch(0.960 0.038 155.0)"
+  red:
+    100: "oklch(0.180 0.030 23.6)"
+    200: "oklch(0.231 0.045 23.6)"
+    300: "oklch(0.282 0.071 23.6)"
+    400: "oklch(0.333 0.093 23.6)"
+    500: "oklch(0.384 0.115 23.6)"
+    600: "oklch(0.435 0.138 23.6)"
+    700: "#aa2727"
+    800: "oklch(0.578 0.177 23.6)"
+    900: "#f25b5b"
+    1000: "oklch(0.766 0.138 23.6)"
+    1100: "oklch(0.863 0.073 23.6)"
+    1200: "oklch(0.960 0.019 23.6)"
+  yellow:
+    100: "oklch(0.180 0.023 87.0)"
+    200: "oklch(0.226 0.035 87.0)"
+    300: "oklch(0.272 0.055 87.0)"
+    400: "oklch(0.318 0.065 87.0)"
+    500: "oklch(0.365 0.075 87.0)"
+    600: "oklch(0.411 0.084 87.0)"
+    700: "#6f5200"
+    800: "oklch(0.655 0.120 87.0)"
+    900: "#f8c84e"
+    1000: "oklch(0.889 0.110 87.0)"
+    1100: "oklch(0.925 0.073 87.0)"
+    1200: "oklch(0.960 0.032 87.0)"
+# Working greys that are not brand colours, so the chart leaves their codes off.
+unlabelled-steps: [gray-400, gray-700, gray-900, gray-1000, gray-1100]
+# What components use. Each role names a job and has a value in both themes.
+roles:
+  bg: { light: "{paper}", dark: "{ink}" }
+  surface: { light: "{white}", dark: "{charcoal-1}" }
+  surface-2: { light: "{gray-1000}", dark: "{charcoal-2}" }
+  fg: { light: "{ink}", dark: "{paper}" }
+  muted: { light: "{gray-700}", dark: "{gray-900}", light-contrast: "{ink}", dark-contrast: "{paper}" }
+  line: { light: "{ink-12}", dark: "{white-12}", light-contrast: "{ink-55}", dark-contrast: "{white-55}" }
+  focus: { light: "{blue-700}", dark: "{blue}" }
+  action: { light: "{ai-orange}", dark: "{ai-orange}" }
+  on-action: { light: "{ink}", dark: "{ink}" }
+  accent-text: { light: "{orange-700}", dark: "{ai-orange}" }
+  ok: { light: "{green-700}", dark: "{green-900}" }
+  bad: { light: "{red-700}", dark: "{red-900}" }
+  warn: { light: "{yellow-700}", dark: "{yellow-900}" }
+shadows:
+  raised: { light: "0 0 0 1px rgb(0 0 0 / .05),0 2px 4px rgb(0 0 0 / .06),0 12px 24px -8px rgb(0 0 0 / .14)", dark: "0 0 0 1px rgb(255 255 255 / .09)" }
+  floating: { light: "0 0 0 1px rgb(0 0 0 / .05),0 4px 8px rgb(0 0 0 / .06),0 24px 48px -12px rgb(0 0 0 / .2)", dark: "0 0 0 1px rgb(255 255 255 / .12)" }
+outline: { light: "rgb(0 0 0 / .1)", dark: "rgb(255 255 255 / .1)" }
+motion:
+  ease-out: "cubic-bezier(.22,.61,.36,1)"
+radius:
+  control: 8px
+  card: 16px
+type:
+  families:
+    heading: 'Newsreader,Georgia,serif'
+    sans: 'Geist,system-ui,-apple-system,"Segoe UI",Arial,sans-serif'
+    mono: '"Geist Mono",ui-monospace,SFMono-Regular,Consolas,monospace'
+  # Fluid between a phone and a wide screen.
+  sizes:
+    display: clamp(2.5rem, 7vw, 5.5rem)
+    h1: clamp(2.5rem, 5vw, 3.5rem)
+    h2: clamp(1.75rem, 3vw, 2.25rem)
+    h3: clamp(1.25rem, 2vw, 1.5rem)
+    body: 1rem
+    label: .875rem
+  weights: { heading-editorial: 400, heading-technical: 650, body: 400 }
+  line-heights: { heading: 1.1, body: 1.55 }
 ---
 
 # brAInwav design decisions
@@ -81,7 +205,7 @@ Chosen by Jamie on 22 December 2026. The brand kit and guide already use shared 
 
 Chosen by Jamie on 22 December 2026.
 
-- Editorial paper is `#fafaf8` and ink is `#141414`.
+- Editorial pages are ink on paper.
 - Blocks and grids are square. Controls have an 8 px radius.
 - Depth: only things that sit on top (a card object, menu or dialog) get a shadow: `--bw-shadow-raised`, or `--bw-shadow-floating` for menus and dialogs. Layout tiles stay flat, and dividers stay lines. Form fields keep a visible border.
 - On dark surfaces (`.bw-dark`) the shadow tokens become a thin light ring.
@@ -89,7 +213,7 @@ Chosen by Jamie on 22 December 2026.
 - The brand website has a Dark mode switch. It follows the device until the reader picks, then remembers the choice. Its dark surface shades are proposed, not yet judged.
 - A rounded shape inside another, with their corners close: outer radius = inner radius + the gap between them. A control inside a card keeps 8 px, so the card takes the larger radius.
 - Icons are [Lucide](https://lucide.dev), with a text label.
-- One opening heading per page may run up to 88 px. Other headings follow the proposed scale in [`brand.yaml`](brand.yaml): H1 40-56, H2 28-36, H3 20-24, body 16-18 px.
+- One opening heading per page may run up to 88 px. Other headings follow the `type.sizes` above.
 
 ### Rejected
 
@@ -100,19 +224,24 @@ Chosen by Jamie on 22 December 2026.
 
 ### Colour
 
-Every pair below passes 4.5:1 for normal text.
+Components use roles, never palette names or raw values. Each role is a CSS variable, `--bw-<role>`, and changes with the theme.
 
-| Role | Use |
-|---|---|
-| canvas | Page background |
-| surface | A block or panel that needs to stand apart |
-| title | Headings |
-| body | Paragraphs and labels |
-| accent | One action or emphasis per view |
-| accent-secondary | Links and diagrams that must differ from the accent |
-| technical-on-accent | Text on an orange or blue fill |
+| Role | Use | Avoid |
+|---|---|---|
+| bg | Page background | |
+| surface | A card, field or menu raised above the page | |
+| surface-2 | A quiet or sunken block, and hover fills | |
+| fg | Headings and main text | |
+| muted | Labels, hints and secondary text | |
+| line | Dividers and grid rules | The only edge of a control: it is too faint. Use `muted`. |
+| focus | Focus outlines, and links that must differ from the text | |
+| action | The fill behind one main action per view | Text on a light page: it is too faint. Use `accent-text`. |
+| on-action | Text and icons on `action` | |
+| accent-text | One word or short label that needs emphasis | |
+| ok, bad, warn | Passed, failed and warning messages | Colour alone. Add an icon and words. |
 
-- On light pages, never use `#fd7b33` or `#2da8ff` for text. Use the editorial accent roles.
+- Tailwind class names from shadcn/ui differ in one place: `bg-accent` is the quiet hover fill (`surface-2`). The orange action fill is `bg-primary`.
+- brainwav.io uses the dark values.
 - The technical theme is dark. Jamie has seen it in the prototype but has not approved it on its own.
 
 ### Layout
@@ -171,7 +300,9 @@ Jamie supplied these rules on 22 December 2026. They replace the earlier 400 ms 
 
 ### Component rules
 
-- Use a shared shadcn/ui component from [`ui/`](ui/README.md) first. For anything interactive they do not cover, add the shadcn/ui component there. Use a plain `a` or `button` where that is all it is.
+- Use a shared shadcn/ui component from [`ui/`](ui/README.md) first. [`components.yaml`](ui/components.yaml) says which one to choose and when not to use it. For anything interactive they do not cover, add the shadcn/ui component there. Use a plain `a` or `button` where that is all it is.
+- On a screen, classes on a shared component only place it: margin, width, flex or grid. To change how one looks, use a variant, or change the component in `ui/` so every screen gets it.
+- `npm run brand:check` enforces these rules, the colour roles and the shared text sizes. It says what to use instead.
 - Do not add another UI or animation library, or build a custom control, without Jamie's approval.
 - Every control works by keyboard, with a visible focus outline and a 44 px touch target.
 
@@ -193,14 +324,14 @@ Jamie supplied these on 22 December 2026.
 
 ### Lines, focus and width
 
-- Dividers and grid rules: 1 px and faint, ink at 12% (`rgb(20 20 20 / .12)`) on editorial pages. Chosen by Jamie on 22 December 2026. The technical value is not decided. A border that is the only sign of a control still needs 3:1.
-- Focus outline: 2 px solid `#005f99` on editorial pages, `#2da8ff` on technical ones, offset 4 px.
+- Dividers and grid rules: 1 px and faint, `line`. Jamie chose ink at 12% for editorial pages on 22 December 2026. The dark value is proposed. A border that is the only sign of a control still needs 3:1.
+- Focus outline: 2 px solid `focus`, offset 4 px.
 - Page width: 1280 px at most. Reading text: 65 characters at most. Two columns from 900 px.
 
 ### Small text and the opening heading
 
-- Opening heading: 40 px on phones, up to 88 px.
-- Subtitle: Newsreader at the H3 size. Labels, captions and tags: 14 px, never smaller.
+- Opening heading: the `display` size, one per page.
+- Subtitle: Newsreader at the `h3` size. Labels, captions and tags: the `label` size, never smaller.
 
 ### Header, footer and detail
 
@@ -225,7 +356,9 @@ Jamie supplied these on 22 December 2026.
 
 ### Checking the private guide
 
-Run `npm run test:brand` from the repository root. The guide uses the semantic roles in `ui/theme.css` for its working light and dark themes. The site palettes above describe separate design targets. Add raw colours to `tokens.css`, map each role in both themes and use the role in components.
+Run `npm run test:brand` from the repository root. It fails when a generated file no longer matches this one.
+
+To change a colour, size, radius, shadow or font, edit the settings at the top of this file and run `npm run brand:theme`. That updates `tokens.css`, `ui/theme.css` and the colour chapter of `BRAND-GUIDE.md`. Never edit the parts of those files marked "from DESIGN.md".
 
 ## Before you hand over
 

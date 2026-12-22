@@ -13,7 +13,10 @@ Use root npm workspaces for the private guide in `apps/brand` and draft assets i
 
 Read `packages/brand-kit/DESIGN.md` before building brand or studio pages. The
 guide uses React and Tailwind for the shared shadcn/ui copies in
-`packages/brand-kit/ui`; the published portfolio does not consume them.
+`packages/brand-kit/ui`; the published portfolio does not consume them. After
+editing a brand or studio screen, run `npm run brand:check` and follow each message.
+Claude Code runs it after every edit through `.claude/settings.json`. Never add to
+`packages/brand-kit/scripts/styles-baseline.json` to make a new problem pass.
 
 ## Operating Posture
 - Read current files before editing. This checkout often has active portfolio-parity work in progress; preserve unrelated dirty or untracked changes.

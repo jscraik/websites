@@ -461,7 +461,7 @@ check("CircleCI retains check labels and success-only Astro dependency", () => {
     return [options.name ?? job, { job, ...options }];
   }));
   assert.deepEqual(Object.keys(byName).sort(), [
-    "pr-template", "dependency-scan",
+    "pr-template", "dependency-scan", "brand-guide",
     "orb-pinning", "lint", "typecheck", "test", "audit",
     "native-risk-policy-gate", "native-docs-gate", "native-docs-release-rehearsal",
     "check", "memory", "security-scan", "snyk-dependency-scan", "publish-pages", "release-portfolio",

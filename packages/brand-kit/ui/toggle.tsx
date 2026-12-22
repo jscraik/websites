@@ -9,13 +9,13 @@ const toggleVariants = cva(
     variants: {
       variant: {
         default: "bg-transparent",
+        filled:
+          "cursor-pointer bg-muted text-foreground data-[state=on]:bg-foreground data-[state=on]:text-background",
         outline:
           "border border-input bg-transparent hover:bg-accent hover:text-accent-foreground",
       },
       size: {
         default: "h-11 min-w-11 px-2",
-        sm: "h-8 min-w-8 px-1.5",
-        lg: "h-10 min-w-10 px-2.5",
       },
     },
     defaultVariants: {

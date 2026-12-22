@@ -1,6 +1,6 @@
 # Taste library
 
-Jamie’s selections · 22 December 2026 · 27 studies
+Jamie’s selections · 22 December 2026 · 29 studies
 
 Use this catalogue to find a reference and check what the evidence supports. [DIRECTION.md](DIRECTION.md) explains how to apply the studies to a page or tool. The [design decisions](../DESIGN.md) record Jamie’s choices and proposals. The [brand guide](../BRAND-GUIDE.md) and [CSS tokens](../tokens.css) describe the kit.
 
@@ -20,7 +20,8 @@ One opening heading may reach 88px. The much larger examples below illustrate pr
 
 ## How to read the evidence
 
-- **Selection.** Jamie’s four screenshots identify 21 saved sites and four web apps. Mobbin and Retool each appear twice, once for the site and once for the working interface. Jamie supplied the two portfolios separately.
+- **Selection.** Four Mobbin screenshots identify 21 saved sites and four web apps. Mobbin and Retool each appear twice, once for the site and once for the working interface. Jamie also selected two portfolios and the style of two AI for UI pages.
+- **AI for UI.** Jamie’s desktop screenshots show how the same visual language works for browsing and reading. The accompanying page text describes the interactions. Exact CSS values, motion and mobile behaviour remain unverified for these pages.
 - **Earlier notes.** The original draft drew on site thumbnails, three search results per app and separate portfolio observations. These preserve details from earlier versions. The matched public Mobbin links in each study may show a different frame.
 - **Direct measurements.** The follow-up examined page structure, computed type and element positions in Safari at 1024px wide for both portfolios and 20 of the 21 sites. These samples cover individual elements at one width. They cannot establish responsive behaviour, timing or how a gesture feels.
 - **Limited previews.** The Mobbin connector returned internal errors. Runner and the four app previews were blank in the public captures. Runner’s colours and lettering come from the earlier notes. Jamie’s screenshots show Mobbin’s own saved lists directly. The remaining app studies combine earlier observations, listing labels and product guides. A guide can confirm a workflow without establishing the app’s styling.
@@ -70,6 +71,13 @@ Each study links to its source and offers a possible application. The numbers fo
 | [25 · Retool](DIRECTION.md#25--retool--make-dense-controls-predictable) | Compact tables, a labelled create menu and blue emphasis in the notes. The editor keeps properties beside the selected object. |
 | [26 · ElevenLabs](DIRECTION.md#26--elevenlabs--give-the-preview-priority) | A light surface and black action leave room for media. Voice and model choices precede generation and listening. |
 | [27 · Expensify](DIRECTION.md#27--expensify--make-a-recurring-chore-easier-to-resume) | Warm off-white, serif titles, green emphasis and drawings in the notes. Saved searches help people return to a task. |
+
+### Technical documentation
+
+| Study | Detail worth revisiting |
+| --- | --- |
+| [28 · AI for UI skills catalogue](DIRECTION.md#28--ai-for-ui-skills-catalogue) | A quiet task index, a bold opening and a faded trail of commands. Cyan line drawings glow inside dark, finely textured displays. |
+| [29 · AI for UI workflow lesson](DIRECTION.md#29--ai-for-ui-workflow-lesson) | Two levels of navigation flank a narrow reading column. Wider examples give related illustrations and before-and-after comparisons room to breathe. |
 
 ### Jose Ocando across pages
 

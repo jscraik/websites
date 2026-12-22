@@ -7,7 +7,7 @@ description: Apply brAInwav naming, visual styling and voice when asked to brand
 
 ## Start here
 
-Read [brand.yaml](brand.yaml) in this skill folder. Use it as the source for spelling, naming, asset references and visual defaults. Read [BRAND-GUIDE.md](BRAND-GUIDE.md) only for decision context or worked examples; never copy the founder story by default.
+Read [brand.yaml](brand.yaml) in this skill folder. Use it as the source for spelling, naming, asset references and voice. Colours, fonts and sizes are in the settings at the top of [DESIGN.md](DESIGN.md). Read [BRAND-GUIDE.md](BRAND-GUIDE.md) only for decision context or worked examples; never copy the founder story by default.
 
 For any web page, app screen or component, read [DESIGN.md](DESIGN.md) as well. It records the chosen colours, fonts, libraries and layout rules, and wins where another file disagrees. For other work, its paper, ink and fonts still apply.
 

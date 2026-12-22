@@ -67,19 +67,27 @@ Use a distinct product symbol. Inspect it at 24 and 48 px. If none exists, label
 
 <div class="swatches"><b>Paper</b><b>Blue</b><b>Orange</b><b>Ink</b></div>
 
+<!-- from DESIGN.md: table -->
+
 | Role | Hex | RGB | CMYK estimate | Use |
 |---|---|---|---|---|
-| Paper | #fafaf8 | 250 250 248 | 0 0 1 2 | Reading surface |
-| Blue | #2da8ff | 45 168 255 | 82 34 0 0 | Links on Ink, diagrams |
 | Orange | #fd7b33 | 253 123 51 | 0 51 80 1 | AI detail, action fill |
+| Blue | #2da8ff | 45 168 255 | 82 34 0 0 | Links on Ink, diagrams |
 | Ink | #141414 | 20 20 20 | 0 0 0 92 | Text and dark field |
 | Deep | #0f0f0f | 15 15 15 | 0 0 0 94 | Supporting dark canvas |
 | Slate | #424242 | 66 66 66 | 0 0 0 74 | Supporting panel with Paper text |
+| Paper | #fafaf8 | 250 250 248 | 0 0 1 2 | Reading surface |
+
+<!-- end table -->
 
 Keep the four core colours first. Reserve the 2023 orange (#f5793b) for archived layouts. Use #fd7b33 for new work.
 
 ### Pair by contrast
+<!-- from DESIGN.md: contrast -->
+
 Ink gives **17.63:1** against Paper, **7.16:1** against Blue and **7.07:1** against Orange. On Paper, underline links in Ink. Blue (2.46:1) and Orange (2.49:1) need an Ink outline for meaningful shapes on Paper. Never pair the accents for text.
+
+<!-- end contrast -->
 
 Use 4.5:1 for normal text and 3:1 for large text and control boundaries as minimum targets. Label states in words. Check focus and hover in context.
 
@@ -91,9 +99,19 @@ Use 4.5:1 for normal text and 3:1 for large text and control boundaries as minim
 
 These are the brand’s colours. Use them as they are, without mixing new shades for blocks of colour.
 
+<!-- from DESIGN.md: brand -->
+
 <div class="six"><b style="background:var(--bw-ai-orange);color:var(--bw-ink)">Orange<span>#fd7b33</span></b><b style="background:var(--bw-blue);color:var(--bw-ink)">Blue<span>#2da8ff</span></b><b style="background:var(--bw-ink);color:var(--bw-paper)">Ink<span>#141414</span></b><b style="background:var(--bw-deep);color:var(--bw-paper)">Deep<span>#0f0f0f</span></b><b style="background:var(--bw-slate);color:var(--bw-paper)">Slate<span>#424242</span></b><b style="background:var(--bw-paper);color:var(--bw-ink)">Paper<span>#fafaf8</span></b></div>
 
+<!-- end brand -->
+
+<!-- from DESIGN.md: messages -->
+
 Green, yellow and red carry messages. Always pair them with an icon and words. On light pages, message text uses the darker partner: green #0d6638, yellow #6f5200, red #aa2727.
+
+<!-- end messages -->
+
+<!-- from DESIGN.md: scales -->
 
 <div class="ramps" role="img" aria-label="Grey, orange, blue, green, red and yellow variants from dark, step 100, to light, step 1200">
 <div class="ramp head"><span></span><i>100</i><i>200</i><i>300</i><i>400</i><i>500</i><i>600</i><i>700</i><i>800</i><i>900</i><i>1000</i><i>1100</i><i>1200</i></div>
@@ -104,6 +122,8 @@ Green, yellow and red carry messages. Always pair them with an icon and words. O
 <div class="ramp"><span>Red</span><i style="background:var(--bw-red-100)"></i><i style="background:var(--bw-red-200)"></i><i style="background:var(--bw-red-300)"></i><i style="background:var(--bw-red-400)"></i><i style="background:var(--bw-red-500)"></i><i style="background:var(--bw-red-600)"></i><i style="background:var(--bw-red-700);color:var(--bw-paper)">#aa2727</i><i style="background:var(--bw-red-800)"></i><i style="background:var(--bw-red-900);color:var(--bw-ink)">#f25b5b</i><i style="background:var(--bw-red-1000)"></i><i style="background:var(--bw-red-1100)"></i><i style="background:var(--bw-red-1200)"></i></div>
 <div class="ramp"><span>Yellow</span><i style="background:var(--bw-yellow-100)"></i><i style="background:var(--bw-yellow-200)"></i><i style="background:var(--bw-yellow-300)"></i><i style="background:var(--bw-yellow-400)"></i><i style="background:var(--bw-yellow-500)"></i><i style="background:var(--bw-yellow-600)"></i><i style="background:var(--bw-yellow-700);color:var(--bw-paper)">#6f5200</i><i style="background:var(--bw-yellow-800)"></i><i style="background:var(--bw-yellow-900);color:var(--bw-ink)">#f8c84e</i><i style="background:var(--bw-yellow-1000)"></i><i style="background:var(--bw-yellow-1100)"></i><i style="background:var(--bw-yellow-1200)"></i></div>
 </div>
+
+<!-- end scales -->
 
 A code marks one of your colours; the steps between are variants of it. Green means passed, yellow means review and red means blocked.
 
@@ -265,4 +285,4 @@ Use 16:9. Give the cover a square artwork area and a separate title. Set titles 
 ### Files and decisions
 Jamie Scott Craik owns brand decisions. Send questions to Jamie through the existing project review channel with the placement, draft and decision needed.
 
-Start with **brand.yaml** for settings and **tokens.css** for web styles. Use **assets/brainwav.png** for new layouts. The original JPEG remains in **assets/brainwav-original.jpg**. Record changes with the owner, date and a proof. This edition proposes working defaults.
+Colours, type and sizes are set in **DESIGN.md**; **tokens.css** is made from it. **brand.yaml** holds names, artwork and voice settings. Use **assets/brainwav.png** for new layouts. The original JPEG remains in **assets/brainwav-original.jpg**. Record changes with the owner, date and a proof. This edition proposes working defaults.

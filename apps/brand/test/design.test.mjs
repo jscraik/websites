@@ -1,0 +1,50 @@
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import { test } from "node:test";
+import { parse } from "yaml";
+import { build, readDesign, stale } from "../../../packages/brand-kit/scripts/theme.mjs";
+
+test("tokens, theme and colour chapter match DESIGN.md", () => {
+  assert.deepEqual(stale(), [], "Change the value in DESIGN.md, then run npm run brand:theme");
+});
+
+test("a changed colour reaches every generated file", () => {
+  const design = readDesign();
+  design.colors.blue = "#123456";
+  const files = build(design);
+  assert.match(files["tokens.css"], /--bw-blue:#123456;/);
+  assert.match(files["BRAND-GUIDE.md"], /\| Blue \| #123456 \| 18 52 86 \|/);
+});
+
+test("DESIGN.md explains every role and names no unknown colour", () => {
+  const design = readDesign();
+  const prose = readFileSync(new URL("../../../packages/brand-kit/DESIGN.md", import.meta.url), "utf8").split("\n---\n")[1];
+  const explained = prose.split("\n").filter((line) => line.startsWith("| ")).flatMap((line) => line.split("|")[1].split(",").map((name) => name.trim()));
+  const known = new Set([...Object.keys(design.colors), ...Object.entries(design.scales).flatMap(([name, steps]) => Object.keys(steps).map((step) => `${name}-${step}`))]);
+  for (const [role, values] of Object.entries(design.roles)) {
+    assert.ok(explained.includes(role), `Say what ${role} is for in DESIGN.md`);
+    for (const value of Object.values(values)) assert.ok(known.has(value.slice(1, -1)), `${role} points at ${value}, which does not exist`);
+  }
+});
+
+test("every shared component says when to use it, when not to, and what to use instead", () => {
+  const ui = new URL("../../../packages/brand-kit/ui/", import.meta.url);
+  const notes = parse(readFileSync(new URL("components.yaml", ui), "utf8"));
+  const files = readdirSync(ui).filter((file) => /\.tsx?$/.test(file)).map((file) => file.replace(/\.tsx?$/, ""));
+  assert.deepEqual(Object.keys(notes).sort(), files.sort(), "Each component needs one entry in ui/components.yaml");
+  for (const [name, note] of Object.entries(notes)) {
+    assert.ok(note.use && note.example, `${name} needs a use and an example`);
+    assert.ok(note.not?.length, `${name} needs a case for when not to use it`);
+    for (const entry of note.not) assert.ok(entry.when && entry.why && entry.instead, `${name}: say when, why and what instead`);
+    for (const [limit, value] of Object.entries(note.limits ?? {})) assert.equal(typeof value, "number", `${name}: ${limit} must be a number`);
+  }
+});
+
+test("buttons and toggles have no size under 44 px", () => {
+  for (const file of ["button.tsx", "toggle.tsx"]) {
+    const source = readFileSync(new URL(`../../../packages/brand-kit/ui/${file}`, import.meta.url), "utf8");
+    const sizes = [...source.match(/size: \{([\s\S]*?)\n      \}/)[1].matchAll(/"(?:h|size)-(\d+)\b/g)].map((match) => match[1] * 4);
+    assert.ok(sizes.length, `${file} has sizes`);
+    for (const size of sizes) assert.ok(size >= 44, `${file} has a ${size} px size`);
+  }
+});

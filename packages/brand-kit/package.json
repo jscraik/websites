@@ -23,6 +23,9 @@
     "tailwind-merge": "^3.7.3",
     "tw-animate-css": "^1.5.0"
   },
+  "devDependencies": {
+    "yaml": "^2.9.1"
+  },
   "peerDependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

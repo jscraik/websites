@@ -7,7 +7,7 @@ import { Textarea } from "@brainwav/brand-kit/ui/textarea"
 import { Toggle } from "@brainwav/brand-kit/ui/toggle"
 
 const surfaces = [["Page", "--bw-bg"], ["Raised", "--bw-surface"], ["Sunken", "--bw-surface-2"]]
-const inks = [["Headings and text", "--bw-fg"], ["Quiet text", "--bw-muted"], ["Accent", "--accent-ink"], ["Focus and links", "--bw-focus"], ["Passed", "--bw-ok"], ["Failed", "--bw-bad"], ["Warning", "--bw-warn"]]
+const inks = [["Headings and text", "--bw-fg"], ["Quiet text", "--bw-muted"], ["Accent", "--bw-accent-text"], ["Focus and links", "--bw-focus"], ["Passed", "--bw-ok"], ["Failed", "--bw-bad"], ["Warning", "--bw-warn"]]
 
 // The browser may answer in rgb() or another colour space, so paint one pixel and read it back.
 function channels(colour: string) {

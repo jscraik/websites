@@ -1,6 +1,7 @@
 ---
 import { getImage } from "astro:assets";
 import { Content, getHeadings } from "@brainwav/brand-kit/guide";
+import { frontmatter as design } from "@brainwav/brand-kit/design";
 import Showcase from "../components/Showcase";
 import System from "../components/System";
 import Foundations from "../components/Foundations.astro";
@@ -102,7 +103,7 @@ const tiles = [
             <span class="t">{name}</span>
             <div class="sp" aria-hidden="true">
               {name === "Purpose" && <span class="verbs">Resume.<br />Direct.<br />Verify.</span>}
-              {name === "Colour" && ["#FD7B33", "#2DA8FF", "#FAFAF8", "#141414"].map((hex) => <i style={`background:${hex}`} class={hex === "#141414" ? "dark" : ""}>{hex}</i>)}
+              {name === "Colour" && ["ai-orange", "blue", "paper", "ink"].map((name) => <i style={`background:var(--bw-${name})`} class={name === "ink" ? "dark" : ""}>{design.colors[name].toUpperCase()}</i>)}
               {name === "Type and imagery" && <><b>Aa</b><small>Newsreader<br />Geist</small></>}
               {name === "Voice" && <><s>Everything works.</s><strong>The installed copy still needs a test.</strong></>}
               {name === "Artwork" && <span class="mark">br<em>AI</em>nwav</span>}
