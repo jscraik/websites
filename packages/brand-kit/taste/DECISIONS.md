@@ -12,6 +12,7 @@ When Jamie compares two versions, record what was being designed, which version 
 
 | Date | Decision |
 | --- | --- |
+| 23 December 2026 | Blocks for the header and footer of both sites: square blocks, the current page filled with colour, and the name in big printed dots at the end. Chosen over a plain row and a centred pill. The reason is open. The brainwav.io links are Skills SDK, SkillsProof, Jamie’s work and GitHub. |
 | 23 December 2026 | Jamie likes Northline’s line “A calm route through complex work.” Keep it as an attributed [writing reference](DIRECTION.md#50--northline-creative). The reason is open. No change to the brAInwav tagline. |
 | 23 December 2026 | Pictures made of characters (ASCII) open a few chapters: Messaging, Motion and Handover. The other chapters show real things. |
 | 23 December 2026 | Big solid dots, printed dots and colour blocks filled with words are a style Jamie loves. Redraw the idea with brAInwav subjects and colours; never reuse the reference pictures. |

@@ -44,7 +44,7 @@ button:
   not:
     - when: Going to another page or section
       why: A link can open in a new tab, and says where it goes.
-      instead: An `a` element. If it must look like a button, wrap it in a Button with asChild
+      instead: An `a` element. If it must look like a button, use `ButtonLink` from the same file
     - when: Something stays on or off after the press
       why: A button does not say which state it is in.
       instead: toggle, or checkbox inside a form
@@ -199,6 +199,24 @@ separator:
       instead: The `raised` shadow in DESIGN.md
   example: |
     <Separator />
+
+site-frame:
+  use: The header and footer of a whole site, `SiteHeader` and `SiteFooter`. The page someone is on is filled, in Orange on jscraik.com and Blue on brainwav.io.
+  limits:
+    header-links: 4
+    minimum-height-px: 44
+  not:
+    - when: Moving between chapters or steps inside one page
+      why: The header is for the main pages of the site, and fills only one of them.
+      instead: Plain links beside the content
+    - when: Switching between views of the same thing
+      why: A link goes somewhere else.
+      instead: toggle-group
+    - when: There are more than four main pages
+      why: On a phone, five blocks are too narrow to read or press.
+      instead: The same header with the extra pages in the footer only
+  example: |
+    <SiteHeader site="jscraik" current="/proof/" links={[{ href: "/proof/", label: "Work" }, { href: "/now/", label: "About" }]} />
 
 textarea:
   replaces: [textarea]

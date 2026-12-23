@@ -6,6 +6,7 @@ import { chapter, pages } from "../guide";
 import Page from "../components/Page.astro";
 import DotScreen from "../components/DotScreen.astro";
 import AgentCheck from "../components/AgentCheck";
+import SiteDemo from "../components/SiteDemo";
 import PostPicture from "../components/PostPicture";
 import Digital from "../components/Digital.astro";
 import "../components/chapter.css";
@@ -18,6 +19,10 @@ const demo = body.match(/<div class="demo">[\s\S]*?<h2>(.*?)<\/h2><p>(.*?)<\/p><
 const caption = body.match(/<blockquote>\s*<p>(.*?)<\/p>/s)?.[1];
 if (!demo || !caption) throw new Error("The Digital chapter has changed shape; update this page");
 const [whole, headline, text, action] = demo;
+const words = {
+  brainwav: { headline, text, action },
+  jscraik: { headline: "When evidence goes stale.", text: "A changed Skill candidate should not inherit proof that no longer belongs to it.", action: "Read the case study" },
+};
 const places = [["Website", "One action", "Put it beside the benefit.", "paper", "ink"], ["Social", "One picture", "Add a short caption and alt text.", "ink", "paper"], ["Email", "One next step", "Start with the outcome.", "ai-orange", "ink"]];
 ---
 <Page title="Digital | brAInwav brand guide" here={pages[name]}>
@@ -38,16 +43,9 @@ const places = [["Website", "One action", "Put it beside the benefit.", "paper",
     <section class="ch-part stacked" aria-labelledby="web-title">
       <div>
         <h2 id="web-title">On a website</h2>
-        <p>The name stays in the header and one button does the work. On a phone, the button moves below the words.</p>
+        <p>Every page has the same header and footer. The page you are on is filled with colour, and your name ends the page in dots. In between, one button does the work.</p>
       </div>
-      <div class="ch-frames" role="img" aria-label="The same sample page on a computer and on a phone, each with one orange button">
-        {["wide", "narrow"].map((size) => (
-          <div class={`frame ${size}`} aria-hidden="true">
-            <span class="bar"><b>br<em>AI</em>nwav</b><span>Skills SDK</span></span>
-            <div><strong set:html={headline} /><p set:html={text} /><i set:html={action} /></div>
-          </div>
-        ))}
-      </div>
+      <SiteDemo client:visible={{ rootMargin: "400px" }} words={words} />
     </section>
 
     <section class="ch-part" aria-labelledby="social-title">

@@ -6,9 +6,9 @@ body { margin: 0; background: var(--bg); color: var(--fg); font: 400 var(--bw-te
 html { scroll-padding-top: calc(4rem - 1px); }
 body { padding-left: 3.5rem; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
-header { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; padding: .5rem 4vw; background: var(--bg); border-bottom: 1px solid var(--line); }
-header a { display: inline-flex; align-items: center; min-height: 44px; color: var(--fg); font-size: var(--bw-text-h3); text-decoration: none; }
-header > span { font-size: var(--bw-text-label); color: var(--body); }
+:where(body) > header { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; padding: .5rem 4vw; background: var(--bg); border-bottom: 1px solid var(--line); }
+:where(body) > header a { display: inline-flex; align-items: center; min-height: 44px; color: var(--fg); font-size: var(--bw-text-h3); text-decoration: none; }
+:where(body) > header > span { font-size: var(--bw-text-label); color: var(--body); }
 .bw-ai { color: var(--bw-ai-orange); }
 .rail { position: fixed; inset: 0 auto 0 0; z-index: 3; width: 3.5rem; display: flex; align-items: center; justify-content: center; background: var(--bg); border-right: 1px solid var(--line); }
 .rail button { width: 44px; padding: 1rem 0; border: 0; border-radius: var(--bw-radius-control); background: var(--fg); color: var(--bg); font: inherit; writing-mode: vertical-rl; rotate: 180deg; cursor: pointer; }
@@ -98,7 +98,7 @@ small { font-size: var(--bw-text-label); }
   .mosaic a, .mosaic a.f { padding: 14px; }
   .mosaic a.bleed { padding: 0; }
   .bleed .t { padding: 14px; }
-  header > span { display: none; }
+  :where(body) > header > span { display: none; }
   .web-tile .sp { margin-bottom: -14px; }
   .log-tile img { width: 34%; }
 }
@@ -151,8 +151,8 @@ article h3 { font-size: var(--bw-text-h3); margin-top: 2.5rem; }
 .theme span { display: inline-flex; align-items: center; gap: .5rem; }
 .theme .to-light, :root[data-theme="dark"] .theme .to-dark { display: none; }
 :root[data-theme="dark"] .theme .to-light { display: inline-flex; }
-header > span { margin-right: auto; }
-@media (max-width: 48rem) { header { gap: .5rem; } .theme { padding: 0 .65rem; font-size: var(--bw-text-label); } }
+:where(body) > header > span { margin-right: auto; }
+@media (max-width: 48rem) { :where(body) > header { gap: .5rem; } .theme { padding: 0 .65rem; font-size: var(--bw-text-label); } }
 .web-tile .sp > div { background: var(--tile); }
 .web-tile .sp span, .print-tile .back, .print-tile .front { color: var(--bw-ink); }
 .bw-reading { background: var(--bg); color: var(--fg); }
@@ -178,7 +178,7 @@ button, summary { -webkit-user-select: none; user-select: none; -webkit-touch-ca
 [tabindex="-1"]:focus { outline: none; }
 .switching, .switching * { transition: none !important; }
 @media (prefers-reduced-motion: no-preference) { .theme:active, .contents:active, .rail button:active { scale: .97; } }
-header .contents { display: none; min-height: 44px; padding: 0 .65rem; border: 0; border-radius: var(--bw-radius-control); background: var(--fg); color: var(--bg); font: inherit; font-size: var(--bw-text-label); cursor: pointer; }
+:where(body) > header .contents { display: none; min-height: 44px; padding: 0 .65rem; border: 0; border-radius: var(--bw-radius-control); background: var(--fg); color: var(--bg); font: inherit; font-size: var(--bw-text-label); cursor: pointer; }
 #toc hr { margin: .5rem 0; border: 0; border-top: 1px solid var(--line); }
 @media (prefers-reduced-motion: no-preference) {
   .theme, .contents, .rail button { transition: scale 150ms var(--bw-ease-out); }
@@ -191,7 +191,7 @@ header .contents { display: none; min-height: 44px; padding: 0 .65rem; border: 0
 @media (max-width: 48rem) {
   body { padding-left: 0; }
   .rail { display: none; }
-  header .contents { display: inline-flex; align-items: center; margin-left: auto; }
+  :where(body) > header .contents { display: inline-flex; align-items: center; margin-left: auto; }
   #toc { left: 0; }
 }
 
@@ -253,11 +253,11 @@ article h1 { letter-spacing: -.02em; }
 /* On a phone it takes the first row and scrolls away; the row with Contents stays. */
 @media (max-width: 48rem) {
   html { scroll-padding-top: 3.75rem; }
-  header { top: -52px; }
+  :where(body) > header { top: -52px; }
   .site { order: -1; flex: 1 0 100%; }
 }
 /* On the smallest phones the three controls only fit on one row with less padding. */
-@media (max-width: 22rem) { header { gap: .25rem; } header .contents, .theme { padding: 0 .4rem; } }
+@media (max-width: 22rem) { :where(body) > header { gap: .25rem; } :where(body) > header .contents, .theme { padding: 0 .4rem; } }
 
 /* Every section opens in one of the six colours, the same way the chapters do. */
 #foundations { --c: var(--bw-blue); --on: var(--bw-ink); }

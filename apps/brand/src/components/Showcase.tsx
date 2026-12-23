@@ -2,7 +2,7 @@ import * as React from "react"
 import { AlertTriangleIcon, ArrowRightIcon, CheckIcon, Loader2Icon, XIcon } from "lucide-react"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@brainwav/brand-kit/ui/accordion"
 import { Alert, AlertTitle } from "@brainwav/brand-kit/ui/alert"
-import { Button } from "@brainwav/brand-kit/ui/button"
+import { Button, ButtonLink } from "@brainwav/brand-kit/ui/button"
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@brainwav/brand-kit/ui/carousel"
 import { CopyButton } from "@brainwav/brand-kit/ui/copy-button"
 import { EmailField } from "@brainwav/brand-kit/ui/email-field"
@@ -154,7 +154,7 @@ function Examples({ data, chapters }: { data: ShowcaseData; chapters: Chapters }
           <Button variant="outline">{data.buttons.outline}</Button>
           <Button variant="secondary" disabled>{data.buttons.off}</Button>
           <Button variant="destructive">{data.buttons.remove}</Button>
-          <Button variant="link" asChild><a href="#top">{data.buttons.link} <ArrowRightIcon /></a></Button>
+          <ButtonLink variant="link" href="#top">{data.buttons.link} <ArrowRightIcon /></ButtonLink>
         </div>
         <Choice legend="Show the first button as" options={["Idle", "Saving", "Saved"]} value={save} onChange={show} />
       </Cell>

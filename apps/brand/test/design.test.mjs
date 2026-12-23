@@ -83,3 +83,22 @@ test("both text fields look the same, and both fade when they are switched off",
     assert.doesNotMatch(source, /\bbg-card\b/, file);
   }
 });
+
+test("the header shows four pages at most, and the page being shown is filled in a different colour on each site", () => {
+  const css = readFileSync(new URL("../../../packages/brand-kit/ui/theme.css", import.meta.url), "utf8");
+  const demo = readFileSync(new URL("../src/components/SiteDemo.tsx", import.meta.url), "utf8");
+  const notes = parse(readFileSync(new URL("../../../packages/brand-kit/ui/components.yaml", import.meta.url), "utf8"));
+  assert.match(css, /site-header"\] li \[aria-current="page"\] \{ background: var\(--bw-ai-orange\); color: var\(--bw-ink\)/);
+  assert.match(css, /data-for="brainwav"\] li \[aria-current="page"\] \{ background: var\(--bw-blue\)/);
+  const { colors } = readDesign();
+  for (const fill of [colors["ai-orange"], colors.blue]) assert.ok(contrast(colors.ink, fill) >= 4.5);
+  const lists = [...demo.matchAll(/^    links: (.*)$/gm)];
+  assert.equal(lists.length, 2);
+  for (const [, links] of lists) assert.ok(links.match(/label:/g).length <= notes["site-frame"].limits["header-links"]);
+});
+
+test("a link that looks like the orange button always has Ink words", () => {
+  const css = readFileSync(new URL("../../../packages/brand-kit/ui/theme.css", import.meta.url), "utf8");
+  assert.match(css, /^a\[data-slot="button"\]\[data-variant="default"\] \{ color: var\(--bw-on-action\); \}$/m);
+  assert.deepEqual(readDesign().roles["on-action"], { light: "{ink}", dark: "{ink}" });
+});

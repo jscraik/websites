@@ -51,6 +51,18 @@ test("typed corners, shadows and slow movement are caught", () => {
   assert.deepEqual(rules(screen, '<div className="rounded-3xl shadow-2xl rounded-md">Hi</div>'), ["typed-corner", "typed-shadow"]);
 });
 
+test("a link that looks like a button keeps its look in an Astro file", () => {
+  const page = "apps/brand/src/pages/sample.astro", both = kit("Button, ButtonLink", "button");
+  const [problem] = check(page, both + '<Button asChild><a href="/">Home</a></Button>');
+  assert.equal(problem.rule, "lost-look");
+  assert.match(problem.fix, /Use ButtonLink/);
+  assert.deepEqual(rules(page, both + '<ButtonLink href="/">Home</ButtonLink>'), []);
+  assert.deepEqual(rules(screen, both + '<Button variant="link" asChild><a href="/">Home</a></Button>'), []);
+  // It counts as an orange button, and it may not be restyled.
+  assert.deepEqual(rules(page, both + '<Button>Save</Button><ButtonLink href="/">Home</ButtonLink>'), ["too-many-main-buttons"]);
+  assert.deepEqual(rules(page, both + '<ButtonLink href="/" className="p-10">Home</ButtonLink>'), ["restyled-component"]);
+});
+
 test("placing a shared component is allowed", () => {
   assert.deepEqual(rules(screen, kit("Button", "button") + '<Button className={wide === "p-4" ? "min-w-40 mt-4" : "sm:w-full"}>Save</Button>'), []);
 });

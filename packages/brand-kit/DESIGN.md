@@ -209,6 +209,7 @@ Chosen by Jamie on 22 December 2026. The brand kit and guide already use shared 
 - Use a toast only for something that finished away from where the reader is looking. Form errors stay beside their field, and anything important stays on the page.
 - Toasts stay 4 seconds, or 6 with an Undo. Reuse an `id` so a repeated action updates one message.
 - In Electron, use the same React components, tokens and motion rules as the websites.
+- A link that looks like a button is `ButtonLink`, from `ui/button.tsx`. In an `.astro` file, `asChild` loses the look, so `npm run brand:check` stops it.
 - In Astro it needs React and Tailwind. Put parts that share state in one React island, with a `client:` directive if it is interactive.
 - Adding these to the live portfolio is a separate job that needs Jamie's approval.
 
@@ -349,9 +350,27 @@ Jamie supplied these on 22 December 2026.
 - Opening heading: the `display` size, one per page.
 - Subtitle: Newsreader at the `h3` size. Labels, captions and tags: the `label` size, never smaller.
 
+### Length
+
+Count the words a reader sees when the page opens. Closed details do not count.
+
+| Page | Words, at most |
+|---|---|
+| Product page | 400 |
+| Case study | 500 |
+
+- Give each section one idea, in one to three short sentences.
+- Put the rest in an accordion on the same page. Keep the full text there, as supplied.
+- Never hide a limit, a warning or a fact that changes what the page claims.
+
 ### Header, footer and detail
 
-- No header, navigation or footer is decided. Do not invent their links or wording; leave them out and say so.
+- Every page of both sites uses `SiteHeader` and `SiteFooter` from `ui/site-frame.tsx`. Jamie chose this look, called Blocks, on 23 December 2026.
+- Header: the name, then one square block for each main page, four at most. The page you are on is filled: Orange on jscraik.com, Blue on brainwav.io. On a phone the blocks sit in a row below the name, so there is no menu button.
+- Footer: Deep, with the name in printed dots, the main pages again, then the places outside the site.
+- Links on jscraik.com: Work, About, Blog and Contact. Elsewhere: GitHub, LinkedIn and X.
+- Links on brainwav.io, confirmed by Jamie on 23 December 2026: Skills SDK, SkillsProof and Jamie’s work. Elsewhere: GitHub. Do not add others without asking.
+- The live jscraik.com still has its pill menu. Changing it is a separate job that needs Jamie’s approval.
 - Show more detail about an item in place, with an accordion. Several may be open.
 - For a project, the panel is a short summary of about 100 words: what it is, what Jamie did, one piece of evidence and one limit. Use only supplied facts.
 - End the panel with a "Read the full case study" link. Never put the whole case study in the panel. Until the brainwav.io page exists, link to the current jscraik.com case study.

@@ -165,17 +165,19 @@
 .ch-listings p { grid-column: 1 / -1; max-width: 52ch; }
 @media (max-width: 48rem) { .ch-core { padding-block: 4rem; } .ch-listings li { grid-template-columns: minmax(0, 1fr); } }
 /* Digital */
-.ch-frames { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 17rem); align-items: end; gap: clamp(1rem, 4vw, 3.5rem); padding: clamp(1.25rem, 5vw, 4rem) clamp(1.25rem, 5vw, 4rem) 0; background: var(--bw-ai-orange); }
-.frame { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--bw-radius-card) var(--bw-radius-card) 0 0; background: var(--bw-ink); color: var(--bw-paper); box-shadow: var(--bw-shadow-floating); }
-.frame .bar { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 1.5rem; border-bottom: 1px solid var(--bw-white-55); font-size: var(--bw-text-label); }
-.frame em { font-style: normal; color: var(--bw-ai-orange); }
-.frame > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1rem 2rem; min-height: 21rem; padding: 1.5rem; }
-.frame strong { grid-column: 1 / -1; align-self: center; max-width: 14ch; text-wrap: balance; font: var(--bw-heading-weight) var(--bw-text-h1) / 1.05 var(--bw-heading); letter-spacing: -.02em; }
-.ch-part .frame p { max-width: 32ch; color: inherit; }
-.frame i { padding: .75rem 1rem; border-radius: var(--bw-radius-control); background: var(--bw-ai-orange); color: var(--bw-ink); font-style: normal; font-weight: 600; }
-.frame.narrow > div { grid-template-columns: minmax(0, 1fr); align-content: end; min-height: 26rem; }
-.frame.narrow strong { align-self: end; font-size: var(--bw-text-h2); }
-.frame.narrow i { text-align: center; }
+/* A whole small site: the shared header and footer around a sample page. */
+.ch-site { display: grid; gap: 1.5rem; }
+.ch-site .choose { display: flex; flex-wrap: wrap; gap: 1rem 2rem; }
+.ch-site .site-stage { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; padding: clamp(1rem, 4vw, 3.5rem); background: var(--bw-ai-orange); }
+.ch-site .site-stage[data-for="jscraik"] { background: var(--bw-blue); }
+.ch-site .site-page { container-type: inline-size; width: 100%; background: var(--bg); box-shadow: var(--bw-shadow-floating); }
+.ch-site .site-page[data-size="phone"] { width: min(100%, 24.375rem); }
+.ch-site [data-site="editorial"] { --bw-heading-weight: 400; }
+.ch-site .middle { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: end; gap: 1.5rem 2rem; min-height: 24rem; padding: 3rem clamp(24px, 5cqi, 64px); }
+.ch-site .middle strong { grid-column: 1 / -1; max-width: 12ch; font: var(--bw-heading-weight) clamp(var(--bw-text-h2), 7cqi, var(--bw-text-display)) / 1.04 var(--bw-heading); letter-spacing: -.02em; text-wrap: balance; }
+.ch-part .ch-site .said { color: var(--fg); }
+/* On a phone, the button moves below the words. */
+@container (max-width: 44rem) { .ch-site .middle { grid-template-columns: minmax(0, 1fr); justify-items: start; min-height: 21rem; } }
 .ch-post { background: var(--tile); box-shadow: var(--bw-shadow-raised); }
 .ch-post .ch-making { position: relative; }
 .ch-making > div { position: absolute; inset: 0; }
@@ -196,13 +198,8 @@
 .ch-email > div { display: grid; gap: 1.25rem; padding-top: 1.25rem; font-size: var(--bw-text-h3); line-height: 1.4; }
 .ch .dg { margin: 0; }
 .ch-part .dg :is(.big, .name) { color: var(--fg); }
-@media (max-width: 64rem) { .ch-frames { grid-template-columns: minmax(0, 1fr) minmax(0, 13rem); gap: 1rem; padding-inline: 1.25rem; } .frame > div { column-gap: 1rem; } }
-@media (max-width: 48rem) {
-  .ch-frames { grid-template-columns: minmax(0, 1fr); justify-items: center; }
-  /* A computer cannot be shown at its real shape in this width, so only the phone is. */
-  .frame.wide { display: none; }
-  .frame.narrow { width: min(100%, 17rem); }
-}
+/* A computer cannot be shown at its real shape on a phone, so there is no size to choose. */
+@media (max-width: 48rem) { .ch-site .sizes { display: none; } }
 /* Purpose */
 .ch-handoff { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); background: var(--bw-ai-orange); gap: 1.5rem; padding: clamp(1.25rem, 4vw, 3rem); }
 .ch-handoff figure { display: flex; flex-direction: column; gap: 1.5rem; margin: 0; padding: 1.5rem; border-radius: var(--bw-radius-card); background: var(--bw-paper); color: var(--bw-ink); box-shadow: var(--bw-shadow-raised); }

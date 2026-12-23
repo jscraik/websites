@@ -113,3 +113,47 @@ code, output, td, time { font-variant-numeric: tabular-nums !important; }
 @media (prefers-reduced-motion: reduce) {
   [data-slot], [data-slot] * { animation-duration: 1ms !important; transition-property: color, background-color, border-color, box-shadow, opacity, visibility !important; }
 }
+
+/* A page often gives every link one colour. A link that looks like a button keeps the button's own. */
+a[data-slot="button"][data-variant] { color: var(--bw-fg); }
+a[data-slot="button"][data-variant="default"] { color: var(--bw-on-action); }
+a[data-slot="button"][data-variant="destructive"] { color: var(--bw-white); }
+
+/* The header and footer of a site, in ui/site-frame.tsx. They follow the width they are given, not the screen. */
+[data-slot="site-header"], [data-slot="site-footer"] { container-type: inline-size; font: 400 var(--bw-text-body) / 1.4 var(--bw-sans); }
+[data-slot="site-header"] ul, [data-slot="site-footer"] ul { display: flex; margin: 0; padding: 0; list-style: none; }
+[data-slot="site-header"] { background: var(--bw-bg); color: var(--bw-fg); border-bottom: 1px solid var(--bw-line); }
+[data-slot="site-header"] > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); }
+[data-slot="site-header"] li { flex: 1 1 0; min-width: 0; border-left: 1px solid var(--bw-line); }
+[data-slot="site-header"] [data-slot="site-link"] { display: flex; align-items: center; height: 100%; min-height: 80px; padding: 8px 24px; color: inherit; text-decoration: none; overflow-wrap: anywhere; transition: background-color 150ms ease; }
+[data-slot="site-header"] [data-slot="site-link"]:focus-visible { outline: 2px solid var(--bw-focus); outline-offset: -6px; }
+[data-slot="site-header"] [data-home] { padding-left: clamp(24px, 5cqi, 64px); font-size: var(--bw-text-h3); font-weight: 600; }
+[data-slot="site-header"][data-for="jscraik"] [data-home] { font-family: var(--bw-heading); font-weight: 500; }
+[data-slot="site-header"] [data-home] b { color: var(--bw-ai-orange); font-weight: inherit; }
+[data-slot="site-header"] li [aria-current="page"] { background: var(--bw-ai-orange); color: var(--bw-ink); font-weight: 500; }
+[data-slot="site-header"][data-for="brainwav"] li [aria-current="page"] { background: var(--bw-blue); }
+[data-slot="site-header"] li [aria-current="page"]:focus-visible { outline-color: var(--bw-ink); }
+@media (hover: hover) and (pointer: fine) {
+  [data-slot="site-header"] [data-slot="site-link"]:not([aria-current]):hover { background: var(--bw-surface-2); }
+  [data-slot="site-footer"] [data-slot="site-link"]:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+[data-slot="site-header"] li [data-slot="site-link"]:not([aria-current]):active { background: var(--bw-surface-2); }
+[data-slot="site-footer"] { background: var(--bw-deep); color: var(--bw-paper); }
+[data-slot="site-footer"] > div { padding: 56px clamp(24px, 5cqi, 64px) max(24px, env(safe-area-inset-bottom)); }
+[data-slot="site-footer"] img { display: block; width: 100%; height: auto; margin-bottom: 40px; }
+[data-slot="site-footer"] img[data-size="narrow"] { display: none; }
+[data-slot="site-footer"] nav { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 32px; }
+[data-slot="site-footer"] ul { flex-wrap: wrap; column-gap: 32px; }
+[data-slot="site-footer"] [data-slot="site-link"] { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; color: inherit; text-decoration: none; }
+[data-slot="site-footer"] [data-slot="site-link"]:focus-visible { outline: 2px solid var(--bw-blue); outline-offset: 4px; }
+@container (max-width: 44rem) {
+  [data-slot="site-header"] > div { grid-template-columns: minmax(0, 1fr); }
+  [data-slot="site-header"] [data-home] { min-height: 64px; border-bottom: 1px solid var(--bw-line); }
+  [data-slot="site-header"] li:first-child { border-left: 0; }
+  [data-slot="site-header"] li [data-slot="site-link"] { justify-content: center; min-height: 52px; padding: 8px 4px; font-size: var(--bw-text-label); text-align: center; }
+  [data-slot="site-footer"] img[data-size="wide"] { display: none; }
+  [data-slot="site-footer"] img[data-size="narrow"] { display: block; }
+  [data-slot="site-footer"] ul { column-gap: 20px; }
+}
+/* Windows high contrast removes the fill, so the page you are on gets a line instead. */
+@media (forced-colors: active) { [data-slot="site-header"] li [aria-current="page"] { text-decoration: underline; } }

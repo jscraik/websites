@@ -145,7 +145,10 @@ export function check(path, original) {
         if (/\b(?:className|style)\b/.test(named || spread)) add(index, "restyled-component", `<${name}> {...${spread}}`, fix);
       }
       if (attribute(attributes, "style")) add(index, "restyled-component", `<${name}> style`, fix);
-      if (file === "button" && from === "Button") {
+      if (path.endsWith(".astro") && /(?:^|\s)asChild(?=[\s=]|$)/.test(attributes)) {
+        add(index, "lost-look", `<${name}> asChild`, `In an .astro file, asChild drops the component's look without an error. ${file === "button" ? "Use ButtonLink from packages/brand-kit/ui/button.tsx." : "Put this part in a .tsx file."}`);
+      }
+      if (file === "button" && (from === "Button" || from === "ButtonLink")) {
         const variant = attribute(attributes, "variant");
         if (!variant || variant.text === "default") mainButtons.push(index);
       }
@@ -158,7 +161,7 @@ export function check(path, original) {
     }
   }
   const most = notes.button.limits["default-variant-per-view"];
-  for (const index of mainButtons.slice(most)) add(index, "too-many-main-buttons", "<Button>", `Only ${most} orange button per view. Give the others variant="outline" or "secondary".`);
+  for (const index of mainButtons.slice(most)) add(index, "too-many-main-buttons", source.startsWith("<ButtonLink", index) ? "<ButtonLink>" : "<Button>", `Only ${most} orange button per view. Give the others variant="outline" or "secondary".`);
   return found;
 }
 

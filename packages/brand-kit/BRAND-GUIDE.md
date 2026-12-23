@@ -214,7 +214,7 @@ Use the bylines only for confirmed owned products. Verify each capability agains
 
 <div class="demo"><strong>br<span>AI</span>nwav</strong>　 /　 Skills SDK<h2>Check a skill before you run it.</h2><p>Validate the package structure locally. The files stay unchanged.</p><b>Read the quick start</b></div>
 
-**Website.** Keep the live name in the header. Put one action beside the benefit. Use Ink on Orange, underline secondary links and keep keyboard focus visible. On mobile, stack the action below the copy.
+**Website.** Use the same header and footer on every page. The name comes first, then one block for each main page, with the current page filled. The footer ends the page with the name in dots. Put one action beside the benefit. Use Ink on Orange, underline secondary links and keep keyboard focus visible. On mobile, stack the action below the copy.
 
 **Social.** Use a product symbol for a product account. For a parent account, preview the full square under the platform mask and use a text profile name if it clips. Pair one cropped example with a short caption and useful alt text.
 

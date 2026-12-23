@@ -257,7 +257,7 @@ Product marks use no more than two brand colours, retain a recognisable monochro
 
 ### Navigation
 
-The nav should remain a centred pill with a small home icon and compact text links.
+The live site has a centred pill with a small home icon and compact text links. On 23 December 2026 Jamie chose a new header and footer, called Blocks, for both sites. Until the live site is rebuilt with it, keep the pill as it is. The rules for Blocks are in [`packages/brand-kit/DESIGN.md`](packages/brand-kit/DESIGN.md).
 
 Current navigation language:
 
