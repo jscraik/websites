@@ -7,11 +7,15 @@ import { Toggle } from "@brainwav/brand-kit/ui/toggle";
 <section id="details" class="mt" aria-labelledby="details-title">
   <div class="show-intro">
     <h2 id="details-title">Small details</h2>
-    <p>What you feel more than see. Drag, throw, hold and compare.</p>
+    <p>Try a quick flick, hold a button or move through a list with the arrow keys. Compare how each side responds.</p>
+    <nav class="study-links" aria-label="Small details examples">
+      <a href="#quick-flick">Gestures</a><a href="#steady-numbers">Layout shifts</a>
+      <a href="#keyboard-speed">Keyboard</a><a href="#change-direction">Interruptions</a><a href="#phone-height">Mobile layout</a>
+    </nav>
   </div>
   <div class="mt-cells">
     <div class="mt-cell">
-      <h3>A quick flick closes it</h3>
+      <h3 id="quick-flick">A quick flick closes it</h3>
       <p>Speed counts as well as distance. The right one only counts distance, so it ignores the same quick flick.</p>
       <div class="mt-pair">
         <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage dt-phone"><div class="dt-sheet" data-sheet="speed"><i></i><b>Filters</b><span>Drag me down</span></div></div><small class="mt-note">far enough, or fast enough</small></figure>
@@ -43,7 +47,7 @@ import { Toggle } from "@brainwav/brand-kit/ui/toggle";
     </div>
 
     <div class="mt-cell">
-      <h3>Numbers that stay put</h3>
+      <h3 id="steady-numbers">Numbers that stay put</h3>
       <p>Every digit is the same width, so nothing beside it moves while it counts.</p>
       <div class="mt-pair">
         <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="dt-usage dt-count tabular"><span>Checks run this week</span><p><b data-count>1,204</b> checks</p><dl><dt>Passed</dt><dd>1,187</dd><dt>Failed</dt><dd>17</dd></dl></div></div><small class="mt-note">tabular-nums</small></figure>
@@ -110,7 +114,7 @@ import { Toggle } from "@brainwav/brand-kit/ui/toggle";
     </div>
 
     <div class="mt-cell">
-      <h3>Keys never wait</h3>
+      <h3 id="keyboard-speed">Keys never wait</h3>
       <p>A highlight you move with the keyboard jumps straight there. Easing makes it trail behind your fingers.</p>
       <div class="mt-pair">
         {[["mt-do", "Do", ""], ["mt-dont", "Don’t", "eased"]].map(([kind, label, extra]) => (
@@ -121,7 +125,7 @@ import { Toggle } from "@brainwav/brand-kit/ui/toggle";
     </div>
 
     <div class="mt-cell">
-      <h3>Change your mind halfway</h3>
+      <h3 id="change-direction">Change your mind halfway</h3>
       <p>Press again before it finishes. The left one turns round from where it is. The right one jumps to its end point first.</p>
       <div class="dt-picks" role="group" aria-label="Example">
         {[["sheet", "Sheet"], ["order", "Reorder"], ["slides", "Carousel"]].map(([id, name], i) => <Toggle variant="filled" pressed={i === 0} data-scene={id}>{name}</Toggle>)}
@@ -162,7 +166,7 @@ import { Toggle } from "@brainwav/brand-kit/ui/toggle";
     </div>
 
     <div class="mt-cell">
-      <h3>Mind the browser bar</h3>
+      <h3 id="phone-height">Mind the browser bar</h3>
       <p>On a phone, size the page to what you can see (<code>100dvh</code>). At <code>100vh</code> the bar covers the button.</p>
       <div class="mt-pair">
         <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="dt-mini fits"><b>Send</b><i>browser bar</i></div></div><small class="mt-note">height: 100dvh</small></figure>

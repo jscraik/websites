@@ -5,6 +5,7 @@ import { chapter, pages, take } from "../guide";
 import Page from "../components/Page.astro";
 import DotRing from "../components/DotRing.astro";
 import ColourTable from "../components/System";
+import ColourModes from "../components/ColourModes.astro";
 import { ColourStudies } from "../components/Practice";
 import "../components/chapter.css";
 
@@ -35,7 +36,7 @@ const pairs = [["Ink on Paper", "ink", "paper"], ["Ink on Blue", "ink", "blue"],
         </div>
         <DotRing />
       </div>
-      <ul class="ch-bands">
+      <ul class="ch-bands ch-palette">
         {colours.map(([label, token, on]) => (
           <li style={`background:var(--bw-${token});color:var(--bw-${on})`}>
             <strong>{label}</strong>
@@ -72,6 +73,7 @@ const pairs = [["Ink on Paper", "ink", "paper"], ["Ink on Blue", "ink", "blue"],
       </ul>
     </section>
 
+    <ColourModes />
     <ColourStudies client:visible={{ rootMargin: "600px" }} />
 
     <section class="ch-part stacked" aria-labelledby="shades-title">

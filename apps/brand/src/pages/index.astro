@@ -118,7 +118,11 @@ const tiles = [
     <section id="components" class="show" aria-labelledby="components-title">
       <div class="show-intro">
         <h2 id="components-title">Components</h2>
-        <p>Try each one. “Portfolio” means jscraik.com already has the pattern; “New” is proposed for brainwav.io.</p>
+        <p>Try an empty form or simulate a failed save. “Portfolio” marks patterns used on jscraik.com. “New” marks proposals for brainwav.io.</p>
+        <nav class="study-links" aria-label="Component examples">
+          <a href="#component-button">Buttons</a><a href="#component-enquiry-form">Forms</a>
+          <a href="#component-carousel">Carousel</a><a href="#component-toasts">Toasts</a><a href="#component-status-messages">Status messages</a>
+        </nav>
       </div>
       {/* The demos start just before you reach them, so the first screen loads no React. */}
       <Fields client:visible={{ rootMargin: "600px" }} />

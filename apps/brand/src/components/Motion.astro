@@ -33,12 +33,17 @@ const wave = Array.from({ length: 15 }, (_, row) =>
     <div class="mt-controls" role="group" aria-label="Motion playback" hidden>
       <Button type="button" data-replay>Replay</Button>
       <Toggle variant="filled" pressed={false} data-slow>Slow motion</Toggle>
+      <output class="mt-speed">Normal speed · 900 ms</output>
     </div>
+    <nav class="study-links" aria-label="Motion examples">
+      <a href="#compare-easing">Easing</a><a href="#menu-origin">Menus</a>
+      <a href="#press-feedback">Button presses</a><a href="#tap-area">Tap targets</a><a href="#motion-groups">Sequences</a>
+    </nav>
   </div>
   <p class="mt-calm">Reduced motion is on for this device, so things fade instead of moving.</p>
   <div class="mt-cells">
     <div class="mt-cell wide">
-      <h3>Which easing?</h3>
+      <h3 id="compare-easing">Which easing?</h3>
       <p>Same distance, same time. Only the curve differs.</p>
       <div class="mt-tracks">
         {curves.map(([name, curve, use]) => <div class="mt-track"><span><b>{name}</b> {use}</span><div><i data-curve={curve}></i></div></div>)}
@@ -57,7 +62,7 @@ const wave = Array.from({ length: 15 }, (_, row) =>
     </div>
 
     <div class="mt-cell">
-      <h3>Menus grow from their button</h3>
+      <h3 id="menu-origin">Menus grow from their button</h3>
       <p>Set the starting point to the thing you pressed.</p>
       <div class="mt-pair">
         <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage top"><div class="mt-row"><b>Skills SDK</b><span class="mt-chip">Options</span></div><ul class="mt-menu mt-from-button mt-under"><li>Rename</li><li>Copy link</li></ul></div><small class="mt-note">origin: top right, at the button</small></figure>
@@ -67,7 +72,7 @@ const wave = Array.from({ length: 15 }, (_, row) =>
     </div>
 
     <div class="mt-cell">
-      <h3>Buttons answer a press</h3>
+      <h3 id="press-feedback">Buttons answer a press</h3>
       <p>Shrink to 97%. You feel it more than you see it.</p>
       <div class="mt-pair">
         <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-ask"><b>Release notes</b><span>Ready to share with the team.</span><Button type="button" variant="outline">Publish</Button></div></div><small class="mt-note">scale .97 · 150ms</small></figure>
@@ -94,7 +99,7 @@ const wave = Array.from({ length: 15 }, (_, row) =>
     </div>
 
     <div class="mt-cell">
-      <h3>Room to tap</h3>
+      <h3 id="tap-area">Room to tap</h3>
       <p>The dashed line is what your finger can hit. Count your hits.</p>
       <div class="mt-pair">
         <figure><figcaption class="mt-do">Do: 44 px</figcaption><div class="mt-stage"><button type="button" data-plain="shows a target that is too small" class="mt-tiny big" aria-label="Add, large target">+</button><output>0 hits</output></div><small class="mt-note">44 × 44 px to hit</small></figure>
@@ -112,7 +117,7 @@ const wave = Array.from({ length: 15 }, (_, row) =>
       <Toggle variant="filled" className="self-start" pressed={false} data-toggle>Change state</Toggle>
     </div>
     <div class="mt-cell wide">
-      <h3>Several things at once</h3>
+      <h3 id="motion-groups">Several things at once</h3>
       <p>Move as little as you can, and at the same time. Press play and compare.</p>
     </div>
 
@@ -191,6 +196,7 @@ const wave = Array.from({ length: 15 }, (_, row) =>
   controls.querySelector("[data-replay]")!.addEventListener("click", replay);
   controls.querySelector("[data-slow]")!.addEventListener("click", (event) => {
     setOn(event.currentTarget as HTMLElement, section.classList.toggle("slow"));
+    controls.querySelector("output")!.textContent = pace() === 5 ? "Wave at ⅕ speed · 4.5 s" : "Normal speed · 900 ms";
     replay();
   });
 
@@ -298,7 +304,8 @@ const wave = Array.from({ length: 15 }, (_, row) =>
   .mt-wave use { fill: var(--bw-ai-orange); clip-path: inset(0 0 0 89%); }
   #motion .show-intro p { flex: 1 1 28ch; text-wrap: pretty; }
   #motion .show-intro strong { display: block; }
-  .mt-controls:not([hidden]) { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .mt-controls:not([hidden]) { display: grid; grid-template-columns: auto auto; gap: .5rem; }
+  .mt-speed { grid-column: 1 / -1; font: var(--bw-text-label) var(--bw-mono); text-align: center; }
   #motion [data-replay] { background: var(--bw-ai-orange); color: var(--bw-ink); }
   #motion .mt-controls button:focus-visible { outline: 2px solid var(--bw-paper); outline-offset: 3px; }
   .mt { --pace: 1; border-bottom: 1px solid var(--line); }

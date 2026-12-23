@@ -20,7 +20,7 @@ function Cell({ title, tag, use, wide, paint = "", children }: { title: string; 
   return (
     <div className={wide ? "cell wide" : "cell"}>
       <div className="cell-head">
-        <h3>{title}</h3>
+        <h3 id={"component-" + title.toLowerCase().replaceAll(" ", "-")}>{title}</h3>
         <span className={tag === "New" ? "tag new" : "tag"}>{tag}</span>
         <p>{use}</p>
       </div>

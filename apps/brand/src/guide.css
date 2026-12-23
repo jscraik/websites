@@ -300,7 +300,8 @@ body:has(> #top .mosaic) > header .site button[aria-pressed="true"]::before {
 .paint.blue, .paint.orange { --background: var(--bw-paper); --foreground: var(--bw-ink); --accent: var(--bw-paper); --accent-foreground: var(--bw-ink); --border: var(--bw-ink-55); --ring: var(--bw-ink); }
 
 /* Each chapter is introduced here in its colour, beside the picture that opens it. */
-.band { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2rem 4rem; min-height: 32rem; padding: 3rem 0; box-shadow: 0 0 0 100vmax var(--c); clip-path: inset(0 -100vmax); }
+/* Centre each introduction in 512px at standard type size. Allow enlarged text to grow. */
+.band { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2rem 4rem; min-height: 32rem; padding: 1rem 0; box-shadow: 0 0 0 100vmax var(--c); clip-path: inset(0 -100vmax); }
 .band > div:first-child { display: flex; flex-direction: column; align-items: flex-start; }
 .band h2 { margin: 0; font: 600 var(--bw-text-body) / 1.4 var(--bw-sans); font-variant-numeric: tabular-nums; }
 .band h1 { max-width: min(100%, 16ch); margin: clamp(1rem, 2vw, 1.5rem) 0 1rem; text-wrap: balance; }
@@ -311,13 +312,15 @@ body:has(> #top .mosaic) > header .site button[aria-pressed="true"]::before {
 .band .picture > * { display: block; width: auto; max-width: 100%; height: auto; max-height: 26rem; }
 .band .picture > svg { width: 100%; }
 .band .picture > astro-island { width: 100%; max-height: none; }
-@media (min-width: 48.01rem) { .band:has(.ch-cube) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); column-gap: 2rem; padding-block: 1.5rem; } .band:has(.ch-cube) > div:first-child { padding-block: 1.5rem; } }
 .band .ch-cube { position: relative; display: grid; justify-items: center; }
 .band .ch-turn { position: relative; width: min(100%, 38rem); aspect-ratio: 1480 / 1400; }
+@media (width > 48rem) {
+  .band .ch-turn { width: min(100%, calc(26rem * 1480 / 1400)); }
+}
 .band .ch-cube button { position: absolute; right: 0; bottom: 0; min-width: 44px; min-height: 44px; }
 .mosaic .sp > svg { flex: 0 1 auto; width: 100%; min-height: 0; }
 @media (max-width: 48rem) {
-  .band { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .band { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: 3rem; }
   .band .picture { order: -1; justify-items: start; }
   .band .picture > * { max-height: 17rem; }
   .band .picture > svg { width: min(100%, 20rem); }

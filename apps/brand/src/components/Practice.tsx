@@ -1,8 +1,9 @@
-import { useEffect, useState, type ReactNode } from "react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 import { Button } from "@brainwav/brand-kit/ui/button"
 import { Input } from "@brainwav/brand-kit/ui/input"
 import { Label } from "@brainwav/brand-kit/ui/label"
 import { Toggle } from "@brainwav/brand-kit/ui/toggle"
+import { CircleCheck } from "lucide-react"
 import "./practice.css"
 
 function Options({ title, values, value, change }: {
@@ -90,7 +91,7 @@ function Accent() {
 function Spacing() {
   const [gap, change] = useState(1)
   const [guides, setGuides] = useState(false)
-  return <Study title="Which label belongs to which value?" hint="Compare equal gaps with the proposed 4 px gap inside a group and 24 px between groups. Show the gaps to see where that space goes.">
+  return <Study level="h3" title="Which label belongs to which value?" hint="Compare equal gaps with the proposed 4 px gap inside a group and 24 px between groups. Show the gaps to see where that space goes.">
     <Options title="Vertical gaps" values={["12 / 12 px", "4 / 24 px", "8 / 48 px"]} value={gap} change={change} />
     <Toggle variant="outline" className="w-fit" pressed={guides} onPressedChange={setGuides}>Show gaps</Toggle>
     <dl className="try-sheet try-gaps" data-guides={guides}>
@@ -103,18 +104,63 @@ function Spacing() {
 
 function Gutter() {
   const [step, change] = useState(1)
+  const frame = useRef<HTMLDivElement>(null)
+  const [width, measure] = useState<number>()
+  useEffect(() => {
+    const observer = new ResizeObserver(([entry]) => measure(Math.round(entry.contentRect.width)))
+    observer.observe(frame.current!)
+    return () => observer.disconnect()
+  }, [])
   const size = [8, 24, 32, 48, 64][step]
-  return <Study title="How much room is left for the title?" hint="Move the edges in a 480 px frame. The proposed page gutter starts at 24 px. Watch where the last word wraps.">
+  return <Study level="h3" title="How much room is left for the title?" hint="The frame fits your screen up to 480 px. Start with the proposed 24 px gutter and watch where the last word wraps.">
     <label className="try-slider">Gutter · {size} px per side
       <input type="range" min="0" max="4" value={step} aria-valuetext={size + " pixels"} onChange={e => change(e.target.valueAsNumber)} />
     </label>
-    <div className="try-frame" style={{ paddingInline: size }}><div>Check the installed version</div></div>
+    <output>Title width · {width ?? "…"} px</output>
+    <div ref={frame} className="try-frame" style={{ paddingInline: size }}><div>Check the installed version</div></div>
   </Study>
 }
 
 export const TypeStudies = () => <><Hierarchy /><Measure /><Projects /></>
 export const ColourStudies = () => <><Status /><Accent /></>
-export const SpacingStudies = () => <><Spacing /><Gutter /></>
+const spacingSteps = [
+  [4, "Label to value"], [8, "Icon to text"], [12, "Related controls"],
+  [16, "Paragraphs"], [24, "Content groups"], [32, "Component padding"],
+  [48, "Subsections"], [64, "Page gutters"], [96, "Sections"], [128, "Major page divisions"],
+] as const
+
+function SpacingScale() {
+  const [gap, setGap] = useState(8)
+  const specimen = useRef<HTMLDivElement>(null)
+  return <div className="spacing-scale">
+    <div className="spacing-specimen" ref={specimen}>
+      <h3 id="scale-title">Proposed spacing scale</h3>
+      <p>How far can the label move from the tick before they look unrelated?</p>
+      <div className="spacing-sample">
+        <div>Skills SDK · Sample check <output>{gap} px</output></div>
+        <div><CircleCheck size={24} aria-hidden="true" />
+          <span aria-hidden="true" style={{ width: gap }} />Passed
+        </div>
+      </div>
+    </div>
+    <fieldset aria-labelledby="scale-title">
+      <div className="spacing-row" aria-hidden="true"><span>Value</span><span>Actual size</span><span>Suggested use</span></div>
+      {spacingSteps.map(([size, use]) => <label key={size} className="spacing-row" onFocus={event => {
+        // Native radio navigation cannot see the sticky example covering a row.
+        const preview = specimen.current
+        if (!preview || getComputedStyle(preview).position !== "sticky") return
+        const overlap = preview.getBoundingClientRect().bottom - event.currentTarget.getBoundingClientRect().top
+        if (overlap > 0) window.scrollBy({ top: -overlap - 4, behavior: "instant" })
+      }}>
+        <span><input type="radio" name="spacing-step" value={size} checked={gap === size} onChange={() => setGap(size)} />{size} px</span>
+        <i aria-hidden="true" style={{ width: size }} />
+        <span>{use}</span>
+      </label>)}
+    </fieldset>
+  </div>
+}
+
+export const SpacingStudies = () => <><SpacingScale /><Spacing /><Gutter /></>
 
 function Inspector() {
   const [sample, change] = useState(1)

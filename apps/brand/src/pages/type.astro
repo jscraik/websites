@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { chapter, pages } from "../guide";
 import Page from "../components/Page.astro";
 import { TypeStudies } from "../components/Practice";
+import Measurements from "../components/Measurements.astro";
 import "../components/chapter.css";
 
 const { name, title, next, body } = chapter("Type and imagery");
@@ -46,17 +47,37 @@ const words = "Check the installed copy.";
     <section class="ch-part stacked" id="typography" aria-labelledby="sizes-title">
       <div>
         <h2 id="sizes-title">Six sizes</h2>
-        <p>Shown at the size they are on this screen. The first four shrink on a phone.</p>
+        <p>The first four sizes adapt to the screen. The measurements show how each sample looks at your current width.</p>
       </div>
       <ul class="ch-sizes">
         {sizes.map(({ name, size, family, use, range }) => (
-          <li>
-            <span style={`font-size:var(--bw-text-${size});font-family:var(--bw-${family})${family === "heading" ? ";font-weight:var(--bw-heading-weight)" : ""}`}>{words}</span>
-            <small><code>{name} · {range} px</code>{use}</small>
+          <li data-level={size}>
+            <div>
+              <small><code>{name} · {range} px</code>{use}</small>
+              <span data-specimen style={`font-size:var(--bw-text-${size});font-family:var(--bw-${family})${family === "heading" ? ";font-weight:var(--bw-heading-weight)" : ""}`}>{words}</span>
+            </div>
+            <Measurements values={[["Size", "—"], ["Weight", "—"], ["Line height", "—"], ["Tracking", "—"]]} />
           </li>
         ))}
       </ul>
     </section>
+
+    <script>
+      const specimens = document.querySelectorAll<HTMLElement>(".ch-sizes [data-specimen]");
+      const pixels = (value: string) => `${Number(parseFloat(value).toFixed(2))} px`;
+      function measureType() {
+        for (const sample of specimens) {
+          const { fontSize, fontWeight, lineHeight, letterSpacing } = getComputedStyle(sample);
+          const readings = [pixels(fontSize), fontWeight, pixels(lineHeight), letterSpacing === "normal" ? "0 px" : pixels(letterSpacing)];
+          sample.closest("li")!.querySelectorAll("dd").forEach((cell, index) => {
+            if (cell.textContent !== readings[index]) cell.textContent = readings[index];
+          });
+        }
+      }
+      measureType();
+      window.addEventListener("resize", measureType);
+      new MutationObserver(measureType).observe(document.documentElement, { attributeFilter: ["data-site"] });
+    </script>
 
     <section class="ch-part" aria-labelledby="weights-title">
       <div>

@@ -10,6 +10,44 @@ const kit = "../../../packages/brand-kit/";
 const theme = read(kit + "ui/theme.css");
 const tokens = read(kit + "tokens.css");
 
+test("example shortcuts reach unique targets and the size study starts at 24 px", () => {
+  const menus = [...html.matchAll(/<nav class="study-links"[^>]*>([\s\S]*?)<\/nav>/g)]
+  assert.equal(menus.length, 4)
+  for (const [, menu] of menus) {
+    const links = [...menu.matchAll(/href="#([^"]+)"/g)]
+    assert.ok(links.length >= 3)
+    for (const [, id] of links) assert.equal(html.split(` id="${id}"`).length, 2, id)
+  }
+  assert.equal(html.match(/name="icon-size"/g)?.length, 3)
+  assert.match(html, /<input(?=[^>]*name="icon-size")(?=[^>]*value="24")[^>]*checked/)
+})
+
+test("Foundations starts with the release results and depth visible for comparison", () => {
+  const section = html.split('id="foundations"')[1].split("</section>")[0]
+  assert.match(section, /<button(?=[^>]*data-depth)[^>]*aria-pressed="true"/)
+  assert.match(section, /<details open[^>]*>\s*<summary[^>]*>Check results/)
+  assert.match(section, /Installed build untested/)
+})
+
+test("colour modes pair the same roles and type specimens expose four measurements", () => {
+  const panels = colour.split('id="colour-modes"')[1].split("</section>")[0].split('class="mode"').slice(1)
+  assert.equal(panels.length, 2)
+  const labels = panel => [...panel.matchAll(/<strong[^>]*>([^<]+)<\/strong>/g)].map(match => match[1])
+  assert.equal(labels(panels[0]).length, 9)
+  assert.deepEqual(labels(panels[0]), labels(panels[1]))
+  const specimens = type.split('id="typography"')[1].split("</section>")[0]
+  assert.equal(specimens.match(/data-specimen/g)?.length, 6)
+  assert.equal(specimens.match(/<dd\b/g)?.length, 24)
+})
+
+test("the spacing reference renders ten actual-size bars and starts at the icon gap", () => {
+  const scale = html.split('id="spacing-lab"')[1].split("</fieldset>")[0]
+  const sizes = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+  assert.equal(scale.match(/name="spacing-step"/g)?.length, sizes.length)
+  assert.deepEqual([...scale.matchAll(/<i [^>]*style="width:(\d+)px"/g)].map(match => Number(match[1])), sizes)
+  assert.match(scale, /<input(?=[^>]*name="spacing-step")(?=[^>]*value="8")[^>]*checked/)
+})
+
 test("direct links land on one interactive section, even before client scripts run", () => {
   for (const id of ["spacing-lab", "motion", "details", "components"]) {
     assert.ok(html.includes('href="#' + id + '"'), "Add " + id + " to Contents");

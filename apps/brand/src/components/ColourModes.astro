@@ -1,0 +1,57 @@
+---
+import { frontmatter as design } from "@brainwav/brand-kit/design";
+import { CircleCheck, CircleX, TriangleAlert } from "lucide-react";
+
+const groups: { title: string; items: [string, string, (typeof CircleCheck)?][] }[] = [
+  { title: "Surfaces", items: [["Page", "bg"], ["Raised", "surface"], ["Sunken", "surface-2"]] },
+  { title: "Text", items: [["Main", "fg"], ["Quiet", "muted"], ["Accent", "accent-text"]] },
+  { title: "Status", items: [["Passed", "ok", CircleCheck], ["Failed", "bad", CircleX], ["Warning", "warn", TriangleAlert]] },
+];
+---
+<section class="ch-part stacked" id="colour-modes" aria-labelledby="modes-title">
+  <div>
+    <h2 id="modes-title">Compare light and dark</h2>
+    <p>Switch the guide’s theme to see which set it uses. Both proposed palettes stay in view for comparison.</p>
+  </div>
+  <div class="modes">
+    {(["light", "dark"] as const).map(mode => {
+      const token = (role: string) => design.roles[role][mode].slice(1, -1);
+      const colour = (role: string) => `var(--bw-${token(role)})`;
+      return <div class="mode" data-mode={mode} style={`background:${colour("bg")};color:${colour("fg")};--rule:${colour("line")};--edge:${colour("muted")}`}>
+        <div class="mode-title">
+          <h3>{mode === "light" ? "Light mode" : "Dark mode"}</h3>
+          <span><CircleCheck size={16} aria-hidden="true" />Current</span>
+        </div>
+        {groups.map(({title, items}) => <div>
+          <h4>{title}</h4>
+          <ul>
+            {items.map(([label, role, Icon]) => <li>
+              <div class="patch" aria-hidden="true" style={title === "Surfaces" ? `background:${colour(role)}` : `color:${colour(role)}`}>
+                {Icon ? <Icon size={24} /> : title === "Text" ? "Aa" : null}
+              </div>
+              <strong>{label}</strong>
+              <code>{token(role)}</code>
+            </li>)}
+          </ul>
+        </div>)}
+      </div>
+    })}
+  </div>
+</section>
+<style>
+  #colour-modes { padding-block: clamp(32px, 4vw, 64px); gap: 24px; }
+  .modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .mode { display: grid; gap: 24px; padding: clamp(16px, 2vw, 32px); border: 1px solid color-mix(in srgb, var(--edge) 40%, transparent); }
+  .mode-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .mode-title span { display: inline-flex; align-items: center; gap: 8px; font-size: var(--bw-text-label); visibility: hidden; }
+  :global([data-theme="light"]) [data-mode="light"] .mode-title span,
+  :global([data-theme="dark"]) [data-mode="dark"] .mode-title span { visibility: visible; }
+  .mode h3 { margin: 0; font: var(--bw-heading-weight) var(--bw-text-h3)/1.2 var(--bw-heading); }
+  .mode h4 { font-size: var(--bw-text-label); margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+  .mode ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .mode li { display: grid; grid-template-rows: 64px auto 1fr; gap: 4px; font-size: var(--bw-text-label); overflow-wrap: anywhere; }
+  .mode code { font-family: var(--bw-mono); color: var(--edge); }
+  .patch { display: grid; place-items: center; border: 1px solid var(--rule); font: var(--bw-heading-weight) var(--bw-text-h2)/1 var(--bw-heading); }
+  @media (max-width: 54rem) { .modes { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 26rem) { .mode ul { gap: 8px; } .mode { padding: 12px; } }
+</style>
