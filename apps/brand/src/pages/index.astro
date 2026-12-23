@@ -11,7 +11,6 @@ import { ComponentPractice } from "../components/Practice";
 import neuron from "@brainwav/brand-kit/assets/brainwav-screen.webp?url";
 import ripple from "@brainwav/brand-kit/assets/ripple.png?url";
 import openMessaging from "@brainwav/brand-kit/assets/opening-messaging.png?url";
-import openMotion from "@brainwav/brand-kit/assets/opening-motion.png?url";
 import openType from "@brainwav/brand-kit/assets/opening-type.svg?url";
 import openVoice from "@brainwav/brand-kit/assets/opening-voice.webp?url";
 import voiceSheet from "@brainwav/brand-kit/assets/portrait-styles-small.webp?url";
@@ -22,6 +21,8 @@ import DotRing from "../components/DotRing.astro";
 import DotScreen from "../components/DotScreen.astro";
 import parcel from "@brainwav/brand-kit/assets/opening-positioning.webp";
 import WordBlocks from "../components/WordBlocks.astro";
+import PurposeExample from "../components/PurposeExample.astro";
+import DigitalTile from "../components/DigitalTile.astro";
 import { ArrowRight } from "lucide-react";
 import icon from "@brainwav/brand-kit/assets/brainwav-icon.svg?url";
 import openPrint from "@brainwav/brand-kit/assets/opening-print.webp";
@@ -59,11 +60,11 @@ const tiles = [
       addEventListener("hashchange", follow);
     </script>
   </Fragment>
-  <main id="top" style={`--art:url(${neuron});--open-motion:url(${openMotion})`}>
-    <nav class="mosaic" aria-label="Guide chapters">
-      <div class="lead" style={`--ripple:url(${ripple})`}>
+  <main id="top" style={`--art:url(${neuron})`}>
+    <nav class="mosaic" aria-label="Guide chapters" style={`--ripple:url(${ripple})`}>
+      <div class="lead">
         <h1>Build with AI.<br />Know what worked.</h1>
-        <p>One foundation for Jamie’s portfolio and the brAInwav studio. Pick a chapter.</p>
+        <p>Explore the type, colour and voice that connect Jamie’s portfolio and the brAInwav studio.</p>
       </div>
       <div class="art" aria-hidden="true" style="background-image:var(--art)"></div>
       {tiles.map(({ href, name, kind }) => {
@@ -76,9 +77,9 @@ const tiles = [
             {name === "Artwork" && <img src={icon} width="64" height="64" alt="" />}
             {name === "Positioning" && <img src={parcel.src} width={parcel.width} height={parcel.height} alt="" />}
             {name === "Messaging" && <img src={openMessaging} width="1152" height="864" alt="" />}
-            {name === "Digital" && <div><strong>Check a skill before you run it.</strong><span>Read the quick start</span></div>}
+            {name === "Digital" && <DigitalTile />}
             {name === "Print and presentations" && <><div class="back">Build with AI.<br />Know what worked.</div><div class="front"><b>br<em>AI</em>nwav</b>Jamie Scott Craik</div></>}
-            {name === "Handover" && <><div><span>✓ Local checks passed</span><span>○ Installed build untested</span><span>→ Next: compare versions</span></div><img src={openHandover} width="1152" height="864" alt="" /></>}
+            {name === "Handover" && <><div><span><b>✓</b>Local checks passed</span><span><b>○</b>Installed build untested</span><span><b>→</b>Compare versions</span></div><img src={openHandover} width="1152" height="864" alt="" /></>}
           </div>
         </a>;
         // The cube lies over its link, beside it in the page, because a button cannot go inside a link.
@@ -95,8 +96,8 @@ const tiles = [
                 <p>{about}</p>
                 <a href={href}>Open {name}<ArrowRight aria-hidden="true" size={24} /></a>
               </div>
-              <div class="picture" aria-hidden={name === "Voice" ? undefined : "true"}>
-                {name === "Purpose" && <WordBlocks />}
+              <div class="picture" aria-hidden={["Voice", "Purpose"].includes(name) ? undefined : "true"}>
+                {name === "Purpose" && <PurposeExample />}
                 {name === "Positioning" && <img src={parcel.src} width={parcel.width} height={parcel.height} loading="lazy" alt="" />}
                 {name === "Artwork" && <img src={neuron} width="1024" height="1024" loading="lazy" alt="" />}
                 {name === "Colour" && <DotRing />}

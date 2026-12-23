@@ -1,0 +1,23 @@
+---
+import WordBlocks from "./WordBlocks.astro";
+---
+<div class="purpose-example">
+  <details>
+    <summary><span>Show a sample handover</span><span>Show the original quotes</span></summary>
+    <WordBlocks example />
+  </details>
+  <WordBlocks />
+</div>
+
+<style>
+  :global(.band .picture) > .purpose-example { width: min(100%, 29rem); max-height: none; }
+  details:not([open]) summary span:last-child, details[open] summary span:first-child { display: none; }
+  .purpose-example details { margin: 0; padding: 0; border: none; }
+  .purpose-example summary { cursor: pointer; line-height: 1.4; padding-block: .75rem; }
+  .purpose-example :global(svg) { display: block; width: 100%; height: auto; }
+  .purpose-example details[open] + :global(svg) { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .purpose-example details[open] :global(svg) { animation: reveal 150ms var(--bw-ease-out); }
+    @keyframes reveal { from { opacity: 0; transform: translateY(4px); } }
+  }
+</style>

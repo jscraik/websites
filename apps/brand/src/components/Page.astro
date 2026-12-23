@@ -1,7 +1,7 @@
 ---
 // The frame every guide page shares: header, Contents, and the theme and site switches.
 import { Button } from "@brainwav/brand-kit/ui/button";
-import { Moon, Sun } from "lucide-react";
+import { AudioLines, Blocks, Layers, Moon, MousePointer2, Ruler, Sun } from "lucide-react";
 import icon from "@brainwav/brand-kit/assets/tab-icon.svg?url";
 import newsreader from "@brainwav/brand-kit/assets/newsreader-variable.woff2?url";
 import geist from "@brainwav/brand-kit/assets/geist-variable.woff2?url";
@@ -14,6 +14,13 @@ import "./showcase.css";
 // `here` is the address of a chapter page. The home page leaves it out.
 const { title, here } = Astro.props as { title: string; here?: string };
 const home = here ? "/" : "";
+const examples = [
+  { id: "foundations", name: "Foundations", hint: "Icons, shape and depth", Icon: Layers },
+  { id: "spacing-lab", name: "Spacing", hint: "Adjust gaps and gutters", Icon: Ruler },
+  { id: "motion", name: "Motion", hint: "Compare easing and timing", Icon: AudioLines },
+  { id: "details", name: "Small details", hint: "Try gestures and shortcuts", Icon: MousePointer2 },
+  { id: "components", name: "Components", hint: "Test forms and feedback", Icon: Blocks },
+];
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -58,12 +65,14 @@ const home = here ? "/" : "";
         {chapters.map(({ href, name }) => <a href={href} aria-current={here && pages[name] === here ? "page" : undefined} onclick="this.closest('[popover]').hidePopover()">{name}</a>)}
       </nav>
       <hr />
-      <nav aria-label="Other sections">
-        <a href={`${home}#foundations`} onclick="this.closest('[popover]').hidePopover()">Foundations</a>
-        <a href={`${home}#spacing-lab`} onclick="this.closest('[popover]').hidePopover()">Spacing</a>
-        <a href={`${home}#motion`} onclick="this.closest('[popover]').hidePopover()">Motion</a>
-        <a href={`${home}#details`} onclick="this.closest('[popover]').hidePopover()">Small details</a>
-        <a href={`${home}#components`} onclick="this.closest('[popover]').hidePopover()">Components</a>
+      <nav class="examples" aria-labelledby="examples-title">
+        <h2 id="examples-title">Interactive examples</h2>
+        {examples.map(({ id, name, hint, Icon }) => (
+          <a href={`${home}#${id}`} onclick="this.closest('[popover]').hidePopover()">
+            <Icon size={18} aria-hidden="true" />
+            <span>{name}<small>{hint}</small></span>
+          </a>
+        ))}
       </nav>
     </div>
     <header>

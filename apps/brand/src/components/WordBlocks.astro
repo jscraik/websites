@@ -1,33 +1,31 @@
 ---
-// A week of messages as blocks filled with their own words. Only the last one says where to start.
-const size = 30, lead = 38, wide = size * 0.6;
-const messages = [
-  { said: "done", field: "blue", on: "ink", width: 780 },
-  { said: "looks good", field: "paper", on: "ink", width: 520 },
-  { said: "all tests pass", field: "slate", on: "paper", width: 920 },
-  { said: "fixed", field: "blue", on: "ink", width: 430 },
-  { said: "should work now", field: "paper", on: "ink", width: 690 },
-];
-const high = 122, gap = 6;
-const blocks = messages.map(({ said, width, ...rest }, index) => {
-  const marks = Math.floor((width - 40) / wide), words = said.split(" ");
-  return { ...rest, width, top: index * (high + gap), lines: [0, 1, 2].map((line) => {
-    // Every line starts on a whole word, one word further on.
-    const from = line % words.length;
-    return `${[...words.slice(from), ...words.slice(0, from)].join(" ")} `.repeat(20).slice(0, marks);
-  }) };
-});
-const last = messages.length * (high + gap);
+const { example = false } = Astro.props;
+// Each row pairs a line from Purpose with a concrete detail from the same example.
+const rows = [
+  ["blue", "ink", 650, "Start with the job.", "Check the plugin."],
+  ["paper", "ink", 730, "Which version passed?", "0.4.2 passed locally."],
+  ["slate", "paper", 980, "Did anyone try the installed plugin?", "The installed copy is untested."],
+  ["blue", "ink", 610, "Where do you start?", "Install 0.4.2."],
+  ["paper", "ink", 1000, "Pick one result the reader can check.", "Open one skill and check it loads."],
+] as const;
+const blocks = rows.map(([field, on, width, quote, answer]) => ({
+  field, on, width, line: example ? answer : `“${quote}”`,
+}));
+const label = example ? "Sample handover" : "From the Purpose chapter";
 ---
-<svg class="ch-picture" viewBox={`0 0 1000 ${last + 230}`} role="img" aria-label="A stack of blocks filled with vague messages: done, looks good, all tests pass, fixed, should work now. The last block is orange and says: Start here">
+<svg class="ch-picture" viewBox="0 0 1000 870" role="img"
+  aria-label={`${label}. ${blocks.map(block => block.line).join(" ")} Start here.`}>
   <g aria-hidden="true">
-    {blocks.map(({ field, on, width, top, lines }) => (
-      <>
-        <rect x="0" y={top} width={width} height={high} fill={`var(--bw-${field})`} />
-        {lines.map((line, index) => <text x="20" y={top + 34 + index * lead} fill={`var(--bw-${on})`} font-size={size} style="font-family:var(--bw-mono);font-weight:600">{line}</text>)}
-      </>
+    {blocks.map(({ field, on, width, line }, index) => (
+      <g transform={`translate(0 ${index * 128})`}>
+        <rect width={width} height="122" fill={`var(--bw-${field})`} />
+        <text x="20" y="76" fill={`var(--bw-${on})`} font-size="40"
+          style="font-family:var(--bw-mono);font-weight:600">{line}</text>
+      </g>
     ))}
-    <rect x="0" y={last} width="1000" height="230" fill="var(--bw-ai-orange)" />
-    <text x="20" y={last + 194} fill="var(--bw-ink)" font-size="232" style="font-family:var(--bw-heading);font-weight:var(--bw-heading-weight);letter-spacing:-.03em">Start here</text>
+    <rect y="640" width="1000" height="230" fill="var(--bw-ai-orange)" />
+    <text x="500" y="826" text-anchor="middle" textLength="910" lengthAdjust="spacingAndGlyphs"
+      fill="var(--bw-ink)" font-size="204"
+      style="font-family:var(--bw-heading);font-weight:var(--bw-heading-weight);letter-spacing:-.03em">Start here</text>
   </g>
 </svg>

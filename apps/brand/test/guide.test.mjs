@@ -19,6 +19,20 @@ test("each chapter has a distinct working destination", () => {
 const guide = readFileSync(new URL("../../../packages/brand-kit/BRAND-GUIDE.md", import.meta.url), "utf8");
 const words = (text) => text.replace(/\\$|^> |`/gm, "").replace(/[“”]|&quot;/g, '"').replace(/<\/?code>/g, "").replace(/<!--[\s\S]*?-->|<[^>]+>|\*\*/g, " ").replace(/&#39;|[’‘]/g, "'").replace(/\s+/g, " ");
 
+test("Purpose quotes the chapter and reserves space for Start here in both states", () => {
+  const tile = html.match(/<a [^>]*href="\/purpose\/"[^>]*>\s*<span class="t">Purpose[\s\S]*?<\/a>/)?.[0];
+  assert.ok(tile);
+  assert.doesNotMatch(tile, /<details|<button/);
+  const quotes = [...tile.matchAll(/>“([^”]+)”<\/text>/g)];
+  assert.equal(quotes.length, 5);
+  const purpose = guide.slice(guide.indexOf("## 01 /"), guide.indexOf("## 02 /"));
+  for (const [, quote] of quotes) assert.ok(purpose.includes(quote), quote);
+  assert.match(html, /Show a sample handover[\s\S]*?0\.4\.2 passed locally\.[\s\S]*?<\/details>/);
+  const labels = [...html.matchAll(/<text ([^>]+)>Start here<\/text>/g)];
+  assert.equal(labels.length, 3);
+  for (const [, attributes] of labels) assert.match(attributes, /x="500".*text-anchor="middle" textLength="910" lengthAdjust="spacingAndGlyphs"/);
+});
+
 // Every sentence a chapter says in BRAND-GUIDE.md must still be on its page.
 function keepsEverything(path, from, to) {
   const page = readFileSync(new URL(path + "/index.html", output), "utf8"), said = words(page);
@@ -138,12 +152,23 @@ test("Colour has its own page, and nothing it said is lost", () => {
   for (const [, href] of colour.matchAll(/<a\b[^>]*?href="#([^"]+)"/g)) assert.ok(colour.includes(`id="${href}"`), href);
 });
 
-test("character pictures open three chapters and no more", () => {
-  const css = readFileSync(new URL("../src/guide.css", import.meta.url), "utf8");
-  const motion = html.match(/--open-motion:url\(([^)]+)\)/)?.[1];
-  assert.ok(motion?.startsWith("data:") || existsSync(new URL(motion.replace(/^\//, ""), output)), motion);
-  assert.match(css, /var\(--open-motion\)/);
-  assert.equal(new Set(html.match(/--open-\w+/g)).size, 1);
+test("Contents describes all five interactive examples on home and chapter pages", () => {
+  const colour = readFileSync(new URL("colour/index.html", output), "utf8");
+  for (const [page, prefix] of [[html, ""], [colour, "/"]]) {
+    const examples = page.match(/<nav[^>]*aria-labelledby="examples-title"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    assert.ok(examples);
+    const links = [...examples.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(([, href]) => href);
+    assert.deepEqual(links, ["foundations", "spacing-lab", "motion", "details", "components"].map(id => prefix + "#" + id));
+    assert.equal(examples.match(/<small>[^<]+<\/small>/g)?.length, 5);
+  }
+});
+
+test("Motion opens with a replayable ASCII wave alongside Messaging and Handover artwork", () => {
+  assert.equal(html.split('id="ascii-wave"').length - 1, 1);
+  assert.match(html, /<use[^>]+href="#ascii-wave"[^>]+data-pulse/);
+  assert.match(html, /<button[^>]+data-replay[^>]*>Replay/);
+  assert.match(html, /<button(?=[^>]*aria-pressed="false")[^>]+data-slow/);
+  assert.doesNotMatch(html, /--open-motion/);
   // The other two show their picture twice on the home page: on the tile and in the band.
   for (const name of ["messaging", "handover"]) {
     const src = readFileSync(new URL(name + "/index.html", output), "utf8").match(/<img class="ch-picture" src="([^"]+)"/)[1];

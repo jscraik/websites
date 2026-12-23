@@ -9,12 +9,31 @@ const curves = [
   ["linear", "linear", "Constant motion, such as a spinner"],
 ];
 const tools = ["Copy", "Save", "Share"];
+// Keep the complete waveform visible even with scripts or movement disabled.
+const wave = Array.from({ length: 15 }, (_, row) =>
+  Array.from({ length: 144 }, (_, column) => {
+    const x = column / 143;
+    const envelope = Math.sin(Math.PI * x) ** 2;
+    const centre = 7 - (1 + 4 * envelope) * Math.sin(6 * Math.PI * x);
+    const density = 1 - Math.abs(row - centre) / (1.25 + 2.5 * envelope);
+    return density > 0 ? ".:+*#%@"[Math.floor(density * 6)] : "\u00a0";
+  }).join("")
+);
 ---
 <section id="motion" class="mt" aria-labelledby="motion-title">
   <div class="show-intro">
+    <svg class="mt-wave" viewBox="0 0 1152 180" aria-hidden="true" focusable="false">
+      <g id="ascii-wave">
+        {wave.map((line, i) => <text x="0" y={11 + i * 12} textLength="1152" lengthAdjust="spacingAndGlyphs">{line}</text>)}
+      </g>
+      <use href="#ascii-wave" data-pulse />
+    </svg>
     <h2 id="motion-title">Motion</h2>
-    <p>Your rules, shown right and wrong. Press, hover and compare.</p>
-    <Toggle variant="filled" className="self-start" pressed={false} data-slow>Slow motion</Toggle>
+    <p><strong>Feel the difference.</strong> Compare how movement, timing and easing change the way an interface responds.</p>
+    <div class="mt-controls" role="group" aria-label="Motion playback" hidden>
+      <Button type="button" data-replay>Replay</Button>
+      <Toggle variant="filled" pressed={false} data-slow>Slow motion</Toggle>
+    </div>
   </div>
   <p class="mt-calm">Reduced motion is on for this device, so things fade instead of moving.</p>
   <div class="mt-cells">
@@ -147,7 +166,33 @@ const tools = ["Copy", "Save", "Share"];
   // The shared toggle reads data-state for its look and aria-pressed for screen readers.
   const setOn = (toggle: HTMLElement, on: boolean) => { toggle.setAttribute("aria-pressed", String(on)); toggle.dataset.state = on ? "on" : "off"; };
 
-  section.querySelector("[data-slow]")!.addEventListener("click", (event) => setOn(event.currentTarget as HTMLElement, section.classList.toggle("slow")));
+  const pulse = section.querySelector<SVGUseElement>("[data-pulse]")!;
+  const controls = section.querySelector<HTMLElement>(".mt-controls")!;
+  function replay() {
+    pulse.getAnimations().forEach(animation => animation.cancel());
+    if (still()) return;
+    pulse.animate([
+      { clipPath: "inset(0 89% 0 0)" },
+      { clipPath: "inset(0 0 0 89%)" },
+    ], { duration: 900 * pace(), easing: "ease-in-out" });
+  }
+
+  const entrance = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    entrance.disconnect();
+    replay();
+  }, { threshold: 0.5 });
+  entrance.observe(pulse.ownerSVGElement!);
+  controls.hidden = still();
+  matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", ({ matches }) => {
+    controls.hidden = matches;
+    if (matches) pulse.getAnimations().forEach(animation => animation.cancel());
+  });
+  controls.querySelector("[data-replay]")!.addEventListener("click", replay);
+  controls.querySelector("[data-slow]")!.addEventListener("click", (event) => {
+    setOn(event.currentTarget as HTMLElement, section.classList.toggle("slow"));
+    replay();
+  });
 
   section.querySelector("[data-race]")!.addEventListener("click", () => {
     if (still()) return;
@@ -248,6 +293,14 @@ const tools = ["Copy", "Save", "Share"];
 </script>
 
 <style is:global>
+  #motion .show-intro { padding-block: clamp(1rem, 3vw, 2rem); gap: 1rem 2rem; align-items: center; }
+  .mt-wave { width: 100%; height: clamp(5rem, 12vw, 11rem); fill: var(--bw-blue); font: 600 var(--bw-text-label) var(--bw-mono); }
+  .mt-wave use { fill: var(--bw-ai-orange); clip-path: inset(0 0 0 89%); }
+  #motion .show-intro p { flex: 1 1 28ch; text-wrap: pretty; }
+  #motion .show-intro strong { display: block; }
+  .mt-controls:not([hidden]) { display: flex; gap: .5rem; flex-wrap: wrap; }
+  #motion [data-replay] { background: var(--bw-ai-orange); color: var(--bw-ink); }
+  #motion .mt-controls button:focus-visible { outline: 2px solid var(--bw-paper); outline-offset: 3px; }
   .mt { --pace: 1; border-bottom: 1px solid var(--line); }
   .mt.slow { --pace: 5; }
   .mt .show-intro h2 { margin: 0; font: var(--bw-heading-weight) var(--bw-text-display) / 1 var(--bw-heading); letter-spacing: -.025em; }
