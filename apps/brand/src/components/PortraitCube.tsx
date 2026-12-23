@@ -13,7 +13,7 @@ const pitches: Record<string, number> = { Dots: 1.12, Lights: -0.95 }
 const twist = 0.2 // The bottom layer rests part-way through a turn, as in the still picture.
 const mix: Move[] = [[1, 1, quarter], [0, 1, -quarter], [2, 0, quarter], [1, -1, quarter], [0, -1, quarter]]
 const moves: Move[] = [...mix, ...mix.toReversed().map(([axis, layer, turn]): Move => [axis, layer, -turn])]
-const moveTime = 0.36, turnTime = 11
+const moveTime = 0.36, turnTime = 11 // Seconds for one layer to turn, and for the whole cube to go round.
 const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2)
 
 type Spring = { at: number; speed: number; to: number; damping: number }
@@ -29,7 +29,7 @@ const facing = (yaw: number, pitch: number) => (pitch > 0.72 ? "Dots" : pitch < 
 
 type Controls = { show: (style: string) => void; spin: () => void; stop: () => void }
 
-export default function PortraitCube({ still, tiles, sheet, alt, tile = false }: { still: string; tiles: string; sheet: string; alt: string; tile?: boolean }) {
+export default function PortraitCube({ still, tiles, sheet, alt, tile = false, lap = turnTime }: { still: string; tiles: string; sheet: string; alt: string; tile?: boolean; lap?: number }) {
   const canvasRef = useRef<HTMLCanvasElement>(null), controls = useRef<Controls>(null)
   const [ready, setReady] = useState(false), [spinning, setSpinning] = useState(false), [calm, setCalm] = useState(false)
   const [side, setSide] = useState(styles[0]), [pane, setPane] = useState<{ image: string; ink: string; paper: string } | null>(null)
@@ -59,16 +59,16 @@ export default function PortraitCube({ still, tiles, sheet, alt, tile = false }:
       const dt = Math.min((now - last) / 1000, 0.04)
       last = now
       if (auto && !held?.moved) {
-        pace += (round / turnTime - pace) * Math.min(dt * 3, 1)
+        pace += (round / lap - pace) * Math.min(dt * 3, 1)
         yaw.at = yaw.to = yaw.at - pace * dt
-        const gone = (home.yaw - yaw.at) / round, lap = Math.floor(gone)
+        const gone = (home.yaw - yaw.at) / round, laps = Math.floor(gone)
         // Three laps: it mixes and solves, tips forward to show the top, then back to show the bottom. It tips as the front
         // comes round, because that is when the pictures on the top and the bottom are the right way up.
         const tip = Math.round(gone), off = Math.abs(gone - tip) / 0.32, much = off < 1 ? Math.cos((off * Math.PI) / 2) ** 2 : 0
         const way = [0, 0.83, -1.2][((tip % 3) + 3) % 3]
         pitch.to = home.pitch + way * much
         settle(pitch, dt)
-        if (lap % 3 === 0 && lap !== mixed && !queue.length) { mixed = lap; queue = [...moves]; rest.to = 0 }
+        if (laps % 3 === 0 && laps !== mixed && !queue.length) { mixed = laps; queue = [...moves]; rest.to = 0 }
         setSide(facing(yaw.at, pitch.at))
       } else if (!held?.moved) { settle(yaw, dt); settle(pitch, dt) }
       // A layer can only turn once the bottom one is back in line.
@@ -178,7 +178,7 @@ export default function PortraitCube({ still, tiles, sheet, alt, tile = false }:
       setPane({ image: plain.toDataURL("image/webp", 0.9), ink, paper: colour("paper") })
     }).catch(() => { /* The still picture stays. */ })
     return () => { gone.abort(); size.disconnect(); seen.disconnect(); cancelAnimationFrame(frame) }
-  }, [tiles, sheet, tile])
+  }, [tiles, sheet, tile, lap])
 
   if (tile) return (
     <div className="ch-cube" data-ready={ready || undefined} data-spinning={spinning || undefined}>

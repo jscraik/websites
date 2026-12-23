@@ -1,0 +1,69 @@
+---
+import picture from "@brainwav/brand-kit/assets/opening-handover.png?url";
+import { ArrowRight } from "lucide-react";
+import { chapter, pages } from "../guide";
+import HandoverBuilder from "../components/HandoverBuilder";
+import ShareCheck from "../components/ShareCheck";
+import Page from "../components/Page.astro";
+import "../components/chapter.css";
+
+const { name, title, body } = chapter("Handover");
+// The example and the list are read from the chapter itself.
+const example = body.match(/Example handover<\/strong>\s*<br\s*\/?>\s*(.*?)<\/p>/s)?.[1].split(/(?<=\.)\s+/);
+const list = body.match(/Before sharing<\/h3>\s*<ul>(.*?)<\/ul>/s)?.[1];
+const items = [...(list ?? "").matchAll(/<li>(.*?)<\/li>/gs)].map(([, text]) => { const [first, ...rest] = text.trim().split(/(?<=\.)\s+/); return [first, rest.join(" ")]; });
+if (example?.length !== 4 || items.length < 3 || /[<&]/.test(items.flat().join(""))) throw new Error("The Handover chapter has changed shape; update this page");
+const parts = [["What changed", "paper"], ["What passed", "blue"], ["What is still open", "slate"], ["What to do next", "ink"]];
+const files = [["DESIGN.md", "Colours, type and sizes"], ["tokens.css", "The same values for code, made from DESIGN.md"], ["brand.yaml", "Names, artwork and voice settings"], ["assets/brainwav.png", "The artwork for new layouts"]];
+for (const [file] of files) if (!body.includes(file)) throw new Error(`The Handover chapter no longer mentions ${file}`);
+---
+<Page title="Handover | brAInwav brand guide" here={pages[name]}>
+  <link slot="head" rel="preload" href={picture} as="image" type="image/png" />
+  <main id="top" class="ch">
+    <section class="ch-open" aria-labelledby="chapter-title">
+      <div class="ch-lead even paint orange">
+        <div>
+          <p>{name}</p>
+          <h1 id="chapter-title" set:html={title} />
+        </div>
+        <img class="ch-picture" src={picture} width="1152" height="864" alt="A large tick, drawn with keyboard characters" />
+      </div>
+      <ul class="ch-bands ch-tones ch-parts">
+        {parts.map(([part, look], index) => <li class={`paint ${look}`}><span>{part}</span><strong set:html={example[index]} /></li>)}
+      </ul>
+    </section>
+
+    <section class="ch-part stacked" aria-labelledby="build-title">
+      <div>
+        <h2 id="build-title">Say where it was checked</h2>
+        <p>Passing in one place proves nothing about the next. Press each one to change it, and the handover rewrites itself.</p>
+      </div>
+      <HandoverBuilder client:visible={{ rootMargin: "400px" }} />
+    </section>
+
+    <section class="ch-part stacked" aria-labelledby="share-title">
+      <div>
+        <h2 id="share-title">Before you share</h2>
+        <p>Tick these off as you go. Nothing is saved.</p>
+      </div>
+      <ShareCheck client:visible={{ rootMargin: "400px" }} items={items} picture={picture} />
+    </section>
+
+    <section class="ch-part" aria-labelledby="files-title">
+      <div>
+        <h2 id="files-title">Where everything is kept</h2>
+        <p>Jamie owns brand decisions. Send the placement, the draft and the decision you need.</p>
+      </div>
+      <ul class="ch-files">
+        {files.map(([file, holds]) => <li><strong>{file}</strong><span>{holds}</span></li>)}
+      </ul>
+    </section>
+
+    <details class="ch-details">
+      <summary>Show the details: the example, the full list and the files</summary>
+      <div class="bw-reading" set:html={body} />
+    </details>
+
+    <a class="ch-next paint orange" href="/#components"><span>That was the last chapter. Now try the parts</span><strong>Components<ArrowRight aria-hidden="true" size={40} /></strong></a>
+  </main>
+</Page>

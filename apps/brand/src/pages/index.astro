@@ -1,5 +1,4 @@
 ---
-import { getImage } from "astro:assets";
 import { frontmatter as design } from "@brainwav/brand-kit/design";
 import { chapters, home, moved } from "../guide";
 import Page from "../components/Page.astro";
@@ -9,27 +8,28 @@ import Foundations from "../components/Foundations.astro";
 import Motion from "../components/Motion.astro";
 import Details from "../components/Details.astro";
 import { ComponentPractice } from "../components/Practice";
-import neuron from "@brainwav/brand-kit/assets/brainwav.png";
+import neuron from "@brainwav/brand-kit/assets/brainwav-screen.webp?url";
 import ripple from "@brainwav/brand-kit/assets/ripple.png?url";
 import openMessaging from "@brainwav/brand-kit/assets/opening-messaging.png?url";
 import openMotion from "@brainwav/brand-kit/assets/opening-motion.png?url";
 import openType from "@brainwav/brand-kit/assets/opening-type.svg?url";
 import openVoice from "@brainwav/brand-kit/assets/opening-voice.webp?url";
 import voiceSheet from "@brainwav/brand-kit/assets/portrait-styles-small.webp?url";
+import voiceSheetLarge from "@brainwav/brand-kit/assets/portrait-styles.webp?url";
 import voiceTiles from "@brainwav/brand-kit/assets/portrait-tiles.png?url";
 import PortraitCube from "../components/PortraitCube";
 import DotRing from "../components/DotRing.astro";
 import DotScreen from "../components/DotScreen.astro";
-import SignedParcel from "../components/SignedParcel.astro";
+import parcel from "@brainwav/brand-kit/assets/opening-positioning.webp";
 import WordBlocks from "../components/WordBlocks.astro";
 import { ArrowRight } from "lucide-react";
-import tabIcon from "@brainwav/brand-kit/assets/tab-icon.svg?url";
+import icon from "@brainwav/brand-kit/assets/brainwav-icon.svg?url";
+import openPrint from "@brainwav/brand-kit/assets/opening-print.webp";
 import openHandover from "@brainwav/brand-kit/assets/opening-handover.png?url";
 
-// Each chapter with a page of its own is introduced in the colour its page opens with.
-const bands: Record<string, string> = { Purpose: "deep", Positioning: "blue", Colour: "paper", "Type and imagery": "orange", Voice: "slate", Messaging: "ink", Digital: "blue" };
+// Each chapter is introduced in the colour its page opens with.
+const bands: Record<string, string> = { Purpose: "deep", Positioning: "blue", Artwork: "black", Colour: "paper", "Type and imagery": "orange", Voice: "slate", Messaging: "ink", Digital: "blue", "Print and presentations": "slate", Handover: "orange" };
 
-const art = await getImage({ src: neuron, width: 900, format: "webp" });
 
 // Tile order is reading order; each entry is one chapter's specimen and place in the grid.
 const tiles = [
@@ -51,7 +51,7 @@ const tiles = [
 ---
 <Page title="brAInwav | Brand guide">
   <Fragment slot="head">
-    <link rel="preload" href={art.src} as="image" type="image/webp" />
+    <link rel="preload" href={neuron} as="image" type="image/webp" />
     {/* This part of the page moved, so an old link to it follows. */}
     <script is:inline define:vars={{ moved }}>
       const follow = () => { if (moved[location.hash]) location.replace(moved[location.hash]); };
@@ -59,7 +59,7 @@ const tiles = [
       addEventListener("hashchange", follow);
     </script>
   </Fragment>
-  <main id="top" style={`--art:url(${art.src});--open-motion:url(${openMotion});--open-handover:url(${openHandover})`}>
+  <main id="top" style={`--art:url(${neuron});--open-motion:url(${openMotion})`}>
     <nav class="mosaic" aria-label="Guide chapters">
       <div class="lead" style={`--ripple:url(${ripple})`}>
         <h1>Build with AI.<br />Know what worked.</h1>
@@ -73,8 +73,8 @@ const tiles = [
             {name === "Purpose" && <WordBlocks />}
             {name === "Colour" && ["ai-orange", "blue", "paper", "ink"].map((name) => <i style={`background:var(--bw-${name})`} class={name === "ink" ? "dark" : ""}>{design.colors[name].toUpperCase()}</i>)}
             {name === "Type and imagery" && <><img src={openType} width="1120" height="740" alt="" /><small>Newsreader<br />Geist</small></>}
-            {name === "Artwork" && <img src={tabIcon} width="64" height="64" alt="" />}
-            {name === "Positioning" && <svg viewBox="60 140 890 740"><use href="#parcel" /></svg>}
+            {name === "Artwork" && <img src={icon} width="64" height="64" alt="" />}
+            {name === "Positioning" && <img src={parcel.src} width={parcel.width} height={parcel.height} alt="" />}
             {name === "Messaging" && <img src={openMessaging} width="1152" height="864" alt="" />}
             {name === "Digital" && <div><strong>Check a skill before you run it.</strong><span>Read the quick start</span></div>}
             {name === "Print and presentations" && <><div class="back">Build with AI.<br />Know what worked.</div><div class="front"><b>br<em>AI</em>nwav</b>Jamie Scott Craik</div></>}
@@ -89,24 +89,25 @@ const tiles = [
       {home.map(({ before, html, name, href, about }) => (
           <>
             <Fragment set:html={before} />
-            {href ? (
-              <section class={`band paint ${bands[name]}`}>
-                <div>
-                  <Fragment set:html={html} />
-                  <p>{about}</p>
-                  <a href={href}>Open {name}<ArrowRight aria-hidden="true" size={24} /></a>
-                </div>
-                <div class="picture" aria-hidden="true">
-                  {name === "Purpose" && <WordBlocks />}
-                  {name === "Positioning" && <SignedParcel id="parcel" />}
-                  {name === "Colour" && <DotRing />}
-                  {name === "Type and imagery" && <img src={openType} width="1120" height="740" loading="lazy" alt="" />}
-                  {name === "Voice" && <img src={openVoice} width="1480" height="1400" loading="lazy" alt="" />}
-                  {name === "Messaging" && <img src={openMessaging} width="1152" height="864" loading="lazy" alt="" />}
-                  {name === "Digital" && <DotScreen />}
-                </div>
-              </section>
-            ) : <Fragment set:html={html} />}
+            <section class={`band paint ${bands[name]}`}>
+              <div>
+                <Fragment set:html={html} />
+                <p>{about}</p>
+                <a href={href}>Open {name}<ArrowRight aria-hidden="true" size={24} /></a>
+              </div>
+              <div class="picture" aria-hidden={name === "Voice" ? undefined : "true"}>
+                {name === "Purpose" && <WordBlocks />}
+                {name === "Positioning" && <img src={parcel.src} width={parcel.width} height={parcel.height} loading="lazy" alt="" />}
+                {name === "Artwork" && <img src={neuron} width="1024" height="1024" loading="lazy" alt="" />}
+                {name === "Colour" && <DotRing />}
+                {name === "Type and imagery" && <img src={openType} width="1120" height="740" loading="lazy" alt="" />}
+                {name === "Voice" && <PortraitCube client:visible={{ rootMargin: "400px" }} tile lap={16} still={openVoice} tiles={voiceTiles} sheet={voiceSheetLarge} alt="" />}
+                {name === "Messaging" && <img src={openMessaging} width="1152" height="864" loading="lazy" alt="" />}
+                {name === "Digital" && <DotScreen />}
+                {name === "Handover" && <img src={openHandover} width="1152" height="864" loading="lazy" alt="" />}
+                {name === "Print and presentations" && <img src={openPrint.src} width={openPrint.width} height={openPrint.height} loading="lazy" alt="" />}
+              </div>
+            </section>
           </>
         ))}
     </article>

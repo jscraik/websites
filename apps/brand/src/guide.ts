@@ -1,24 +1,28 @@
 // The guide's chapters, read from BRAND-GUIDE.md, so no page keeps its own copy of the words.
 import { compiledContent, getHeadings } from "@brainwav/brand-kit/guide";
 
-// Chapters that have a page of their own. The rest are still on the home page.
-export const pages: Record<string, string> = { Purpose: "/purpose/", Positioning: "/positioning/", Colour: "/colour/", "Type and imagery": "/type/", Voice: "/voice/", Messaging: "/messaging/", Digital: "/digital/" };
+// The page each chapter has.
+export const pages: Record<string, string> = { Purpose: "/purpose/", Positioning: "/positioning/", Artwork: "/artwork/", Colour: "/colour/", "Type and imagery": "/type/", Voice: "/voice/", Messaging: "/messaging/", Digital: "/digital/", "Print and presentations": "/print/", Handover: "/handover/" };
 
 // Every link to a chapter uses this href, so the tiles, Contents and the carousel all arrive at the same place.
 export const chapters = getHeadings().filter(({ depth }) => depth === 2).map(({ slug, text }) => {
   const name = text.replace(/^\d+ \/ /, "");
-  return { slug, name, href: pages[name] ?? `/#${slug}` };
+  if (!pages[name]) throw new Error(`${name} needs a page in src/pages, and a line in this list`);
+  return { slug, name, href: pages[name] };
 });
 
-// What the home page says in place of a chapter that has moved.
+// What the home page says about each chapter.
 const about: Record<string, string> = {
   Purpose: "What brAInwav is for, and the five principles behind it.",
   Positioning: "Which products belong, and how to sign each one.",
+  Artwork: "The neuron, the name and the ring, and how much room each one needs.",
   Colour: "Six colours, which pairs are easy to read, and every exact value.",
   "Type and imagery": "Three fonts, six sizes, and how to choose a picture.",
   Voice: "What to say, what to leave out, and a box to test your own sentence.",
   Messaging: "The tagline, the promise behind it, and how to describe a product.",
   Digital: "Websites, social posts and email, and the words to use when you ask for a change.",
+  "Print and presentations": "Cards, letters and slides to scale, and how large the artwork can print.",
+  Handover: "How to finish a piece of work: what changed, what passed and what comes next.",
 };
 
 // Old links to a part that moved with its chapter.
@@ -46,13 +50,10 @@ export function promise(body: string) {
   return found[1];
 }
 
-// The home page: whole chapters, or the opening and a link for those with a page of their own.
+// The home page: the opening of each chapter, and a link to its page.
 export const home = chapters.map(({ name }, index) => {
   const { before, opening, body } = chapter(name);
-  const first = index === 0 ? before : "";
-  return pages[name]
-    ? { before: first, html: (name === "Messaging" ? opening.replace(/(<h1[^>]*>).*(<\/h1>)/s, (_, open, close) => `${open}<span>${promise(body).replace("AI-assisted", "<span>AI-assisted</span>")}</span>${close}`) : opening), name, href: pages[name], about: about[name] }
-    : { before: first, html: opening + body };
+  return { before: index === 0 ? before : "", html: (name === "Messaging" ? opening.replace(/(<h1[^>]*>).*(<\/h1>)/s, (_, open, close) => `${open}<span>${promise(body).replace("AI-assisted", "<span>AI-assisted</span>")}</span>${close}`) : opening), name, href: pages[name], about: about[name] };
 });
 
 // Cuts out a part that DESIGN.md generates, by the comments around it.

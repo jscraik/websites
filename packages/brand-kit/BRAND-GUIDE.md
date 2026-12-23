@@ -48,13 +48,15 @@ It should help someone resume, direct or verify software work. Write the sentenc
 ### Large placements
 Use the supplied 1024 × 1024 PNG intact on a cover, About page or launch graphic. Keep the dark field. Allow one sixteenth of its width outside every edge. At 320 px, that means 20 px clear.
 
+On screen, use it at 160 px wide or more. On a sharp screen, such as most phones, it can go down to 96 px. In tests, the main branches stayed clear at those sizes and faded below them. In print, keep it at 50 mm or wider until a smaller proof has been checked.
+
 ### Narrow placements
-Below 320 px wide or 50 mm in print, set **brAInwav** as live text. Use Geist SemiBold at 18 px or larger on screen with half an em clear. On Ink, colour only AI orange. On Paper, use solid Ink.
+Below those sizes, or where a dark square does not fit, set **brAInwav** as live text. Use Geist SemiBold at 18 px or larger on screen with half an em clear. **AI** in the wordmark is always AI orange. The other letters are Paper on Ink, or Ink on Paper. Never set the wordmark on orange. In a sentence, the name takes the colour of the words around it.
 
 ### At icon size
-![brAInwav icon: a glowing blue ring around an orange centre](assets/tab-icon.svg)
+![brAInwav icon: a blue ring around an orange centre, with a faint neuron behind it](assets/brainwav-icon.svg)
 
-For brAInwav itself, use **assets/tab-icon.svg**: a blue ring around an AI orange centre on Ink, echoing the neuron without its branches. It is approved as the browser tab icon. A product needs its own distinct symbol; if it has none, label it in text. Inspect any icon at 24 and 48 px. No stacked or reversed artwork has been approved.
+For brAInwav itself, use a blue ring around an AI orange centre on Ink, with the neuron faint behind it. Use **assets/brainwav-icon.svg** from 96 px up, and **assets/brainwav-icon-small.svg** from 32 to 95 px. Below 32 px the branches blur, so **assets/tab-icon.svg** shows the ring alone. Browser tabs use it too. A product needs its own distinct symbol; if it has none, label it in text. Inspect any icon at 24, 32 and 48 px. No stacked or reversed artwork has been approved.
 
 **Avoid** stretching, cropping branches, adding shadows, outlining letters, recolouring the image or extracting AI as a badge. These size and spacing limits are proposed starting points. Proof the smallest use.
 

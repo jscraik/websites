@@ -23,11 +23,11 @@ const words = (text) => text.replace(/\\$|^> |`/gm, "").replace(/[“”]|&quot;
 function keepsEverything(path, from, to) {
   const page = readFileSync(new URL(path + "/index.html", output), "utf8"), said = words(page);
   assert.match(page, /noindex,nofollow/);
-  const chapter = guide.slice(guide.indexOf(from), guide.indexOf(to)).replace(/^<div class="demo">.*$/m, "");
+  const chapter = guide.slice(guide.indexOf(from), to ? guide.indexOf(to) : undefined).replace(/^<div class="(demo|prints)">.*$/gm, "").replace(/^!\[.*$/gm, "");
   const sentences = words(chapter.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/^\|.*$/gm, "").replace(/^#+.*$/gm, "").replace(/^- /gm, "")).split(/(?<=\.) /).map((s) => s.trim()).filter(Boolean);
   assert.ok(sentences.length > 5, "The chapter could not be read");
   for (const [, ...cells] of chapter.matchAll(/^\|(?!-)(.+?)\|(.+?)\|/gm)) for (const cell of cells) assert.ok(said.includes(words(cell).trim()), cell);
-  for (const sentence of sentences) assert.ok(said.replace(/ ([.,])/g, "$1").includes(sentence), sentence);
+  for (const sentence of sentences) assert.ok(said.replace(/ ([.,])/g, "$1").includes(sentence.replace(/ ([.,])/g, "$1")), sentence);
   for (const [, href] of page.matchAll(/<a\b[^>]*?href="#([^"]+)"/g)) assert.ok(page.includes(`id="${href}"`), href);
   return page;
 }
@@ -44,10 +44,28 @@ test("Positioning has its own page, and nothing it said is lost", () => {
   assert.equal(page.match(/<ul class="ch-signs">[\s\S]*?<\/ul>/)[0].match(/<li\b/g).length, 4);
 });
 
+test("Artwork has its own page, and nothing it said is lost", () => {
+  const page = keepsEverything("artwork", "## 03 / ", "## 04 / ");
+  assert.match(html, /id="03--artwork"/);
+  for (const [, alt] of guide.slice(guide.indexOf("## 03 / "), guide.indexOf("## 04 / ")).matchAll(/^!\[([^\]]+)\]/gm)) assert.ok(page.includes(`alt="${alt}"`), alt);
+  assert.equal(page.match(/<ul class="ch-wrong">[\s\S]*?<\/ul>/)[0].match(/<li\b/g).length, 6);
+});
+
 test("Type and imagery has its own page, and nothing it said is lost", () => {
   keepsEverything("type", "## 05 / ", "## 06 / ");
   assert.match(html, /id="05--type-and-imagery"/);
   assert.ok(html.includes('"#typography":"/type/#typography"'));
+});
+
+test("Print and presentations has its own page, and nothing it said is lost", () => {
+  const page = keepsEverything("print", "## 09 / ", "## 10 / ");
+  assert.match(html, /id="09--print-and-presentations"/);
+  assert.equal(page.match(/<div class="prints">/g).length, 3);
+});
+
+test("Handover has its own page, and nothing it said is lost", () => {
+  keepsEverything("handover", "## 10 / ");
+  assert.match(html, /id="10--handover"/);
 });
 
 test("Voice has its own page, and nothing it said is lost", () => {
@@ -122,22 +140,21 @@ test("Colour has its own page, and nothing it said is lost", () => {
 
 test("character pictures open three chapters and no more", () => {
   const css = readFileSync(new URL("../src/guide.css", import.meta.url), "utf8");
-  for (const name of ["motion", "handover"]) {
-    const src = html.match(new RegExp(`--open-${name}:url\\(([^)]+)\\)`))?.[1];
-    assert.ok(src, name);
-    assert.ok(src.startsWith("data:") || existsSync(new URL(src.replace(/^\//, ""), output)), src);
-    assert.match(css, new RegExp(`var\\(--open-${name}\\)`));
+  const motion = html.match(/--open-motion:url\(([^)]+)\)/)?.[1];
+  assert.ok(motion?.startsWith("data:") || existsSync(new URL(motion.replace(/^\//, ""), output)), motion);
+  assert.match(css, /var\(--open-motion\)/);
+  assert.equal(new Set(html.match(/--open-\w+/g)).size, 1);
+  // The other two show their picture twice on the home page: on the tile and in the band.
+  for (const name of ["messaging", "handover"]) {
+    const src = readFileSync(new URL(name + "/index.html", output), "utf8").match(/<img class="ch-picture" src="([^"]+)"/)[1];
+    assert.equal(html.split(`src="${src}"`).length - 1, 2, name);
   }
-  assert.equal(new Set(html.match(/--open-\w+/g)).size, 2);
-  // Messaging shows its picture twice: on its tile and in its band.
-  const letters = readFileSync(new URL("messaging/index.html", output), "utf8").match(/<img class="ch-picture" src="([^"]+)"/)[1];
-  assert.equal(html.split(`src="${letters}"`).length - 1, 2);
 });
 
 test("guide stays local and includes the supplied artwork", () => {
   assert.match(html, /noindex,nofollow/);
   const images = [...html.matchAll(/<img\b[^>]*?\bsrc="([^"]+)"/g)];
-  assert.equal(images.length, 14); // The artwork, the tab icon, four covers, five tiles and three bands that show a picture file.
-  assert.equal(html.match(/<section class="band /g).length, 7);
+  assert.equal(images.length, 13); // Six tiles and seven bands that show a picture file. The rest are drawn on the page.
+  assert.equal(html.match(/<section class="band /g).length, 10);
   for (const [, src] of images) assert.ok(src.startsWith("data:") || existsSync(new URL(src.replace(/^\//, ""), output)), src);
 });
