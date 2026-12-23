@@ -19,7 +19,7 @@ const results = [["✓", "The name matches its folder"], ["✓", "Every link ope
 export default function AgentCheck() {
   const colours = useBrandColours("ai-orange", "blue", "ink")
   const [stage, setStage] = useState<keyof typeof stages>("ready"), [theme, setTheme] = useState<"light" | "dark">("light")
-  const [calm, setCalm] = useState(false), button = useRef<HTMLButtonElement>(null)
+  const [calm, setCalm] = useState(false), [near, setNear] = useState(false), button = useRef<HTMLButtonElement>(null)
   const { bot, orb, title, text } = stages[stage], busy = stage === "reading" || stage === "running"
 
   useEffect(() => {
@@ -65,8 +65,9 @@ export default function AgentCheck() {
           </DistortionWave>
         </BorderBeam>
         <p className="sr-only" role="status">{busy || stage === "done" ? title : ""}</p>
-        <MetalFx preset="silver" theme={theme} paused={busy || calm} className="mt-4">
-          <Button ref={button} variant="outline" aria-disabled={busy} onClick={() => !busy && setStage("reading")}>{busy ? "Checking…" : stage === "done" ? "Check again" : "Check this skill"}</Button>
+        {/* The shine answers a mouse or the keyboard, so it is still until one arrives. */}
+        <MetalFx preset="silver" theme={theme} paused={!near || busy || calm} className="mt-4">
+          <Button ref={button} variant="outline" aria-disabled={busy} onPointerEnter={(event) => event.pointerType === "mouse" && setNear(true)} onPointerLeave={() => setNear(false)} onFocus={(event) => event.target.matches(":focus-visible") && setNear(true)} onBlur={() => setNear(false)} onClick={() => !busy && setStage("reading")}>{busy ? "Checking…" : stage === "done" ? "Check again" : "Check this skill"}</Button>
         </MetalFx>
       </div>
     </div>

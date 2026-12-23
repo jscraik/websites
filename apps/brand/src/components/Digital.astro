@@ -30,7 +30,7 @@ const N = 8;
 
   <p class="calm">Reduced motion is on for this device, so the movement demos stay still.</p>
   <div class="moves">
-    <div><Button type="button" variant="outline" data-move="ease">Ease-out</Button><div><i class="box" data-ease="cubic-bezier(.22,.61,.36,1)"></i><p>ease-out: fast start, gentle stop</p><i class="box dim" data-ease="linear"></i><p>linear: same speed, feels robotic</p></div></div>
+    <div><Button type="button" variant="outline" data-move="ease">Ease-out</Button><div><i class="box" data-ease="ease-out"></i><p>ease-out: fast start, gentle stop</p><i class="box dim" data-ease="linear"></i><p>linear: same speed, feels robotic</p></div></div>
     <div><Button type="button" variant="outline" data-move="acc" aria-expanded="false">Accordion</Button><div><p>height opens and closes</p><div class="fold"><div><p>Stacked sections that open and close.</p></div></div></div></div>
     <div><Button type="button" variant="outline" data-move="stagger">Stagger</Button><div><div class="four"><i></i><i></i><i></i><i></i></div><p>one after another, each gap shorter than the last</p></div></div>
     <div><Button type="button" variant="outline" data-move="fade">Crossfade</Button><div><div class="fade"><span>Next required</span><span>Checks passed</span></div><p>one dissolves into the other</p></div></div>
@@ -42,7 +42,7 @@ const N = 8;
   const root = document.querySelector<HTMLElement>("#digital-visuals")!;
 
   const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const easing = "cubic-bezier(.22,.61,.36,1)";
+  const easing = getComputedStyle(root).getPropertyValue("--bw-ease-out").trim();
 
   root.querySelectorAll<HTMLButtonElement>(".cells button").forEach((cell, _, all) => cell.addEventListener("click", () => {
     all.forEach((other) => other.setAttribute("aria-pressed", String(other === cell)));
@@ -70,7 +70,12 @@ const N = 8;
     if (kind === "acc") button.setAttribute("aria-expanded", String(row.classList.toggle("open")));
     if (kind === "fade") row.classList.toggle("open");
     if (still()) return;
-    if (kind === "ease") row.querySelectorAll<HTMLElement>(".box").forEach((box) => box.animate([{ translate: "0" }, { translate: `${box.parentElement!.clientWidth - box.offsetWidth}px` }], { duration: 900, easing: box.dataset.ease /* slow on purpose, to show the curve */ }));
+    if (kind === "ease") row.querySelectorAll<HTMLElement>(".box").forEach((box) => {
+      // It rests on the right, so the gentle stop can be seen. Slow on purpose, to show the curve.
+      box.getAnimations().forEach((a) => a.cancel());
+      box.style.marginLeft = "auto";
+      box.animate([{ translate: `${box.offsetWidth - box.parentElement!.clientWidth}px` }, { translate: "0" }], { duration: 900, easing: box.dataset.ease === "linear" ? "linear" : easing });
+    });
     if (kind === "stagger") row.querySelectorAll("i").forEach((box, i) => { box.getAnimations().forEach((a) => a.cancel()); box.animate([{ opacity: 0, translate: `0 ${[12, 8, 8, 6][i]}px` }, { opacity: 1, translate: "0" }], { duration: 180, delay: [0, 50, 85, 110][i], easing, fill: "backwards" }); });
   }));
 </script>

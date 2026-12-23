@@ -198,6 +198,19 @@ import { Toggle } from "@brainwav/brand-kit/ui/toggle";
     el.animate([{ translate: `${from.x}px ${from.y}px` }, { translate: `${to.x}px ${to.y}px` }], { duration, easing: getComputedStyle(section).getPropertyValue("--bw-ease-out").trim() });
   };
 
+  // Lets go of a thrown element at the speed it was moving, in px per ms. A spring with no bounce brings it to rest.
+  const spring = (el: HTMLElement, to: Point, duration: number, speed: Point) => {
+    if (still() || (!speed.x && !speed.y)) return glide(el, to, duration);
+    const from = where(el), gone = { x: from.x - to.x, y: from.y - to.y };
+    // A fast throw gets a tighter spring, so it arrives sooner and never runs past its place.
+    const pull = Math.max(6 / duration, ...(["x", "y"] as const).map((way) => (speed[way] * gone[way] < 0 ? -speed[way] / gone[way] : 0)));
+    const at = (way: "x" | "y", t: number) => to[way] + (gone[way] + (speed[way] + pull * gone[way]) * t) * Math.exp(-pull * t);
+    const lasts = 8 / pull, steps = Math.max(2, Math.ceil(lasts / 8));
+    el.getAnimations().forEach((a) => a.cancel());
+    place(el, to);
+    el.animate(Array.from({ length: steps + 1 }, (_, i) => ({ translate: i === steps ? `${to.x}px ${to.y}px` : `${at("x", (i / steps) * lasts)}px ${at("y", (i / steps) * lasts)}px` })), { duration: lasts });
+  };
+
   // While held, the element is the pointer. On release it hands over its speed, in px per ms.
   const draggable = (el: HTMLElement, move: (p: Point) => Point, release: (speed: Point) => void) => {
     let start: Point | null = null, from: Point = { x: 0, y: 0 }, trail: (Point & { t: number })[] = [];
@@ -244,7 +257,8 @@ import { Toggle } from "@brainwav/brand-kit/ui/toggle";
     const release = (speed: Point) => {
       const height = sheet.offsetHeight, { y } = where(sheet);
       const close = speedCounts ? y > height * .25 || (y > 0 && speed.y > .4) : y > height * .5;
-      glide(sheet, { x: 0, y: close ? height + 8 : 0 }, close ? 200 : 300);
+      // Pulled above its top, it only comes back.
+      spring(sheet, { x: 0, y: close ? height + 8 : 0 }, close ? 200 : 300, { x: 0, y: y > 0 ? speed.y : 0 });
       clearTimeout(back);
       if (close) back = window.setTimeout(() => glide(sheet, { x: 0, y: 0 }), 1200);
     };
@@ -260,7 +274,7 @@ import { Toggle } from "@brainwav/brand-kit/ui/toggle";
     const release = (speed: Point) => {
       const now = where(box), far = edge(), carry = ahead ? 499 : 0;
       const near = (v: number, max: number) => (v > max / 2 ? max : 0);
-      glide(box, { x: near(now.x + speed.x * carry, far.x), y: near(now.y + speed.y * carry, far.y) }, 400);
+      spring(box, { x: near(now.x + speed.x * carry, far.x), y: near(now.y + speed.y * carry, far.y) }, 400, speed);
     };
     draggable(box, (p) => p, release);
     flicks.throw.push(() => { const { x, y } = where(box), far = edge(); pretend(box, { x: x > far.x / 2 ? -20 : 20, y: y > far.y / 2 ? -16 : 16 }, release); });

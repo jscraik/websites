@@ -101,7 +101,7 @@ const tiles = [
                 {name === "Artwork" && <img src={neuron} width="1024" height="1024" loading="lazy" alt="" />}
                 {name === "Colour" && <DotRing />}
                 {name === "Type and imagery" && <img src={openType} width="1120" height="740" loading="lazy" alt="" />}
-                {name === "Voice" && <PortraitCube client:visible={{ rootMargin: "400px" }} tile lap={16} still={openVoice} tiles={voiceTiles} sheet={voiceSheetLarge} alt="" />}
+                {name === "Voice" && <PortraitCube client:visible={{ rootMargin: "400px" }} tile still={openVoice} tiles={voiceTiles} sheet={voiceSheetLarge} alt="" />}
                 {name === "Messaging" && <img src={openMessaging} width="1152" height="864" loading="lazy" alt="" />}
                 {name === "Digital" && <DotScreen />}
                 {name === "Handover" && <img src={openHandover} width="1152" height="864" loading="lazy" alt="" />}
