@@ -96,12 +96,14 @@
 [data-slot="accordion-panel"] { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 160ms var(--bw-ease-out), visibility 160ms; }
 [data-state="open"] > [data-slot="accordion-panel"] { grid-template-rows: 1fr; visibility: visible; transition-duration: 200ms; }
 [data-slot="accordion-panel"] > div { min-height: 0; overflow: hidden; }
-[data-slot="button"], [data-slot="toggle-group-item"], [data-slot="item"] { transition-timing-function: ease; }
+[data-slot="item"] { transition-timing-function: ease; }
+/* In the order each component lists them: colour, background and shadow ease; the press uses ease-out. */
+[data-slot="button"], [data-slot="toggle"], [data-slot="toggle-group-item"] { transition-timing-function: ease, ease, ease, var(--bw-ease-out); }
 /* !important because a `font` shorthand would otherwise reset it. */
 code, output, td, time { font-variant-numeric: tabular-nums !important; }
 .bw-reading :where(p, li) { max-width: 65ch; }
 
-/* Movement stops for people who ask for less of it. */
+/* Movement stops for people who ask for less of it. Fades and colour changes stay. */
 @media (prefers-reduced-motion: reduce) {
-  [data-slot], [data-slot] * { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+  [data-slot], [data-slot] * { animation-duration: 1ms !important; transition-property: color, background-color, border-color, box-shadow, opacity, visibility !important; }
 }

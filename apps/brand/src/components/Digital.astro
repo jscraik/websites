@@ -118,7 +118,7 @@ const N = 8;
     .dg .fold { transition: grid-template-rows 160ms var(--bw-ease-out), visibility 160ms; }
     .dg .open .fold { transition-duration: 200ms; }
     .dg .fade span { transition: opacity 200ms ease-in-out; }
-    .dg .moves button, .dg .cells button { transition: scale 150ms ease-out, background-color 150ms ease; }
+    .dg .moves button, .dg .cells button { transition: scale 150ms var(--bw-ease-out), background-color 150ms ease; }
   }
   @media (max-width: 48rem) {
     .dg .cols { grid-template-columns: minmax(0, 1fr); }

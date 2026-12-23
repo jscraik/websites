@@ -144,7 +144,7 @@ a, button, summary { touch-action: manipulation; }
 header .contents { display: none; min-height: 44px; padding: 0 .65rem; border: 0; border-radius: 8px; background: var(--fg); color: var(--bg); font: inherit; font-size: var(--bw-text-label); cursor: pointer; }
 #toc hr { margin: .5rem 0; border: 0; border-top: 1px solid var(--line); }
 @media (prefers-reduced-motion: no-preference) {
-  .theme, .contents, .rail button { transition: scale 150ms ease-out; }
+  .theme, .contents, .rail button { transition: scale 150ms var(--bw-ease-out); }
   /* The chapter drawer: in at 200ms, out a little faster. */
   #toc { translate: -8px 0; opacity: 0; transition: translate 160ms var(--bw-ease-out), opacity 160ms var(--bw-ease-out), display 160ms allow-discrete, overlay 160ms allow-discrete; }
   #toc:popover-open { translate: 0 0; opacity: 1; transition-duration: 200ms; }

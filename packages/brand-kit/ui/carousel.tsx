@@ -80,13 +80,13 @@ function Carousel({
       if (target.closest("input, textarea, select, [contenteditable]:not([contenteditable=false]), [role=slider]")) return
       if (event.key === "ArrowLeft") {
         event.preventDefault()
-        scrollPrev()
+        api?.scrollPrev(true) // Keys jump straight there. Only the buttons and dragging slide.
       } else if (event.key === "ArrowRight") {
         event.preventDefault()
-        scrollNext()
+        api?.scrollNext(true)
       }
     },
-    [scrollPrev, scrollNext]
+    [api]
   )
 
   // A drag release settles with animation. Under reduced motion, jump to the slide it chose.

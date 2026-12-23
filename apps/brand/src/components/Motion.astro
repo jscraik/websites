@@ -39,7 +39,7 @@ const tools = ["Copy", "Save", "Share"];
       <h3>Menus grow from their button</h3>
       <p>Set the starting point to the thing you pressed.</p>
       <div class="mt-pair">
-        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage top"><div class="mt-row"><b>Skills SDK</b><span class="mt-chip">Options</span></div><ul class="mt-menu mt-from-button mt-under"><li>Rename</li><li>Copy link</li></ul></div><small class="mt-note">origin: top left, at the button</small></figure>
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage top"><div class="mt-row"><b>Skills SDK</b><span class="mt-chip">Options</span></div><ul class="mt-menu mt-from-button mt-under"><li>Rename</li><li>Copy link</li></ul></div><small class="mt-note">origin: top right, at the button</small></figure>
         <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage top"><div class="mt-row"><b>Skills SDK</b><span class="mt-chip">Options</span></div><ul class="mt-menu mt-from-middle mt-under"><li>Rename</li><li>Copy link</li></ul></div><small class="mt-note">origin: centre of the menu</small></figure>
       </div>
       <button type="button" class="mt-btn" data-toggle aria-pressed="false">Open and close</button>
@@ -58,8 +58,8 @@ const tools = ["Copy", "Save", "Share"];
       <h3>Hover without flicker</h3>
       <p>Move what is inside, not the thing your pointer is on. Try the bottom edge.</p>
       <div class="mt-pair">
-        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-hover-child"><div class="mt-card">Hover me</div></div></div><small class="mt-note">only the inside moves</small></figure>
-        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="mt-card mt-hover-self">Hover me</div></div><small class="mt-note">the hover target moves away</small></figure>
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-hover-child"><div class="mt-card mt-link"><b>Skills SDK</b><span>Read the case study →</span></div></div></div><small class="mt-note">only the inside moves</small></figure>
+        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="mt-card mt-link mt-hover-self"><b>Skills SDK</b><span>Read the case study →</span></div></div><small class="mt-note">the hover target moves away</small></figure>
       </div>
     </div>
 
@@ -67,8 +67,8 @@ const tools = ["Copy", "Save", "Share"];
       <h3>Tooltips in a row</h3>
       <p>The first one waits. Its neighbours answer at once.</p>
       <div class="mt-pair">
-        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-tools" data-skip>{tools.map((t) => <button type="button" class="mt-btn">{t}<span class="mt-label" aria-hidden="true">{t} this</span></button>)}</div></div><small class="mt-note">wait 500ms once, then none</small></figure>
-        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="mt-tools">{tools.map((t) => <button type="button" class="mt-btn">{t}<span class="mt-label" aria-hidden="true">{t} this</span></button>)}</div></div><small class="mt-note">wait 500ms every time</small></figure>
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-doc"><b>Release notes</b><div class="mt-tools" data-skip>{tools.map((t) => <button type="button" class="mt-btn">{t}<span class="mt-label" aria-hidden="true">{t} this</span></button>)}</div></div></div><small class="mt-note">wait 500ms once, then none</small></figure>
+        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="mt-doc"><b>Release notes</b><div class="mt-tools">{tools.map((t) => <button type="button" class="mt-btn">{t}<span class="mt-label" aria-hidden="true">{t} this</span></button>)}</div></div></div><small class="mt-note">wait 500ms every time</small></figure>
       </div>
     </div>
 
@@ -129,8 +129,8 @@ const tools = ["Copy", "Save", "Share"];
       <h3>Swap views together</h3>
       <p>The old view leaves while the new one arrives.</p>
       <div class="mt-pair">
-        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage" data-good><div class="mt-views"><span>Checking…</span><span>All passed ✓</span></div></div><small class="mt-note">the two overlap</small></figure>
-        <figure><figcaption class="mt-dont">Don’t: queue</figcaption><div class="mt-stage"><div class="mt-views"><span>Checking…</span><span>All passed ✓</span></div></div><small class="mt-note">the new one waits 250ms</small></figure>
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage" data-good><div class="mt-views"><span class="mt-pill">Checking 3 files…</span><span class="mt-result"><b>All passed ✓</b><i>README.md</i><i>SKILL.md</i><i>package.json</i></span></div></div><small class="mt-note">the two overlap</small></figure>
+        <figure><figcaption class="mt-dont">Don’t: queue</figcaption><div class="mt-stage"><div class="mt-views"><span class="mt-pill">Checking 3 files…</span><span class="mt-result"><b>All passed ✓</b><i>README.md</i><i>SKILL.md</i><i>package.json</i></span></div></div><small class="mt-note">the new one waits 250ms</small></figure>
       </div>
       <button type="button" class="mt-btn" data-play="swap">Play</button>
     </div>
@@ -186,7 +186,7 @@ const tools = ["Copy", "Save", "Share"];
         if (!good) stage.querySelectorAll(".mt-panel span").forEach((el, i) => enter(el, "0 8px", 200, 200 + i * 100));
       }
       if (kind === "swap") {
-        const [from, to] = stage.querySelectorAll("span");
+        const [from, to] = stage.querySelectorAll<HTMLElement>(".mt-views > span");
         leave(from, good ? 150 : 250);
         // Each press replays from the first view and rests on the second.
         from.style.opacity = "0";
@@ -274,7 +274,7 @@ const tools = ["Copy", "Save", "Share"];
   .mt-dialog span { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
   .mt-dialog em { padding: 4px 8px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--line); font-style: normal; }
   .mt-dialog em.go { background: var(--fg); color: var(--bg); box-shadow: none; }
-  .mt-stage:has(.mt-ask, .dt-usage) { height: auto; min-height: 11rem; }
+  .mt-stage:has(.mt-ask, .dt-usage, .mt-result, .mt-doc) { height: auto; min-height: 11rem; }
   .mt-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; align-self: stretch; }
   .mt-ask { display: grid; gap: 8px; width: min(100%, 13rem); padding: 16px; border-radius: 16px; background: var(--tile); box-shadow: var(--bw-shadow-raised); }
   .mt-ask span { color: var(--body); }
@@ -292,7 +292,7 @@ const tools = ["Copy", "Save", "Share"];
   /* Hidden until its card is switched on. Exit times sit here, entry times under .on. */
   .mt-near, .mt-zero, .mt-menu { opacity: 0; visibility: hidden; }
   .mt .on :is(.mt-near, .mt-zero, .mt-menu) { opacity: 1; visibility: visible; scale: 1; }
-  .mt-from-button { transform-origin: top left; }
+  .mt-from-button { transform-origin: top right; }
   .mt-from-middle { transform-origin: center; }
   .mt-swap { display: grid; font: var(--bw-heading-weight) var(--bw-text-h3) var(--bw-heading); text-align: center; }
   .mt-swap span { grid-area: 1 / 1; }
@@ -309,9 +309,16 @@ const tools = ["Copy", "Save", "Share"];
   .mt-list li.gone { position: absolute; top: 0; left: 0; right: 0; visibility: hidden; }
   .mt-panel { align-self: stretch; display: grid; padding: 4px; border-radius: 16px; background: var(--tile); box-shadow: var(--bw-shadow-floating); }
   .mt-panel span { padding: 8px; }
-  .mt-views { display: grid; text-align: center; font: var(--bw-heading-weight) var(--bw-text-h3) var(--bw-heading); }
-  .mt-views span { grid-area: 1 / 1; }
-  .mt-views span + span { opacity: 0; }
+  .mt-views { display: grid; align-items: center; justify-items: center; align-self: stretch; }
+  .mt-views > span { grid-area: 1 / 1; }
+  .mt-pill { padding: 8px 16px; border-radius: 16px; background: var(--tile); box-shadow: var(--bw-shadow-raised); }
+  .mt-result { display: grid; gap: 4px; justify-self: stretch; padding: 12px 16px; border-radius: 16px; background: var(--tile); box-shadow: var(--bw-shadow-floating); }
+  .mt-result i { padding-top: 4px; border-top: 1px solid var(--line); font-style: normal; }
+  .mt-link { place-items: start; align-content: center; gap: 4px; width: min(100%, 11rem); padding: 0 12px; }
+  .mt-link span { color: var(--body); }
+  .mt-hover-child .mt-link { width: 100%; }
+  .mt-doc { display: grid; justify-items: center; gap: 44px; padding: 16px 8px 12px; border-radius: 16px; background: var(--tile); box-shadow: var(--bw-shadow-raised); }
+  .mt-views > span + span { opacity: 0; }
 
   .mt-tracks { display: grid; gap: 12px; }
   .mt-track { display: grid; grid-template-columns: 24rem minmax(0, 1fr); align-items: center; gap: 16px; font-size: var(--bw-text-label); }
@@ -333,7 +340,12 @@ const tools = ["Copy", "Save", "Share"];
   .mt-tiny:active { scale: .97; }
 
   .mt-press:active { scale: .97; }
-  .mt-hover-child { display: grid; place-items: center; width: min(100%, 8rem); }
+  /* The guide's own buttons answer a press. Buttons inside a stage are the examples, so they are left alone. */
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.mt-cell, .show-intro, .dt-picks) > .mt-btn { transition: scale 150ms var(--bw-ease-out); }
+    :is(.mt-cell, .show-intro, .dt-picks) > .mt-btn:active { scale: .97; }
+  }
+  .mt-hover-child { display: grid; place-items: center; width: min(100%, 11rem); }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .mt-hover-child:hover .mt-card, .mt-hover-self:hover { translate: 0 -24px; }
   }

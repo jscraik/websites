@@ -40,7 +40,7 @@ function AccordionTrigger({
         {...props}
       >
         {children}
-        <ChevronDownIcon className="pointer-events-none ml-auto size-4 shrink-0 translate-y-0.5 text-muted-foreground transition-transform duration-200" />
+        <ChevronDownIcon className="pointer-events-none ml-auto size-4 shrink-0 translate-y-0.5 text-muted-foreground transition-transform duration-160 ease-(--bw-ease-out) [[data-state=open]>&]:duration-200" />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   )

@@ -30,7 +30,7 @@
   .slide:hover { text-decoration: underline; }
   @media (prefers-reduced-motion: no-preference) { .stage [data-slot="item"]:hover svg { translate: 4px 0; } }
 }
-@media (prefers-reduced-motion: no-preference) { .slide { transition: scale 150ms ease-out; } }
+@media (prefers-reduced-motion: no-preference) { .slide { transition: scale 150ms var(--bw-ease-out); } }
 @media (max-width: 48rem) {
   .show-grid { grid-template-columns: minmax(0, 1fr); }
   .show-intro { padding-top: 4rem; }
