@@ -167,3 +167,6 @@ CircleCI runs `native-risk-policy-gate` on pull requests and `native-docs-gate`
 on pull requests and main. Production publication depends on successful native
 docs validation. The PR-only release rehearsal verifies this dependency without
 a production context.
+
+The main-only publication executor installs `jq` when it is missing and verifies
+it before `validate:source`. The native release rehearsal tests that bootstrap.
