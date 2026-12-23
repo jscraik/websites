@@ -22,6 +22,16 @@ test("example shortcuts reach unique targets and the size study starts at 24 px"
   assert.match(html, /<input(?=[^>]*name="icon-size")(?=[^>]*value="24")[^>]*checked/)
 })
 
+test("typography opens with the guide settings before hydration", () => {
+  assert.match(type, /href="#type-lab"/)
+  assert.equal(type.split('id="type-lab"').length, 2)
+  for (const name of ["heading", "tracking", "column-width", "leading"]) {
+    const radios = type.match(new RegExp(`<input[^>]*name="study-${name}"[^>]*>`, "g"))
+    assert.equal(radios?.length, 3, name)
+    assert.deepEqual(radios.map(input => input.includes("checked")), [false, true, false], name)
+  }
+})
+
 test("Foundations starts with the release results and depth visible for comparison", () => {
   const section = html.split('id="foundations"')[1].split("</section>")[0]
   assert.match(section, /<button(?=[^>]*data-depth)[^>]*aria-pressed="true"/)
@@ -66,7 +76,7 @@ test("direct links land on one interactive section, even before client scripts r
 });
 
 test("comparisons expose labelled choices and a live result for the sample form", () => {
-  for (const name of ["heading", "column-width", "project-names", "sample-result", "status-cue",
+  for (const name of ["heading", "tracking", "column-width", "leading", "project-names", "sample-result", "status-cue",
     "emphasis", "vertical-gaps", "sample-list", "layout", "feedback", "response-time"]) {
     const choices = (html + colour + type).match(new RegExp('<input[^>]*name="study-' + name + '"[^>]*>', "g")) ?? [];
     assert.ok(choices.length >= 2, "Restore the choices for " + name);

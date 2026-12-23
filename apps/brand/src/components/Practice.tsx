@@ -28,31 +28,50 @@ function Study({ title, hint, level: Heading = "h4", children }: { title: string
 
 function Hierarchy() {
   const [style, change] = useState(1)
-  return <Study title="Which line do you read first?" hint="Give the project name the most space. Switch between the two heading weights and watch how the same words sit above the description.">
-    <Options title="Heading" values={["Body style", "Editorial · 400", "Technical · 650"]} value={style} change={change} />
+  const [tracking, setTracking] = useState(1)
+  return <Study level="h3" title="Which line do you read first?" hint="Change the heading to see what draws your eye. Then adjust tracking, the space between letters. Watch the two l’s in Skills.">
+    <Options title="Heading" values={["Body style", "Editorial · 400", "Technology · 650"]} value={style} change={change} />
+    <Options title="Tracking" values={["Tight · −0.06 em", "Guide · −0.02 em", "Open · +0.06 em"]} value={tracking} change={setTracking} />
     <div className="try-sheet" data-type={style}>
-      <div className="try-title">Skills SDK</div>
+      <div className="try-title" style={{ letterSpacing: ["-.06em", "-.02em", ".06em"][tracking] }}>Skills SDK</div>
       <p>Check a skill before you run it.</p>
-      <code>skills-sdk</code>
+      <code>skills-sdk v1.2.0</code>
     </div>
   </Study>
 }
 
 function Measure() {
   const [width, change] = useState(1)
-  return <Study title="Find the next line" hint="Read the paragraph twice. At 65ch the column is capped at 65 zero widths. On a narrow screen both settings may fill the available space.">
-    <Options title="Column width" values={["32ch", "65ch", "Full width"]} value={width} change={change} />
-    <div className="try-sheet"><p style={{ maxWidth: ["32ch", "65ch", "none"][width] }}>
+  const [leading, setLeading] = useState(1)
+  const paragraph = useRef<HTMLParagraphElement>(null)
+  const [reading, setReading] = useState("")
+  useEffect(() => {
+    const sample = paragraph.current!
+    const observer = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect
+      const step = parseFloat(getComputedStyle(sample).lineHeight)
+      setReading(`${Math.round(width)} px · ${Math.round(height / step)} lines · ${Number(step.toFixed(2))} px leading`)
+    })
+    observer.observe(sample)
+    return () => observer.disconnect()
+  }, [])
+  return <Study level="h3" title="Find the next line" hint="Leading sets the distance between lines. Try the same paragraph in a wider column. How easily can you find the start of the next line?">
+    <Options title="Column width" values={["22ch", "65ch", "Full width"]} value={width} change={change} />
+    <Options title="Leading" values={["Tight · 1.15", "Guide · 1.55", "Open · 2"]} value={leading} change={setLeading} />
+    <div className="try-sheet type-measure">
+      <output>{reading}</output>
+      <p ref={paragraph} style={{ maxWidth: ["22ch", "65ch", "none"][width], lineHeight: [1.15, 1.55, 2][leading] }}>
       You ran the checks yesterday. This morning the installed copy has a different version number.
       Compare the two versions before you repeat the test. Keep the result beside the version you checked so the next person can see which copy passed.
     </p></div>
+    <small>One ch is the width of a zero in Geist. On a phone, 65ch and full width may fit the same number of words.</small>
   </Study>
 }
 
 function Projects() {
   const [face, change] = useState(0)
   const rows = ["Skills SDK", "SkillsProof", "SkillsBar", "PixelPals", "rSearch", "Dots"]
-  return <Study title="Scan six project names" hint="Find PixelPals in a 304 px list. Keep the order, size and weight fixed. Which face makes the names easier to distinguish?">
+  return <Study level="h3" title="Scan six project names" hint="Find PixelPals in a 304 px list. Keep the order, size and weight fixed. Which face makes the names easier to distinguish?">
     <Options title="Project names" values={["Geist", "Newsreader"]} value={face} change={change} />
     <ol className="try-list" data-serif={face === 1}>
       {rows.map((name, index) => <li key={name}><code>0{index + 1}</code>{name}</li>)}
@@ -121,7 +140,13 @@ function Gutter() {
   </Study>
 }
 
-export const TypeStudies = () => <><Hierarchy /><Measure /><Projects /></>
+export const TypeStudies = () => <section id="type-lab" aria-labelledby="type-lab-title">
+  <div className="type-intro">
+    <h2 id="type-lab-title">Typography in practice</h2>
+    <p>Change one setting at a time. The examples use the same words so you can see what changes the way you read.</p>
+  </div>
+  <Hierarchy /><Measure /><Projects />
+</section>
 export const ColourStudies = () => <><Status /><Accent /></>
 
 type ColourPair = {

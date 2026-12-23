@@ -95,6 +95,31 @@ Give colour a job. On a studio cover, try Blue for the structure and Orange for 
 
 Choose a texture for what it describes. A halftone can bring out the light on a face. A grid can show how many checks ran. A paper grain might suit a print specimen. Remove the texture once and compare. If the only change is harder reading, leave it off.
 
+### How to test a reading decision
+
+**Working principles.** Start with the reader’s task and use the same words in each comparison. The settings in the guide are experiments. Keep [DESIGN.md](../DESIGN.md) as the source for the type scale and approved choices.
+
+- **Hierarchy.** Ask someone to find the project, its version and the next action. Try the name in body type, then in Newsreader. Check whether the name leads and the version is still easy to find.
+- **Tracking** changes the spacing across a run of letters. Compare the same heading at the same weight. Start near −0.02 em for a large heading and leave body text at its natural spacing. Check the longest real title for awkward breaks.
+- **Leading** is the distance between successive lines. Read a paragraph aloud, then find the start of the next line. Start with a line height of 1.55 for Geist body text and adjust one step at a time.
+- **Line length.** Try a narrow column beside the proposed 65ch limit. A ch measures the width of the font’s zero. Count the lines that actually fit on a phone. A full-width example is a stress test.
+
+### How to carry the decision into an interface
+
+Keep the specimen in place. Align related values, put each label close to its control and use consistent positions for repeated actions. Show the result immediately. Put explanations behind a disclosure while keeping limits and errors visible. Check contrast, keyboard focus, text enlargement and narrow screens. For example, Orange and Blue make a striking pair but their similar brightness makes a label hard to read. Try Ink on either field.
+
+When asking an AI tool to apply the guide, supply the reader’s task, the approved tokens, a real example and one failure to avoid. For a Skills SDK handover, keep the version beside its result and leave “Installed build untested” visible. Compare the output with the source in both themes. Record what was checked and which choices are still proposals.
+
+These studies draw on Figma’s guides to [typography](https://www.figma.com/resource-library/typography-in-design/), [UI principles](https://www.figma.com/resource-library/ui-design-principles/) and [AI brand guidelines](https://www.figma.com/resource-library/ai-brand-guidelines/).
+
+### How to check a mark in use
+
+Start with the space where the mark will appear. On a cover, check that someone seeing it for the first time can read brAInwav. In a browser tab, check that they can find the ring among other tabs. Use the existing Artwork size examples at actual size to see where the neuron loses detail.
+
+For each choice, show a working example beside one that fails and name the difference. Keep the size limits in Artwork so there is only one place to update them.
+
+References from Figma cover [designing a logo](https://www.figma.com/resource-library/how-to-design-a-logo/), [types of logos](https://www.figma.com/resource-library/types-of-logos/) and [writing a style guide](https://www.figma.com/resource-library/what-is-a-style-guide/).
+
 ## Where my taste stops
 
 | Recorded rejection | What to do instead |
