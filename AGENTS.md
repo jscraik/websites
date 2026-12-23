@@ -88,6 +88,62 @@ GitHub override: CONTRIBUTING.md | Defines portfolio branch naming, Harness chec
 - Read `docs/agents/07b-agent-governance.md` when selecting delegation,
   persistent coordination, operator-projection changes, or PR delivery.
 
+## Browser testing and Playwright
+
+- Use the built-in browser first for visual inspection, interaction
+  testing and responsive layout verification.
+- Never launch Chrome, Chromium or a Playwright browser directly
+  from a sandboxed shell.
+- If the built-in browser fails, Chromium crashes, or a test requires
+  Playwright, reuse a working `BROWSER_WS` address already supplied
+  by the user during the current session.
+- If no working address is available, ask the user to start a
+  Playwright browser server in their own terminal.
+- **Always provide the complete, ready-to-paste terminal command
+  in the same message as the request.** Never ask the user for
+  `BROWSER_WS` without supplying the command first.
+- Replace `<absolute-project-path>` with the actual absolute path
+  to the active project before presenting the command. Never leave
+  placeholders for the user to complete.
+
+  ```bash
+  cd "<absolute-project-path>" && node --input-type=module -e '
+  import { chromium } from "playwright";
+  const server = await chromium.launchServer({
+    host: "127.0.0.1",
+    channel: "chrome",
+    headless: true
+  });
+  console.log("BROWSER_WS=" + server.wsEndpoint());
+  '
+  ```
+
+- Tell the user to leave the terminal running and paste the
+  resulting `BROWSER_WS=ws://...` line into the conversation.
+- Connect exclusively using `chromium.connect()` with the supplied
+  address. Never substitute `chromium.launch()`,
+  `chromium.launchServer()` or `connectOverCDP()` in agent-executed
+  testing code.
+- Keep the WebSocket address out of project files, Git, logs,
+  documentation, screenshots, reports and persistent memory.
+- If the connection expires or becomes unavailable, provide the
+  complete terminal command again before requesting a fresh address.
+- Do not install browsers, change browser permissions or introduce
+  additional dependencies without user authorisation.
+- Continue independent validation while waiting for the browser
+  connection.
+- Record browser automation, responsive viewport emulation,
+  physical-device testing and hosted verification separately.
+  Never claim physical-device or hosted verification from local
+  browser emulation alone.
+- When testing is complete, close agent-created pages and browser
+  contexts, disconnect from the server and tell the user when
+  they can safely stop it with Ctrl+C.
+
+These rules govern agent testing across this project. Treat CDP-only and
+local-launch fixtures as operator tools. If a check requires either route,
+record it as blocked for agent execution and use the nearest safe fallback.
+
 ## Validation
 - Run the narrowest proving check first, then widen when the change affects shared styling, route behavior, generated artifacts, or user-visible design.
 - For docs or instruction-only edits, at minimum verify the touched paths and links with rg/test -f, then run the smallest relevant repo check when practical.
@@ -122,7 +178,7 @@ GitHub override: CONTRIBUTING.md | Defines portfolio branch naming, Harness chec
 - The Blog hairline contract runs through `npm run test:design-system-contract`
   and `npm run validate:design-system`: it checks the shared density-aware
   border token and its use by Blog dividers.
-- After building, use `CHROME_CDP_URL=<approved-endpoint> node --test scripts/test-render-flow-scroll.mjs`
+- The runtime owner can run `scripts/test-render-flow-scroll.mjs` after building
   for the About contribution chart's contained-scroll contract. The render-flow
   validator must still reject unclipped content and containers outside the viewport.
 - Run `ASTRO_TELEMETRY_DISABLED=1 npm run build` when output generation matters,
@@ -132,8 +188,12 @@ GitHub override: CONTRIBUTING.md | Defines portfolio branch naming, Harness chec
   - npm run test:jose-parity-measurements
   - REFERENCE_BASE_URL=https://www.joseocando.com CANDIDATE_BASE_URL=<local-url> npm run test:jose-parity before claiming visual match.
 - If Playwright or browser-rendered validation is blocked by sandbox/runtime permissions, report blocked with the exact command and blocker, run the nearest meaningful static/build fallback, and do not claim visual parity.
-- Keep managed and host browser evidence separate: source, build, static, and HTML checks stay in the managed sandbox; rendered proof may use only an existing approved external Chrome/CDP endpoint connected to an immutable trusted artifact. Do not host-execute a dirty/current checkout, add `--no-sandbox`, reinstall Playwright/Chromium, or widen filesystem roots. A browser extension or MCP connection proves neither CLI authentication nor provider credentials.
-- For the approved macOS CDP recovery route, the runtime owner starts a fresh disposable profile outside the managed sandbox, verifies the listener once, then runs `CHROME_CDP_URL=http://127.0.0.1:9223 REFERENCE_BASE_URL=https://www.joseocando.com CANDIDATE_BASE_URL=http://127.0.0.1:4323 npm run test:jose-parity:cdp`. Use a unique `mktemp -d` user-data directory for each run and remove only that directory after Chrome exits; do not reuse an authenticated profile for a private claim. Do not point the client at the app port (`4323`) unless that process exposes a CDP websocket. Never enumerate browser tabs or reuse a profile across runs.
+- Keep source, build, static and HTML checks in the managed sandbox. Use
+  [Browser testing and Playwright](#browser-testing-and-playwright) for rendered
+  checks. For host verification use an immutable trusted artifact. Do not
+  host-execute a dirty checkout, add `--no-sandbox`, widen filesystem roots,
+  enumerate browser tabs or reuse authenticated profiles. A browser connection
+  proves neither CLI authentication nor provider credentials.
 - Report validation as exact commands with pass, fail, or blocked, plus what the evidence proves and does not prove.
 - For changes to the tracked environment projection or debt validator, add a
   focused contract test. Inspect newly visible debt before updating the
