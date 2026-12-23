@@ -55,7 +55,7 @@ const home = here ? "/" : "";
     <div id="toc" popover>
       <Button type="button" variant="outline" className="ml-auto flex" popoverTarget="toc" popoverTargetAction="hide">Close</Button>
       <nav aria-label="All chapters">
-        {chapters.map(({ href, name }) => <a href={href} aria-current={pages[name] === here ? "page" : undefined} onclick="this.closest('[popover]').hidePopover()">{name}</a>)}
+        {chapters.map(({ href, name }) => <a href={href} aria-current={here && pages[name] === here ? "page" : undefined} onclick="this.closest('[popover]').hidePopover()">{name}</a>)}
       </nav>
       <hr />
       <nav aria-label="Other sections">
@@ -96,10 +96,12 @@ const home = here ? "/" : "";
       // Chapter titles are "#" under a "##" chapter number. They look right, but a screen reader would
       // hear a dozen page titles, so announce each one a level below its number.
       document.querySelectorAll("article > h2 ~ h1").forEach((title) => title.setAttribute("aria-level", "3"));
+      // A chapter link starts with "/#", so compare the page it goes to, not how it is written.
+      const toThisPage = (link) => link.hash && link.pathname === location.pathname;
       // Picking a chapter takes keyboard and screen reader focus there, so Tab carries on from it.
       document.getElementById("toc").addEventListener("click", (event) => {
-        const link = event.target.closest("a[href^='#']");
-        const section = link && document.getElementById(link.hash.slice(1));
+        const link = event.target.closest("a");
+        const section = link && toThisPage(link) && document.getElementById(link.hash.slice(1));
         if (!section) return;
         document.getElementById("toc").hidePopover();
         setTimeout(() => {
@@ -111,7 +113,7 @@ const home = here ? "/" : "";
       document.getElementById("toc").addEventListener("beforetoggle", (event) => {
         if (event.newState !== "open") return;
         let here, nearest = -Infinity;
-        for (const link of event.target.querySelectorAll("a[href^='#']")) {
+        for (const link of [...event.target.querySelectorAll("a")].filter(toThisPage)) {
           link.removeAttribute("aria-current");
           const section = document.getElementById(link.hash.slice(1));
           if (!section) continue;
