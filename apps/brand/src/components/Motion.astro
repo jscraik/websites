@@ -29,8 +29,8 @@ const tools = ["Copy", "Save", "Share"];
       <h3>Appearing and leaving</h3>
       <p>Start at 95%, never at nothing. Leaving is quicker than arriving.</p>
       <div class="mt-pair">
-        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-card mt-near">Saved</div></div></figure>
-        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="mt-card mt-zero">Saved</div></div></figure>
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-ghost" aria-hidden="true"><i></i><i></i><i></i></div><div class="mt-dialog mt-near"><b>Delete project?</b><span><em>Cancel</em><em class="go">Delete</em></span></div></div><small class="mt-note">scale .95 → 1 · 200ms in, 150ms out</small></figure>
+        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="mt-ghost" aria-hidden="true"><i></i><i></i><i></i></div><div class="mt-dialog mt-zero"><b>Delete project?</b><span><em>Cancel</em><em class="go">Delete</em></span></div></div><small class="mt-note">scale 0 → 1 · grows from nothing</small></figure>
       </div>
       <button type="button" class="mt-btn" data-toggle aria-pressed="true">Show and hide</button>
     </div>
@@ -39,8 +39,8 @@ const tools = ["Copy", "Save", "Share"];
       <h3>Menus grow from their button</h3>
       <p>Set the starting point to the thing you pressed.</p>
       <div class="mt-pair">
-        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage top"><span class="mt-chip">Options</span><ul class="mt-menu mt-from-button"><li>Rename</li><li>Copy link</li></ul></div></figure>
-        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage top"><span class="mt-chip">Options</span><ul class="mt-menu mt-from-middle"><li>Rename</li><li>Copy link</li></ul></div></figure>
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage top"><div class="mt-row"><b>Skills SDK</b><span class="mt-chip">Options</span></div><ul class="mt-menu mt-from-button mt-under"><li>Rename</li><li>Copy link</li></ul></div><small class="mt-note">origin: top left, at the button</small></figure>
+        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage top"><div class="mt-row"><b>Skills SDK</b><span class="mt-chip">Options</span></div><ul class="mt-menu mt-from-middle mt-under"><li>Rename</li><li>Copy link</li></ul></div><small class="mt-note">origin: centre of the menu</small></figure>
       </div>
       <button type="button" class="mt-btn" data-toggle aria-pressed="false">Open and close</button>
     </div>
@@ -49,8 +49,8 @@ const tools = ["Copy", "Save", "Share"];
       <h3>Buttons answer a press</h3>
       <p>Shrink to 97%. You feel it more than you see it.</p>
       <div class="mt-pair">
-        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><button type="button" class="mt-btn mt-fill mt-press">Press me</button></div></figure>
-        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><button type="button" class="mt-btn mt-fill">Press me</button></div></figure>
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-ask"><b>Release notes</b><span>Ready to share with the team.</span><button type="button" class="mt-btn mt-fill mt-press">Publish</button></div></div><small class="mt-note">scale .97 · 120ms</small></figure>
+        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="mt-ask"><b>Release notes</b><span>Ready to share with the team.</span><button type="button" class="mt-btn mt-fill">Publish</button></div></div><small class="mt-note">no answer to the press</small></figure>
       </div>
     </div>
 
@@ -58,8 +58,8 @@ const tools = ["Copy", "Save", "Share"];
       <h3>Hover without flicker</h3>
       <p>Move what is inside, not the thing your pointer is on. Try the bottom edge.</p>
       <div class="mt-pair">
-        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-hover-child"><div class="mt-card">Hover me</div></div></div></figure>
-        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="mt-card mt-hover-self">Hover me</div></div></figure>
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-hover-child"><div class="mt-card">Hover me</div></div></div><small class="mt-note">only the inside moves</small></figure>
+        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="mt-card mt-hover-self">Hover me</div></div><small class="mt-note">the hover target moves away</small></figure>
       </div>
     </div>
 
@@ -67,8 +67,8 @@ const tools = ["Copy", "Save", "Share"];
       <h3>Tooltips in a row</h3>
       <p>The first one waits. Its neighbours answer at once.</p>
       <div class="mt-pair">
-        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-tools" data-skip>{tools.map((t) => <button type="button" class="mt-btn">{t}<span class="mt-label" aria-hidden="true">{t} this</span></button>)}</div></div></figure>
-        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="mt-tools">{tools.map((t) => <button type="button" class="mt-btn">{t}<span class="mt-label" aria-hidden="true">{t} this</span></button>)}</div></div></figure>
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-tools" data-skip>{tools.map((t) => <button type="button" class="mt-btn">{t}<span class="mt-label" aria-hidden="true">{t} this</span></button>)}</div></div><small class="mt-note">wait 500ms once, then none</small></figure>
+        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="mt-tools">{tools.map((t) => <button type="button" class="mt-btn">{t}<span class="mt-label" aria-hidden="true">{t} this</span></button>)}</div></div><small class="mt-note">wait 500ms every time</small></figure>
       </div>
     </div>
 
@@ -76,8 +76,8 @@ const tools = ["Copy", "Save", "Share"];
       <h3>Room to tap</h3>
       <p>The dashed line is what your finger can hit. Count your hits.</p>
       <div class="mt-pair">
-        <figure><figcaption class="mt-do">Do: 44 px</figcaption><div class="mt-stage"><button type="button" class="mt-tiny big" aria-label="Add, large target">+</button><output>0 hits</output></div></figure>
-        <figure><figcaption class="mt-dont">Don’t: 24 px</figcaption><div class="mt-stage"><button type="button" class="mt-tiny" aria-label="Add, small target">+</button><output>0 hits</output></div></figure>
+        <figure><figcaption class="mt-do">Do: 44 px</figcaption><div class="mt-stage"><button type="button" class="mt-tiny big" aria-label="Add, large target">+</button><output>0 hits</output></div><small class="mt-note">44 × 44 px to hit</small></figure>
+        <figure><figcaption class="mt-dont">Don’t: 24 px</figcaption><div class="mt-stage"><button type="button" class="mt-tiny" aria-label="Add, small target">+</button><output>0 hits</output></div><small class="mt-note">24 × 24 px to hit</small></figure>
       </div>
     </div>
 
@@ -85,8 +85,8 @@ const tools = ["Copy", "Save", "Share"];
       <h3>A little blur hides the seam</h3>
       <p>When two states overlap, blur joins them. Turn on slow motion to see it.</p>
       <div class="mt-pair">
-        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-swap mt-blur"><span>Saving</span><span>Saved ✓</span></div></div></figure>
-        <figure><figcaption class="mt-dont">Without</figcaption><div class="mt-stage"><div class="mt-swap"><span>Saving</span><span>Saved ✓</span></div></div></figure>
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-swap mt-blur"><span>Saving</span><span>Saved ✓</span></div></div><small class="mt-note">crossfade + 2px blur</small></figure>
+        <figure><figcaption class="mt-dont">Without</figcaption><div class="mt-stage"><div class="mt-swap"><span>Saving</span><span>Saved ✓</span></div></div><small class="mt-note">crossfade, two words at once</small></figure>
       </div>
       <button type="button" class="mt-btn" data-toggle aria-pressed="false">Change state</button>
     </div>
@@ -99,8 +99,8 @@ const tools = ["Copy", "Save", "Share"];
       <h3>Order by importance</h3>
       <p>The title moves first and furthest. The gaps shrink. All done in under 300 ms.</p>
       <div class="mt-pair">
-        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage" data-good><div class="mt-page"><b data-part>SkillsProof</b><span data-part>Which checks passed.</span><em data-part>Read more</em><small data-part>New</small></div></div></figure>
-        <figure><figcaption class="mt-dont">Don’t: even</figcaption><div class="mt-stage"><div class="mt-page"><b data-part>SkillsProof</b><span data-part>Which checks passed.</span><em data-part>Read more</em><small data-part>New</small></div></div></figure>
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage" data-good><div class="mt-page"><b data-part>SkillsProof</b><span data-part>Which checks passed.</span><em data-part>Read more</em><small data-part>New</small></div></div><small class="mt-note">250 → 150ms · gaps shrink</small></figure>
+        <figure><figcaption class="mt-dont">Don’t: even</figcaption><div class="mt-stage"><div class="mt-page"><b data-part>SkillsProof</b><span data-part>Which checks passed.</span><em data-part>Read more</em><small data-part>New</small></div></div><small class="mt-note">300ms each · 150ms apart</small></figure>
       </div>
       <button type="button" class="mt-btn" data-play="lead">Play</button>
     </div>
@@ -109,8 +109,8 @@ const tools = ["Copy", "Save", "Share"];
       <h3>Gaps close as things leave</h3>
       <p>The others move up while the item fades, not after.</p>
       <div class="mt-pair">
-        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage" data-good><ul class="mt-list"><li>Draft</li><li>Review</li><li>Publish</li></ul></div></figure>
-        <figure><figcaption class="mt-dont">Don’t: jump</figcaption><div class="mt-stage"><ul class="mt-list"><li>Draft</li><li>Review</li><li>Publish</li></ul></div></figure>
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage" data-good><ul class="mt-list"><li>Draft</li><li>Review</li><li>Publish</li></ul></div><small class="mt-note">fade and move together</small></figure>
+        <figure><figcaption class="mt-dont">Don’t: jump</figcaption><div class="mt-stage"><ul class="mt-list"><li>Draft</li><li>Review</li><li>Publish</li></ul></div><small class="mt-note">fade, then jump</small></figure>
       </div>
       <button type="button" class="mt-btn" data-play="leave">Remove and put back</button>
     </div>
@@ -119,8 +119,8 @@ const tools = ["Copy", "Save", "Share"];
       <h3>One entrance per box</h3>
       <p>The panel arrives with its words already inside.</p>
       <div class="mt-pair">
-        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage" data-good><div class="mt-panel"><span>Profile</span><span>Billing</span><span>Sign out</span></div></div></figure>
-        <figure><figcaption class="mt-dont">Don’t: twice</figcaption><div class="mt-stage"><div class="mt-panel"><span>Profile</span><span>Billing</span><span>Sign out</span></div></div></figure>
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage" data-good><div class="mt-panel"><span>Profile</span><span>Billing</span><span>Sign out</span></div></div><small class="mt-note">one move · 200ms</small></figure>
+        <figure><figcaption class="mt-dont">Don’t: twice</figcaption><div class="mt-stage"><div class="mt-panel"><span>Profile</span><span>Billing</span><span>Sign out</span></div></div><small class="mt-note">the box, then every row</small></figure>
       </div>
       <button type="button" class="mt-btn" data-play="panel">Play</button>
     </div>
@@ -129,8 +129,8 @@ const tools = ["Copy", "Save", "Share"];
       <h3>Swap views together</h3>
       <p>The old view leaves while the new one arrives.</p>
       <div class="mt-pair">
-        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage" data-good><div class="mt-views"><span>Checking…</span><span>All passed ✓</span></div></div></figure>
-        <figure><figcaption class="mt-dont">Don’t: queue</figcaption><div class="mt-stage"><div class="mt-views"><span>Checking…</span><span>All passed ✓</span></div></div></figure>
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage" data-good><div class="mt-views"><span>Checking…</span><span>All passed ✓</span></div></div><small class="mt-note">the two overlap</small></figure>
+        <figure><figcaption class="mt-dont">Don’t: queue</figcaption><div class="mt-stage"><div class="mt-views"><span>Checking…</span><span>All passed ✓</span></div></div><small class="mt-note">the new one waits 250ms</small></figure>
       </div>
       <button type="button" class="mt-btn" data-play="swap">Play</button>
     </div>
@@ -257,7 +257,7 @@ const tools = ["Copy", "Save", "Share"];
   .mt h3 { margin: 0; font: var(--bw-heading-weight) var(--bw-text-h3) / 1.2 var(--bw-heading); }
   .mt-cell > p { margin: 0; color: var(--body); font-size: var(--bw-text-label); }
   .mt-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: auto; }
-  .mt figure { display: grid; grid-template-rows: auto 1fr; gap: 8px; margin: 0; min-width: 0; }
+  .mt figure { display: grid; grid-template-rows: auto 1fr auto; gap: 8px; margin: 0; min-width: 0; }
   .mt figcaption { font: var(--bw-text-label) var(--bw-mono); }
   .mt-do::before { content: "✓ "; }
   .mt-dont::before { content: "✕ "; }
@@ -265,6 +265,19 @@ const tools = ["Copy", "Save", "Share"];
   .mt-dont { color: var(--bw-bad); }
   .mt-stage { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; height: 11rem; padding: 12px; background: var(--bg); font-size: var(--bw-text-label); }
   .mt-stage.top { justify-content: flex-start; }
+  .mt-note { color: var(--body); font: var(--bw-text-label) / 1.4 var(--bw-mono); }
+  /* Small stand-ins for a real screen, so each rule is shown on something you would build. */
+  .mt-ghost { position: absolute; inset: 16px; display: grid; align-content: start; gap: 8px; }
+  .mt-ghost i { height: 12px; border-radius: 8px; background: var(--line); opacity: .4; }
+  .mt-ghost i:first-child { width: 50%; }
+  .mt-dialog { position: relative; display: grid; gap: 12px; width: min(100%, 12rem); padding: 16px; border-radius: 16px; background: var(--tile); box-shadow: var(--bw-shadow-floating); }
+  .mt-dialog span { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+  .mt-dialog em { padding: 4px 8px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--line); font-style: normal; }
+  .mt-dialog em.go { background: var(--fg); color: var(--bg); box-shadow: none; }
+  .mt-stage:has(.mt-ask, .dt-usage) { height: auto; min-height: 11rem; }
+  .mt-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; align-self: stretch; }
+  .mt-ask { display: grid; gap: 8px; width: min(100%, 13rem); padding: 16px; border-radius: 16px; background: var(--tile); box-shadow: var(--bw-shadow-raised); }
+  .mt-ask span { color: var(--body); }
   /* The right way is in colour, the wrong way is not. The colour stays the same in dark mode, so everything on it does too. */
   .mt-do + .mt-stage { --fg: var(--bw-ink); --body: var(--bw-ink); --tile: var(--bw-paper); --bg: var(--bw-paper); --focus: var(--bw-ink); --input: var(--bw-ink); --ring: var(--bw-ink); --line: var(--bw-ink-55); background: var(--bw-blue); color: var(--bw-ink); }
   #details .mt-do + .mt-stage { background: var(--bw-ai-orange); }

@@ -12,8 +12,8 @@ import { Input } from "@brainwav/brand-kit/ui/input";
       <h3>A quick flick closes it</h3>
       <p>Speed counts as well as distance. The right one only counts distance, so it ignores the same quick flick.</p>
       <div class="mt-pair">
-        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage dt-phone"><div class="dt-sheet" data-sheet="speed"><i></i><b>Filters</b><span>Drag me down</span></div></div></figure>
-        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage dt-phone"><div class="dt-sheet" data-sheet="distance"><i></i><b>Filters</b><span>Drag me down</span></div></div></figure>
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage dt-phone"><div class="dt-sheet" data-sheet="speed"><i></i><b>Filters</b><span>Drag me down</span></div></div><small class="mt-note">far enough, or fast enough</small></figure>
+        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage dt-phone"><div class="dt-sheet" data-sheet="distance"><i></i><b>Filters</b><span>Drag me down</span></div></div><small class="mt-note">only past half way</small></figure>
       </div>
       <button type="button" class="mt-btn" data-flick="sheet">Flick both</button>
     </div>
@@ -22,8 +22,8 @@ import { Input } from "@brainwav/brand-kit/ui/input";
       <h3>It lands where you threw it</h3>
       <p>Throw the box at a corner. It should keep going. The right one falls back to whichever corner is nearest.</p>
       <div class="mt-pair">
-        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage dt-room"><div class="dt-box" data-throw="ahead"></div></div></figure>
-        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage dt-room"><div class="dt-box" data-throw="nearest"></div></div></figure>
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage dt-room"><div class="dt-box" data-throw="ahead"></div></div><small class="mt-note">where the throw was heading</small></figure>
+        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage dt-room"><div class="dt-box" data-throw="nearest"></div></div><small class="mt-note">the nearest corner</small></figure>
       </div>
       <button type="button" class="mt-btn" data-flick="throw">Throw both</button>
     </div>
@@ -35,7 +35,7 @@ import { Input } from "@brainwav/brand-kit/ui/input";
         {[["mt-do", "Do", true], ["mt-dont", "Don’t", false]].map(([kind, label, repeat]) => (
           <figure><figcaption class={kind as string}>{label}</figcaption><div class="mt-stage"><div class="dt-step" data-repeat={repeat ? "" : undefined}>
             <button type="button" class="mt-btn" data-by="-1" aria-label="Fewer seats">−</button><output>5</output><button type="button" class="mt-btn" data-by="1" aria-label="More seats">+</button>
-          </div><span>seats</span></div></figure>
+          </div><span>seats</span></div><small class="mt-note">{kind === "mt-do" ? "400ms, then every 60ms" : "one press, one step"}</small></figure>
         ))}
       </div>
     </div>
@@ -44,8 +44,8 @@ import { Input } from "@brainwav/brand-kit/ui/input";
       <h3>Numbers that stay put</h3>
       <p>Every digit is the same width, so nothing beside it moves while it counts.</p>
       <div class="mt-pair">
-        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><p class="dt-count tabular"><b data-count>1,204</b> checks</p></div></figure>
-        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><p class="dt-count"><b data-count>1,204</b> checks</p></div></figure>
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="dt-usage dt-count tabular"><span>Checks run this week</span><p><b data-count>1,204</b> checks</p><dl><dt>Passed</dt><dd>1,187</dd><dt>Failed</dt><dd>17</dd></dl></div></div><small class="mt-note">tabular-nums</small></figure>
+        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="dt-usage dt-count"><span>Checks run this week</span><p><b data-count>1,204</b> checks</p><dl><dt>Passed</dt><dd>1,187</dd><dt>Failed</dt><dd>17</dd></dl></div></div><small class="mt-note">proportional digits</small></figure>
       </div>
       <button type="button" class="mt-btn" data-run="count">Count up</button>
     </div>
@@ -54,8 +54,8 @@ import { Input } from "@brainwav/brand-kit/ui/input";
       <h3>Save the space first</h3>
       <p>Hold a picture’s place before it arrives, so the words never jump.</p>
       <div class="mt-pair">
-        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage top"><div class="dt-post held"><i></i><b>Skills SDK</b><span>Read the case study</span></div></div></figure>
-        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage top"><div class="dt-post"><i></i><b>Skills SDK</b><span>Read the case study</span></div></div></figure>
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage top"><div class="dt-post held"><i></i><b>Skills SDK</b><span>Read the case study</span></div></div><small class="mt-note">space held from the start</small></figure>
+        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage top"><div class="dt-post"><i></i><b>Skills SDK</b><span>Read the case study</span></div></div><small class="mt-note">words jump when it lands</small></figure>
       </div>
       <button type="button" class="mt-btn" data-run="load">Load again</button>
     </div>
@@ -64,8 +64,8 @@ import { Input } from "@brainwav/brand-kit/ui/input";
       <h3>Corners that fit</h3>
       <p>Inner corner = outer corner minus the gap. On the left, 24 − 12 = 12 px. On the right, both are 24 px.</p>
       <div class="mt-pair">
-        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="dt-corner"><i></i></div></div></figure>
-        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="dt-corner same"><i></i></div></div></figure>
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="dt-corner"><i></i></div></div><small class="mt-note">24 − 12 = 12 px inside</small></figure>
+        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="dt-corner same"><i></i></div></div><small class="mt-note">24 px inside 24 px</small></figure>
       </div>
     </div>
 
@@ -77,7 +77,7 @@ import { Input } from "@brainwav/brand-kit/ui/input";
           <figure><figcaption class={kind as string}>{label}</figcaption><div class="mt-stage dt-menus" data-safe={safe ? "" : undefined}>
             <div class="dt-menu" data-parent><button type="button" data-opens aria-expanded="false">Move <span aria-hidden="true">›</span></button><button type="button">Share</button><button type="button">Rename</button></div>
             <div class="dt-menu" data-sub hidden><button type="button">Inbox</button><button type="button">Files</button><button type="button">Done</button></div>
-          </div></figure>
+          </div><small class="mt-note">{kind === "mt-do" ? "knows where you’re heading" : "reacts to every item"}</small></figure>
         ))}
       </div>
     </div>
@@ -90,7 +90,7 @@ import { Input } from "@brainwav/brand-kit/ui/input";
           <figure><figcaption class={kind as string}>{label}</figcaption><div class="mt-stage" data-dialog={careful ? "careful" : "careless"}>
             <button type="button" class="mt-btn">Rename</button>
             <div class="dt-scrim" hidden><div class="dt-dialog" role="dialog" aria-label="Rename project"><label>Name<Input type="text" defaultValue="Skills SDK" autoComplete="off" spellCheck={false} /></label></div></div>
-          </div></figure>
+          </div><small class="mt-note">{kind === "mt-do" ? "the press must start outside" : "any release outside closes"}</small></figure>
         ))}
       </div>
     </div>
@@ -102,7 +102,7 @@ import { Input } from "@brainwav/brand-kit/ui/input";
         {[["mt-do", "Do", true], ["mt-dont", "Don’t", false]].map(([kind, label, room]) => (
           <figure><figcaption class={kind as string}>{label}</figcaption><div class="mt-stage"><ul class="dt-tasks" data-room={room ? "" : undefined}>
             {["Write the test", "Fix the link", "Check on a phone"].map((task) => <li><button type="button">{task}</button></li>)}
-          </ul></div></figure>
+          </ul></div><small class="mt-note">{kind === "mt-do" ? "the others move aside, 200ms" : "nothing moves until you drop"}</small></figure>
         ))}
       </div>
     </div>
@@ -112,7 +112,7 @@ import { Input } from "@brainwav/brand-kit/ui/input";
       <p>A highlight you move with the keyboard jumps straight there. Easing makes it trail behind your fingers.</p>
       <div class="mt-pair">
         {[["mt-do", "Do", ""], ["mt-dont", "Don’t", "eased"]].map(([kind, label, extra]) => (
-          <figure><figcaption class={kind}>{label}</figcaption><div class="mt-stage"><div class:list={["dt-rows", extra]}><i></i><span>Docs</span><span>Tests</span><span>Review</span><span>Release</span></div></div></figure>
+          <figure><figcaption class={kind}>{label}</figcaption><div class="mt-stage"><div class:list={["dt-rows", extra]}><i></i><span>Docs</span><span>Tests</span><span>Review</span><span>Release</span></div></div><small class="mt-note">{kind === "mt-do" ? "jumps at once" : "trails for 280ms"}</small></figure>
         ))}
       </div>
       <button type="button" class="mt-btn" data-run="keys">Press ↓ four times</button>
@@ -130,7 +130,7 @@ import { Input } from "@brainwav/brand-kit/ui/input";
             <div class="dt-scene" data-show="sheet"><div class="dt-sheet" data-part><b>Share</b><span>Copy link</span></div></div>
             <div class="dt-scene dt-swap" data-show="order" hidden><span data-part>Write the test</span><span data-part>Fix the link</span></div>
             <div class="dt-scene" data-show="slides" hidden><div class="dt-track" data-part><b class="paint ink">Purpose</b><b class="paint blue">Colour</b><b class="paint slate">Voice</b></div></div>
-          </div></figure>
+          </div><small class="mt-note">{kind === "mt-do" ? "turns round from where it is" : "starts from the end point"}</small></figure>
         ))}
       </div>
       <div class="dt-picks">
@@ -145,7 +145,7 @@ import { Input } from "@brainwav/brand-kit/ui/input";
       <p>Press Copy. The label changes, but the button and its neighbour stay where they are.</p>
       <div class="mt-pair">
         {[["mt-do", "Do", "keeps"], ["mt-dont", "Don’t", ""]].map(([kind, label, extra]) => (
-          <figure><figcaption class={kind}>{label}</figcaption><div class="mt-stage"><div class="dt-copy"><button type="button" class:list={["mt-btn", extra]} data-copy><span>Copy</span><span>Copied to clipboard</span></button><button type="button" class="mt-btn">Share</button></div></div></figure>
+          <figure><figcaption class={kind}>{label}</figcaption><div class="mt-stage"><div class="dt-copy"><button type="button" class:list={["mt-btn", extra]} data-copy><span>Copy</span><span>Copied to clipboard</span></button><button type="button" class="mt-btn">Share</button></div></div><small class="mt-note">{kind === "mt-do" ? "space for both labels" : "the button grows and pushes"}</small></figure>
         ))}
       </div>
     </div>
@@ -154,8 +154,8 @@ import { Input } from "@brainwav/brand-kit/ui/input";
       <h3>Soft edges, both themes</h3>
       <p>A card lifts with a soft shadow, which turns into a thin light ring in dark mode. A hard outline looks drawn on.</p>
       <div class="mt-pair">
-        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-card">Card</div></div></figure>
-        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="mt-card dt-hard">Card</div></div></figure>
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-card">Card</div></div><small class="mt-note">soft shadow · ring in dark</small></figure>
+        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="mt-card dt-hard">Card</div></div><small class="mt-note">2px hard border</small></figure>
       </div>
     </div>
 
@@ -163,8 +163,8 @@ import { Input } from "@brainwav/brand-kit/ui/input";
       <h3>Mind the browser bar</h3>
       <p>On a phone, size the page to what you can see (<code>100dvh</code>). At <code>100vh</code> the bar covers the button.</p>
       <div class="mt-pair">
-        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="dt-mini fits"><b>Send</b><i>browser bar</i></div></div></figure>
-        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="dt-mini"><b>Send</b><i>browser bar</i></div></div></figure>
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="dt-mini fits"><b>Send</b><i>browser bar</i></div></div><small class="mt-note">height: 100dvh</small></figure>
+        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="dt-mini"><b>Send</b><i>browser bar</i></div></div><small class="mt-note">height: 100vh</small></figure>
       </div>
     </div>
 
@@ -478,7 +478,12 @@ import { Input } from "@brainwav/brand-kit/ui/input";
   .dt-step { display: flex; align-items: center; gap: 8px; }
   .dt-step .mt-btn { width: 44px; padding: 0; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
   .dt-step output { min-width: 3ch; text-align: center; }
-  .mt-stage .dt-count { margin: 0; }
+  .dt-usage { display: grid; gap: 4px; width: min(100%, 13rem); padding: 12px 16px; border-radius: 16px; background: var(--tile); box-shadow: var(--bw-shadow-raised); }
+  .dt-usage > span, .dt-usage dt { color: var(--body); }
+  .dt-usage p { margin: 0; }
+  .dt-usage dl { display: grid; grid-template-columns: 1fr auto; gap: 4px; margin: 0; padding-top: 8px; border-top: 1px solid var(--line); }
+  .dt-usage dd { margin: 0; }
+  .dt-usage.tabular dd { font-variant-numeric: tabular-nums; }
   .dt-count b { font: 400 var(--bw-text-h2) / 1 var(--bw-sans); font-variant-numeric: proportional-nums; }
   .dt-count.tabular b { font-variant-numeric: tabular-nums; }
   .dt-post { display: grid; gap: 4px; align-self: stretch; }
