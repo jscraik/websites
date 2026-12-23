@@ -422,6 +422,36 @@ Take the six project names from the type comparison. Ask which two are easiest t
 
 **Proposed direction.** Give movement a specific job. On a cover, a cluster can resolve into a recognisable subject. In a tool, show “Searching 12 files” only when the tool knows the count. Stop the movement as soon as a result or error arrives. With motion off, the words alone should tell someone whether to wait, read or retry.
 
+### 43 · William Ryan
+
+[William Ryan](https://amwill.dev/) introduces himself with a shell prompt and a portrait, then offers numbered routes to projects, activity, writing and demos. The prompt makes sense because his work concerns coding agents.
+
+For SkillsBar, put a selected skill’s name and installed version beside the first sentence. A reader can see what the tool inspects before launching the demo. Leave terminal styling to an example that someone can actually run.
+
+### 44 · How to Design an Animation
+
+[kciter’s article](https://kciter.so/posts/how-to-design-animation/en/) asks what drives a changing value. Treat that as a design decision before choosing an easing curve.
+
+In a comparison, let the divider follow the pointer exactly. Let the selected version follow the reader’s choice. A short transition can settle the divider after release. Reverse halfway and check that both the picture and the label agree. Never let a timer announce that a check has finished.
+
+### 45 · Good CSS
+
+[Good CSS](https://good-css.com/) groups 48 specimens by problems such as layout, interaction and scrolling. A reader can enter through the problem at hand.
+
+For the guide, try the same long project name in a narrow row and a wide one. Keep the type size fixed and compare wrapping with truncation. If the distinguishing word disappears, show a second line. Put the reason next to the specimen so someone can use it without reading the whole chapter.
+
+### 46 · Beautiful UI
+
+[Beautiful UI](https://www.beautifului.dev/) lists an expired approval alongside an active approval. Compare that with Thinking Orbs. An activity indicator helps while someone waits. An expired request needs an explanation and a way forward.
+
+Keep the original request visible in the same position. Say what expired and whether anything changed. Offer a fresh review when available. Test the return visit with someone who has forgotten what they were approving.
+
+### 47 · Dithering Studio
+
+[Dithering Studio](https://ditheringstudio.com/en/) has a [guide to dithering](https://ditheringstudio.com/en/Education/Basics) that distinguishes a repeating threshold pattern from distributing tonal error to nearby pixels. This narrows the portrait question in study 40.
+
+Hold the crop, resolution and two colours steady. Compare ordered Bayer dithering with error diffusion on the same face. Follow the cheek into shadow at thumbnail size, then inspect the marks at full size. Record which preserves the expression and which makes the pattern itself the subject. The answers may differ.
+
 ## What carries from one opening to the next
 
 Jamie picked [seven Aura sites](README.md#aura-selections-awaiting-review) across two batches. The pages were unavailable for inspection. The question for this group is whether the attraction survives a change of subject.
@@ -497,7 +527,7 @@ For each comparison, record the context, the choice, what lost, Jamie’s reason
 
 ## Evidence and limits
 
-- Studies 40–42 use public documentation and page text. The comparisons are proposals. The effects, course content and live transitions were not tested. [Particle Badge](README.md#neuform-selections-awaiting-review) remains a catalogue entry.
+- Studies 40–47 use public documentation and page text. Study 47 uses the educational guide because the editor returned no readable text. The comparisons are proposals. The effects, course content and live transitions were not tested. [Particle Badge](README.md#neuform-selections-awaiting-review) and [Telescope](README.md#telescope-awaiting-review) remain catalogue entries.
 
 - The first 29 studies cover 21 sites and four web apps on Mobbin, two personal portfolios and two AI for UI pages. Retool and Mobbin each appear twice because their sites and working interfaces solve different problems.
 - Studies 30–35 draw on published project descriptions and website content, including the Awwwards archive. Studies 36–39 use Jamie’s four supplied stills in order. The two [X links](README.md#graphic-references) could not be verified. No animation or authorship is inferred from the stills.

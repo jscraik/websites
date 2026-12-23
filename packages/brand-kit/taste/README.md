@@ -1,6 +1,6 @@
 # Taste library
 
-Jamie’s selections · 42 studies · 14 awaiting visual review
+Jamie’s selections · 47 studies · 15 awaiting visual review
 
 **Jamie’s signature.** A calm editorial interface gives one intricate, computationally expressive piece of work room to draw the eye. Start with the [creative brief](DIRECTION.md#my-creative-direction). Check [what Jamie chose and turned down](DECISIONS.md) before carrying a reference into a design.
 
@@ -157,6 +157,15 @@ The earlier notes cover more than the measured [Work gallery](https://www.joseoc
 | [40 · Paper Shaders](DIRECTION.md#40--paper-shaders) | Does the same portrait survive a smaller crop in halftone and dither? |
 | [41 · Shift Nudge](DIRECTION.md#41--shift-nudge) | Can the reader spot the difference before reading the critique? |
 | [42 · Thinking Orbs](DIRECTION.md#42--thinking-orbs) | Can someone tell what the tool is doing with motion paused? |
+| [43 · William Ryan](DIRECTION.md#43--william-ryan) | Which detail tells a reader who built the tool and what it does? |
+| [44 · How to Design an Animation](DIRECTION.md#44--how-to-design-an-animation) | Should a change follow time, input or the actual state of the work? |
+| [45 · Good CSS](DIRECTION.md#45--good-css) | Can one small specimen teach a choice at two widths? |
+| [46 · Beautiful UI](DIRECTION.md#46--beautiful-ui) | Does an expired decision explain how to recover? |
+| [47 · Dithering Studio](DIRECTION.md#47--dithering-studio) | Which pattern preserves detail with only two colours? |
+
+### Telescope awaiting review
+
+[Telescope Studio · Architecture](https://studio.telescope.fyi/~/architecture) was unavailable for inspection. Check what the collection presents before drawing conclusions about its subjects or layout.
 
 ### Aura selections awaiting review
 

@@ -2,6 +2,12 @@
 
 What Jamie chose or turned down while building the brand guide. [DIRECTION.md](DIRECTION.md) explains the thinking; this file records the answers. Newest first.
 
+## Creative direction
+
+Jamie confirmed the contrast between a calm editorial interface and a visually complex, computationally expressive object. Keep the surrounding layout easy to read and give the subject room to reward a closer look. See the [creative brief](DIRECTION.md#my-creative-direction).
+
+When Jamie compares two versions, record what was being designed, which version won, what was rejected, the reason Jamie gave and where the choice applies. Leave an unknown reason open. Keep interpretations and untested alternatives in [controlled comparisons](DIRECTION.md#controlled-comparisons).
+
 ## Chosen
 
 | Date | Decision |
