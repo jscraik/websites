@@ -6,7 +6,7 @@ import Page from "../components/Page.astro";
 import DotRing from "../components/DotRing.astro";
 import ColourTable from "../components/System";
 import ColourModes from "../components/ColourModes.astro";
-import { ColourStudies } from "../components/Practice";
+import { ColourRelationships, ColourStudies } from "../components/Practice";
 import "../components/chapter.css";
 
 const { name, title, next, body } = chapter("Colour");
@@ -25,6 +25,13 @@ const pairs = [["Ink on Paper", "ink", "paper"], ["Ink on Blue", "ink", "blue"],
   const ratio = (high + 0.05) / (low + 0.05);
   return { label, text, field, ratio: ratio.toFixed(2), reads: ratio >= 4.5 };
 });
+const relationships = pairs.filter(({ field }) => field === "blue" || field === "ai-orange")
+  .sort((a, b) => Number(a.reads) - Number(b.reads))
+  .map(pair => ({
+    ...pair,
+    textLight: light(design.colors[pair.text]),
+    fieldLight: light(design.colors[pair.field]),
+  }));
 ---
 <Page title="Colour | brAInwav brand guide" here={pages.Colour}>
   <main id="top" class="ch">
@@ -46,6 +53,21 @@ const pairs = [["Ink on Paper", "ink", "paper"], ["Ink on Blue", "ink", "blue"],
         ))}
       </ul>
       <p class="sr-only" role="status" id="copied"></p>
+    </section>
+
+    <section class="ch-part" id="colour-relationships" aria-labelledby="relationships-title">
+      <div>
+        <h2 id="relationships-title">Colour relationships</h2>
+        <p>Orange and Blue catch the eye together. They’re almost equally bright, so the words nearly disappear when you switch to greyscale.</p>
+        <p>Try Ink on either colour. Can you still read the words in greyscale?</p>
+        <details class="colour-notes">
+          <summary>How the comparison works</summary>
+          <p>Each grey matches the relative luminance of the original colour. The ratio compares the text with its background. We use 4.5:1 as the minimum for body text.</p>
+          <a href="https://www.adobe.com/uk/creativecloud/design/discover/color-theory.html">Adobe’s guide to colour theory</a>
+          <a href="https://www.figma.com/resource-library/what-is-color-theory/">Figma’s guide to colour theory</a>
+        </details>
+      </div>
+      <ColourRelationships pairs={relationships} client:visible={{ rootMargin: "600px" }} />
     </section>
 
     <section class="ch-part" aria-labelledby="pairs-title">

@@ -123,6 +123,42 @@ function Gutter() {
 
 export const TypeStudies = () => <><Hierarchy /><Measure /><Projects /></>
 export const ColourStudies = () => <><Status /><Accent /></>
+
+type ColourPair = {
+  label: string, text: string, field: string, ratio: string, reads: boolean,
+  textLight: number, fieldLight: number
+}
+
+// Equal linear RGB channels preserve relative luminance when the hue is removed.
+function sampleColour(token: string, luminance: number, grey: boolean) {
+  return grey ? `color(srgb-linear ${luminance} ${luminance} ${luminance})` : `var(--bw-${token})`
+}
+
+export function ColourRelationships({ pairs }: { pairs: ColourPair[] }) {
+  const [index, select] = useState(0)
+  const [grey, setGrey] = useState(false)
+  const pair = pairs[index]
+  return <div className="relationship">
+    <div className="relationship-art" aria-hidden="true" style={{
+      color: sampleColour(pair.text, pair.textLight, grey),
+      backgroundColor: sampleColour(pair.field, pair.fieldLight, grey),
+    }}>
+      <span>Build with AI.</span>
+      <svg viewBox="0 0 240 240" fill="currentColor">
+        <circle cx="120" cy="120" r="22" />
+        {[32, 42, 52, 62, 72, 82, 92, 102, 112].map((radius, i) => (
+          <circle key={radius} cx="120" cy="120" r={radius} fill="none" stroke="currentColor"
+            strokeWidth={8 - i * .75} strokeLinecap="round" pathLength={Math.round(radius * .6) * 10} strokeDasharray="0 10" />
+        ))}
+      </svg>
+    </div>
+    <div className="relationship-result">
+      <output><strong>{pair.ratio}:1</strong> {pair.reads ? "Clear for body text" : "Too faint for body text"}</output>
+      <Toggle variant="filled" pressed={grey} onPressedChange={setGrey}>Greyscale</Toggle>
+    </div>
+    <Options title="Text and background" values={pairs.map(item => item.label)} value={index} change={select} />
+  </div>
+}
 const spacingSteps = [
   [4, "Label to value"], [8, "Icon to text"], [12, "Related controls"],
   [16, "Paragraphs"], [24, "Content groups"], [32, "Component padding"],

@@ -29,6 +29,15 @@ test("Foundations starts with the release results and depth visible for comparis
   assert.match(section, /Installed build untested/)
 })
 
+test("colour relationships starts with the low-contrast pair and offers both Ink alternatives", () => {
+  const study = colour.split('id="colour-relationships"')[1].split("</section>")[0]
+  assert.equal(study.match(/name="study-text-and-background"/g)?.length, 3)
+  assert.match(study, /<output><strong>1\.01/)
+  assert.match(study, /Too faint for body text/)
+  assert.match(study, /Orange on Blue[\s\S]*Ink on Blue[\s\S]*Ink on Orange/)
+  assert.match(study, /aria-pressed="false"[^>]*>Greyscale/)
+})
+
 test("colour modes pair the same roles and type specimens expose four measurements", () => {
   const panels = colour.split('id="colour-modes"')[1].split("</section>")[0].split('class="mode"').slice(1)
   assert.equal(panels.length, 2)
