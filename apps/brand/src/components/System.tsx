@@ -16,7 +16,7 @@ function channels(colour: string) {
   canvas.fillRect(0, 0, 1, 1)
   return Array.from(canvas.getImageData(0, 0, 1, 1).data).slice(0, 3)
 }
-const light = (colour: string) =>
+export const light = (colour: string) =>
   channels(colour).map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
     .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0)
 

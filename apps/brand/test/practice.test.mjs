@@ -109,8 +109,28 @@ test("the spacing reference renders ten actual-size bars and starts at the icon 
   assert.match(scale, /<input(?=[^>]*name="spacing-step")(?=[^>]*value="8")[^>]*checked/)
 })
 
+test("the task index links seven families to working examples", () => {
+  const index = html.split('aria-labelledby="families"')[1].split("</nav>")[0]
+  assert.equal(index.match(/<strong>/g)?.length, 7)
+  const links = [...index.matchAll(/href="#([^"]+)"/g)]
+  assert.ok(links.length >= 14)
+  for (const [, target] of links) assert.equal(html.split(' id="' + target + '"').length, 2, target)
+})
+
+test("studies render their starting points before hydration", () => {
+  const release = html.split('id="result-study"')[1].split('id="input-examples"')[0]
+  assert.match(release, /data-layout="Row"/)
+  assert.match(release, /Installed build untested/)
+  for (const state of ["Loading", "Empty", "Error", "Unavailable", "Success"]) assert.ok(release.includes(state))
+  assert.ok(html.includes('id="icon-filter"'))
+  assert.ok(html.includes("Copy JSX"))
+  assert.ok(html.includes("var(--bw-action)"))
+  const access = html.split('id="accessibility"')[1].split("</section>")[0]
+  for (const name of ["Show targets", "200% text", "Remove colour", "Reduce motion", 'role="status"']) assert.ok(access.includes(name), name)
+})
+
 test("direct links land on one interactive section, even before client scripts run", () => {
-  for (const id of ["spacing-lab", "motion", "details", "components"]) {
+  for (const id of ["spacing-lab", "motion", "details", "components", "accessibility"]) {
     assert.ok(html.includes('href="#' + id + '"'), "Add " + id + " to Contents");
     assert.equal(html.split(' id="' + id + '"').length, 2, "Give " + id + " one unique target");
     assert.match(html, new RegExp('<section[^>]* id="' + id + '"'));

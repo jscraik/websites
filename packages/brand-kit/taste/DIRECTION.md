@@ -16,6 +16,19 @@ This brief interprets the [recorded choices](DECISIONS.md). Use the [reference c
 
 **Jamie has not designed brainwav.io yet.** The brand foundations, product names and confirmed link labels can inform experiments. The site structure, navigation hierarchy, page layouts, journeys and final visual treatment remain open. Label every studio screen as a proposal. A working demonstration in this guide never approves a website design.
 
+### How to show a system at work
+
+**Proposed for the private guide.** Use one labelled sample release throughout. These studies leave the design of brainwav.io open.
+
+- **Start with the task.** Group components by what a reader wants to do. Link each family to working examples. Give an icon a purpose, a visible label and a size in context.
+- **Trace a decision.** Follow a colour from its value through its semantic role to the words or control it paints. Switch themes with the same content in place. Explain what stays fixed.
+- **Compare layouts.** Show one result as a row for scanning, a card for a decision, a collection for comparison and an expanded view for investigation. Keep the chosen version and any warning visible as the space changes.
+- **Design the wait and the way back.** Reserve room while loading. Distinguish no results, failure, unavailable actions and success. Give a reason and a useful next step. Keep input and focus through recovery.
+- **Make access testable.** Follow the keyboard focus, inspect the hit area, double the text and remove colour and movement. Check whether the status still makes sense. Record what a screen reader actually announces separately.
+- **Keep the identity.** Borrow the organisation of Plus UI and the changes of scale in the supplied Apps in ChatGPT boards. Use our own type, rules, colour roles and shared components.
+
+Compare the groupings in [Ant Design](https://ant.design/components/overview) and [The Component Gallery](https://component.gallery/). Use [Carbon](https://www.carbondesignsystem.com/), [Gestalt](https://gestalt.pinterest.systems/), [Lightning](https://www.lightningdesignsystem.com/2e1ef8501/p/755aff-components) and [21st](https://21st.dev/community/components) as further references when reviewing an example. A reference does not add a dependency or approve a pattern.
+
 ### How to test a design against this taste
 
 These are proposed checks. Start with the reader’s task and keep the words and artwork fixed while changing one thing.

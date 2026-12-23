@@ -155,14 +155,14 @@ test("Colour has its own page, and nothing it said is lost", () => {
   for (const [, href] of colour.matchAll(/<a\b[^>]*?href="#([^"]+)"/g)) assert.ok(colour.includes(`id="${href}"`), href);
 });
 
-test("Contents describes all five interactive examples on home and chapter pages", () => {
+test("Contents describes all six interactive examples on home and chapter pages", () => {
   const colour = readFileSync(new URL("colour/index.html", output), "utf8");
   for (const [page, prefix] of [[html, ""], [colour, "/"]]) {
     const examples = page.match(/<nav[^>]*aria-labelledby="examples-title"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
     assert.ok(examples);
     const links = [...examples.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(([, href]) => href);
-    assert.deepEqual(links, ["foundations", "spacing-lab", "motion", "details", "components"].map(id => prefix + "#" + id));
-    assert.equal(examples.match(/<small>[^<]+<\/small>/g)?.length, 5);
+    assert.deepEqual(links, ["foundations", "spacing-lab", "motion", "details", "components", "accessibility"].map(id => prefix + "#" + id));
+    assert.equal(examples.match(/<small>[^<]+<\/small>/g)?.length, 6);
   }
 });
 

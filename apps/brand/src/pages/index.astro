@@ -1,5 +1,9 @@
 ---
 import { ButtonStates } from "../components/Decisions";
+import AccessStudy from "../components/AccessStudy";
+import ResultStudy from "../components/ResultStudy";
+import Families from "../components/Families.astro";
+import "../components/labs.css";
 import { frontmatter as design } from "@brainwav/brand-kit/design";
 import { chapters, home, moved } from "../guide";
 import Page from "../components/Page.astro";
@@ -121,15 +125,23 @@ const tiles = [
         <h2 id="components-title">Components</h2>
         <p>Try an empty form or simulate a failed save. “Portfolio” marks patterns used on jscraik.com. “New” marks proposals for brainwav.io.</p>
         <nav class="study-links" aria-label="Component examples">
-          <a href="#button-states">Button states</a><a href="#component-button">Buttons</a><a href="#component-enquiry-form">Forms</a>
-          <a href="#component-carousel">Carousel</a><a href="#component-toasts">Toasts</a><a href="#component-status-messages">Status messages</a>
+          <a href="#families">Browse by task</a><a href="#result-study">Compare layouts</a>
+          <a href="#release-states">Response states</a><a href="#accessibility">Accessibility</a>
         </nav>
       </div>
       {/* The demos start just before you reach them, so the first screen loads no React. */}
-      <Fields client:visible={{ rootMargin: "600px" }} />
+      <Families />
+      <ResultStudy client:visible={{ rootMargin: "600px" }} />
+      <div id="input-examples"><Fields client:visible={{ rootMargin: "600px" }} /></div>
       <ComponentPractice client:visible={{ rootMargin: "600px" }} />
       <ButtonStates client:visible={{ rootMargin: "600px" }} />
       <Showcase client:visible={{ rootMargin: "600px" }} chapters={chapters} />
+    </section>
+    <section id="accessibility" class="show" aria-labelledby="access-title">
+      <div class="show-intro"><h2 id="access-title">Accessibility</h2>
+        <p>Try the sample with a keyboard, larger type or fewer visual cues. These checks cover one example.</p>
+      </div>
+      <AccessStudy client:visible={{ rootMargin: "600px" }} />
     </section>
   </main>
 </Page>

@@ -1,6 +1,9 @@
 ---
 // The decided basics, shown, followed by the files they come from.
 import { sources } from "../sources";
+import { frontmatter as design } from "@brainwav/brand-kit/design";
+import IconLibrary from "./IconLibrary";
+import TokenStudy from "./TokenStudy";
 import { SpacingStudies } from "./Practice";
 import { Composition, Simplicity } from "./Decisions";
 import Measurements from "./Measurements.astro";
@@ -18,7 +21,8 @@ const icons = [
     <h2 id="foundations-title">Foundations</h2>
     <p>How much room does an icon need? What makes a panel look like it sits above the page?</p>
     <nav class="study-links" aria-label="Foundations examples">
-      <a href="#icon-sizes">Icon sizes</a><a href="#surface-depth">Shape and depth</a>
+      <a href="#icon-sizes">Icon sizes</a><a href="#icon-library">Icon library</a>
+      <a href="#token-study">Colour tokens</a><a href="#surface-depth">Shape and depth</a>
       <a href="#proportion">Proportion</a><a href="#simplicity">Simplicity</a><a href="#guide-sources">Source files</a>
     </nav>
   </div>
@@ -40,6 +44,8 @@ const icons = [
       {icons.map(([Icon, label]) => <li><Icon aria-hidden="true" size={24} /><span>{label}</span></li>)}
     </ul>
   </div>
+  <IconLibrary client:visible={{ rootMargin: "600px" }} />
+  <TokenStudy client:visible={{ rootMargin: "600px" }} roles={design.roles} />
   <div class="fd-grid">
     <div class="fd-cell">
       <h3 id="surface-depth">Shape and depth</h3>
