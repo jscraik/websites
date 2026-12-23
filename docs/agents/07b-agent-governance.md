@@ -181,9 +181,22 @@ evidence lanes. The `pr-pipeline` workflow validates pull requests, including
 the `security-scan` job and the report-only `snyk-dependency-scan` job. Its
 main-only `publish-pages` job validates and uploads the checked-out `dist/`
 artifact through the restricted `cloudflare-pages-production` context after
-the required source, audit, security, and dependency jobs succeed. A local
-build or a passing PR check does not prove that the Pages context, custom
-domain, or hosted deployment is ready.
+the required source, audit, security, and dependency jobs succeed.
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:468a1d6cd32bb5f0424058d0238cbd8baaa79aa120679da85d1e9d7330e19019 -->
+
+The publication executor provisions jq if missing and verifies it before source
+validation. The native release rehearsal validates the publication job graph;
+it does not run the jq bootstrap. The bootstrap has no local automated check,
+and its live installation remains unverified until the hosted `publish-pages`
+run.
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+A local build or a passing PR check does not prove
+that the Pages context, custom domain, or hosted deployment is ready.
 ## Native governance pilot
 
 Compare the new CircleCI checks with the existing jobs at the same PR head. A green run covers the candidate it evaluated. Before retiring the old docs job, verify companion updates and account for its metadata, lifecycle, contradiction and release-path checks. Keep the existing required checks during the pilot.

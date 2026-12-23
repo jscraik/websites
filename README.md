@@ -46,7 +46,8 @@ documentation, source checks and Astro diagnostics. Omit `--fast` to check
 for growth against the repository debt baseline too. See [Codestyle](CODESTYLE.md)
 for the files covered by the strict rules.
 CircleCI governance jobs check the executor's Node version against the
-contributor pin before installing dependencies.
+contributor pin before installing dependencies. The production publish job also
+provisions jq before source validation so Codestyle can inspect package scripts.
 
 Useful local checks:
 

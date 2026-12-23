@@ -67,7 +67,8 @@ CircleCI runs `npm run codestyle:foundation` before `npm run lint`.
 The governance executor supplies Node. When updating the contributor pin,
 align the image tag, LTS check and mise link in `.circleci/config.yml`.
 Use the versions of Node, Biome and Vale pinned in `.mise.toml` to reproduce
-those checks locally. Run `mise exec -- npm run validate:source` separately
+those checks locally. The production job verifies jq before source validation;
+missing or failed tool installation must stop publication. Run `mise exec -- npm run validate:source` separately
 to build the site and check the generated routes.
 
 Harness-managed repositories should keep this baseline available locally before claiming the repo is ready:
