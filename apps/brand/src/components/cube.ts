@@ -5,7 +5,7 @@ export type View = { yaw: number; pitch: number };
 type Cubie = { at: number[]; spin: number[] };
 
 export const home: View = { yaw: -0.4, pitch: 0.29 };
-const size = 1026, quarter = Math.PI / 2, aspect = 1480 / 1400, lens = 5.378, away = 12.26, near = 7, far = 18;
+const quarter = Math.PI / 2, aspect = 1480 / 1400, lens = 5.378, away = 12.26, near = 7, far = 18;
 
 const vertex = `#version 300 es
 in vec3 place, normal, along, down, paint; in vec2 uv, start;
@@ -20,7 +20,7 @@ void main() {
 const fragment = `#version 300 es
 precision highp float;
 in vec3 n, t, b, tint; in vec2 p; flat in vec2 from;
-uniform sampler2D tiles; uniform highp sampler2DArray styles; uniform vec3 core; uniform float ground;
+uniform sampler2D tiles, glass; uniform highp sampler2DArray styles; uniform vec3 core; uniform float ground; uniform vec2 frame;
 out vec4 colour;
 float box(vec2 q, float half_, float r) { vec2 d = abs(q) - half_ + r; return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0) - r; }
 vec3 lit(vec3 base, vec2 q, float half_, float r, float bevel, float blur) {
@@ -36,7 +36,8 @@ vec3 lit(vec3 base, vec2 q, float half_, float r, float bevel, float blur) {
   return mix(made, core, smoothstep(-blur, blur, d));
 }
 void main() {
-  if (ground >= 0.0) { float a = 1.0 - smoothstep(0.2, 1.0, length(p)); a *= 0.7 * ground; colour = vec4(core * a, a); return; }
+  if (ground >= 0.0) { float a = 1.0 - smoothstep(0.2, 1.0, length(p)); // It fades before the edge of the picture, so it never ends in a straight line.
+    vec2 rim = min(gl_FragCoord.xy, frame - gl_FragCoord.xy) / frame; a *= 0.7 * ground * smoothstep(0.0, 0.14, min(rim.x, rim.y)); colour = vec4(core * a, a); return; }
   vec2 q = p - 0.5;
   if (tint.r < 0.0) { colour = vec4(core * 0.8, 1.0); return; }
   float soft = fwidth(p.x) + 0.001;
@@ -45,12 +46,8 @@ void main() {
     float side = tint.r - 1.0;
     vec2 spot = (from + p) / 3.0;
     if (side == 3.0) {
-      // Reeded glass: upright ribs bend the picture, more at the edge of a square and as the side turns away.
-      float rib = fract(p.x * 9.0) - 0.5;
-      vec2 bend = vec2(rib * 0.028 + n.x * 0.012, 0.0) + q * smoothstep(0.3, 0.5, max(abs(q.x), abs(q.y))) * 0.05;
-      base = texture(styles, vec3(clamp(spot + bend, 0.0, 1.0), side)).rgb;
-      float shine = pow(max(0.0, 1.0 - abs(rib + 0.22 - n.x * 0.3) * 5.0), 3.0);
-      base = base * (0.86 + 0.2 * cos(rib * 6.283)) + shine * 0.2 + smoothstep(0.09, 0.0, abs(q.x + q.y * 0.6 + 0.1 - n.x * 0.8)) * 0.1;
+      // The glass is bent by Paper Shaders, in PortraitCube.tsx. This adds the light that slides over it as the side turns.
+      base = texture(glass, spot).rgb + smoothstep(0.09, 0.0, abs(q.x + q.y * 0.6 + 0.1 - n.x * 0.8)) * 0.1;
     } else base = texture(styles, vec3(spot, side)).rgb;
   } else {
     vec2 cell = p * 27.0, id = clamp(floor(cell), 0.0, 26.0);
@@ -72,7 +69,7 @@ const turns = [turnX, turnY, turnZ];
 const times = (a: number[], b: number[]) => [0, 1, 2].flatMap((c) => [0, 1, 2].map((r) => a[r] * b[c * 3] + a[r + 3] * b[c * 3 + 1] + a[r + 6] * b[c * 3 + 2]));
 const move3 = (m: number[], v: number[]) => [0, 1, 2].map((r) => m[r] * v[0] + m[r + 3] * v[1] + m[r + 6] * v[2]);
 
-export function makeCube(canvas: HTMLCanvasElement, tiles: TexImageSource, styles: CanvasImageSource, hex: string) {
+export function makeCube(canvas: HTMLCanvasElement, tiles: TexImageSource, styles: HTMLImageElement, hex: string) {
   const gl = canvas.getContext("webgl2", { alpha: true, antialias: true, premultipliedAlpha: true });
   if (!gl) return null;
   const ink = [1, 3, 5].map((i) => parseInt(hex.trim().slice(i, i + 2), 16) / 255);
@@ -124,7 +121,8 @@ export function makeCube(canvas: HTMLCanvasElement, tiles: TexImageSource, style
   for (const kind of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, kind, gl.NEAREST);
   gl.activeTexture(gl.TEXTURE1);
   gl.bindTexture(gl.TEXTURE_2D_ARRAY, gl.createTexture());
-  gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 10, gl.RGBA8, size, size, 5);
+  const size = styles.naturalWidth;
+  gl.texStorage3D(gl.TEXTURE_2D_ARRAY, Math.floor(Math.log2(size)), gl.RGBA8, size, size, 5);
   const cut = document.createElement("canvas"), pen = cut.getContext("2d", { willReadFrequently: true })!;
   cut.width = cut.height = size;
   for (let i = 0; i < 5; i++) { pen.drawImage(styles, 0, -i * size); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, size, size, 1, gl.RGBA, gl.UNSIGNED_BYTE, cut); }
@@ -134,11 +132,18 @@ export function makeCube(canvas: HTMLCanvasElement, tiles: TexImageSource, style
   // Keeps the sides that lean away sharp, where the device can.
   const sharp = gl.getExtension("EXT_texture_filter_anisotropic");
   if (sharp) gl.texParameterf(gl.TEXTURE_2D_ARRAY, sharp.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+  gl.activeTexture(gl.TEXTURE2);
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  // Until the bent glass arrives, that side shows the plain picture.
+  pen.drawImage(styles, 0, -3 * size); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cut); gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  for (const kind of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, kind, gl.CLAMP_TO_EDGE);
+  if (sharp) gl.texParameterf(gl.TEXTURE_2D, sharp.TEXTURE_MAX_ANISOTROPY_EXT, 8);
   const uniform = (name: string) => gl.getUniformLocation(program, name);
-  const spot = { spin: uniform("spin"), view: uniform("view"), at: uniform("at"), ground: uniform("ground"), camera: uniform("camera") };
+  const spot = { spin: uniform("spin"), view: uniform("view"), at: uniform("at"), ground: uniform("ground"), camera: uniform("camera"), frame: uniform("frame") };
   gl.uniform2f(uniform("depth"), (far + near) / (far - near), (-2 * far * near) / (far - near));
   gl.uniform3fv(uniform("core"), ink);
-  gl.uniform1i(uniform("tiles"), 0); gl.uniform1i(uniform("styles"), 1);
+  gl.uniform1i(uniform("tiles"), 0); gl.uniform1i(uniform("styles"), 1); gl.uniform1i(uniform("glass"), 2);
   gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
   // How far the furthest corner reaches, where 1 is the edge of the picture. A corner that would be cut off moves the lens back.
@@ -157,6 +162,7 @@ export function makeCube(canvas: HTMLCanvasElement, tiles: TexImageSource, style
     // Draws one frame. A move can be part-way: its layer is turned, but the cubies only change place in finish().
     draw(view: View, [axis, layer, turn]: Move = [1, 0, 0]) {
       gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform2f(spot.frame, canvas.width, canvas.height);
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       const seen = times(turnX(view.pitch), turnY(view.yaw)), part = turns[axis](turn), fit = Math.min(1, 0.97 / reach(seen, part, [axis, layer, turn]));
       gl.uniform4f(spot.camera, lens * fit, lens * aspect * fit, away, 0.1 * fit);
@@ -170,6 +176,10 @@ export function makeCube(canvas: HTMLCanvasElement, tiles: TexImageSource, style
         gl.uniform3fv(spot.at, moving ? move3(part, at) : at);
         gl.drawArrays(gl.TRIANGLES, i * 36, 36);
       });
+    },
+    glass(from: HTMLCanvasElement) {
+      gl.activeTexture(gl.TEXTURE2);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, from); gl.generateMipmap(gl.TEXTURE_2D);
     },
     finish([axis, layer, turn]: Move) {
       const whole = turns[axis](Math.round(turn / quarter) * quarter).map(Math.round);

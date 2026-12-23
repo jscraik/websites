@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react"
+import { FlutedGlass, type PaperShaderElement } from "@paper-design/shaders-react"
+import { Pause, Play } from "lucide-react"
 import { Button } from "@brainwav/brand-kit/ui/button"
 import { ToggleGroup, ToggleGroupItem } from "@brainwav/brand-kit/ui/toggle-group"
 import { home, makeCube, type Move } from "./cube"
@@ -27,10 +29,11 @@ const facing = (yaw: number, pitch: number) => (pitch > 0.72 ? "Dots" : pitch < 
 
 type Controls = { show: (style: string) => void; spin: () => void; stop: () => void }
 
-export default function PortraitCube({ still, tiles, sheet, alt }: { still: string; tiles: string; sheet: string; alt: string }) {
+export default function PortraitCube({ still, tiles, sheet, alt, tile = false }: { still: string; tiles: string; sheet: string; alt: string; tile?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null), controls = useRef<Controls>(null)
   const [ready, setReady] = useState(false), [spinning, setSpinning] = useState(false), [calm, setCalm] = useState(false)
-  const [side, setSide] = useState(styles[0])
+  const [side, setSide] = useState(styles[0]), [pane, setPane] = useState<{ image: string; ink: string; paper: string } | null>(null)
+  const glassRef = useRef<PaperShaderElement>(null)
 
   useEffect(() => {
     const canvas = canvasRef.current!, gone = new AbortController(), { signal } = gone
@@ -42,6 +45,15 @@ export default function PortraitCube({ still, tiles, sheet, alt }: { still: stri
     let held: { id: number; x: number; y: number; yaw: number; pitch: number; moved: boolean; trail: { x: number; y: number; t: number }[] } | null = null
 
     const draw = () => cube?.draw({ yaw: yaw.at, pitch: pitch.at }, queue.length ? [queue[0][0], queue[0][1], queue[0][2] * ease(turned / moveTime)] : [1, -1, rest.at])
+    // Bends the glass a little more as the cube turns, and copies it across only when it has changed.
+    let bent = NaN
+    const bend = () => {
+      const mount = glassRef.current?.paperShaderMount
+      if (!mount || Math.abs(yaw.at - bent) < 0.004) return
+      bent = yaw.at
+      cube!.glass(mount.canvasElement)
+      mount.setUniforms({ u_shift: Math.sin(yaw.at * 2) * 0.35 })
+    }
     const tick = (now: number) => {
       frame = 0
       const dt = Math.min((now - last) / 1000, 0.04)
@@ -66,9 +78,9 @@ export default function PortraitCube({ still, tiles, sheet, alt }: { still: stri
           cube!.finish(queue.shift()!); turned = 0
           if (!queue.length) rest.to = resting
         }
-      } else settle(rest, dt)
-      draw()
-      if (visible && (auto || (queue.length && !frozen) || held?.moved || [yaw, pitch, rest].some((s) => s.at !== s.to || s.speed))) wake()
+      } else if (!frozen) settle(rest, dt)
+      bend(); draw()
+      if (visible && (auto || (queue.length && !frozen) || held?.moved || (frozen ? [yaw, pitch] : [yaw, pitch, rest]).some((s) => s.at !== s.to || s.speed))) wake()
     }
     const wake = () => { if (!frame) { frame = requestAnimationFrame(tick); if (performance.now() - last > 100) last = performance.now() } }
     let resting = twist
@@ -98,7 +110,8 @@ export default function PortraitCube({ still, tiles, sheet, alt }: { still: stri
       stop() { auto = false; frozen = true; pace = 0; yaw.speed = pitch.speed = 0; pitch.to = pitch.at; setSpinning(false) },
     }
 
-    canvas.addEventListener("pointerdown", (event) => {
+    // On a tile the cube sits on a link, so it turns but cannot be dragged.
+    if (!tile) canvas.addEventListener("pointerdown", (event) => {
       if (held || event.button !== 0) return
       held = { id: event.pointerId, x: event.clientX, y: event.clientY, yaw: yaw.at, pitch: pitch.at, moved: false, trail: [] }
     }, { signal })
@@ -154,18 +167,35 @@ export default function PortraitCube({ still, tiles, sheet, alt }: { still: stri
     const load = async (src: string) => { const image = new Image(); image.src = src; await image.decode(); return image }
     Promise.all([load(tiles), load(sheet)]).then(([small, large]) => {
       if (signal.aborted) return
-      cube = makeCube(canvas, small, large, getComputedStyle(canvas).getPropertyValue("--bw-ink"))
+      const colour = (name: string) => getComputedStyle(canvas).getPropertyValue(`--bw-${name}`).trim(), ink = colour("ink")
+      cube = makeCube(canvas, small, large, ink)
       if (!cube) return
       size.observe(canvas); seen.observe(canvas); setReady(true)
+      if (tile) return
+      const plain = document.createElement("canvas")
+      plain.width = plain.height = large.width
+      plain.getContext("2d")!.drawImage(large, 0, -3 * large.width)
+      setPane({ image: plain.toDataURL("image/webp", 0.9), ink, paper: colour("paper") })
     }).catch(() => { /* The still picture stays. */ })
     return () => { gone.abort(); size.disconnect(); seen.disconnect(); cancelAnimationFrame(frame) }
-  }, [tiles, sheet])
+  }, [tiles, sheet, tile])
 
+  if (tile) return (
+    <div className="ch-cube" data-ready={ready || undefined} data-spinning={spinning || undefined}>
+      <div className="ch-turn">
+        <img src={still} width="1480" height="1400" alt={alt} />
+        <canvas ref={canvasRef} aria-hidden="true" />
+      </div>
+      {ready && !calm && <Button variant="ghost" size="icon" aria-label={spinning ? "Stop the cube" : "Spin the cube"} onClick={() => (spinning ? controls.current?.stop() : controls.current?.spin())}>{spinning ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}</Button>}
+    </div>
+  )
   return (
     <div className="ch-cube" data-ready={ready || undefined} data-side={side} data-spinning={spinning || undefined}>
       <div className="ch-turn">
         <img src={still} width="1480" height="1400" alt={alt} draggable={false} />
         <canvas ref={canvasRef} aria-hidden="true" />
+        {pane && <FlutedGlass ref={glassRef} className="ch-glass" aria-hidden="true" image={pane.image} colorBack={pane.ink} colorShadow={pane.ink} colorHighlight={pane.paper}
+          size={0.7} distortionShape="prism" distortion={0.4} shadows={0.25} highlights={0.15} edges={0} minPixelRatio={1} maxPixelCount={600000} webGlContextAttributes={{ preserveDrawingBuffer: true }} />}
       </div>
       <div className="ch-sides">
         <ToggleGroup type="single" variant="filled" spacing={1} value={side} onValueChange={(next) => next && controls.current?.show(next)} aria-label="Style to show" className="grid grid-cols-3 sm:flex sm:flex-wrap sm:justify-center">

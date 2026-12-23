@@ -15,6 +15,9 @@ import openMessaging from "@brainwav/brand-kit/assets/opening-messaging.png?url"
 import openMotion from "@brainwav/brand-kit/assets/opening-motion.png?url";
 import openType from "@brainwav/brand-kit/assets/opening-type.svg?url";
 import openVoice from "@brainwav/brand-kit/assets/opening-voice.webp?url";
+import voiceSheet from "@brainwav/brand-kit/assets/portrait-styles-small.webp?url";
+import voiceTiles from "@brainwav/brand-kit/assets/portrait-tiles.png?url";
+import PortraitCube from "../components/PortraitCube";
 import tabIcon from "@brainwav/brand-kit/assets/tab-icon.svg?url";
 import openHandover from "@brainwav/brand-kit/assets/opening-handover.png?url";
 
@@ -55,14 +58,13 @@ const tiles = [
         <p>One foundation for Jamie’s portfolio and the brAInwav studio. Pick a chapter.</p>
       </div>
       <div class="art" aria-hidden="true" style="background-image:var(--art)"></div>
-      {tiles.map(({ href, name, kind }) => (
-        <a class={kind} href={href}>
+      {tiles.map(({ href, name, kind }) => {
+        const link = <a class={kind} href={href}>
           <span class="t">{name}</span>
           <div class="sp" aria-hidden="true">
             {name === "Purpose" && <span class="verbs">Resume.<br />Direct.<br />Verify.</span>}
             {name === "Colour" && ["ai-orange", "blue", "paper", "ink"].map((name) => <i style={`background:var(--bw-${name})`} class={name === "ink" ? "dark" : ""}>{design.colors[name].toUpperCase()}</i>)}
             {name === "Type and imagery" && <><img src={openType} width="1120" height="740" alt="" /><small>Newsreader<br />Geist</small></>}
-            {name === "Voice" && <img src={openVoice} width="1480" height="1400" alt="" />}
             {name === "Artwork" && <img src={tabIcon} width="64" height="64" alt="" />}
             {name === "Positioning" && <><strong>Skills SDK</strong><span>by brAInwav</span></>}
             {name === "Messaging" && <img src={openMessaging} width="1152" height="864" alt="" />}
@@ -70,8 +72,10 @@ const tiles = [
             {name === "Print and presentations" && <><div class="back">Build with AI.<br />Know what worked.</div><div class="front"><b>br<em>AI</em>nwav</b>Jamie Scott Craik</div></>}
             {name === "Handover" && <><div><span>✓ Local checks passed</span><span>○ Installed build untested</span><span>→ Next: compare versions</span></div><img src={openHandover} width="1152" height="864" alt="" /></>}
           </div>
-        </a>
-      ))}
+        </a>;
+        // The cube lies over its link, beside it in the page, because a button cannot go inside a link.
+        return name === "Voice" ? <div class="voice-cell">{link}<PortraitCube client:visible tile still={openVoice} tiles={voiceTiles} sheet={voiceSheet} alt="" /></div> : link;
+      })}
     </nav>
     <article class="bw-reading">
       {home.map(({ html, name, href, about }) => (

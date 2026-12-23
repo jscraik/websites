@@ -155,4 +155,6 @@ const bytes = (url) => Buffer.from(url.split(",")[1], "base64");
 const small = await sharp(bytes(grid)).png({ palette: true }).toFile(assets + "portrait-tiles.png");
 const large = await sharp(bytes(still)).resize(1480).webp({ quality: 84, effort: 6 }).toFile(assets + "opening-voice.webp");
 const sheet = await sharp(bytes(styles)).webp({ quality: 62, effort: 6 }).toFile(assets + "portrait-styles.webp");
-console.log(`portrait-tiles.png ${small.size} bytes, portrait-styles.webp ${Math.round(sheet.size / 1024)} KB, opening-voice.webp ${Math.round(large.size / 1024)} KB`);
+// The home tile is small, so it gets a lighter copy.
+const little = await sharp(bytes(styles)).resize(360).webp({ quality: 60, effort: 6 }).toFile(assets + "portrait-styles-small.webp");
+console.log(`portrait-styles-small.webp ${Math.round(little.size / 1024)} KB, portrait-tiles.png ${small.size} bytes, portrait-styles.webp ${Math.round(sheet.size / 1024)} KB, opening-voice.webp ${Math.round(large.size / 1024)} KB`);

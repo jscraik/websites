@@ -8,6 +8,8 @@ Edit [the guide](../../packages/brand-kit/BRAND-GUIDE.md) and [design settings](
 
 While `npm run dev:brand` is running, http://localhost:4322/lab/covers draws cover images. Click the cover for a new one, move the sliders, then Save or Download PNG. Saved settings go to `lab/saved-covers.json`. The page is never part of a build.
 
+The Voice cube bends its glass with `@paper-design/shaders-react`, and `VoiceCheck.tsx` glows with `voice-glow` while someone reads aloud. On Digital, `AgentCheck.tsx` uses `bot-avatars`, `thinking-orbs`, `border-beam`, `distortion-waves` and `metal-fx`, and `PostPicture.tsx` fetches `img-fx` and `three` only when its button is pressed. `brand-colours.ts` gives them the brand colours.
+
 `node apps/brand/lab/ripple.mjs` redraws the ripple behind the opening words, `node apps/brand/lab/openings.mjs` the pictures that open Messaging, Motion and Handover, `node apps/brand/lab/portrait.mjs /path/to/photo` the six portrait styles and the still picture for the cube that opens Voice, which `src/components/cube.ts` draws and `PortraitCube.tsx` moves (the photo itself is not kept here), and `node apps/brand/lab/letters.mjs` the dot lettering that opens Type and imagery.
 
 ## Chapter pages

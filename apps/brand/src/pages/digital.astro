@@ -5,6 +5,8 @@ import { ArrowRight } from "lucide-react";
 import { chapter, pages } from "../guide";
 import Page from "../components/Page.astro";
 import DotScreen from "../components/DotScreen.astro";
+import AgentCheck from "../components/AgentCheck";
+import PostPicture from "../components/PostPicture";
 import Digital from "../components/Digital.astro";
 import "../components/chapter.css";
 
@@ -54,7 +56,7 @@ const places = [["Website", "One action", "Put it beside the benefit.", "paper",
         <p>Crop to one thing. Ask a question the picture helps to answer.</p>
       </div>
       <div class="ch-post">
-        <img src={cover.src} width={cover.attributes.width} height={cover.attributes.height} loading="lazy" alt="Sample post picture: check a skill before you run it, with three blue traces and one orange dot" />
+        <PostPicture client:visible src={cover.src} width={Number(cover.attributes.width)} height={Number(cover.attributes.height)} alt="Sample post picture: check a skill before you run it, with three blue traces and one orange dot" />
         <p set:html={caption} />
       </div>
     </section>
@@ -72,6 +74,14 @@ const places = [["Website", "One action", "Put it beside the benefit.", "paper",
           <p>Jamie Scott Craik · brAInwav</p>
         </div>
       </div>
+    </section>
+
+    <section class="ch-part" aria-labelledby="agent-title">
+      <div>
+        <h2 id="agent-title">While an agent works</h2>
+        <p>Say what is happening now. Show movement only while something is moving, and stop it when the result arrives.</p>
+      </div>
+      <AgentCheck client:visible={{ rootMargin: "400px" }} />
     </section>
 
     <section class="ch-part stacked" aria-labelledby="words-title">
