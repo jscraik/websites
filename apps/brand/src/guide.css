@@ -225,8 +225,6 @@ article > h2 + h1 { position: relative; margin: -1px 0 3rem; padding: 2rem 0 4re
   header { top: -52px; }
   .site { order: -1; flex: 1 0 100%; }
 }
-:is(.only-editorial, .only-technical) { font-style: normal; }
-:root[data-site="technical"] .only-editorial, :root:not([data-site="technical"]) .only-technical { display: none; }
 /* On the smallest phones the three controls only fit on one row with less padding. */
 @media (max-width: 22rem) { header { gap: .25rem; } header .contents, .theme { padding: 0 .4rem; } }
 
@@ -244,10 +242,6 @@ article > h2 + h1 + p:not(:has(> img)) { max-width: 34ch; margin: 1rem 0; font: 
 
 /* Every section opens in one of the six colours, the same way the chapters do. */
 #foundations { --c: var(--bw-ai-orange); --on: var(--bw-ink); }
-#system { --c: var(--bw-ink); --on: var(--bw-paper); }
-#typography { --c: var(--bw-blue); --on: var(--bw-ink); }
-#colour-lab { --c: var(--bw-slate); --on: var(--bw-paper); }
-#spacing-lab { --c: var(--bw-ai-orange); --on: var(--bw-ink); }
 #motion { --c: var(--bw-ink); --on: var(--bw-paper); }
 #details { --c: var(--bw-blue); --on: var(--bw-ink); }
 #components { --c: var(--bw-ai-orange); --on: var(--bw-ink); }

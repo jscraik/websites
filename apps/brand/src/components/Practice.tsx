@@ -17,18 +17,12 @@ function Options({ title, values, value, change }: {
   </fieldset>
 }
 
-function Study({ title, hint, children }: { title: string, hint: string, children: ReactNode }) {
+// Inside Foundations each study sits under a subject heading, so it is one level down.
+function Study({ title, hint, level: Heading = "h4", children }: { title: string, hint: string, level?: "h3" | "h4", children: ReactNode }) {
   return <div className="try-study">
-    <div><h3>{title}</h3><p>{hint}</p></div>
+    <div><Heading>{title}</Heading><p>{hint}</p></div>
     <div className="try-example">{children}</div>
   </div>
-}
-
-function Chapter({ id, title, children }: { id: string, title: string, children: ReactNode }) {
-  return <section className="show try-chapter" id={id} aria-labelledby={id + "-title"}>
-    <div className="show-intro"><h2 id={id + "-title"}>{title}</h2></div>
-    {children}
-  </section>
 }
 
 function Hierarchy() {
@@ -118,18 +112,14 @@ function Gutter() {
   </Study>
 }
 
-export default function Practice() {
-  return <>
-    <Chapter id="typography" title="Typography"><Hierarchy /><Measure /><Projects /></Chapter>
-    <Chapter id="colour-lab" title="Colour"><Status /><Accent /></Chapter>
-    <Chapter id="spacing-lab" title="Spacing"><Spacing /><Gutter /></Chapter>
-  </>
-}
+export const TypeStudies = () => <><Hierarchy /><Measure /><Projects /></>
+export const ColourStudies = () => <><Status /><Accent /></>
+export const SpacingStudies = () => <><Spacing /><Gutter /></>
 
 function Inspector() {
   const [sample, change] = useState(1)
   const [wrap, setWrap] = useState(1)
-  return <Study title="Keep the version in sight" hint="Switch between sample lists. Try the long name in each layout. With an empty list, check whether the text explains what to do next.">
+  return <Study level="h3" title="Keep the version in sight" hint="Switch between sample lists. Try the long name in each layout. With an empty list, check whether the text explains what to do next.">
     <Options title="Sample list" values={["Short name", "Long name", "Empty"]} value={sample} change={change} />
     <Options title="Layout" values={["Single line", "Allow wrapping"]} value={wrap} change={setWrap} />
     <div className="try-sheet try-inspector" role="status" data-wrap={wrap === 1}>
@@ -187,7 +177,7 @@ export function ComponentPractice() {
   const [delay, setDelay] = useState(0)
   return <>
     <Inspector />
-    <Study title="Try a version check" hint="Local simulation. Submit a blank value, then try 1.2.0 with Enter. Compare the space below the field and the feedback during a slow check.">
+    <Study level="h3" title="Try a version check" hint="Local simulation. Submit a blank value, then try 1.2.0 with Enter. Compare the space below the field and the feedback during a slow check.">
       <Options title="Feedback" values={["Late message", "Reserved space"]} value={mode} change={change} />
       <Options title="Response time" values={["600 ms", "3 seconds"]} value={delay} change={setDelay} />
       <VersionForm mode={mode} delay={delay} />

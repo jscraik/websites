@@ -17,7 +17,7 @@ export type ShowcaseData = {
 export const demo: ShowcaseData = {
   buttons: { save: "Save changes", outline: "Change email", off: "Reset progress", remove: "Delete project", link: "Back to top" },
   email: { hint: "This is a demo. Nothing is sent." },
-  quote: { text: "Build with AI. Know what worked." },
+  quote: { text: "Come back to work you can follow." },
   facts: [
     ["Which fonts do both sites use?", "Newsreader for headings and Geist for text."],
     ["When does something get a shadow?", "Only when it sits on top: a card, a menu or a dialog. Layout tiles stay flat."],

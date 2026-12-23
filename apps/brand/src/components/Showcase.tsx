@@ -144,11 +144,6 @@ function Examples({ data, chapters }: { data: ShowcaseData; chapters: Chapters }
 
   return (
     <div className="show-grid">
-      <Cell title="Type" tag="Portfolio" paint="paint ink" use="Newsreader for headings, Geist for everything you read or press." wide>
-        <p className="spec"><span>Page title</span><b>Check a skill before you run it.</b><code>Newsreader <i className="only-editorial">400</i><i className="only-technical">650</i></code></p>
-        <p className="spec"><span>Body</span><em>Validate the package structure locally. The files stay unchanged.</em><code>Geist 400 · 16px</code></p>
-      </Cell>
-
       <Cell title="Button" tag="Portfolio" use="One orange action per view. Red is only for deleting. Press Save to watch it work.">
         <div className="row">
           <Button className="min-w-40" data-save aria-busy={save === "Saving"} onClick={runSave}>

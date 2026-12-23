@@ -1,5 +1,5 @@
 .try-study { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; padding: 32px 4vw; border-top: 1px solid var(--bw-line); overflow-wrap: anywhere; }
-.try-study h3 { margin: 0 0 12px; font: var(--bw-heading-weight) var(--bw-text-h3)/1.15 var(--bw-heading); }
+.try-study :is(h3, h4) { margin: 0 0 12px; font: var(--bw-heading-weight) var(--bw-text-h3)/1.15 var(--bw-heading); }
 .try-study p { margin: 0; max-width: 38ch; color: var(--bw-muted); }
 .try-example { display: grid; gap: 16px; min-width: 0; grid-template-columns: minmax(0, 1fr); }
 .try-options { padding: 0; margin: 0; border: none; min-width: 0; }

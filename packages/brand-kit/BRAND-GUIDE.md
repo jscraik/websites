@@ -84,6 +84,8 @@ For brAInwav itself, use **assets/tab-icon.svg**: a blue ring around an AI orang
 
 Keep the four core colours first. Reserve the 2023 orange (#f5793b) for archived layouts. Use #fd7b33 for new work.
 
+See [every text colour on every surface](#colour-lab), measured in both themes.
+
 ### Pair by contrast
 <!-- from DESIGN.md: contrast -->
 
@@ -144,6 +146,8 @@ A code marks one of your colours; the steps between are variants of it. Green me
 Set titles and headings in Newsreader, with Georgia or serif as fallback. Use Regular on editorial pages and weight 650 on technical ones. Set subtitles and paragraphs in Geist Regular. Fall back to system-ui, -apple-system, Segoe UI, Arial or sans-serif. Keep normal tracking, with up to −0.02em on large titles. Aim for 60–75 characters per line. Let headings wrap at narrow widths.
 
 Use Geist Mono, with ui-monospace, SFMono-Regular, Consolas or monospace as fallbacks, at 400 or 600 for commands, paths and versions. Keep code copyable.
+
+Try the choices in [the type examples](#typography).
 
 ### Show the work
 Choose one readable screenshot with sample data or a naturally lit photo of a real workspace. Crop distractions and remove private details. Use [Lucide](https://lucide.dev) icons, with a text label. Skip robot faces, stock handshakes and decorative code.

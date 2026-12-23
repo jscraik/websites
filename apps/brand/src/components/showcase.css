@@ -16,10 +16,6 @@
 .cell p { margin: 0; }
 .row.end { justify-content: flex-end; margin-top: 1.25rem; }
 .note { color: var(--body); font-size: var(--bw-text-label); }
-.spec { display: grid; grid-template-columns: 7rem 1fr auto; align-items: baseline; gap: 1rem; }
-.spec span, .spec code { color: var(--body); font: var(--bw-text-label) var(--bw-mono); }
-.spec b { font: var(--bw-heading-weight) var(--bw-text-h2) / 1.2 var(--bw-heading); }
-.spec em { font-style: normal; }
 .show .quote { margin: 0; padding: 0; background: none; box-shadow: none; color: inherit; font: var(--bw-heading-weight) var(--bw-text-h2) / 1.25 var(--bw-heading); overflow-wrap: anywhere; }
 :root[data-theme="dark"] .show .quote { background: none; }
 .slide { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; min-height: 8rem; height: calc(100% - 8px); margin: 4px 0; padding: 16px; background: var(--c); box-shadow: var(--bw-shadow-raised); color: var(--fg); font: var(--bw-heading-weight) var(--bw-text-h3) var(--bw-heading); overflow-wrap: anywhere; text-decoration: none; }
@@ -36,7 +32,6 @@
   .show-intro { padding-top: 4rem; }
   .cell { padding: 24px 4vw; }
   .stage { padding: 16px; }
-  .spec { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
 }
 /* Development only. */
 .data-switch { position: fixed; bottom: 12px; left: 72px; z-index: 5; max-width: calc(100vw - 80px); overflow-x: auto; padding: 4px; border-radius: 12px; background: var(--tile); box-shadow: var(--bw-shadow-floating); }

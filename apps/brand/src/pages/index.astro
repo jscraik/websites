@@ -3,12 +3,12 @@ import { getImage } from "astro:assets";
 import { Content, getHeadings } from "@brainwav/brand-kit/guide";
 import { frontmatter as design } from "@brainwav/brand-kit/design";
 import Showcase from "../components/Showcase";
-import System from "../components/System";
+import { Fields } from "../components/System";
 import Foundations from "../components/Foundations.astro";
 import Digital from "../components/Digital.astro";
 import Motion from "../components/Motion.astro";
 import Details from "../components/Details.astro";
-import Practice, { ComponentPractice } from "../components/Practice";
+import { ComponentPractice } from "../components/Practice";
 import { Moon, Sun } from "lucide-react";
 import neuron from "@brainwav/brand-kit/assets/brainwav.png";
 import icon from "@brainwav/brand-kit/assets/tab-icon.svg?url";
@@ -85,9 +85,8 @@ const tiles = [
       <hr />
       <nav aria-label="Other sections">
         <a href="#foundations" onclick="this.closest('[popover]').hidePopover()">Foundations</a>
-        <a href="#system" onclick="this.closest('[popover]').hidePopover()">The system</a>
-        <a href="#typography" onclick="this.closest('[popover]').hidePopover()">Typography</a>
-        <a href="#colour-lab" onclick="this.closest('[popover]').hidePopover()">Colour comparisons</a>
+        <a href="#typography" onclick="this.closest('[popover]').hidePopover()">Type</a>
+        <a href="#colour-lab" onclick="this.closest('[popover]').hidePopover()">Colour</a>
         <a href="#spacing-lab" onclick="this.closest('[popover]').hidePopover()">Spacing</a>
         <a href="#motion" onclick="this.closest('[popover]').hidePopover()">Motion</a>
         <a href="#details" onclick="this.closest('[popover]').hidePopover()">Small details</a>
@@ -135,9 +134,6 @@ const tiles = [
       <article class="bw-reading"><Content /></article>
       <Digital />
       <Foundations />
-      {/* The demos start just before you reach them, so the first screen loads no React. */}
-      <System client:visible={{ rootMargin: "600px" }} />
-      <Practice client:visible={{ rootMargin: "600px" }} />
       <Motion />
       <Details />
       <section id="components" class="show" aria-labelledby="components-title">
@@ -145,6 +141,8 @@ const tiles = [
           <h2 id="components-title">Components</h2>
           <p>Try each one. “Portfolio” means jscraik.com already has the pattern; “New” is proposed for brainwav.io.</p>
         </div>
+        {/* The demos start just before you reach them, so the first screen loads no React. */}
+        <Fields client:visible={{ rootMargin: "600px" }} />
         <ComponentPractice client:visible={{ rootMargin: "600px" }} />
         <Showcase client:visible={{ rootMargin: "600px" }} chapters={chapters} />
       </section>

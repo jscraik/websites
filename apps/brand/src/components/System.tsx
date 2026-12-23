@@ -41,7 +41,7 @@ function Part({ title, children }: { title: string; children: React.ReactNode })
   return <div className="grid content-start gap-3 border-t border-border px-[4vw] py-10"><h3>{title}</h3>{children}</div>
 }
 
-export default function System() {
+export default function ColourTable() {
   const [theme, setTheme] = useState(0)
   useEffect(() => {
     const watcher = new MutationObserver(() => setTimeout(() => setTheme((n) => n + 1), 100))
@@ -50,11 +50,6 @@ export default function System() {
   }, [])
 
   return (
-    <section id="system" aria-labelledby="system-title" className="show border-b border-border">
-      <div className="show-intro">
-        <h2 id="system-title">The system</h2>
-        <p>Every text colour on every surface, then the parts not shown elsewhere. Switch light and dark at the top.</p>
-      </div>
       <div className="overflow-x-auto px-[4vw] py-10" tabIndex={0} role="region" aria-label="Text colours on each surface">
         <table className="w-full border-collapse">
           <thead><tr><th scope="col" className="text-left">Job</th>{surfaces.map(([name]) => <th scope="col" key={name} className="text-left">{name}</th>)}</tr></thead>
@@ -65,6 +60,12 @@ export default function System() {
           </tbody>
         </table>
       </div>
+  )
+}
+
+// Shown with the other components.
+export function Fields() {
+  return (
       <div className="grid md:grid-cols-2">
         <Part title="Input">
           <Label htmlFor="sys-name">Project name</Label>
@@ -92,6 +93,5 @@ export default function System() {
           <p className="note">A separator is a line, not a shadow.</p>
         </Part>
       </div>
-    </section>
   )
 }
