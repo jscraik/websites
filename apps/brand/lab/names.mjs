@@ -18,10 +18,10 @@ const names = {
 // How much of each cell the letters cover, from 0 to 1, and whether the cell is in the AI. Drawn four times larger, so small dots stay accurate.
 function cover({ font, gap, lines, width, cell }) {
   const zoom = 4, canvas = document.createElement("canvas"), c = canvas.getContext("2d", { willReadFrequently: true });
-  c.font = font.replace("*", 100);
+  c.font = font.replaceAll("*", 100);
   const size = (98 * width * zoom) / Math.max(...lines.map((line) => c.measureText(line.join("")).width));
   canvas.width = width * zoom; canvas.height = Math.ceil(size * gap * (lines.length + 0.4));
-  c.font = font.replace("*", size);
+  c.font = font.replaceAll("*", size);
   lines.forEach((line, row) => { let x = 0; for (const text of line) { c.fillStyle = text === "AI" ? "#f00" : "#00f"; c.fillText(text, x, size * (0.86 + row * gap)); x += c.measureText(text).width; } });
   const { data } = c.getImageData(0, 0, canvas.width, canvas.height), step = cell * zoom, found = [];
   for (let b = 0; b + step <= canvas.height; b += step) for (let a = 0; a + step <= canvas.width; a += step) {
