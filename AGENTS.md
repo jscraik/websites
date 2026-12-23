@@ -168,5 +168,4 @@ on pull requests and main. Production publication depends on successful native
 docs validation. The PR-only release rehearsal verifies this dependency without
 a production context.
 
-The main-only publication executor installs `jq` when it is missing and verifies
-it before `validate:source`. The native release rehearsal tests that bootstrap.
+The separate advisory OSV job uses the root lockfile inventory in .osv-audit.json. The required typecheck status and production release prerequisites remain independent of that job.

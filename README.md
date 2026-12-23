@@ -181,3 +181,5 @@ Playwright commands use .playwright-tmp/, .playwright-cache/, test-results/, and
 CircleCI runs native risk and companion-document checks on pull requests. The native docs gate also runs on main and must succeed before production publication.
 
 The native docs job also checks policy-document frontmatter, governed lifecycle records, and policy consistency. The pull-request release rehearsal waits for both docs jobs to pass and checks the production dependency graph without publishing.
+
+The advisory OSV job scans the npm lockfile and publishes its report as a CircleCI artifact.

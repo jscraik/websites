@@ -55,6 +55,28 @@ jobs:
               node scripts/check-circleci-governance.mjs "$check"
             fi
 
+  osv-audit:
+    docker:
+      - image: cimg/python:3.12.12
+    resource_class: small
+    steps:
+      - checkout
+      - run:
+          name: Scan and verify locked dependencies
+          command: |
+            set -euo pipefail
+            runner_sha=0ebbfcd053124211cf42b124dcc5bdf9eee4083f
+            runner_dir="$(mktemp -d)"
+            trap 'rm -rf -- "$runner_dir"' EXIT
+            git -C "$runner_dir" init --quiet
+            git -C "$runner_dir" fetch --quiet --depth=1 https://github.com/jscraik/.github.git "$runner_sha"
+            git -C "$runner_dir" checkout --quiet --detach FETCH_HEAD
+            test "$(git -C "$runner_dir" rev-parse HEAD)" = "$runner_sha"
+            PYENV_VERSION=3.12.12 pyenv exec python -B "$runner_dir/scripts/osv_audit.py" run \
+              --repository "$PWD" --candidate "$CIRCLE_SHA1" --evidence /tmp/osv-evidence
+      - store_artifacts:
+          path: /tmp/osv-evidence
+
   typecheck-complete:
     docker:
       - image: cimg/node:26.3.0
@@ -559,6 +581,11 @@ workflows:
           name: audit
           check_name: audit
           command: npm run audit
+          filters:
+            tags:
+              ignore: /.*/
+      # The PR controls this caller, so its audit result is advisory.
+      - osv-audit:
           filters:
             tags:
               ignore: /.*/
