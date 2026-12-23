@@ -189,3 +189,12 @@ domain, or hosted deployment is ready.
 Compare the new CircleCI checks with the existing jobs at the same PR head. A green run covers the candidate it evaluated. Before retiring the old docs job, verify companion updates and account for its metadata, lifecycle, contradiction and release-path checks. Keep the existing required checks during the pilot.
 
 The native docs pilot checks companion documents, metadata, lifecycle and policy consistency. Use the companion release rehearsal to verify the production dependency graph on the same pull-request head. The current production docs prerequisite and GitHub required checks still apply.
+
+## Advisory OSV dependency audit
+
+The `osv-audit` CircleCI job is advisory and runs on pull requests. It reads the
+lockfiles listed in `.osv-audit.json` with a runner pinned from `jscraik/.github`
+and stores its evidence as a CircleCI artifact. No required check or production
+release job depends on it. The runner is pinned to the draft commit from
+jscraik/.github#42, which reads npm workspace entries; repin to the merged commit
+once that pull request lands.

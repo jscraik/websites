@@ -463,6 +463,7 @@ check("CircleCI retains check labels and success-only Astro dependency", () => {
   assert.deepEqual(Object.keys(byName).sort(), [
     "pr-template", "dependency-scan",
     "orb-pinning", "lint", "typecheck", "test", "audit",
+    "osv-audit",
     "native-risk-policy-gate", "native-docs-gate", "native-docs-release-rehearsal",
     "check", "memory", "security-scan", "snyk-dependency-scan", "publish-pages", "release-portfolio",
   ].sort());
@@ -480,6 +481,10 @@ check("CircleCI retains check labels and success-only Astro dependency", () => {
   assert.deepEqual(byName.check.filters, byName.typecheck.filters);
   assert.equal(jobs.filter((entry) => entry["run-governance-check"]?.command === "npm run check").length, 0);
   assert.equal(byName.audit.command, "npm run audit");
+  assert.deepEqual(byName["osv-audit"], {
+    job: "osv-audit",
+    filters: byName.audit.filters,
+  });
   assert.equal(byName["dependency-scan"].command, "npm run audit:strict");
   for (const scanner of ["gitleaks detect", "trivy fs", "bash scripts/check-semgrep-full.sh"]) {
     assert.ok(byName["security-scan"].command.includes(scanner));

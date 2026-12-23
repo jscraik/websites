@@ -43,10 +43,12 @@ metadata and omit artwork when it is absent, so changing the featured article
 cannot inherit another article's illustration. Astro validates this strict
 object during content sync; generated-route smoke checks cover both consumers.
 
-Astro's SVGO 4.1.0 uses `css-what` directly and through `css-select`.
-Both request version 7. The override confines 8.1.0 to that SVG processing
-chain. Check selector matching and unused rule removal when updating the pin.
-Remove it once both paths resolve a compatible version and the audit passes.
+Astro's SVGO 4.1.0 uses `css-what` directly and through `css-select`. It asks
+for `css-select` 6, whose `domutils` 3 has published advisories with no fixed 3.x
+release. The overrides use `css-select` 7.0.0, which brings patched `domutils` 4,
+and confine `css-what` 8.1.0 to that SVG processing chain. Check selector
+matching and unused rule removal when updating either pin. Remove them once SVGO
+resolves patched versions itself and the audit passes.
 
 The npm lockfile resolves Astro 7.5.0, Vite 8.4.2, Undici 8.14.1 through
 Unifont, and Zod 4.6.7 through Astro. The Vite release within Astro’s supported
