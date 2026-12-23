@@ -33,6 +33,18 @@ test("icon construction offers the size proofs and starts with the full icon and
   assert.match(study, /data-actual="false"/)
 })
 
+test("platform comparisons expose three studies and a shared 32 px proof", () => {
+  const study = artwork.split('id="icon-platforms"')[1].split("</section>")[0]
+  for (const name of ["Apple", "Windows", "Mobile"]) {
+    assert.equal(study.split(`data-platform="${name}"`).length, 3)
+  }
+  assert.equal(study.match(/name="platform-size"/g)?.length, 4)
+  assert.equal(study.match(/<path /g)?.length, 47)
+  assert.equal(study.match(/width="32" height="32"/g)?.length, 3)
+  assert.match(study, /data-dark="false"/)
+  assert.match(study, /Android adaptive icons/)
+})
+
 test("typography opens with the guide settings before hydration", () => {
   assert.match(type, /href="#type-lab"/)
   assert.equal(type.split('id="type-lab"').length, 2)

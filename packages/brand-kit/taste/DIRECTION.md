@@ -133,6 +133,18 @@ For a native app, start with Apple’s 1024 × 1024 px template. Try three foreg
 
 Compare Default, Dark and Mono. Try a white centre against grey in Mono, then inspect the clear and tinted results on light and dark backgrounds. Check the saved `.icon` in a running Xcode build. Record which appearances and devices you tried. [Apple’s design walkthrough](https://developer.apple.com/videos/play/wwdc2025/361/) shows the export and handover steps.
 
+### Compare the same mark across platforms
+
+Try [IconCreator’s recall check](https://iconcreator.co/blog/app-icon-design-guide). Show the mark briefly, hide it and ask what shape someone remembers. Listen for the ring and its centre before asking about colour or finish.
+
+Keep the centre, silhouette and visual weight recognisable. Start with the same canvas size and background, then change one thing. At 16, 24, 32 and 48 CSS pixels, note when you lose the ring or mistake a branch for part of the outline. These are browser comparisons. Record native checks separately.
+
+- **Apple.** Remove colour to check tonal separation. Preview the actual Mono artwork and moving highlights in [Icon Composer](https://developer.apple.com/icon-composer/). Greyscale alone cannot show either effect.
+- **Windows.** Use [Microsoft’s 48 × 48 grid](https://learn.microsoft.com/en-us/windows/apps/design/iconography/app-icon-design) to spot thin edges. Hide it and check the silhouette on light and dark taskbars. Check that at least half the icon reaches 3:1 contrast against each background.
+- **Mobile.** On [Android](https://developer.android.com/develop/ui/views/launch/icon_design_adaptive), keep the essential shape inside the central 66 dp circle on 108 dp layers. Try different launcher masks. Compare the separate [512 × 512 px Google Play listing image](https://developer.android.com/distribute/google-play/resources/icon-design-specifications) with the first screenshot. For iPhone, use the Apple workflow above.
+
+Use [NewForm’s guidance on visual weight](https://app.newform.community/blog/icon-design-ui-principles-designers-2026) to compare the marks as a family. Treat [icon style trends](https://medium.com/@ariniwrites/a-strategic-guide-to-2026-iconography-trends-how-to-choose-the-right-visual-style-for-your-73833baf2394) as options to test. Keep a treatment only if the mark still reads at the smallest size and [belongs with the store screenshots](https://appscreenshotstudio.com/blog/app-icon-design-2026-the-indie-developer-guide).
+
 ## Where my taste stops
 
 | Recorded rejection | What to do instead |

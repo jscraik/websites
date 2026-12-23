@@ -9,6 +9,7 @@ import { ArrowRight } from "lucide-react";
 import { chapter, pages } from "../guide";
 import FitCheck from "../components/FitCheck";
 import IconConstruction from "../components/IconConstruction";
+import IconPlatforms from "../components/IconPlatforms";
 import Page from "../components/Page.astro";
 import "../components/chapter.css";
 
@@ -106,6 +107,14 @@ const choices = [["160 px and wider", "The neuron", "paper"], ["96 to 159 px", "
           </div>
         </div>
       </details>
+    </section>
+
+    <section class="ch-part stacked" id="icon-platforms" aria-labelledby="platform-title">
+      <div>
+        <h2 id="platform-title">One icon, three platforms</h2>
+        <p>Can you still find the ring when the colour, grid or mask changes? These browser studies use the brAInwav web artwork. Check native builds separately.</p>
+      </div>
+      <IconPlatforms client:visible={{ rootMargin: "400px" }} icon={icon} small={iconSmall} ring={ring} />
     </section>
 
     <section class="ch-part" aria-labelledby="ring-title">
