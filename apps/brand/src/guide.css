@@ -138,7 +138,9 @@ td, th { border-bottom-color: var(--line); }
 body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-synthesis: none; } /* There is no italic font file, so never fake one. */
 h1, h2, h3 { text-wrap: balance; }
 p, li { text-wrap: pretty; }
-a, button, summary { touch-action: manipulation; }
+a, button, summary, input, textarea, select, label { touch-action: manipulation; }
+/* A chapter or section focused from Contents is a place to start, not a control. */
+[tabindex="-1"]:focus { outline: none; }
 .switching, .switching * { transition: none !important; }
 @media (prefers-reduced-motion: no-preference) { .theme:active, .contents:active, .rail button:active { scale: .97; } }
 header .contents { display: none; min-height: 44px; padding: 0 .65rem; border: 0; border-radius: 8px; background: var(--fg); color: var(--bg); font: inherit; font-size: var(--bw-text-label); cursor: pointer; }

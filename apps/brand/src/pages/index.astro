@@ -149,6 +149,20 @@ const tiles = [
       // iOS only shows :active styles once the page listens for touches.
       document.addEventListener("touchstart", () => {}, { passive: true });
       const root = document.documentElement, theme = document.querySelector(".theme"), sites = document.querySelectorAll(".site button");
+      // Chapter titles are "#" under a "##" chapter number. They look right, but a screen reader would
+      // hear a dozen page titles, so announce each one a level below its number.
+      document.querySelectorAll("article > h2 ~ h1").forEach((title) => title.setAttribute("aria-level", "3"));
+      // Picking a chapter takes keyboard and screen reader focus there, so Tab carries on from it.
+      document.getElementById("toc").addEventListener("click", (event) => {
+        const link = event.target.closest("a[href^='#']");
+        const section = link && document.getElementById(link.hash.slice(1));
+        if (!section) return;
+        document.getElementById("toc").hidePopover();
+        setTimeout(() => {
+          if (!section.hasAttribute("tabindex")) section.setAttribute("tabindex", "-1");
+          section.focus({ preventScroll: true });
+        });
+      });
       // Mark the section you are reading each time the contents menu opens.
       document.getElementById("toc").addEventListener("beforetoggle", (event) => {
         if (event.newState !== "open") return;
