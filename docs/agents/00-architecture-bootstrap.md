@@ -188,6 +188,9 @@ entry identity with a fallback for new entries, independently of link overrides.
 `BaseLayout.astro` normalises the route key consumed by editorial CSS so both
 slashless and trailing-slash article requests select the same artwork.
 
+The browser routes below are operator tools. Agents follow the browser rules in
+`AGENTS.md` and record a check that needs local launch or CDP as blocked.
+
 Accessibility and visual suites share `tests/helpers/test.ts`. Without
 `CHROME_CDP_URL` they launch installed stable Chrome with `chromiumSandbox: true`; the approved
 managed-browser recovery path connects to the runtime owner's disposable Chrome
@@ -197,7 +200,7 @@ The test fixture tears down its contexts and lets worker exit disconnect CDP;
 it must not call `browser.close()` on the runtime owner's external Chrome.
 The About contribution chart permits clipped descendants only inside its named,
 keyboard-focusable horizontal scroll region while that region stays within the viewport.
-Run `CHROME_CDP_URL=<approved-endpoint> node --test scripts/test-render-flow-scroll.mjs`
+The runtime owner can run `CHROME_CDP_URL=<approved-endpoint> node --test scripts/test-render-flow-scroll.mjs`
 after building to verify contained scrolling passes and unclipped or displaced content fails.
 
 The render-flow validator uses the same CDP connection option, creates its own

@@ -150,9 +150,11 @@ preserve their adapter compatibility proof when updating those dependencies.
 The shared portfolio shell is a route-independent governance boundary:
 `src/styles/shell.css` owns the header, navigation background, and footer
 surfaces, while route-local styles keep each page canvas on the neutral paper
-token. Rendered proof may attach through the approved disposable external
-Chrome/CDP route only after the exact candidate artifact is served; the app HTTP
-port and the CDP endpoint are separate evidence lanes.
+token. Agents follow the browser rules in `AGENTS.md` for rendered checks: the
+built-in browser first, then a Playwright server the user starts, reached with
+`chromium.connect()`. The Chrome/CDP route is an operator tool. Serve the exact
+candidate artifact first; the app HTTP port and the browser connection are
+separate evidence lanes.
 
 The homepage and case-study routes use `src/components/WorkCarousel.astro` for
 the same centred work-card interaction. The SkillsProof demo uses the portfolio
@@ -167,8 +169,8 @@ external executable, profile or sandbox flags: the approved CDP runtime owner
 retains those checks. Staged browser-remediation PRs are intermediate changes,
 not completion or adoption evidence until the full integration is validated.
 
-Social-profile generation may attach to the approved disposable `CHROME_CDP_URL`
-browser. It closes only its generated contexts and preserves the runtime owner's
+The runtime owner may attach social-profile generation to the approved disposable
+`CHROME_CDP_URL` browser. It closes only its generated contexts and preserves the runtime owner's
 browser. Brand-token edits require actual asset regeneration and a validated
 source-bound receipt; a manual hash substitution does not prove generation.
 
