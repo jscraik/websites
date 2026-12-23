@@ -1,5 +1,4 @@
 /* A chapter with a page of its own: one big opening, short parts, details last. */
-.paint.paper { --c: var(--bw-paper); --on: var(--bw-ink); }
 .ch-open { display: grid; grid-template-rows: 1fr auto; min-height: calc(100svh - 4rem); }
 .ch-lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2rem; padding: 2rem 4vw; }
 .ch-lead > div { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
@@ -123,7 +122,8 @@
 .ch-says b, .ch-help b { font-size: var(--bw-text-label); }
 .ch-says strong, .ch-help strong { font: var(--bw-heading-weight) var(--bw-text-h2) / 1.15 var(--bw-heading); }
 .ch-says s { color: var(--body); }
-.ch-words { display: grid; gap: 2rem; }
+.ch-words { display: grid; align-content: start; gap: 2rem; }
+.ch-words.big li { padding: .75rem 1.25rem; font-size: var(--bw-text-h2); }
 .ch-words ul { display: flex; flex-wrap: wrap; gap: 2px; }
 .ch-words li { padding: .5rem .75rem; background: var(--bw-blue); color: var(--bw-ink); font: 600 var(--bw-text-h3) / 1.2 var(--bw-mono); }
 .ch-words li:nth-child(4n + 2) { background: var(--bw-ink); color: var(--bw-paper); }
@@ -202,4 +202,44 @@
   /* A computer cannot be shown at its real shape in this width, so only the phone is. */
   .frame.wide { display: none; }
   .frame.narrow { width: min(100%, 17rem); }
+}
+/* Purpose */
+.ch-handoff { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); background: var(--bw-ai-orange); gap: 1.5rem; padding: clamp(1.25rem, 4vw, 3rem); }
+.ch-handoff figure { display: flex; flex-direction: column; gap: 1.5rem; margin: 0; padding: 1.5rem; border-radius: var(--bw-radius-card); background: var(--bw-paper); color: var(--bw-ink); box-shadow: var(--bw-shadow-raised); }
+.ch-handoff .vague { container-type: inline-size; background: var(--bw-ink); color: var(--bw-paper); }
+.ch-handoff figcaption { font-size: var(--bw-text-label); font-weight: 600; }
+.ch-handoff .vague p { width: 100%; margin: auto 0; color: inherit; font: var(--bw-heading-weight) min(var(--bw-text-display), 38cqw) / 1 var(--bw-heading); letter-spacing: -.025em; }
+.ch-handoff dl { display: grid; gap: 1.25rem; margin: 0; }
+.ch-handoff dl > div { padding-top: 1.25rem; border-top: 1px solid var(--bw-ink-55); }
+.ch-handoff dt { font-size: var(--bw-text-label); }
+.ch-handoff dd { margin: .25rem 0 0; font: var(--bw-heading-weight) var(--bw-text-h3) / 1.25 var(--bw-heading); }
+.ch-five { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.ch-five li { display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; grid-column: span 2; min-height: 16rem; padding: 1.5rem; }
+.ch-five li:nth-child(-n + 2) { grid-column: span 3; }
+.ch-five strong { font: var(--bw-heading-weight) var(--bw-text-h1) / 1.05 var(--bw-heading); letter-spacing: -.02em; }
+.ch-five span { max-width: 34ch; }
+:root[data-theme="light"] .ch-five li:nth-child(3) { box-shadow: inset 0 0 0 1px var(--line); }
+@media (max-width: 64rem) { .ch-five strong { font-size: var(--bw-text-h2); } }
+@media (max-width: 48rem) {
+  .ch-handoff { grid-template-columns: minmax(0, 1fr); }
+  .ch-handoff .vague p { margin: 1rem 0; }
+  .ch-five { grid-template-columns: minmax(0, 1fr); }
+  .ch-five li, .ch-five li:nth-child(-n + 2) { grid-column: auto; min-height: 11rem; gap: 1.5rem; }
+}
+/* Positioning */
+.ch-part .ch-belong { display: grid; grid-template-rows: 1fr auto auto; gap: 1.5rem; min-height: 28rem; padding: clamp(1.25rem, 4vw, 3rem); background: var(--bw-ai-orange); color: var(--bw-ink); }
+.ch-belong .says { max-width: 20ch; color: inherit; font: var(--bw-heading-weight) var(--bw-text-h1) / 1.1 var(--bw-heading); letter-spacing: -.02em; }
+.ch-belong .says strong { font-weight: inherit; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .15em; }
+.ch-belong .answer { min-height: 4.65em; color: inherit; font-weight: 600; }
+.ch-signs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ch-signs li { display: flex; flex-direction: column; gap: .75rem; min-height: 17rem; padding: 1.5rem; }
+.ch-signs span { font-size: var(--bw-text-label); font-weight: 600; }
+.ch-signs strong { font: var(--bw-heading-weight) var(--bw-text-h1) / 1.1 var(--bw-heading); letter-spacing: -.02em; }
+.ch-signs small { margin-top: auto; font-size: var(--bw-text-body); }
+@media (max-width: 48rem) {
+  .ch-lead.even h1 { text-wrap: balance; }
+  .ch-belong .says, .ch-signs strong { font-size: var(--bw-text-h2); }
+  .ch-belong .answer { min-height: 7.75em; }
+  .ch-signs { grid-template-columns: minmax(0, 1fr); }
+  .ch-signs li { min-height: 12rem; }
 }

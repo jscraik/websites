@@ -2,7 +2,7 @@
 import { compiledContent, getHeadings } from "@brainwav/brand-kit/guide";
 
 // Chapters that have a page of their own. The rest are still on the home page.
-export const pages: Record<string, string> = { Colour: "/colour/", "Type and imagery": "/type/", Voice: "/voice/", Messaging: "/messaging/", Digital: "/digital/" };
+export const pages: Record<string, string> = { Purpose: "/purpose/", Positioning: "/positioning/", Colour: "/colour/", "Type and imagery": "/type/", Voice: "/voice/", Messaging: "/messaging/", Digital: "/digital/" };
 
 // Every link to a chapter uses this href, so the tiles, Contents and the carousel all arrive at the same place.
 export const chapters = getHeadings().filter(({ depth }) => depth === 2).map(({ slug, text }) => {
@@ -12,6 +12,8 @@ export const chapters = getHeadings().filter(({ depth }) => depth === 2).map(({ 
 
 // What the home page says in place of a chapter that has moved.
 const about: Record<string, string> = {
+  Purpose: "What brAInwav is for, and the five principles behind it.",
+  Positioning: "Which products belong, and how to sign each one.",
   Colour: "Six colours, which pairs are easy to read, and every exact value.",
   "Type and imagery": "Three fonts, six sizes, and how to choose a picture.",
   Voice: "What to say, what to leave out, and a box to test your own sentence.",
@@ -47,10 +49,10 @@ export function promise(body: string) {
 // The home page: whole chapters, or the opening and a link for those with a page of their own.
 export const home = chapters.map(({ name }, index) => {
   const { before, opening, body } = chapter(name);
-  const start = index === 0 ? before : "";
+  const first = index === 0 ? before : "";
   return pages[name]
-    ? { html: start + (name === "Messaging" ? opening.replace(/(<h1[^>]*>).*(<\/h1>)/s, (_, open, close) => `${open}<span>${promise(body).replace("AI-assisted", "<span>AI-assisted</span>")}</span>${close}`) : opening), name, href: pages[name], about: about[name] }
-    : { html: start + opening + body };
+    ? { before: first, html: (name === "Messaging" ? opening.replace(/(<h1[^>]*>).*(<\/h1>)/s, (_, open, close) => `${open}<span>${promise(body).replace("AI-assisted", "<span>AI-assisted</span>")}</span>${close}`) : opening), name, href: pages[name], about: about[name] }
+    : { before: first, html: opening + body };
 });
 
 // Cuts out a part that DESIGN.md generates, by the comments around it.

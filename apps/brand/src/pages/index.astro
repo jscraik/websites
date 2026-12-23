@@ -18,8 +18,16 @@ import openVoice from "@brainwav/brand-kit/assets/opening-voice.webp?url";
 import voiceSheet from "@brainwav/brand-kit/assets/portrait-styles-small.webp?url";
 import voiceTiles from "@brainwav/brand-kit/assets/portrait-tiles.png?url";
 import PortraitCube from "../components/PortraitCube";
+import DotRing from "../components/DotRing.astro";
+import DotScreen from "../components/DotScreen.astro";
+import SignedParcel from "../components/SignedParcel.astro";
+import WordBlocks from "../components/WordBlocks.astro";
+import { ArrowRight } from "lucide-react";
 import tabIcon from "@brainwav/brand-kit/assets/tab-icon.svg?url";
 import openHandover from "@brainwav/brand-kit/assets/opening-handover.png?url";
+
+// Each chapter with a page of its own is introduced in the colour its page opens with.
+const bands: Record<string, string> = { Purpose: "deep", Positioning: "blue", Colour: "paper", "Type and imagery": "orange", Voice: "slate", Messaging: "ink", Digital: "blue" };
 
 const art = await getImage({ src: neuron, width: 900, format: "webp" });
 
@@ -51,7 +59,7 @@ const tiles = [
       addEventListener("hashchange", follow);
     </script>
   </Fragment>
-  <main id="top" style={`--art:url(${art.src});--open-messaging:url(${openMessaging});--open-motion:url(${openMotion});--open-handover:url(${openHandover})`}>
+  <main id="top" style={`--art:url(${art.src});--open-motion:url(${openMotion});--open-handover:url(${openHandover})`}>
     <nav class="mosaic" aria-label="Guide chapters">
       <div class="lead" style={`--ripple:url(${ripple})`}>
         <h1>Build with AI.<br />Know what worked.</h1>
@@ -62,11 +70,11 @@ const tiles = [
         const link = <a class={kind} href={href}>
           <span class="t">{name}</span>
           <div class="sp" aria-hidden="true">
-            {name === "Purpose" && <span class="verbs">Resume.<br />Direct.<br />Verify.</span>}
+            {name === "Purpose" && <WordBlocks />}
             {name === "Colour" && ["ai-orange", "blue", "paper", "ink"].map((name) => <i style={`background:var(--bw-${name})`} class={name === "ink" ? "dark" : ""}>{design.colors[name].toUpperCase()}</i>)}
             {name === "Type and imagery" && <><img src={openType} width="1120" height="740" alt="" /><small>Newsreader<br />Geist</small></>}
             {name === "Artwork" && <img src={tabIcon} width="64" height="64" alt="" />}
-            {name === "Positioning" && <><strong>Skills SDK</strong><span>by brAInwav</span></>}
+            {name === "Positioning" && <svg viewBox="60 140 890 740"><use href="#parcel" /></svg>}
             {name === "Messaging" && <img src={openMessaging} width="1152" height="864" alt="" />}
             {name === "Digital" && <div><strong>Check a skill before you run it.</strong><span>Read the quick start</span></div>}
             {name === "Print and presentations" && <><div class="back">Build with AI.<br />Know what worked.</div><div class="front"><b>br<em>AI</em>nwav</b>Jamie Scott Craik</div></>}
@@ -78,10 +86,27 @@ const tiles = [
       })}
     </nav>
     <article class="bw-reading">
-      {home.map(({ html, name, href, about }) => (
+      {home.map(({ before, html, name, href, about }) => (
           <>
-            <Fragment set:html={html} />
-            {href && <p>{about} <a href={href}>Open {name}</a></p>}
+            <Fragment set:html={before} />
+            {href ? (
+              <section class={`band paint ${bands[name]}`}>
+                <div>
+                  <Fragment set:html={html} />
+                  <p>{about}</p>
+                  <a href={href}>Open {name}<ArrowRight aria-hidden="true" size={24} /></a>
+                </div>
+                <div class="picture" aria-hidden="true">
+                  {name === "Purpose" && <WordBlocks />}
+                  {name === "Positioning" && <SignedParcel id="parcel" />}
+                  {name === "Colour" && <DotRing />}
+                  {name === "Type and imagery" && <img src={openType} width="1120" height="740" loading="lazy" alt="" />}
+                  {name === "Voice" && <img src={openVoice} width="1480" height="1400" loading="lazy" alt="" />}
+                  {name === "Messaging" && <img src={openMessaging} width="1152" height="864" loading="lazy" alt="" />}
+                  {name === "Digital" && <DotScreen />}
+                </div>
+              </section>
+            ) : <Fragment set:html={html} />}
           </>
         ))}
     </article>

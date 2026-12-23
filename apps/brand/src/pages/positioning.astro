@@ -1,0 +1,77 @@
+---
+import { ArrowRight } from "lucide-react";
+import { chapter, pages } from "../guide";
+import BelongCheck from "../components/BelongCheck";
+import Page from "../components/Page.astro";
+import SignedParcel from "../components/SignedParcel.astro";
+import "../components/chapter.css";
+
+const { name, title, next, body } = chapter("Positioning");
+
+// All read from the chapter itself, so this page cannot say something different.
+const intro = body.match(/<p>(.*?)<\/p>/s)?.[1] ?? "";
+const builds = intro.match(/brAInwav (builds tools that .*?\.)/)?.[1];
+const can = intro.match(/can (see what changed), (inspect the evidence) and (choose the next step)/);
+const looks = [["blue", "ink"], ["ink", "paper"], ["ai-orange", "ink"], ["slate", "paper"]];
+const rows = [...body.matchAll(/<tr>\s*<td>(.*?)<\/td>\s*<td>(.*?)<\/td>\s*<td>(.*?)<\/td>\s*<\/tr>/gs)].map(([, kind, first, after], index) => ({ kind, first, after, look: looks[index] }));
+const keep = body.match(/Preserve (.*?) exactly\. (.*?\.) (.*?)<\/p>/s);
+if (!builds || !can || rows.length !== 4 || !keep) throw new Error("The Positioning chapter has changed shape; update this page");
+const names = keep[1].split(/,\s*|\s+and\s+/);
+const bands = [["paper", "ink"], ["ink", "paper"], ["ai-orange", "ink"]].map(([field, on], index) => ({ field, on, says: can[index + 1][0].toUpperCase() + can[index + 1].slice(1) }));
+---
+<Page title="Positioning | brAInwav brand guide" here={pages[name]}>
+  <main id="top" class="ch">
+    <section class="ch-open" aria-labelledby="chapter-title">
+      <div class="ch-lead even paint blue">
+        <div>
+          <p>{name}</p>
+          <h1 id="chapter-title">{title}</h1>
+        </div>
+        <SignedParcel />
+      </div>
+      <ul class="ch-bands ch-fonts ch-lines" aria-label="What someone returning to a project can do">
+        {bands.map(({ field, on, says }) => <li style={`background:var(--bw-${field});color:var(--bw-${on})`}><strong>{says}</strong></li>)}
+      </ul>
+    </section>
+
+    <section class="ch-part" aria-labelledby="belong-title">
+      <div>
+        <h2 id="belong-title">Does the product belong?</h2>
+        <p>Finish the sentence. Pick an ending to see whether it earns our name.</p>
+      </div>
+      <BelongCheck client:visible={{ rootMargin: "400px" }} />
+    </section>
+
+    <section class="ch-core paint slate" aria-labelledby="builds-title">
+      <h2 id="builds-title">What we do</h2>
+      <p>brAInwav <Fragment set:html={builds} /></p>
+    </section>
+
+    <section class="ch-part stacked" aria-labelledby="sign-title">
+      <div>
+        <h2 id="sign-title">How to sign it</h2>
+        <p>Add “by brAInwav” the first time only, and only to work we own.</p>
+      </div>
+      <ul class="ch-signs">
+        {rows.map(({ kind, first, after, look: [field, on] }) => (
+          <li style={`background:var(--bw-${field});color:var(--bw-${on})`}><span>{kind}</span><strong set:html={first} /><small>{!after.endsWith(".") && "After that: "}<Fragment set:html={after} /></small></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="ch-part" aria-labelledby="names-title">
+      <div>
+        <h2 id="names-title">Leave working names alone</h2>
+        <p>Computers and other people rely on these. <Fragment set:html={keep[2]} /></p>
+      </div>
+      <div class="ch-words big"><ul>{names.map((word) => <li>{word}</li>)}</ul></div>
+    </section>
+
+    <details class="ch-details">
+      <summary>Show the details: who it is for, the byline table and stable names</summary>
+      <div class="bw-reading" set:html={body} />
+    </details>
+
+    <a class="ch-next paint blue" href={next.href}><span>Next chapter</span><strong>{next.name}<ArrowRight aria-hidden="true" size={40} /></strong></a>
+  </main>
+</Page>

@@ -39,14 +39,11 @@ header > span { font-size: var(--bw-text-label); color: var(--body); }
 .t { font-size: var(--bw-text-body); line-height: 1.3; }
 .sp { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; line-height: 1.2; }
 .sp em { font-style: normal; color: var(--accent-ink); }
-.verbs { font: var(--bw-heading-weight) min(17cqmin, var(--bw-text-display)) / 1.04 var(--bw-heading); letter-spacing: -.025em; }
 .colour .sp { flex-direction: row; align-items: stretch; justify-content: flex-start; }
 .colour i { flex: 1; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12px; font: normal var(--bw-text-label) var(--bw-mono); color: var(--bw-ink); }
 .colour i.dark { color: var(--bw-paper); }
 @container (max-width: 260px) { .colour i { writing-mode: vertical-rl; justify-content: flex-start; padding: 0 0 8px; } }
 small { font-size: var(--bw-text-label); }
-.sign-tile strong { font: var(--bw-heading-weight) min(17cqw, 20cqh) / 1.1 var(--bw-heading); }
-.sign-tile .sp > span { font-size: max(8cqw, var(--bw-text-label)); color: var(--accent-ink); }
 /* These tiles show the picture that opens their chapter. */
 .sp > img { display: block; flex: 0 1 auto; width: 100%; min-width: 0; min-height: 0; height: auto; object-fit: contain; }
 .type img { margin-bottom: 16px; object-position: left bottom; }
@@ -224,16 +221,16 @@ header .contents { display: none; min-height: 44px; padding: 0 .65rem; border: 0
 article h1 { letter-spacing: -.02em; }
 
 /* Colour carries the chapters, after the Dropbox guide: each tile and its opening share one brand colour. */
-.mosaic a.f, article > h2:nth-of-type(1), article > h2:nth-of-type(1) + h1 { --c: var(--bw-deep); --on: var(--bw-paper); }
-.mosaic a.sign-tile, article > h2:nth-of-type(2), article > h2:nth-of-type(2) + h1 { --c: var(--bw-blue); --on: var(--bw-ink); }
-.mosaic a.logo-tile, article > h2:nth-of-type(3), article > h2:nth-of-type(3) + h1 { --c: var(--bw-slate); --on: var(--bw-paper); }
-.mosaic a.colour, article > h2:nth-of-type(4), article > h2:nth-of-type(4) + h1 { --c: var(--bw-ink); --on: var(--bw-paper); }
-.mosaic a.type, article > h2:nth-of-type(5), article > h2:nth-of-type(5) + h1 { --c: var(--bw-ai-orange); --on: var(--bw-ink); }
-.mosaic a.voice-tile, article > h2:nth-of-type(6), article > h2:nth-of-type(6) + h1 { --c: var(--bw-slate); --on: var(--bw-paper); }
-.mosaic a.msg-tile, article > h2:nth-of-type(7), article > h2:nth-of-type(7) + h1 { --c: var(--bw-ink); --on: var(--bw-paper); }
-.mosaic a.web-tile, article > h2:nth-of-type(8), article > h2:nth-of-type(8) + h1 { --c: var(--bw-blue); --on: var(--bw-ink); }
-.mosaic a.print-tile, article > h2:nth-of-type(9), article > h2:nth-of-type(9) + h1 { --c: var(--bw-ink); --on: var(--bw-paper); }
-.mosaic a.log-tile, article > h2:nth-of-type(10), article > h2:nth-of-type(10) + h1 { --c: var(--bw-ai-orange); --on: var(--bw-ink); }
+.mosaic a.f { --c: var(--bw-deep); --on: var(--bw-paper); }
+.mosaic a.sign-tile { --c: var(--bw-blue); --on: var(--bw-ink); }
+.mosaic a.logo-tile, article > [id="03--artwork"], article > [id="03--artwork"] + h1 { --c: var(--bw-slate); --on: var(--bw-paper); }
+.mosaic a.colour { --c: var(--bw-ink); --on: var(--bw-paper); }
+.mosaic a.type { --c: var(--bw-ai-orange); --on: var(--bw-ink); }
+.mosaic a.voice-tile { --c: var(--bw-slate); --on: var(--bw-paper); }
+.mosaic a.msg-tile { --c: var(--bw-ink); --on: var(--bw-paper); }
+.mosaic a.web-tile { --c: var(--bw-blue); --on: var(--bw-ink); }
+.mosaic a.print-tile, article > [id="09--print-and-presentations"], article > [id="09--print-and-presentations"] + h1 { --c: var(--bw-ink); --on: var(--bw-paper); }
+.mosaic a.log-tile, article > [id="10--handover"], article > [id="10--handover"] + h1 { --c: var(--bw-ai-orange); --on: var(--bw-ink); }
 /* Artwork sits next to Voice on narrow screens, so its tile is Paper and the two never merge. */
 .mosaic a.logo-tile { --c: var(--bw-paper); --on: var(--bw-ink); }
 .mosaic a[class] { background: var(--c); color: var(--on); --line: color-mix(in srgb, currentColor 45%, transparent); }
@@ -255,13 +252,11 @@ article > h2 + h1 { position: relative; margin: -1px 0 3rem; padding: 2rem 0 4re
 
 /* Three chapters open with a picture made of characters. The words and the picture each have their own half, so they never touch.
    Only these three: on every chapter it would become wallpaper. */
-article > :is([id="07--messaging"], [id="10--handover"]) + h1 { display: flex; align-items: flex-end; min-height: 32rem; padding-right: 50%; background: var(--open) right center / min(36rem, 46%) auto no-repeat var(--c); }
-article > [id="07--messaging"] + h1 { --open: var(--open-messaging); text-wrap: wrap; }
-article > [id="07--messaging"] + h1 span span { white-space: nowrap; }
+article > [id="10--handover"] + h1 { display: flex; align-items: flex-end; min-height: 32rem; padding-right: 50%; background: var(--open) right center / min(36rem, 46%) auto no-repeat var(--c); }
 article > [id="10--handover"] + h1 { --open: var(--open-handover); }
 #motion .show-intro { padding-top: calc(17.31vw + 8rem); background: var(--open-motion) center 4rem / 92% auto no-repeat var(--c); }
 @media (max-width: 48rem) {
-  article > :is([id="07--messaging"], [id="10--handover"]) + h1 { min-height: 0; padding: 19rem 0 3rem; background-position: left 1.5rem; background-size: min(100%, 21rem) auto; }
+  article > [id="10--handover"] + h1 { min-height: 0; padding: 19rem 0 3rem; background-position: left 1.5rem; background-size: min(100%, 21rem) auto; }
   /* The end of the ball's path stays in view, at a size you can still make out. */
   #motion .show-intro { padding-top: 14rem; background-position: right 4vw top 3rem; background-size: auto 9rem; }
 }
@@ -288,7 +283,7 @@ article > h2 + h1 + p:not(:has(> img)) { max-width: 34ch; margin: 1rem 0; font: 
 @media (min-width: 64.01rem) {
   article { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); }
   article > * { grid-column: 2; min-width: 0; }
-  article > :is(h1, h2, h2 + h1 + p) { grid-column: 1 / -1; }
+  article > :is(h1, h2, .band, h2 + h1 + p) { grid-column: 1 / -1; }
   article > h3 { grid-column: 1; margin: 4rem 2rem 0 0; }
   article > h3 + * { margin-top: 4rem; }
   article table { display: table; width: 100%; }
@@ -301,8 +296,32 @@ article > h2 + h1 + p:not(:has(> img)) { max-width: 34ch; margin: 1rem 0; font: 
 #components { --c: var(--bw-ai-orange); --on: var(--bw-ink); }
 .show-intro, .paint { --bg: var(--c); --fg: var(--on); --body: var(--on); --accent-ink: var(--on); --focus: var(--on); --line: color-mix(in srgb, var(--on) 45%, transparent); background: var(--c); color: var(--on); }
 .paint.blue { --c: var(--bw-blue); --on: var(--bw-ink); }
+.paint.paper { --c: var(--bw-paper); --on: var(--bw-ink); }
+.paint.deep { --c: var(--bw-deep); --on: var(--bw-paper); }
 .paint.ink { --c: var(--bw-ink); --on: var(--bw-paper); }
 .paint.slate { --c: var(--bw-slate); --on: var(--bw-paper); }
 .paint.orange { --c: var(--bw-ai-orange); --on: var(--bw-ink); }
 /* Blue and orange stay the same in dark mode, so shared buttons on them stay light too. */
 .paint.blue, .paint.orange { --background: var(--bw-paper); --foreground: var(--bw-ink); --accent: var(--bw-paper); --accent-foreground: var(--bw-ink); --border: var(--bw-ink-55); --ring: var(--bw-ink); }
+
+/* A chapter with its own page is introduced here in its colour, beside the picture that opens it. */
+.band { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2rem 4rem; min-height: 32rem; padding: 3rem 0; box-shadow: 0 0 0 100vmax var(--c); clip-path: inset(0 -100vmax); }
+article > :not(.band, h1) + .band { margin-top: 5rem; }
+article > .band + h2:nth-of-type(n) { margin-top: 0; }
+.band > div:first-child { align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; }
+.band h2 { margin: 0; font: 600 var(--bw-text-body) / 1.4 var(--bw-sans); }
+.band h1 { max-width: 16ch; margin: auto 0 1rem; padding-top: 2rem; }
+.band p { max-width: 38ch; margin: 0 0 1rem; }
+.band a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-weight: 600; }
+.band .picture { display: grid; place-items: center; }
+.band .picture > * { display: block; width: auto; max-width: 100%; height: auto; max-height: 26rem; outline: 0; }
+.band .picture > svg { width: 100%; }
+/* Paper on a Paper page still needs an edge. */
+:root[data-theme="light"] .band.paper { border-top: 1px solid var(--bw-ink-55); }
+.mosaic .sp > svg { flex: 0 1 auto; width: 100%; min-height: 0; }
+@media (max-width: 48rem) {
+  .band { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .band .picture { order: -1; justify-items: start; }
+  .band .picture > * { max-height: 17rem; }
+  .band .picture > svg { width: min(100%, 20rem); }
+}

@@ -95,7 +95,7 @@ const home = here ? "/" : "";
       document.querySelectorAll("article table").forEach((table) => reach.observe(table));
       // Chapter titles are "#" under a "##" chapter number. They look right, but a screen reader would
       // hear a dozen page titles, so announce each one a level below its number.
-      document.querySelectorAll("article > h2 ~ h1").forEach((title) => title.setAttribute("aria-level", "3"));
+      document.querySelectorAll("article h2 ~ h1").forEach((title) => title.setAttribute("aria-level", "3"));
       // A chapter link starts with "/#", so compare the page it goes to, not how it is written.
       const toThisPage = (link) => link.hash && link.pathname === location.pathname;
       // Picking a chapter takes keyboard and screen reader focus there, so Tab carries on from it.

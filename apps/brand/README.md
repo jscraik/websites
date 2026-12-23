@@ -14,7 +14,7 @@ The Voice cube bends its glass with `@paper-design/shaders-react`, and `VoiceChe
 
 ## Chapter pages
 
-Colour, Type and imagery, Voice, Messaging and Digital have their own pages at `/colour/`, `/type/`, `/voice/`, `/messaging/` and `/digital/`. `src/guide.ts` cuts the chapter out of the guide, so the words stay in one file, and its `pages` list tells Contents and the home tiles where to go. `src/components/Page.astro` holds the shared header and menus. The other five chapters are still on the home page.
+Purpose, Positioning, Colour, Type and imagery, Voice, Messaging and Digital have their own pages at `/purpose/`, `/positioning/`, `/colour/`, `/type/`, `/voice/`, `/messaging/` and `/digital/`. `src/guide.ts` cuts the chapter out of the guide, so the words stay in one file, and its `pages` list tells Contents and the home tiles where to go. `src/components/Page.astro` holds the shared header and menus. The other three chapters are still on the home page.
 
 ## Interactive guide proposal
 

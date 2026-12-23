@@ -1,0 +1,33 @@
+---
+// A week of messages as blocks filled with their own words. Only the last one says where to start.
+const size = 30, lead = 38, wide = size * 0.6;
+const messages = [
+  { said: "done", field: "blue", on: "ink", width: 780 },
+  { said: "looks good", field: "paper", on: "ink", width: 520 },
+  { said: "all tests pass", field: "slate", on: "paper", width: 920 },
+  { said: "fixed", field: "blue", on: "ink", width: 430 },
+  { said: "should work now", field: "paper", on: "ink", width: 690 },
+];
+const high = 122, gap = 6;
+const blocks = messages.map(({ said, width, ...rest }, index) => {
+  const marks = Math.floor((width - 40) / wide), words = said.split(" ");
+  return { ...rest, width, top: index * (high + gap), lines: [0, 1, 2].map((line) => {
+    // Every line starts on a whole word, one word further on.
+    const from = line % words.length;
+    return `${[...words.slice(from), ...words.slice(0, from)].join(" ")} `.repeat(20).slice(0, marks);
+  }) };
+});
+const last = messages.length * (high + gap);
+---
+<svg class="ch-picture" viewBox={`0 0 1000 ${last + 230}`} role="img" aria-label="A stack of blocks filled with vague messages: done, looks good, all tests pass, fixed, should work now. The last block is orange and says: Start here">
+  <g aria-hidden="true">
+    {blocks.map(({ field, on, width, top, lines }) => (
+      <>
+        <rect x="0" y={top} width={width} height={high} fill={`var(--bw-${field})`} />
+        {lines.map((line, index) => <text x="20" y={top + 34 + index * lead} fill={`var(--bw-${on})`} font-size={size} style="font-family:var(--bw-mono);font-weight:600">{line}</text>)}
+      </>
+    ))}
+    <rect x="0" y={last} width="1000" height="230" fill="var(--bw-ai-orange)" />
+    <text x="20" y={last + 194} fill="var(--bw-ink)" font-size="232" style="font-family:var(--bw-heading);font-weight:var(--bw-heading-weight);letter-spacing:-.03em">Start here</text>
+  </g>
+</svg>
