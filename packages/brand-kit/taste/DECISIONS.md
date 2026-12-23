@@ -12,6 +12,7 @@ When Jamie compares two versions, record what was being designed, which version 
 
 | Date | Decision |
 | --- | --- |
+| 23 December 2026 | Jamie likes Northline’s line “A calm route through complex work.” Keep it as an attributed [writing reference](DIRECTION.md#50--northline-creative). The reason is open. No change to the brAInwav tagline. |
 | 23 December 2026 | Pictures made of characters (ASCII) open a few chapters: Messaging, Motion and Handover. The other chapters show real things. |
 | 23 December 2026 | Big solid dots, printed dots and colour blocks filled with words are a style Jamie loves. Redraw the idea with brAInwav subjects and colours; never reuse the reference pictures. |
 | 23 December 2026 | The dark page is Grey 400 (#292929). Ink felt too dark as a background. |

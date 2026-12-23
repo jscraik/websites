@@ -452,11 +452,61 @@ Keep the original request visible in the same position. Say what expired and whe
 
 Hold the crop, resolution and two colours steady. Compare ordered Bayer dithering with error diffusion on the same face. Follow the cheek into shadow at thumbnail size, then inspect the marks at full size. Record which preserves the expression and which makes the pattern itself the subject. The answers may differ.
 
+## Aura recordings
+
+### 48 · Cantil House
+
+[Cantil House](https://cantil-house-47.aura.build/) moves from a whole building to a cutaway with floor labels, then to a close view of the wall. Around 00:14 the small outlined frame identifies concrete. Later it sits over the glazing. The material list stays in place while the sample changes.
+
+For a case study, show the whole working screen before isolating one decision. Keep enough of the original visible for someone to find that detail again. Set the caption beside the sample so the two never compete.
+
+### 49 · Kairo Culinary
+
+[Kairo](https://kairo-culinary.aura.build/) carries a bottle from the large opening lettering into the ingredient spread. The bottle gives the changing layouts a common subject. At 00:19.6 it sits across several ingredient rows. That overlap costs the reader information.
+
+Let artwork cross display lettering only when the words remain recognisable. Give it a resting place outside labels, values and actions. Check the transition halfway through, where the overlap is easiest to miss.
+
+### 50 · Northline Creative
+
+**Jamie’s wording preference.** “A calm route through complex work.” is [Northline’s](https://northline-creative-17.aura.build/) process heading. Jamie singled out the line in the supplied screenshot. Keep it attributed as a writing reference. The brand tagline and palette stay as chosen.
+
+At 00:21 the promise has a visible structure. Three adjoining columns give each step a short verb phrase and a named output. A subtle tint distinguishes the middle column without moving its neighbours. The useful combination is a reassuring sentence followed immediately by evidence.
+
+For a brAInwav release story, try “See what changed before you ship.” Follow it with the change, the check that ran and the remaining decision. Each should point to something the reader can inspect. This is sample copy.
+
+### 51 · Caustic Optics
+
+[Caustic](https://caustic-optics.aura.build/) starts with light crossing a dark grid. A circular optical study follows. Around 00:22 the material samples separate into labelled panes and a ray diagram fills one pane. The geometry is part of the explanation.
+
+For a technical demonstration, let one selected region reveal the evidence behind its value. Keep the labels legible when the diagram changes. The optics belong to Caustic. Borrow the relationship between specimen and explanation.
+
+### 52 · Najafdesigner Portfolio
+
+[Najaf](https://najafdesigner-portfolio-88.aura.build/) introduces services in dark panels. Around 00:15–00:19 a vertical divider shifts across a purple and pink comparison. The work grid below uses photographs with very different colours. The comparison gives the reader one place to look before the range of work expands.
+
+To compare dither and halftone, hold the eyes of a portrait in exactly the same position on both sides. Offer a direct choice of either whole image as well. A moving seam helps only if it reveals a difference the reader can name.
+
+### 53 · Futuristic Space
+
+[Futuristic Space](https://futuristic-space-22.aura.build/) opens with oversized staggered lettering and a small panel of figures. Around 00:11 a rover tile shows colour and supporting text while its neighbours stay dark. By 00:33 the page presents equipment in rows with aligned values.
+
+Change density with the reader’s question. A large image helps someone choose what to explore. When they need to compare versions, put the same fields in the same positions and leave the names visible without hover.
+
+### 54 · Void 03 Modular
+
+[Void](https://void-03-modular-62.aura.build/?via=Vpromotion) keeps a pale top strip and narrow left rail around the changing layouts. Around 00:05–00:13 a seated figure, huge lettering and vivid colour fields give way to a two-column garment view. Near 00:22 the fabric fills a dark release panel. The edges stay familiar.
+
+On a studio project, let a single spread take over the available space while the reader’s route back stays put. Try a field of kit Blue with the real object crossing the edge of the crop. Keep the title, controls and specifications clear.
+
 ## What carries from one opening to the next
 
-Jamie picked [seven Aura sites](README.md#aura-selections-awaiting-review) across two batches. The pages were unavailable for inspection. The question for this group is whether the attraction survives a change of subject.
+**Proposed refinement.** Decide what stays still before deciding what moves. Across the [seven recordings](README.md#aura-recordings), a reader can follow the same subject through a sequence, compare two views inside a fixed frame or rely on steady page edges while the art changes. Choose the anchor that fits the task.
 
-Compare the first view of each site with the first piece of work below it. Cover the main image. Can you still tell where to look from the size of the name, the space around it and the position of the first useful link? Restore the image. Which detail makes you want to scroll?
+Northline adds a writing test. Can the reader see how the next section keeps the promise in the heading? A calm tone comes partly from knowing what will happen next. In a tool, that could be as simple as naming what a check will examine and showing where its result will appear.
+
+Compare Cantil House with Northline first. Cover the main image. Can you still tell where to look from the size of the name, the space around it and the position of the first useful link? Restore the image. Which detail makes you want to scroll? Use Najafdesigner as a check on whether the same choice would work for a person introducing their work.
+
+For Kairo, Caustic, Futuristic Space and Void, try the reverse. Hide the words. Name the subject and the detail that identifies it. If the picture creates a mood but leaves the subject unclear, keep a specific project name and one sentence in view. In a working map like [Telescope](#67--telescope-studio), reverse the test again. Can someone find the same subsystem by name with the picture hidden?
 
 For brAInwav, try the same opening with a dot portrait and a real result from a package check. If both lead naturally into the project, keep the layout as a candidate for other case studies. If only the portrait works, save the idea for a cover. That distinction matters when the next project has a compelling result and very little imagery.
 
@@ -464,11 +514,115 @@ As the library grows, record which earlier example each new save reinforces or c
 
 ## What a repeated unit can do
 
-**Working hypothesis.** The subjects of [Jamie’s Neuform selections](README.md#neuform-selections-awaiting-review) suggest a question about the appeal of ASCII and dots. Is part of the pleasure being able to see how the whole thing is made? A split-flap sign lets you pick out a single letter. A speedcube lets you follow one square through a turn. These are comparisons between the objects. The template visuals and interactions still need review.
+**Proposed refinement.** Decide what the marks mean before deciding how they move. In [Jamie’s recordings](README.md#neuform-recordings), Lull’s dots tell someone when to breathe, Dispersal’s seeds illustrate a process and Komorebi’s light sets a mood. A reader needs a cue they can follow, an illustration they can inspect or an atmosphere they can read through. Give each a different test.
 
-Compare Klapp with Twistwerk first. Then look at Sonorus, Rille and Azimuth for ways to show a change in sound, terrain or light. Keep Komorebi in the comparison. If a garden holds the same appeal, look at the spacing between elements and how the eye travels through the scene before assuming a grid is essential.
+Keep a cue understandable with the effect turned off. Pause an illustration midway and check whether the change is visible. Read the smallest line over the brightest frame of an atmospheric effect. If it disappears, move the effect away from the text.
 
 For a brAInwav case study, try one dot per check in a real run. Group checks by stage. Keep the same positions for a second run so a reader can spot the one result that changed. Put the check name and outcome beside the image. If the difference reads in a still, motion can be optional. If the marks suggest a result the data cannot support, use the plain list.
+
+## Neuform studies
+
+### 55 · Lull
+
+The Klapp recording shows Lull. A ring of pale dots contracts through the outward breath around 00:05–00:10 and expands again around 00:12–00:17. The instruction and count stay in the centre. The eye can follow the rhythm without chasing the words.
+
+For a guided task, keep the current instruction in one place. Let the surrounding marks reinforce a known phase. A repeating breath would be misleading for a check whose duration is unknown.
+
+The [Klapp export](README.md#design-exports) lists Manrope at roughly 35 px for the headline and 13 px for body copy. It also lists a 300 ms transition. The recorded ring changes over several seconds. Treat the two time scales separately. A button can acknowledge a press immediately while the exercise keeps its own pace.
+
+### 56 · Dispersal
+
+The Sonorus recording shows a botanical study. A pale yellow column holds a serif headline and a release button. Between 00:00 and 00:06, a fine seed head breaks apart against plum beside it. Three stages remain visible along the foot. The reader can see what changed without losing the explanation.
+
+Try the same composition for an ASCII portrait. Keep the caption still and let the reader separate the characters from the image, then gather them again. Make the intact portrait a useful first frame.
+
+The [Sonorus export](README.md#design-exports) pairs Gloock at about 105 px with Commissioner at 16 px. It lists plum and pale yellow, both visible in the recording. Its background and primary text tokens share the same plum value. The recording shows why placement matters. Dark lettering sits on the light field and pale details sit on the dark one. Try that reversal with Ink and Paper, Newsreader and Geist. Check both sides again when the columns stack.
+
+### 57 · Rille
+
+At 00:00–00:03 thin orange seams pick out irregular dark plates. The title sits at the upper left and small readings run along the bottom. The seams carry the brightest colour because they reveal the structure.
+
+In a comparison of two runs, colour only the boundary where the results diverge. Keep unchanged details visible in a quieter tone. Use a text label to explain the difference.
+
+### 58 · Azimuth
+
+Curved star trails circle a dark centre above a ridge. At 00:00 and again near 00:16 the heading, short description and orange action sit low on the left. The ridge creates a place for the reader to stop.
+
+Look for a quiet area in the image itself before adding a panel. On a narrower crop, move the caption below the picture if the trails cross it.
+
+### 59 · Komorebi
+
+Soft discs of light and sharper maple leaves share a pale field. The serif heading sits to the right, with a small text block and action diagonally opposite. Near 00:19 the leaves still frame the words. This is a useful counterexample to the idea that a visible grid is essential.
+
+Compare it with Azimuth. One uses darkness, the other diffuse light. Both leave calmer areas for the reader. Try reserving that space when composing the photograph, before choosing the type size.
+
+### 60 · Twistwerk
+
+The cube turns above a soft shadow on an almost empty field. Around 00:16 a layer swings out of alignment and the remaining rows show exactly where it belongs. The shadow makes the object feel grounded while the faces change.
+
+For a tiled portrait, test a still with one layer partway through a turn. If that frame already communicates the construction, let the reader decide when to turn it again.
+
+### 61 · Particle Badge
+
+At 00:00 a fine sphere surrounds a centred count. Around 00:02 a bright cloud makes the digits difficult to read. By 00:04 the count is clear again. Lull protects its centre more successfully.
+
+For a live result, reserve an empty centre and allow particles to brighten only around its edge. Check the busiest frame. If the value is ever obscured, put it outside the effect. Keep [Thinking Orbs](#42--thinking-orbs) as a separate reference for activity before a result exists.
+
+### 62 · Infrastructure Matrix
+
+**Document study only.** The [Infrastructure Matrix export](README.md#design-exports) describes three kinds of information. A 104 px uppercase Mona Sans heading introduces the subject, 14 px text explains it and widely spaced Reddit Mono labels identify values. The sample code imports Three.js and GSAP. The notes propose a fading perspective grid and slow orbital movement. There is no recording here to judge their effect.
+
+Compare the two large headings in this export and Dispersal. Their specified sizes are almost identical. What changes is the job of the surrounding text. A technical reader may need to locate a version or compare two values before reading the introduction.
+
+**Proposed comparison for SkillsBar.** Put the same skill name, installed version and check result on a project cover and in the inspector. On the cover, let the name lead. In the inspector, keep the version and result aligned while the selection changes. Remove the background grid. If finding a changed value becomes harder, bring back only the lines that help the eye track the row.
+
+## Four ways to frame the work
+
+These comparisons use [design exports](README.md#design-exports) only. The values describe the supplied files. The proposed tests use brAInwav type, colours and controls.
+
+### 63 · Nomadra
+
+The travel showcase lists one family, Poppins, with a 48 px display, 12 px body and 14 px labels. The labels are larger and heavier than the supporting copy. The export also describes translucent framing.
+
+Try a SkillsBar preview with one clearly labelled action outside the product image. At phone width, check whether someone can distinguish the button they can press from a button pictured inside the screenshot. Start with spacing and alignment. Add a frame only if the boundary is still unclear.
+
+### 64 · Gable and Reed
+
+The export uses Inter throughout. A 152 px display with tight tracking and a 12 px label with generous tracking give the same family two distinct voices. The teal and pink palette stays with the reference.
+
+Try a short project name and a long one in the same cover layout. Keep the caption close to its subject when the title wraps. If the second line pushes the subject out of view, reduce the title first.
+
+### 65 · Signal Field
+
+The file pairs a 180 px Inter display with 12 px JetBrains Mono text. Both size and letter spacing change dramatically. A useful question for our covers is what survives when the image shrinks.
+
+Read the title at thumbnail size, then open the cover and find the build identifier. If the identifier determines which release someone chooses, repeat it as selectable text outside the image. Reserve discovery at close range for details people can afford to miss.
+
+### 66 · Halden Forge
+
+The export lists a 30 px Inter headline, 16 px body and 12 px JetBrains Mono labels. Signal Field and Halden Forge share type families and include Three.js setup code. Their largest listed type sizes differ sixfold. A font list alone tells us little about what draws the eye first.
+
+Try the same opening with a small heading beside a large specimen, then with a dominant heading and a smaller specimen. Keep the copy fixed. Hide the scene in both versions. The project name, purpose and next action should remain available while the artwork loads.
+
+## What the exports clarify
+
+**Use small type for a consistent job.** Rille pairs bold Archivo with 10 px IBM Plex Mono labels. Komorebi pairs Cormorant Garamond with the same label family and size. The recordings show very different moods. For brAInwav, keep Geist Mono for values a reader might compare and let the subject carry the change of mood. The reference sizes are measurements to investigate, not targets for the kit.
+
+**Check the picture against the description.** Twistwerk’s export suggests a perspective grid. Its footage shows a cube above a soft shadow on a plain field. The included code imports rounded box geometry and room lighting tools. Those are plausible clues to the object’s construction. The stillness around the cube is the part worth borrowing.
+
+**Check the result of a preference.** The Particle Badge excerpt reads the reduced-motion setting. That alone cannot tell us what appears when it is enabled. For a badge, check the count before interaction, during the brightest frame and with motion disabled. All three views should give the same answer.
+
+## Reading a technical system
+
+### 67 · Telescope Studio
+
+[Telescope Studio’s architecture view](https://studio.telescope.fyi/~/architecture) gives the reader three ways into the same system. A grouped index names the parts, an isometric drawing shows their neighbours and a reading pane explains the journey from collection to video. The pane offers “What it does” and “How it’s built” beside each other and cites source files below the overview.
+
+Around 00:09 the pointer is over the studio. A blue outline encloses its buildings and the matching group heading turns blue in the index. The reading pane keeps the system overview. Around 00:11–00:15 the map changes scale while both side columns stay put. At this width, some flow names are truncated and the top labels crowd each other.
+
+**Proposed direction.** Give a reader room to explore without losing the passage they are reading. Let a temporary highlight answer “Where is this?” Reserve a deliberate selection for changing the explanation. Repeat the name in both places and use an outline so colour carries only part of the work.
+
+For a SkillsBar case study, follow one skill from its installed folder to its inspector result. Keep the same name visible as the reader moves between the result and its source. If a map cannot help someone locate a real step or understand a dependency, keep the labelled sequence. The [decision against generic diagrams](DECISIONS.md#turned-down) still applies.
 
 ## How the references work together
 
@@ -527,7 +681,13 @@ For each comparison, record the context, the choice, what lost, Jamie’s reason
 
 ## Evidence and limits
 
-- Studies 40–47 use public documentation and page text. Study 47 uses the educational guide because the editor returned no readable text. The comparisons are proposals. The effects, course content and live transitions were not tested. [Particle Badge](README.md#neuform-selections-awaiting-review) and [Telescope](README.md#telescope-awaiting-review) remain catalogue entries.
+- Studies 62–66 use supplied Markdown exports only. Six other exports supplement studies 55–57 and 59–61. Type values come from the files. Scene descriptions are reconstruction suggestions. No runtime behaviour was tested from these exports.
+
+- Studies 48–54 use sampled frames from Jamie’s seven desktop recordings on 23 December 2026, plus the Northline process screenshot. Times are approximate offsets within each clip. The frames show changes in appearance. They do not establish exact timing curves, input handling or mobile behaviour. Jamie confirmed the Northline wording. The other takeaways are interpretations.
+
+- Studies 40–47 use public documentation and page text. Study 47 uses the educational guide because the editor returned no readable text. The comparisons are proposals. The effects, course content and live transitions were not tested.
+- Studies 55–61 use sampled frames of Jamie’s [Neuform recordings](README.md#neuform-recordings) from 23 December 2026. Times are approximate offsets. The preview and its surrounding template documentation are separate. These observations establish no implementation, mobile or reduced-motion behaviour.
+- Study 67 uses Jamie’s 18-second [Telescope recording](README.md#architecture-recording) from 23 December 2026. The clip shows the overview, highlights and zoom. It does not establish how the implementation tab, keyboard controls or flow playback behave. The mapping between the drawing and the code is the site’s description.
 
 - The first 29 studies cover 21 sites and four web apps on Mobbin, two personal portfolios and two AI for UI pages. Retool and Mobbin each appear twice because their sites and working interfaces solve different problems.
 - Studies 30–35 draw on published project descriptions and website content, including the Awwwards archive. Studies 36–39 use Jamie’s four supplied stills in order. The two [X links](README.md#graphic-references) could not be verified. No animation or authorship is inferred from the stills.

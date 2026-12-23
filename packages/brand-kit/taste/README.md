@@ -1,6 +1,6 @@
 # Taste library
 
-Jamie’s selections · 47 studies · 15 awaiting visual review
+Jamie’s selections · 67 studies, including five based on exports alone
 
 **Jamie’s signature.** A calm editorial interface gives one intricate, computationally expressive piece of work room to draw the eye. Start with the [creative brief](DIRECTION.md#my-creative-direction). Check [what Jamie chose and turned down](DECISIONS.md) before carrying a reference into a design.
 
@@ -163,41 +163,64 @@ The earlier notes cover more than the measured [Work gallery](https://www.joseoc
 | [46 · Beautiful UI](DIRECTION.md#46--beautiful-ui) | Does an expired decision explain how to recover? |
 | [47 · Dithering Studio](DIRECTION.md#47--dithering-studio) | Which pattern preserves detail with only two colours? |
 
-### Telescope awaiting review
+### Aura recordings
 
-[Telescope Studio · Architecture](https://studio.telescope.fyi/~/architecture) was unavailable for inspection. Check what the collection presents before drawing conclusions about its subjects or layout.
+Jamie’s recordings from 23 December 2026 are identified by their start times. See [what carries from one opening to the next](DIRECTION.md#what-carries-from-one-opening-to-the-next).
 
-### Aura selections awaiting review
+| Study | Recording | Detail worth revisiting |
+|---|---|---|
+| [48 · Cantil House](DIRECTION.md#48--cantil-house) | 15:22:53 | A movable frame connects a material to its place on the building. |
+| [49 · Kairo Culinary](DIRECTION.md#49--kairo-culinary) | 15:23:36 | A persistent bottle links scenes but can obscure the ingredient list. |
+| [50 · Northline Creative](DIRECTION.md#50--northline-creative) | 15:24:25 | Jamie singled out “A calm route through complex work.” in the 15:25:03 still. |
+| [51 · Caustic Optics](DIRECTION.md#51--caustic-optics) | 15:28:48 | The diagram appears inside the material it explains. |
+| [52 · Najafdesigner Portfolio](DIRECTION.md#52--najafdesigner-portfolio) | 15:29:38 | A comparison line moves across a fixed example. |
+| [53 · Futuristic Space](DIRECTION.md#53--futuristic-space) | 15:30:38 | A large scene gives way to compact specification rows. |
+| [54 · Void 03 Modular](DIRECTION.md#54--void-03-modular) | 15:31:45 | A steady frame holds together radically different spreads. |
 
-Jamie saved seven Aura sites in two groups. The labels follow their URLs. Both groups and the seven Neuform selections below await visual review.
+### Neuform recordings
 
-- [Cantil House](https://cantil-house-47.aura.build/)
-- [Kairo Culinary](https://kairo-culinary.aura.build/)
-- [Northline Creative](https://northline-creative-17.aura.build/)
-- [Caustic Optics](https://caustic-optics.aura.build/)
+The first two preview titles differ from their catalogue labels. Use the study name for the design on screen and the catalogue link to find the saved version. [Neuform’s listings](https://neuform.ai/templates) credit the first pair to @samnang and the other five to @vanh. These are two sources of influence across seven selections.
 
-The second group arrived with Klapp and Sonorus.
+| Study | Catalogue | Recording | What to look for |
+|---|---|---|---|
+| [55 · Lull](DIRECTION.md#55--lull) | [Klapp](https://neuform.ai/template/klapp-mechanical-split-flap-displays?pageId=3b27d11e-4cc9-49bf-9cec-cf7778a80396) | 15:33:02 | A breathing cue holds still as a dotted ring changes size. |
+| [56 · Dispersal](DIRECTION.md#56--dispersal) | [Sonorus](https://neuform.ai/template/sonorus-matter-frequency?pageId=129f20f6-5b56-48c0-b5ff-739beedcfd62) | 15:34:36 | A seed head scatters beside a steady reading column. |
+| [57 · Rille](DIRECTION.md#57--rille) | [Rille](https://neuform.ai/template/rille-pu-u-kahu-flow-lobe-7?pageId=a1b3b242-ea50-4931-9472-781af16cb175) | 15:35:41 | Glowing seams describe a dark surface. |
+| [58 · Azimuth](DIRECTION.md#58--azimuth) | [Azimuth](https://neuform.ai/template/azimuth-dark-sky-reserve-elan-valley?pageId=d329e6a8-0b0c-4807-8476-42d41d519874) | 15:37:16 | Star trails leave room for the invitation below. |
+| [59 · Komorebi](DIRECTION.md#59--komorebi) | [Komorebi](https://neuform.ai/template/komorebi-garden-architects-kyoto?pageId=30a47bd1-a897-43a3-beba-a0ecaab21ac6) | 15:37:55 | Light and leaves frame a quiet patch for type. |
+| [60 · Twistwerk](DIRECTION.md#60--twistwerk) | [Twistwerk](https://neuform.ai/template/twistwerk-stickerless-3x3-speedcube?pageId=75cfbfaf-bc0d-4628-b4e1-da11bfa65f6c) | 15:38:34 | One turning layer explains the whole object. |
+| [61 · Particle Badge](DIRECTION.md#61--particle-badge) | [Particle Badge](https://neuform.ai/template/particle-badge?pageId=68bfc67b-6964-48f3-81c5-b0f9a961a5fd) | 15:39:06 | A burst of particles briefly competes with the number. |
 
-- [Najafdesigner Portfolio](https://najafdesigner-portfolio-88.aura.build/)
-- [Futuristic Space](https://futuristic-space-22.aura.build/)
-- [Void 03 Modular](https://void-03-modular-62.aura.build/?via=Vpromotion)
+See [what a repeated unit can do](DIRECTION.md#what-a-repeated-unit-can-do) for the distinction between instruction, illustration and atmosphere.
 
-Use the [opening comparison](DIRECTION.md#what-carries-from-one-opening-to-the-next) when reviewing this group. A still can show the reading order. A recording can also show how the opening gives way to the work.
+### Design exports
 
-### Neuform selections awaiting review
+Jamie supplied eleven alpha Markdown exports. Six add evidence to existing recordings. The five studies below them have no matching capture yet. Keep the export names so observations can be traced back without copying the files into the guide.
 
-[Neuform’s related designs](https://neuform.ai/template/kinetic-assembly) credit the first pair to @samnang and the next four to @vanh. The listing confirms titles and credits only. Keep the supplied page IDs for comparison.
+| Study | Source file | What it adds |
+|---|---|---|
+| [55 · Lull](DIRECTION.md#55--lull) | `Klapp-Mechanical-Split-Flap-Displays-DESIGN.md` | A single type family and a short interface transition alongside the much longer breathing exercise. |
+| [56 · Dispersal](DIRECTION.md#56--dispersal) | `SONORUS-Matter-Frequency-DESIGN.md` | Display and reading sizes, plus the two colours visible in the split composition. |
+| [57 · Rille](DIRECTION.md#57--rille) | `RILLE-Pu-u-Kahu-flow-lobe-7-DESIGN.md` | A heavy sans title beside small monospaced readings. |
+| [59 · Komorebi](DIRECTION.md#59--komorebi) | `KOMOREBI-Garden-Architects-Kyoto-DESIGN.md` | A serif changes the tone while the small labels retain the same family as Rille. |
+| [60 · Twistwerk](DIRECTION.md#60--twistwerk) | `TWISTWERK-Stickerless-3x3-Speedcube-DESIGN.md` | Geometry and lighting clues for the cube. |
+| [61 · Particle Badge](DIRECTION.md#61--particle-badge) | `Particle-Badge-DESIGN.md` | A circular canvas and a reduced-motion query. |
 
-- [Klapp](https://neuform.ai/template/klapp-mechanical-split-flap-displays?pageId=3b27d11e-4cc9-49bf-9cec-cf7778a80396) · mechanical split-flap displays
-- [Sonorus](https://neuform.ai/template/sonorus-matter-frequency?pageId=129f20f6-5b56-48c0-b5ff-739beedcfd62) · matter and frequency
-- [Rille](https://neuform.ai/template/rille-pu-u-kahu-flow-lobe-7?pageId=a1b3b242-ea50-4931-9472-781af16cb175) · Pu‘u Kahu flow, lobe 7
-- [Azimuth](https://neuform.ai/template/azimuth-dark-sky-reserve-elan-valley?pageId=d329e6a8-0b0c-4807-8476-42d41d519874) · dark-sky reserve in Elan Valley
-- [Komorebi](https://neuform.ai/template/komorebi-garden-architects-kyoto?pageId=30a47bd1-a897-43a3-beba-a0ecaab21ac6) · garden architects in Kyoto
-- [Twistwerk](https://neuform.ai/template/twistwerk-stickerless-3x3-speedcube?pageId=75cfbfaf-bc0d-4628-b4e1-da11bfa65f6c) · stickerless 3×3 speedcube
+| Study from an export alone | Source file | Question for a capture |
+|---|---|---|
+| [62 · Infrastructure Matrix](DIRECTION.md#62--infrastructure-matrix) | `Aura---Infrastructure-Matrix-DESIGN.md` | Does the grid help someone track a value? |
+| [63 · Nomadra](DIRECTION.md#63--nomadra) | `Nomadra-Travel-App-Showcase-DESIGN.md` | Can a reader tell a showcase action from one inside the product? |
+| [64 · Gable and Reed](DIRECTION.md#64--gable-and-reed) | `Gable-Reed-Two-Plates-Only-DESIGN.md` | What happens to the caption when the title wraps? |
+| [65 · Signal Field](DIRECTION.md#65--signal-field) | `07-Hero-Signal-Field-DESIGN.md` | Can someone find the small labels at phone width? |
+| [66 · Halden Forge](DIRECTION.md#66--halden-forge) | `Halden-Forge-Hero-Assemble-DESIGN.md` | Does the opening make sense before the scene loads? |
 
-Jamie later added [Particle Badge](https://neuform.ai/template/particle-badge?pageId=68bfc67b-6964-48f3-81c5-b0f9a961a5fd). The [Neuform gallery](https://neuform.ai/templates) lists it as a background effect. The preview was unavailable. Compare it with Paper’s Dot Orbit and Thinking Orbs once a recording is available. Does the movement draw a shape, set a mood or signal progress?
+Use the recording to describe what a reader sees. Attribute measurements to the export. A suggested reconstruction, a library import or a list of durations alone cannot establish how an interaction works.
 
-See [what a repeated unit can do](DIRECTION.md#what-a-repeated-unit-can-do) for a comparison with ASCII and dot artwork.
+### Architecture recording
+
+| Study | Recording | What to look for |
+|---|---|---|
+| [67 · Telescope Studio](DIRECTION.md#67--telescope-studio) | 15:54:37 | At 00:09, the blue outline on the map matches the highlighted group in the index. The explanation stays in place. |
 
 ## Typography evidence
 
