@@ -20,6 +20,13 @@ header > span { font-size: var(--bw-text-label); color: var(--body); }
 .lead { grid-column: 1 / span 3; grid-row: 1 / span 2; container-type: inline-size; display: flex; flex-direction: column; justify-content: center; gap: 1.25rem; padding: 0 4vw; background: var(--bg); }
 .lead h1 { margin: 0; font: var(--bw-heading-weight) clamp(var(--bw-text-h1), 11.4cqw, var(--bw-text-display)) / 1.02 var(--bw-heading); letter-spacing: -.025em; text-wrap: balance; }
 .lead p { margin: 0; max-width: 40ch; color: var(--body); }
+/* The ripple fills the opening from the top right corner and softens towards the words. It is a mask, so its colour follows the theme. */
+.lead { position: relative; isolation: isolate; }
+.lead::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--bw-gray-800); opacity: .6; mask: var(--ripple) right top / 60rem auto no-repeat, linear-gradient(to left, var(--bw-ink) 30%, color-mix(in srgb, var(--bw-ink) 30%, transparent) 75%); mask-composite: intersect; pointer-events: none; }
+:root[data-theme="dark"] .lead::before { opacity: 1; }
+/* A soft glow in the page colour fades the marks out around the words, with no hard edge. */
+.lead > * { position: relative; width: fit-content; }
+.lead > *::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--bw-bg); box-shadow: 0 0 1.5rem 1rem var(--bw-bg); }
 .art { grid-column: 4 / span 3; grid-row: 1 / span 2; background: var(--bw-artwork-black) center / contain no-repeat; }
 .mosaic a { container-type: size; display: flex; flex-direction: column; justify-content: space-between; gap: .5rem; min-width: 0; overflow: hidden; padding: 24px; background: var(--tile); color: var(--fg); text-decoration: none; }
 .mosaic a:focus-visible { outline-offset: -4px; }
@@ -106,6 +113,7 @@ article h1 { font-size: var(--bw-text-h1); line-height: 1.1; }
 article > h2 { margin-top: 5rem; border-top: 4px solid var(--bw-ai-orange); padding-top: 1rem; }
 article img { display: block; width: min(100%, 30rem); height: auto; outline: 1px solid var(--bw-outline); outline-offset: -1px; }
 /* The small icon is shown small, and draws its own square. */
+article img[alt^="Cover:"] { width: min(100%, 40rem); outline: 0; }
 article img[alt^="brAInwav icon"] { width: 6rem; outline: 0; }
 table { display: block; overflow-x: auto; border-collapse: collapse; }
 td, th { padding: .65rem; border-bottom: 1px solid; text-align: left; min-width: 8rem; }
@@ -191,10 +199,12 @@ article h1 { letter-spacing: -.02em; }
 .mosaic a.colour, article > h2:nth-of-type(4), article > h2:nth-of-type(4) + h1 { --c: var(--bw-ink); --on: var(--bw-paper); }
 .mosaic a.type, article > h2:nth-of-type(5), article > h2:nth-of-type(5) + h1 { --c: var(--bw-ai-orange); --on: var(--bw-ink); }
 .mosaic a.voice-tile, article > h2:nth-of-type(6), article > h2:nth-of-type(6) + h1 { --c: var(--bw-slate); --on: var(--bw-paper); }
-.mosaic a.msg-tile, article > h2:nth-of-type(7), article > h2:nth-of-type(7) + h1 { --c: var(--bw-blue); --on: var(--bw-ink); }
+.mosaic a.msg-tile, article > h2:nth-of-type(7), article > h2:nth-of-type(7) + h1 { --c: var(--bw-ink); --on: var(--bw-paper); }
 .mosaic a.web-tile, article > h2:nth-of-type(8), article > h2:nth-of-type(8) + h1 { --c: var(--bw-blue); --on: var(--bw-ink); }
 .mosaic a.print-tile, article > h2:nth-of-type(9), article > h2:nth-of-type(9) + h1 { --c: var(--bw-ink); --on: var(--bw-paper); }
 .mosaic a.log-tile, article > h2:nth-of-type(10), article > h2:nth-of-type(10) + h1 { --c: var(--bw-ai-orange); --on: var(--bw-ink); }
+/* Artwork sits next to Voice on narrow screens, so its tile is Paper and the two never merge. */
+.mosaic a.logo-tile { --c: var(--bw-paper); --on: var(--bw-ink); }
 .mosaic a[class] { background: var(--c); color: var(--on); --line: color-mix(in srgb, currentColor 45%, transparent); }
 .mosaic a.colour { color: var(--fg); }
 .colour .t { background: var(--c); color: var(--on); }

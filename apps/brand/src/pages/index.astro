@@ -11,6 +11,7 @@ import Details from "../components/Details.astro";
 import { ComponentPractice } from "../components/Practice";
 import { Moon, Sun } from "lucide-react";
 import neuron from "@brainwav/brand-kit/assets/brainwav.png";
+import ripple from "@brainwav/brand-kit/assets/ripple.png?url";
 import icon from "@brainwav/brand-kit/assets/tab-icon.svg?url";
 import newsreader from "@brainwav/brand-kit/assets/newsreader-variable.woff2?url";
 import geist from "@brainwav/brand-kit/assets/geist-variable.woff2?url";
@@ -108,7 +109,7 @@ const tiles = [
     </header>
     <main id="top">
       <nav class="mosaic" aria-label="Guide chapters">
-        <div class="lead">
+        <div class="lead" style={`--ripple:url(${ripple})`}>
           <h1>Build with AI.<br />Know what worked.</h1>
           <p>One foundation for Jamie’s portfolio and the brAInwav studio. Pick a chapter.</p>
         </div>

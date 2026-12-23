@@ -112,9 +112,9 @@ scales:
 unlabelled-steps: [gray-400, gray-700, gray-900, gray-1000, gray-1100]
 # What components use. Each role names a job and has a value in both themes.
 roles:
-  bg: { light: "{paper}", dark: "{ink}" }
-  surface: { light: "{white}", dark: "{charcoal-1}" }
-  surface-2: { light: "{gray-1000}", dark: "{charcoal-2}" }
+  bg: { light: "{paper}", dark: "{gray-400}" }
+  surface: { light: "{white}", dark: "{gray-500}" }
+  surface-2: { light: "{gray-1000}", dark: "{gray-300}" }
   fg: { light: "{ink}", dark: "{paper}" }
   muted: { light: "{gray-700}", dark: "{gray-900}", light-contrast: "{ink}", dark-contrast: "{paper}" }
   line: { light: "{ink-12}", dark: "{white-12}", light-contrast: "{ink-55}", dark-contrast: "{white-55}" }
@@ -123,7 +123,7 @@ roles:
   on-action: { light: "{ink}", dark: "{ink}" }
   accent-text: { light: "{orange-700}", dark: "{ai-orange}" }
   ok: { light: "{green-700}", dark: "{green-900}" }
-  bad: { light: "{red-700}", dark: "{red-900}" }
+  bad: { light: "{red-700}", dark: "{red-1000}" }
   warn: { light: "{yellow-700}", dark: "{yellow-900}" }
 shadows:
   raised: { light: "0 0 0 1px rgb(0 0 0 / .05),0 2px 4px rgb(0 0 0 / .06),0 12px 24px -8px rgb(0 0 0 / .14)", dark: "0 0 0 1px rgb(255 255 255 / .09)" }
@@ -213,7 +213,7 @@ Chosen by Jamie on 22 December 2026.
 - Depth: only things that sit on top (a card object, menu or dialog) get a shadow: `--bw-shadow-raised`, or `--bw-shadow-floating` for menus and dialogs. Layout tiles stay flat, and dividers stay lines. Form fields keep a visible border.
 - On dark surfaces (`.bw-dark`) the shadow tokens become a thin light ring.
 - Images get a 1 px outline with `--bw-outline`.
-- The brand website has a Dark mode switch. It follows the device until the reader picks, then remembers the choice. Its dark surface shades are proposed, not yet judged.
+- The brand website has a Dark mode switch. It follows the device until the reader picks, then remembers the choice. Its dark page is Grey 400, chosen by Jamie in place of Ink. Raised and sunken shades are proposed, not yet judged.
 - A rounded shape inside another, with their corners close: outer radius = inner radius + the gap between them. A control inside a card keeps 8 px, so the card takes the larger radius.
 - Icons are [Lucide](https://lucide.dev), with a text label.
 - One opening heading per page may run up to 88 px. Other headings follow the `type.sizes` above.

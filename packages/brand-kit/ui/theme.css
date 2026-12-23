@@ -26,9 +26,9 @@
   --bw-warn: var(--bw-yellow-700);
 }
 :root[data-theme="dark"], .bw-dark {
-  --bw-bg: var(--bw-ink);
-  --bw-surface: var(--bw-charcoal-1);
-  --bw-surface-2: var(--bw-charcoal-2);
+  --bw-bg: var(--bw-gray-400);
+  --bw-surface: var(--bw-gray-500);
+  --bw-surface-2: var(--bw-gray-300);
   --bw-fg: var(--bw-paper);
   --bw-muted: var(--bw-gray-900);
   --bw-line: var(--bw-white-12);
@@ -37,7 +37,7 @@
   --bw-on-action: var(--bw-ink);
   --bw-accent-text: var(--bw-ai-orange);
   --bw-ok: var(--bw-green-900);
-  --bw-bad: var(--bw-red-900);
+  --bw-bad: var(--bw-red-1000);
   --bw-warn: var(--bw-yellow-900);
 }
 @media (prefers-contrast: more) {

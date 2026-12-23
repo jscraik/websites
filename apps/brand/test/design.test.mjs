@@ -60,7 +60,7 @@ test("white text on the delete button stays readable, at rest and on hover", () 
   const { colors, scales } = readDesign();
   const mix = (top, under, amount) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(top.slice(i, i + 2), 16) * amount + parseInt(under.slice(i, i + 2), 16) * (1 - amount)).toString(16).padStart(2, "0")).join("");
   for (const [name, red, page] of [["bg-destructive", scales.red[700], colors.paper], ["hover:bg-destructive", scales.red[700], colors.paper],
-    ["dark:bg-destructive", scales.red[900], colors["charcoal-2"]], ["dark:hover:bg-destructive", scales.red[900], colors["charcoal-2"]]]) {
+    ["dark:bg-(--bw-red-700)", scales.red[700], colors["charcoal-2"]], ["dark:hover:bg-(--bw-red-700)", scales.red[700], colors["charcoal-2"]]]) {
     const ratio = contrast("#ffffff", mix(red, page, strength(name)));
     assert.ok(ratio >= 4.5, `${name} gives ${ratio}:1`);
   }
