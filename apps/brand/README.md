@@ -4,6 +4,10 @@ This private Astro workspace presents the working v0.5 field guide. Start at the
 
 Edit [the guide](../../packages/brand-kit/BRAND-GUIDE.md) and [design settings](../../packages/brand-kit/DESIGN.md) in the kit. After changing a setting, run `npm run brand:theme`. The source artwork and font licences travel with that package. Keep the personal origin story opt-in. The root portfolio contract still owns public identity. No deployment or new domain is configured.
 
+## Cover lab
+
+While `npm run dev:brand` is running, http://localhost:4322/lab/covers draws cover images. Click the cover for a new one, move the sliders, then Save or Download PNG. Saved settings go to `lab/saved-covers.json`. The page is never part of a build.
+
 ## Interactive guide proposal
 
 The current index links to ten sections in the existing field guide. The proposed nine chapters below reorganise those sections for an interactive edition. The Dropbox brand site inspired the navigation concept. Use brAInwav artwork, type and copy throughout.

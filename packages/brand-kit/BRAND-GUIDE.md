@@ -64,6 +64,17 @@ For brAInwav itself, use **assets/tab-icon.svg**: a blue ring around an AI orang
 
 **Avoid** stretching, cropping branches, adding shadows, outlining letters, recolouring the image or extracting AI as a badge. These size and spacing limits are proposed starting points. Proof the smallest use.
 
+### Cover images
+![Cover: come back to work you can follow, with a lit blue ring and an orange centre on Ink](assets/covers/cover-ring-ink.webp)
+
+![Cover: check a skill before you run it, with three blue traces and one orange dot on Ink](assets/covers/cover-wave-ink.webp)
+
+![Cover: build with AI, know what worked, with a large ribbed ring on Paper](assets/covers/cover-ring-paper.webp)
+
+![Cover: see what still needs a check, with a thin ribbed ring on Ink](assets/covers/cover-ribbed-ink.webp)
+
+Covers are one series, drawn with characters in Geist Mono. Keep the label top left, the Newsreader title bottom left, one large shape to the right and one touch of orange. Use an Ink or Paper background. Shade with characters only, never a gradient or glow. Any readable words must be real. These four are samples to choose from.
+
 ## 04 / Colour
 # Orange carries the emphasis.
 
@@ -150,7 +161,7 @@ Use Geist Mono, with ui-monospace, SFMono-Regular, Consolas or monospace as fall
 Try the choices in [the type examples](#typography).
 
 ### Show the work
-Choose one readable screenshot with sample data or a naturally lit photo of a real workspace. Crop distractions and remove private details. Use [Lucide](https://lucide.dev) icons, with a text label. Skip robot faces, stock handshakes and decorative code.
+Choose one readable screenshot with sample data or a naturally lit photo of a real workspace. Crop distractions and remove private details. Use [Lucide](https://lucide.dev) icons, with a text label. Skip robot faces, stock handshakes and decorative code. The cover series is the one place where characters make a picture.
 
 ## 06 / Voice
 # Write for someone picking this up tomorrow.
