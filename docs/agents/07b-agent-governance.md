@@ -198,3 +198,12 @@ portfolio build does not consume them. After changing these packages or the
 SVGO override pins, run `npm run test:brand`, `npm run build` and both
 dependency audits. When the lockfile changes, also run `npm run build:all`,
 as described in "Local brand preview".
+
+## Advisory OSV dependency audit
+
+The `osv-audit` CircleCI job is advisory and runs on pull requests. It reads the
+lockfiles listed in `.osv-audit.json` with a runner pinned from `jscraik/.github`
+and stores its evidence as a CircleCI artifact. No required check or production
+release job depends on it. The runner is pinned to the draft commit from
+jscraik/.github#42, which reads npm workspace entries; repin to the merged commit
+once that pull request lands.
