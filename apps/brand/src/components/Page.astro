@@ -13,12 +13,12 @@ import "./showcase.css";
 
 // `here` is the address of a chapter page. The home page leaves it out.
 const { title, here } = Astro.props as { title: string; here?: string };
-const home = here ? "/" : "";
+
 const examples = [
   { id: "foundations", name: "Foundations", hint: "Icons, shape and depth", Icon: Layers },
-  { id: "spacing-lab", name: "Spacing", hint: "Adjust gaps and gutters", Icon: Ruler },
+  { id: "spacing", name: "Spacing", hint: "Adjust gaps and gutters", Icon: Ruler },
   { id: "motion", name: "Motion", hint: "Compare easing and timing", Icon: AudioLines },
-  { id: "details", name: "Small details", hint: "Try gestures and shortcuts", Icon: MousePointer2 },
+  { id: "small-details", name: "Small details", hint: "Try gestures and shortcuts", Icon: MousePointer2 },
   { id: "components", name: "Components", hint: "Test forms and feedback", Icon: Blocks },
   { id: "accessibility", name: "Accessibility", hint: "Check focus, contrast and text", Icon: Accessibility },
 ];
@@ -63,13 +63,14 @@ const examples = [
     <div id="toc" popover>
       <Button type="button" variant="outline" className="ml-auto flex" popoverTarget="toc" popoverTargetAction="hide">Close</Button>
       <nav aria-label="All chapters">
-        {chapters.map(({ href, name }) => <a href={href} aria-current={here && pages[name] === here ? "page" : undefined} onclick="this.closest('[popover]').hidePopover()">{name}</a>)}
+        {chapters.map(({ href, name }, index) => <a href={href} aria-current={here && pages[name] === here ? "page" : undefined} onclick="this.closest('[popover]').hidePopover()"><code class="chapter-no">{String(index + 1).padStart(2, "0")}</code>{name}</a>)}
+        <a href="/art-direction/" aria-current={here === "/art-direction/" ? "page" : undefined} onclick="this.closest('[popover]').hidePopover()"><code class="chapter-no">11</code>Art Direction</a>
       </nav>
       <hr />
       <nav class="examples" aria-labelledby="examples-title">
         <h2 id="examples-title">Interactive examples</h2>
         {examples.map(({ id, name, hint, Icon }) => (
-          <a href={`${home}#${id}`} onclick="this.closest('[popover]').hidePopover()">
+          <a href={`/${id}/`} aria-current={here === `/${id}/` ? "page" : undefined} onclick="this.closest('[popover]').hidePopover()">
             <Icon size={18} aria-hidden="true" />
             <span>{name}<small>{hint}</small></span>
           </a>
@@ -106,32 +107,6 @@ const examples = [
       // Chapter titles are "#" under a "##" chapter number. They look right, but a screen reader would
       // hear a dozen page titles, so announce each one a level below its number.
       document.querySelectorAll("article h2 ~ h1").forEach((title) => title.setAttribute("aria-level", "3"));
-      // A chapter link starts with "/#", so compare the page it goes to, not how it is written.
-      const toThisPage = (link) => link.hash && link.pathname === location.pathname;
-      // Picking a chapter takes keyboard and screen reader focus there, so Tab carries on from it.
-      document.getElementById("toc").addEventListener("click", (event) => {
-        const link = event.target.closest("a");
-        const section = link && toThisPage(link) && document.getElementById(link.hash.slice(1));
-        if (!section) return;
-        document.getElementById("toc").hidePopover();
-        setTimeout(() => {
-          if (!section.hasAttribute("tabindex")) section.setAttribute("tabindex", "-1");
-          section.focus({ preventScroll: true });
-        });
-      });
-      // Mark the section you are reading each time the contents menu opens.
-      document.getElementById("toc").addEventListener("beforetoggle", (event) => {
-        if (event.newState !== "open") return;
-        let here, nearest = -Infinity;
-        for (const link of [...event.target.querySelectorAll("a")].filter(toThisPage)) {
-          link.removeAttribute("aria-current");
-          const section = document.getElementById(link.hash.slice(1));
-          if (!section) continue;
-          const top = section.getBoundingClientRect().top;
-          if (top <= 160 && top > nearest) { nearest = top; here = link; }
-        }
-        here?.setAttribute("aria-current", "location");
-      });
       const look = (mode, site = root.dataset.site) => {
         // Swap every colour at once; each control has its own timing and would trail behind.
         root.classList.add("switching");
@@ -152,3 +127,7 @@ const examples = [
     </script>
   </body>
 </html>
+
+<style is:global>
+  #toc .chapter-no { flex: none; margin-right: 12px; color: var(--bw-muted); font: var(--bw-text-label) var(--bw-mono); }
+</style>

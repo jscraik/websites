@@ -1,11 +1,11 @@
 ---
+import "./foundation-examples.css";
 import { Radio } from "@brainwav/brand-kit/ui/radio";
 // The decided basics, shown, followed by the files they come from.
 import { sources } from "../sources";
 import { frontmatter as design } from "@brainwav/brand-kit/design";
 import IconLibrary from "./IconLibrary";
 import TokenStudy from "./TokenStudy";
-import { SpacingStudies } from "./Practice";
 import { Composition, Simplicity } from "./Decisions";
 import Measurements from "./Measurements.astro";
 import { Toggle } from "@brainwav/brand-kit/ui/toggle";
@@ -78,15 +78,6 @@ const icons = [
     {sources.map(({ id, label, html }) => <details><summary>{label}<ChevronDown size={18} aria-hidden="true" /></summary><div class="bw-reading" id={id} set:html={html} /></details>)}
   </div>
 </section>
-<section class="fd" id="spacing-lab" aria-labelledby="spacing-title">
-  <div class="show-intro paint orange">
-    <h2 id="spacing-title">Spacing</h2>
-    <p>Choose a gap and see how it changes a status line. Then try grouping labels and moving the page edges.</p>
-  </div>
-  <SpacingStudies client:visible={{ rootMargin: "600px" }} />
-  <div class="fd-cell"><p>Allow 24 to 64 px on each side. Keep pages within 1280 px and reading lines around 65 characters.</p></div>
-</section>
-
 <script>
   const iconSizes = document.querySelector<HTMLFieldSetElement>(".sizes")!;
   const iconReading = iconSizes.parentElement!.querySelector("dd")!;
@@ -106,78 +97,3 @@ const icons = [
   reveal();
   addEventListener("hashchange", reveal);
 </script>
-
-<style is:global>
-  .fd { border-bottom: 1px solid var(--line); }
-  .fd-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1px; background: var(--line); border-block: 1px solid var(--line); }
-  .fd-cell { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 40px 4vw; background: var(--tile); }
-  .fd-cell.paint { background: var(--c); }
-  .fd-grid .fd-cell { padding-block: clamp(24px, 4vw, 64px); justify-content: center; }
-  .fd-grid .fd-cell p { max-width: 40ch; text-wrap: pretty; }
-  .fd h3 { margin: 0; font: var(--bw-heading-weight) var(--bw-text-h3) / 1.2 var(--bw-heading); }
-  .fd-cell > p { margin: 0; color: var(--body); font-size: var(--bw-text-label); }
-  .fd ul.icons { margin: 0; padding: 0; list-style: none; }
-  .fd-grid + .fd-grid { border-top: 0; }
-  .fd .icons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: color-mix(in srgb, var(--on) 16%, var(--c)); }
-  .icons li { display: grid; grid-template-rows: 24px auto; place-content: center; place-items: center; gap: 12px; padding: 24px 8px; background: var(--c); font-size: var(--bw-text-label); text-align: center; }
-  .sizes { border: 0; padding: 0; margin: 0; min-width: 0; }
-  .sizes legend { font-weight: 600; margin-bottom: 8px; }
-  .sizes label { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; font-size: var(--bw-text-label); border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
-  .sizes span { margin-left: auto; white-space: nowrap; font-family: var(--bw-mono); }
-  .sizes label:has(:checked) span { color: var(--bw-ai-orange); }
-  .fd summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
-  .icons svg * { vector-effect: non-scaling-stroke; }
-  .fd-grid:has([value="16"]:checked) .icons svg { width: 16px; height: 16px; }
-  .fd-grid:has([value="18"]:checked) .icons svg { width: 18px; height: 18px; }
-  .depth { display: grid; place-items: start center; padding: 32px 4vw; background: var(--bg); font-size: var(--bw-text-label); }
-  .depth .release, .depth .results { background: var(--tile); border-radius: var(--bw-radius-card); }
-  .depth .release { width: min(100%, 24rem); padding: 24px; display: grid; gap: 8px; }
-  .depth strong { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; font-size: var(--bw-text-h3); }
-  .depth code { font: var(--bw-text-label) var(--bw-mono); color: var(--body); }
-  .depth .release p { margin: 8px 0 0; font-weight: 600; }
-  .depth details { margin: 8px 0; }
-  .depth summary { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; min-height: 44px; background: var(--bw-ai-orange); color: var(--bw-ink); border-radius: var(--bw-radius-control); cursor: pointer; font-weight: 600; }
-  .depth .results { margin-top: 8px; padding: 16px; display: grid; gap: 12px; }
-  .depth .results span { display: flex; align-items: center; gap: 12px; }
-  .fd-grid:has([data-depth][aria-pressed="true"]) .release { box-shadow: var(--bw-shadow-raised); }
-  .fd-grid:has([data-depth][aria-pressed="true"]) .results { box-shadow: var(--bw-shadow-floating); }
-  .fd summary::-webkit-details-marker { display: none; }
-  .fd summary svg, .depth .results svg { flex: none; }
-  .fd details[open] > summary svg { rotate: 180deg; }
-  .source { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; background: var(--line); }
-  .source > h3 { padding: 32px 4vw; background: var(--tile); }
-  .source summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 8px 4vw; background: var(--bg); cursor: pointer; font: 500 var(--bw-text-body) var(--bw-sans); }
-  .fd .source summary:focus-visible { outline-offset: -4px; }
-  .source > details { min-width: 0; background: var(--bg); }
-  .source details[open] > summary { background: var(--tile); }
-  /* Keep prose at reading width, with extra room for comparison tables. */
-  .source .bw-reading {
-    max-width: 60rem;
-    margin-inline: auto;
-    padding: clamp(24px, 4vw, 48px) max(24px, 4vw);
-    overflow-wrap: anywhere;
-  }
-  .source .bw-reading > * { margin-block: 0; }
-  .source .bw-reading > * + * { margin-top: 16px; }
-  .source .bw-reading h1 { font-size: var(--bw-text-h1); line-height: 1.1; letter-spacing: -.02em; }
-  .source .bw-reading h2 { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); font-size: var(--bw-text-h2); line-height: 1.15; }
-  .source .bw-reading h3 { margin-top: 32px; }
-  .source .bw-reading :is(p, ul, ol) { max-width: 65ch; }
-  .source .bw-reading ul { list-style: disc; }
-  .source .bw-reading ol { list-style: decimal; }
-  .source .bw-reading :is(ul, ol) { padding-inline-start: 1.5em; }
-  .source .bw-reading li + li { margin-top: 8px; }
-  .source .bw-reading :is(table, pre) { display: block; max-width: 100%; overflow-x: auto; }
-  .source .bw-reading :is(th, td) { vertical-align: top; padding: 12px; }
-  .source .bw-reading th { background: var(--tile); }
-  .source .bw-reading a { text-underline-offset: .2em; }
-  @media (max-width: 62rem) {
-    .fd-grid { grid-template-columns: minmax(0, 1fr); }
-    .sizes { max-width: 28rem; }
-  }
-  @media (max-width: 48rem) {
-    .fd-cell { padding: 24px 4vw; }
-    .icons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .depth .release { padding: 16px; }
-  }
-</style>

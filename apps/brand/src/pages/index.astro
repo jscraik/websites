@@ -1,18 +1,7 @@
 ---
-import { ButtonStates } from "../components/Decisions";
-import AccessStudy from "../components/AccessStudy";
-import ResultStudy from "../components/ResultStudy";
-import Families from "../components/Families.astro";
-import "../components/labs.css";
 import { frontmatter as design } from "@brainwav/brand-kit/design";
 import { chapters, home, moved } from "../guide";
 import Page from "../components/Page.astro";
-import Showcase from "../components/Showcase";
-import { Fields } from "../components/System";
-import Foundations from "../components/Foundations.astro";
-import Motion from "../components/Motion.astro";
-import Details from "../components/Details.astro";
-import { ComponentPractice } from "../components/Practice";
 import neuron from "@brainwav/brand-kit/assets/brainwav-screen.webp?url";
 import ripple from "@brainwav/brand-kit/assets/ripple.png?url";
 import openMessaging from "@brainwav/brand-kit/assets/opening-messaging.png?url";
@@ -60,7 +49,12 @@ const tiles = [
     <link rel="preload" href={neuron} as="image" type="image/webp" />
     {/* This part of the page moved, so an old link to it follows. */}
     <script is:inline define:vars={{ moved }}>
-      const follow = () => { if (moved[location.hash]) location.replace(moved[location.hash]); };
+      const follow = () => {
+        const hash = location.hash;
+        const target = moved[hash] || (/^#(taste-|design-file|foundations-|icon-size)/.test(hash) && "/foundations/" + hash)
+          || (hash.startsWith("#component-") && "/components/" + hash);
+        if (target) location.replace(target);
+      };
       follow();
       addEventListener("hashchange", follow);
     </script>
@@ -117,31 +111,5 @@ const tiles = [
           </>
         ))}
     </article>
-    <Foundations />
-    <Motion />
-    <Details />
-    <section id="components" class="show" aria-labelledby="components-title">
-      <div class="show-intro">
-        <h2 id="components-title">Components</h2>
-        <p>Try an empty form or simulate a failed save. “Portfolio” marks patterns used on jscraik.com. “New” marks proposals for brainwav.io.</p>
-        <nav class="study-links" aria-label="Component examples">
-          <a href="#families">Browse by task</a><a href="#result-study">Compare layouts</a>
-          <a href="#release-states">Response states</a><a href="#accessibility">Accessibility</a>
-        </nav>
-      </div>
-      {/* The demos start just before you reach them, so the first screen loads no React. */}
-      <Families />
-      <ResultStudy client:visible={{ rootMargin: "600px" }} />
-      <div id="input-examples"><Fields client:visible={{ rootMargin: "600px" }} /></div>
-      <ComponentPractice client:visible={{ rootMargin: "600px" }} />
-      <ButtonStates client:visible={{ rootMargin: "600px" }} />
-      <Showcase client:visible={{ rootMargin: "600px" }} chapters={chapters} />
-    </section>
-    <section id="accessibility" class="show" aria-labelledby="access-title">
-      <div class="show-intro"><h2 id="access-title">Accessibility</h2>
-        <p>Try the sample with a keyboard, larger type or fewer visual cues. These checks cover one example.</p>
-      </div>
-      <AccessStudy client:visible={{ rootMargin: "600px" }} />
-    </section>
   </main>
 </Page>

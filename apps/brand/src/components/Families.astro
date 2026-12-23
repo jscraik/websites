@@ -1,4 +1,5 @@
 ---
+import { moved } from "../guide";
 const families = [
   ["Actions", ["Button", "button-states"], ["Press feedback", "press-feedback"], ["Copy", "component-copy-quote"]],
   ["Inputs", ["Fields and toggles", "input-examples"], ["Email", "component-email-field"], ["Enquiry form", "component-enquiry-form"]],
@@ -14,7 +15,7 @@ const families = [
   <div class="lab-index">
     {families.map(([family, ...links]) => <div>
       <strong>{family}</strong>
-      {links.map(([label, id]) => <a href={"#" + id}>{label}</a>)}
+      {links.map(([label, id]) => <a href={moved["#" + id]?.startsWith("/components/") ? "#" + id : moved["#" + id] ?? "#" + id}>{label}</a>)}
     </div>)}
   </div>
 </nav>

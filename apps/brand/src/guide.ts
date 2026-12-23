@@ -26,7 +26,15 @@ const about: Record<string, string> = {
 };
 
 // Old links to a part that moved with its chapter.
-export const moved = { "#colour-lab": "/colour/#colour-lab", "#typography": "/type/#typography" };
+const movedExamples = Object.entries({
+  "foundations": "foundations icon-sizes icon-library icon-filter token-study surface-depth proportion simplicity guide-sources",
+  "spacing": "spacing-lab spacing-title scale-title",
+  "motion": "motion compare-easing menu-origin press-feedback tap-area motion-groups",
+  "small-details": "details reach quick-flick steady-numbers keyboard-speed change-direction phone-height",
+  "components": "components families result-study release-states input-examples button-states sample-version sample-result",
+  "accessibility": "accessibility access-title",
+}).flatMap(([path, ids]) => ids.split(" ").map(id => ["#" + id, "/" + path + "/#" + id]));
+export const moved = { ...Object.fromEntries(movedExamples), "#colour-lab": "/colour/#colour-lab", "#typography": "/type/#typography" };
 
 const html = await compiledContent();
 

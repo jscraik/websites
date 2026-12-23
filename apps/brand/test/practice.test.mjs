@@ -3,7 +3,10 @@ import { readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 
 const read = path => readFileSync(new URL(path, import.meta.url), "utf8");
-const html = read("../dist/index.html");
+const home = read("../dist/index.html");
+const routes = { foundations: "foundations", "spacing-lab": "spacing", motion: "motion", details: "small-details", components: "components", accessibility: "accessibility" };
+const example = path => read("../dist/" + path + "/index.html");
+const html = Object.values(routes).map(example).join("\n");
 const colour = read("../dist/colour/index.html");
 const type = read("../dist/type/index.html");
 const artwork = read("../dist/artwork/index.html");
@@ -15,9 +18,9 @@ test("example shortcuts reach unique targets and the size study starts at 24 px"
   const menus = [...html.matchAll(/<nav class="study-links"[^>]*>([\s\S]*?)<\/nav>/g)]
   assert.equal(menus.length, 4)
   for (const [, menu] of menus) {
-    const links = [...menu.matchAll(/href="#([^"]+)"/g)]
+    const links = [...menu.matchAll(/href="([^"]+)"/g)]
     assert.ok(links.length >= 3)
-    for (const [, id] of links) assert.equal(html.split(` id="${id}"`).length, 2, id)
+    for (const [, href] of links) assert.ok(href.startsWith("#") ? html.includes(` id="${href.slice(1)}"`) : Object.values(routes).includes(href.split("/")[1]), href)
   }
   assert.equal(html.match(/name="icon-size"/g)?.length, 3)
   assert.match(html, /<input(?=[^>]*name="icon-size")(?=[^>]*value="24")[^>]*checked/)
@@ -112,9 +115,9 @@ test("the spacing reference renders ten actual-size bars and starts at the icon 
 test("the task index links seven families to working examples", () => {
   const index = html.split('aria-labelledby="families"')[1].split("</nav>")[0]
   assert.equal(index.match(/<strong>/g)?.length, 7)
-  const links = [...index.matchAll(/href="#([^"]+)"/g)]
+  const links = [...index.matchAll(/href="([^"]*)#([^"]+)"/g)]
   assert.ok(links.length >= 14)
-  for (const [, target] of links) assert.equal(html.split(' id="' + target + '"').length, 2, target)
+  for (const [, path, target] of links) assert.equal(example(path ? path.split("/")[1] : "components").split(' id="' + target + '"').length, 2, target)
 })
 
 test("studies render their starting points before hydration", () => {
@@ -130,10 +133,11 @@ test("studies render their starting points before hydration", () => {
 })
 
 test("direct links land on one interactive section, even before client scripts run", () => {
-  for (const id of ["spacing-lab", "motion", "details", "components", "accessibility"]) {
-    assert.ok(html.includes('href="#' + id + '"'), "Add " + id + " to Contents");
-    assert.equal(html.split(' id="' + id + '"').length, 2, "Give " + id + " one unique target");
-    assert.match(html, new RegExp('<section[^>]* id="' + id + '"'));
+  for (const [id, path] of Object.entries(routes)) {
+    assert.ok(home.includes('href="/' + path + '/"'), path);
+    assert.ok(home.includes('"#' + id + '":"/' + path + '/#' + id + '"'), id);
+    assert.ok(!home.includes(' id="' + id + '"'));
+    assert.match(example(path), new RegExp('<section[^>]* id="' + id + '"'));
   }
 });
 

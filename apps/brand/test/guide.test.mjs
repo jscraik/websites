@@ -11,9 +11,27 @@ test("each chapter has a distinct working destination", () => {
   const own = all.filter(href => href.startsWith("/"));
   for (const href of own) assert.ok(existsSync(new URL("." + href + "index.html", output)), href);
   const links = all.filter(href => href.startsWith("#")).map(href => href.slice(1));
-  assert.equal(all.length, 10);
-  assert.equal(new Set(all).size, 10);
+  assert.equal(all.length, 11);
+  assert.equal(new Set(all).size, 11);
+  assert.ok(own.includes("/art-direction/"));
   for (const slug of links) assert.ok(html.includes(`id="${slug}"`), slug);
+});
+
+test("Art Direction keeps the evidence and the limits in the print", () => {
+  const page = readFileSync(new URL("art-direction/index.html", output), "utf8");
+  assert.match(page, /data-view="Whole"/);
+  assert.match(page, /data-network="true"/);
+  for (const label of ["01 · Print", "02 · Network", "Compare versions"]) assert.ok(page.includes(label), label);
+  const network = page.split('class="thread-print"')[1].split('data-side=')[0];
+  assert.equal(network.match(/class="evidence-cloud"/g).length, 8);
+  assert.ok(page.includes("Trace the evidence"));
+  assert.ok(network.match(/<circle /g).length > 300);
+  assert.ok(network.match(/M\d+ \d+L/g).length > 300);
+  assert.ok(network.includes('stroke-dasharray="10 6"'));
+  assert.match(page, /<title id="print-title"/);
+  for (const word of ["Local", "Installed", "Passed", "Untested"]) assert.ok(page.includes(">" + word + "</tspan>"));
+  assert.ok(page.includes("Their size and number carry no data."));
+  assert.ok(readFileSync(new URL("type/index.html", output), "utf8").includes('class="ch-next" href="/art-direction/"'));
 });
 
 const guide = readFileSync(new URL("../../../packages/brand-kit/BRAND-GUIDE.md", import.meta.url), "utf8");
@@ -104,7 +122,8 @@ test("Digital has its own page, and nothing it said is lost", () => {
 
 test("every link to a chapter arrives at the same place", () => {
   // The carousel gets its links as data for the browser, so read them from there.
-  const sent = [...html.matchAll(/props="([^"]*)"/g)].map(([, props]) => props.replace(/&quot;/g, '"')).find((props) => props.includes('"chapters"'));
+  const components = readFileSync(new URL("components/index.html", output), "utf8");
+  const sent = [...components.matchAll(/props="([^"]*)"/g)].map(([, props]) => props.replace(/&quot;/g, '"')).find((props) => props.includes('"chapters"'));
   const contents = html.match(/<nav aria-label="All chapters">([\s\S]*?)<\/nav>/)[1], tiles = html.match(/<nav class="mosaic"[^>]*>([\s\S]*?)<\/nav>/)[1];
   const hrefs = (part) => [...part.matchAll(/<a\b[^>]*?href="([^"]+)"/g)].map(([, href]) => href).sort();
   const chapters = [...sent.matchAll(/"href":\[0,"([^"]+)"\]/g)].map(([, href]) => href).sort();
@@ -114,14 +133,15 @@ test("every link to a chapter arrives at the same place", () => {
 });
 
 test("links between the design and taste files work inside the guide", () => {
-  const shown = html.slice(html.indexOf('<div class="source"'));
+  const foundations = readFileSync(new URL("foundations/index.html", output), "utf8");
+  const shown = foundations.slice(foundations.indexOf('<div class="source"'));
   for (const id of ["design-file", "taste-library", "taste-direction", "taste-decisions"]) assert.ok(shown.includes(`id="${id}"`), id);
   assert.doesNotMatch(shown, /href="[^"#]*\.(md|css|yaml)[#"]/);
   assert.ok([...shown.matchAll(/href="#taste-direction--/g)].length > 40);
   // A rule the home page doesn't show is linked on the chapter page that does.
   assert.ok(shown.includes('href="/artwork/#cover-images"'));
   assert.ok(readFileSync(new URL("artwork/index.html", output), "utf8").includes('id="cover-images"'));
-  const ids = [...html.matchAll(/ id="([^"]+)"/g)].map(([, id]) => id);
+  const ids = [...foundations.matchAll(/ id="([^"]+)"/g)].map(([, id]) => id);
   assert.equal(new Set(ids).size, ids.length, "Two parts of the page share an id");
 });
 
@@ -157,21 +177,22 @@ test("Colour has its own page, and nothing it said is lost", () => {
 
 test("Contents describes all six interactive examples on home and chapter pages", () => {
   const colour = readFileSync(new URL("colour/index.html", output), "utf8");
-  for (const [page, prefix] of [[html, ""], [colour, "/"]]) {
+  for (const page of [html, colour]) {
     const examples = page.match(/<nav[^>]*aria-labelledby="examples-title"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
     assert.ok(examples);
     const links = [...examples.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(([, href]) => href);
-    assert.deepEqual(links, ["foundations", "spacing-lab", "motion", "details", "components", "accessibility"].map(id => prefix + "#" + id));
+    assert.deepEqual(links, ["foundations", "spacing", "motion", "small-details", "components", "accessibility"].map(id => "/" + id + "/"));
     assert.equal(examples.match(/<small>[^<]+<\/small>/g)?.length, 6);
   }
 });
 
 test("Motion opens with a replayable ASCII wave alongside Messaging and Handover artwork", () => {
-  assert.equal(html.split('id="ascii-wave"').length - 1, 1);
-  assert.match(html, /<use[^>]+href="#ascii-wave"[^>]+data-pulse/);
-  assert.match(html, /<button[^>]+data-replay[^>]*>Replay/);
-  assert.match(html, /<button(?=[^>]*aria-pressed="false")[^>]+data-slow/);
-  assert.doesNotMatch(html, /--open-motion/);
+  const motion = readFileSync(new URL("motion/index.html", output), "utf8");
+  assert.equal(motion.split('id="ascii-wave"').length - 1, 1);
+  assert.match(motion, /<use[^>]+href="#ascii-wave"[^>]+data-pulse/);
+  assert.match(motion, /<button[^>]+data-replay[^>]*>Replay/);
+  assert.match(motion, /<button(?=[^>]*aria-pressed="false")[^>]+data-slow/);
+  assert.doesNotMatch(motion, /--open-motion/);
   // The other two show their picture twice on the home page: on the tile and in the band.
   for (const name of ["messaging", "handover"]) {
     const src = readFileSync(new URL(name + "/index.html", output), "utf8").match(/<img class="ch-picture" src="([^"]+)"/)[1];

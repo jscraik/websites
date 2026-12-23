@@ -194,7 +194,7 @@ function Examples({ data, chapters }: { data: ShowcaseData; chapters: Chapters }
           {data.links.map(([href, title, note], index) => (
             <div key={index} role="listitem">
               <Item asChild size="flush">
-                <a href={href}>
+                <a href={href.startsWith("#") ? "/" + href : href}>
                   <ItemContent><ItemTitle>{title}</ItemTitle><ItemDescription>{note}</ItemDescription></ItemContent>
                   <ItemActions><ArrowRightIcon className="size-4" /></ItemActions>
                 </a>
