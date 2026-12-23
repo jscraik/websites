@@ -55,7 +55,7 @@ export default function System() {
         <h2 id="system-title">The system</h2>
         <p>Every text colour on every surface, then the parts not shown elsewhere. Switch light and dark at the top.</p>
       </div>
-      <div className="overflow-x-auto px-[4vw] py-10">
+      <div className="overflow-x-auto px-[4vw] py-10" tabIndex={0} role="region" aria-label="Text colours on each surface">
         <table className="w-full border-collapse">
           <thead><tr><th scope="col" className="text-left">Job</th>{surfaces.map(([name]) => <th scope="col" key={name} className="text-left">{name}</th>)}</tr></thead>
           <tbody>

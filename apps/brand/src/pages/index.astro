@@ -11,6 +11,7 @@ import Details from "../components/Details.astro";
 import Practice, { ComponentPractice } from "../components/Practice";
 import { Moon, Sun } from "lucide-react";
 import neuron from "@brainwav/brand-kit/assets/brainwav.png";
+import icon from "@brainwav/brand-kit/assets/tab-icon.svg?url";
 import newsreader from "@brainwav/brand-kit/assets/newsreader-variable.woff2?url";
 import geist from "@brainwav/brand-kit/assets/geist-variable.woff2?url";
 import "@brainwav/brand-kit/tokens.css";
@@ -44,8 +45,11 @@ const tiles = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- The phone's browser bar takes the header's colour. Filled in by the script below, so it follows the theme. -->
+    <meta name="theme-color" content="" />
     <meta name="robots" content="noindex,nofollow" />
     <title>brAInwav | Brand guide</title>
+    <link rel="icon" href={icon} type="image/svg+xml" />
     {/* The first screen needs these. Without a hint they wait for the stylesheet. */}
     {[newsreader, geist].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <link rel="preload" href={art.src} as="image" type="image/webp" />
@@ -149,6 +153,15 @@ const tiles = [
       // iOS only shows :active styles once the page listens for touches.
       document.addEventListener("touchstart", () => {}, { passive: true });
       const root = document.documentElement, theme = document.querySelector(".theme"), sites = document.querySelectorAll(".site button");
+      const tint = () => { document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.querySelector("header")).backgroundColor; };
+      tint();
+      matchMedia("(prefers-color-scheme: dark)").addEventListener("change", tint);
+      // A table wider than the screen can be reached and scrolled with the keyboard, in Safari too.
+      const reach = new ResizeObserver((entries) => entries.forEach(({ target }) => {
+        if (target.scrollWidth > target.clientWidth) target.setAttribute("tabindex", "0");
+        else target.removeAttribute("tabindex");
+      }));
+      document.querySelectorAll("article table").forEach((table) => reach.observe(table));
       // Chapter titles are "#" under a "##" chapter number. They look right, but a screen reader would
       // hear a dozen page titles, so announce each one a level below its number.
       document.querySelectorAll("article > h2 ~ h1").forEach((title) => title.setAttribute("aria-level", "3"));
@@ -183,6 +196,7 @@ const tiles = [
         root.dataset.site = site;
         sites.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.pick === site)));
         getComputedStyle(root).color;
+        tint();
         requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("switching")));
         try { localStorage.setItem("bw-theme", mode); localStorage.setItem("bw-site", site); } catch {}
       };

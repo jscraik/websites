@@ -64,7 +64,7 @@ export function useForm<T extends Record<string, string | boolean>>({ initial, v
 
   return {
     values, status, set, blur, submit,
-    /* Show "Sending…" while this is true. Disable the button for the whole of `status === "sending"`. */
+    /* Show "Sending…" while this is true. Mark the button `aria-disabled`, not `disabled`, while `status === "sending"`, so it keeps focus. */
     busy,
     error: (name: keyof T) => (shown[name] ? errors[name] : undefined),
   }

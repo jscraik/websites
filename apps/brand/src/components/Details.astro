@@ -89,7 +89,7 @@ import { Input } from "@brainwav/brand-kit/ui/input";
         {[["mt-do", "Do", true], ["mt-dont", "Don’t", false]].map(([kind, label, careful]) => (
           <figure><figcaption class={kind as string}>{label}</figcaption><div class="mt-stage" data-dialog={careful ? "careful" : "careless"}>
             <button type="button" class="mt-btn">Rename</button>
-            <div class="dt-scrim" hidden><div class="dt-dialog" role="dialog" aria-label="Rename project"><label>Name<Input type="text" defaultValue="Skills SDK" autoComplete="off" spellCheck={false} /></label></div></div>
+            <div class="dt-scrim" hidden><div class="dt-dialog" role="dialog" aria-modal="true" aria-label="Rename project"><label>Name<Input type="text" defaultValue="Skills SDK" autoComplete="off" spellCheck={false} /></label></div></div>
           </div><small class="mt-note">{kind === "mt-do" ? "the press must start outside" : "any release outside closes"}</small></figure>
         ))}
       </div>
@@ -102,7 +102,7 @@ import { Input } from "@brainwav/brand-kit/ui/input";
         {[["mt-do", "Do", true], ["mt-dont", "Don’t", false]].map(([kind, label, room]) => (
           <figure><figcaption class={kind as string}>{label}</figcaption><div class="mt-stage"><ul class="dt-tasks" data-room={room ? "" : undefined}>
             {["Write the test", "Fix the link", "Check on a phone"].map((task) => <li><button type="button">{task}</button></li>)}
-          </ul></div><small class="mt-note">{kind === "mt-do" ? "the others move aside, 200ms" : "nothing moves until you drop"}</small></figure>
+          </ul><p class="sr-only" role="status"></p></div><small class="mt-note">{kind === "mt-do" ? "the others move aside, 200ms" : "nothing moves until you drop"}</small></figure>
         ))}
       </div>
     </div>
@@ -341,12 +341,16 @@ import { Input } from "@brainwav/brand-kit/ui/input";
     scrim.addEventListener("pointerdown", (event) => { startedOutside = event.target === scrim; });
     // Press inside and let go outside, and the browser still sends a click to the scrim.
     scrim.addEventListener("click", (event) => { if (event.target === scrim && (startedOutside || stage.dataset.dialog === "careless")) close(); });
+    // Tab stays inside while it is open. The name field is the only thing to reach.
+    scrim.addEventListener("keydown", (event) => { if (event.key === "Tab") { event.preventDefault(); input.focus(); } });
     scrim.addEventListener("keydown", (event) => { if (event.key === "Escape" || (event.key === "Enter" && !event.isComposing)) close(); });
   });
 
   section.querySelectorAll<HTMLElement>(".dt-tasks").forEach((list) => {
     const room = "room" in list.dataset, items = () => [...list.children] as HTMLElement[];
     const STEP = 48;
+    // Tells a screen reader where the task ended up.
+    const say = (li: HTMLElement) => { list.parentElement!.querySelector("[role=status]")!.textContent = `${li.textContent!.trim()} is now ${items().indexOf(li) + 1} of ${items().length}`; };
     const put = (li: HTMLElement, to: number) => { const rest = items().filter((other) => other !== li); list.insertBefore(li, rest[to] ?? null); };
     items().forEach((li) => {
       const button = li.querySelector("button")!;
@@ -361,7 +365,7 @@ import { Input } from "@brainwav/brand-kit/ui/input";
         const { y } = where(li), from = items().indexOf(li), to = target(y);
         // Every task finishes from where it is on screen, even if you let go while the others are still moving.
         const seen = new Map(items().map((item, i) => [item, where(item).y + i * STEP]));
-        if (to !== from) put(li, to);
+        if (to !== from) { put(li, to); say(li); }
         items().forEach((item, i) => {
           item.style.transition = "none";
           item.getAnimations().forEach((a) => a.cancel());
@@ -378,6 +382,7 @@ import { Input } from "@brainwav/brand-kit/ui/input";
         event.preventDefault();
         put(li, Math.min(2, Math.max(0, items().indexOf(li) + by)));
         button.focus();
+        say(li);
       });
     });
   });

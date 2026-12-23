@@ -105,6 +105,8 @@ article { max-width: 84rem; padding: 2.5rem 4vw 6rem; }
 article h1 { font-size: var(--bw-text-h1); line-height: 1.1; }
 article > h2 { margin-top: 5rem; border-top: 4px solid var(--bw-ai-orange); padding-top: 1rem; }
 article img { display: block; width: min(100%, 30rem); height: auto; outline: 1px solid var(--bw-outline); outline-offset: -1px; }
+/* The small icon is shown small, and draws its own square. */
+article img[alt^="brAInwav icon"] { width: 6rem; outline: 0; }
 table { display: block; overflow-x: auto; border-collapse: collapse; }
 td, th { padding: .65rem; border-bottom: 1px solid; text-align: left; min-width: 8rem; }
 .demo, blockquote { margin: 2rem 0; padding: 2rem; background: var(--bw-ink); color: var(--bw-paper); }
@@ -139,6 +141,11 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 h1, h2, h3 { text-wrap: balance; }
 p, li { text-wrap: pretty; }
 a, button, summary, input, textarea, select, label { touch-action: manipulation; }
+/* On a phone: a held finger shouldn't select a button's words, and turning it sideways shouldn't resize text. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+button, summary { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+/* The grey tap flash goes only where a press already shows. With reduced motion there is no press, so it stays. */
+@media (prefers-reduced-motion: no-preference) { .theme, .contents, .rail button, .site button, .toc-close, .mosaic a, .slide { -webkit-tap-highlight-color: transparent; } }
 /* A chapter or section focused from Contents is a place to start, not a control. */
 [tabindex="-1"]:focus { outline: none; }
 .switching, .switching * { transition: none !important; }

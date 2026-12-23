@@ -25,10 +25,10 @@ export function EmailField({ label = "Email address", button = "Check email", hi
       <Field label={label} hint={hint} error={form.error("email")}>
         {(control) => (
           <div className="flex flex-wrap gap-3">
-            <Input {...control} name="email" type="email" autoComplete="email" autoCapitalize="none" spellCheck={false}
+            <Input {...control} name="email" type="email" enterKeyHint="send" autoComplete="email" autoCapitalize="none" spellCheck={false}
               value={form.values.email} onChange={(event) => form.set("email", event.target.value)} onBlur={() => form.blur("email")}
               className="min-w-0 grow basis-48 bg-card" />
-            <Button type="submit" disabled={!ready || sending} className="min-w-32">
+            <Button type="submit" disabled={!ready} aria-disabled={sending || undefined} className="min-w-32">
               {form.busy && <LoaderCircleIcon className="motion-safe:animate-spin" />}
               {form.busy ? "Sending…" : button}
             </Button>

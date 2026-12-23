@@ -62,7 +62,7 @@ export function EnquiryForm({ onSubmit, defaultValues, done = "Thanks. Your mess
         Send me a copy
       </label>
       <div className="flex flex-wrap items-center gap-4">
-        <Button type="submit" disabled={!ready || sending} className="min-w-40">
+        <Button type="submit" disabled={!ready} aria-disabled={sending || undefined} className="min-w-40">
           {form.busy ? <LoaderCircleIcon className="motion-safe:animate-spin" /> : <SendIcon />}
           {form.busy ? "Sending…" : "Send message"}
         </Button>

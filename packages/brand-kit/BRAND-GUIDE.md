@@ -58,7 +58,9 @@ Use the supplied 1024 × 1024 PNG intact on a cover, About page or launch graphi
 Below 320 px wide or 50 mm in print, set **brAInwav** as live text. Use Geist SemiBold at 18 px or larger on screen with half an em clear. On Ink, colour only AI orange. On Paper, use solid Ink.
 
 ### At icon size
-Use a distinct product symbol. Inspect it at 24 and 48 px. If none exists, label the product in text. No separate stacked, reversed or icon artwork has been approved.
+![brAInwav icon: a glowing blue ring around an orange centre](assets/tab-icon.svg)
+
+For brAInwav itself, use **assets/tab-icon.svg**: a blue ring around an AI orange centre on Ink, echoing the neuron without its branches. It is approved as the browser tab icon. A product needs its own distinct symbol; if it has none, label it in text. Inspect any icon at 24 and 48 px. No stacked or reversed artwork has been approved.
 
 **Avoid** stretching, cropping branches, adding shadows, outlining letters, recolouring the image or extracting AI as a badge. These size and spacing limits are proposed starting points. Proof the smallest use.
 

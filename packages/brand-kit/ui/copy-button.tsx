@@ -18,8 +18,15 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
   return (
     <>
       <Button variant="outline" onClick={copy}>
-        {result === "Copied" ? <CheckIcon className="animate-in zoom-in-95 duration-150" /> : <CopyIcon />}
-        {result || label}
+        {/* Every state shares one cell, so the button is as wide as the longest and never jumps. */}
+        <span className="grid">
+          {[label, "Copied", "Couldn’t copy"].map((text) => (
+            <span key={text} className={`col-start-1 row-start-1 flex items-center justify-center gap-2 ${text === (result || label) ? "" : "invisible"}`}>
+              {text === "Copied" ? <CheckIcon className={result === "Copied" ? "animate-in zoom-in-95 duration-150" : ""} /> : <CopyIcon />}
+              {text}
+            </span>
+          ))}
+        </span>
       </Button>
       <span className="sr-only" role="status">{result}</span>
     </>

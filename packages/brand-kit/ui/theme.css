@@ -99,6 +99,9 @@
 [data-slot="item"] { transition-timing-function: ease; }
 /* In the order each component lists them: colour, background and shadow ease; the press uses ease-out. */
 [data-slot="button"], [data-slot="toggle"], [data-slot="toggle-group-item"] { transition-timing-function: ease, ease, ease, var(--bw-ease-out); }
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="button"], [data-slot="toggle"], [data-slot="toggle-group-item"] { -webkit-tap-highlight-color: transparent; }
+}
 /* !important because a `font` shorthand would otherwise reset it. */
 code, output, td, time { font-variant-numeric: tabular-nums !important; }
 .bw-reading :where(p, li) { max-width: 65ch; }
