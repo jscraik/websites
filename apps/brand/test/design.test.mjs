@@ -73,3 +73,11 @@ test("long labels and messages wrap instead of being cut off or running out of t
     assert.doesNotMatch(source, /whitespace-nowrap|line-clamp-1\b/, `${file} cuts off long text`);
   }
 });
+
+test("both text fields look the same, and both fade when they are switched off", () => {
+  for (const file of ["input.tsx", "textarea.tsx"]) {
+    const source = readFileSync(new URL(`../../../packages/brand-kit/ui/${file}`, import.meta.url), "utf8");
+    for (const name of ["bg-transparent", "border-input", "disabled:opacity-50", "disabled:cursor-not-allowed"]) assert.ok(source.includes(name), `${file} needs ${name}`);
+    assert.doesNotMatch(source, /\bbg-card\b/, file);
+  }
+});

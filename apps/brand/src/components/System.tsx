@@ -63,24 +63,39 @@ export default function ColourTable() {
   )
 }
 
+// A label sits close to its own box, and further from the next one.
+function Pair({ children }: { children: React.ReactNode }) {
+  return <div className="grid gap-2 not-first-of-type:mt-3">{children}</div>
+}
+
 // Shown with the other components.
 export function Fields() {
   return (
       <div className="grid md:grid-cols-2">
-        <Part title="Input">
-          <Label htmlFor="sys-name">Project name</Label>
-          <Input id="sys-name" defaultValue="Skills SDK by brAInwav" />
-          <Label htmlFor="sys-bad">Email</Label>
-          <Input id="sys-bad" defaultValue="name@" aria-invalid aria-describedby="sys-bad-note" />
-          <p id="sys-bad-note" className="text-sm text-destructive">Enter an email like name@example.com.</p>
-          <Label htmlFor="sys-off">Release channel</Label>
-          <Input id="sys-off" defaultValue="Not available yet" disabled />
+        <Part title="Text field">
+          <Pair>
+            <Label htmlFor="sys-name">Project name</Label>
+            <Input id="sys-name" defaultValue="Skills SDK by brAInwav" />
+          </Pair>
+          <Pair>
+            <Label htmlFor="sys-bad">Email</Label>
+            <Input id="sys-bad" defaultValue="name@" aria-invalid aria-describedby="sys-bad-note" />
+            <p id="sys-bad-note" className="m-0 text-sm text-destructive">Enter an email like name@example.com.</p>
+          </Pair>
+          <Pair>
+            <Label htmlFor="sys-off">Release channel</Label>
+            <Input id="sys-off" defaultValue="Not available yet" disabled />
+          </Pair>
         </Part>
-        <Part title="Textarea">
-          <Label htmlFor="sys-note">What should we check?</Label>
-          <Textarea id="sys-note" placeholder="The installed copy on a second machine" />
-          <Label htmlFor="sys-long">Last result</Label>
-          <Textarea id="sys-long" disabled defaultValue="Local checks passed. The installed build has not been tested yet." />
+        <Part title="Long text field">
+          <Pair>
+            <Label htmlFor="sys-note">What should we check?</Label>
+            <Textarea id="sys-note" placeholder="The installed copy on a second machine" />
+          </Pair>
+          <Pair>
+            <Label htmlFor="sys-long">Release notes</Label>
+            <Textarea id="sys-long" disabled defaultValue="Not available yet" />
+          </Pair>
         </Part>
         <Part title="Checkbox">
           {[["Run local checks", { defaultChecked: true }], ["Test the installed build", {}], ["Publish (not available)", { disabled: true }]].map(([text, props], i) => (
