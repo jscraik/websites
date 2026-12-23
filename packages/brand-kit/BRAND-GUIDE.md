@@ -1,11 +1,5 @@
 # Build with AI. Know what worked.
 
-Brand field guide   /   0.5   /   Working edition
-
-![brAInwav](assets/brainwav.png)
-
-Jamie Scott Craik
-
 ## 01 / Purpose
 # Come back to work you can follow.
 
@@ -66,11 +60,8 @@ For brAInwav itself, use **assets/tab-icon.svg**: a blue ring around an AI orang
 
 ### Cover images
 ![Cover: come back to work you can follow, with a lit blue ring and an orange centre on Ink](assets/covers/cover-ring-ink.webp)
-
 ![Cover: check a skill before you run it, with three blue traces and one orange dot on Ink](assets/covers/cover-wave-ink.webp)
-
 ![Cover: build with AI, know what worked, with a large ribbed ring on Paper](assets/covers/cover-ring-paper.webp)
-
 ![Cover: see what still needs a check, with a thin ribbed ring on Ink](assets/covers/cover-ribbed-ink.webp)
 
 Covers are one series, drawn with characters in Geist Mono. Keep the label top left, the Newsreader title bottom left, one large shape to the right and one touch of orange. Use an Ink or Paper background. Shade with characters only, never a gradient or glow. Any readable words must be real. These four are samples to choose from.
@@ -274,11 +265,17 @@ Use these when asking for movement, or for less of it.
 ### Business card
 Use an 85 × 55 mm landscape card. Leave 5 mm inside the trim. Set the name in 14 pt Newsreader SemiBold, then Jamie Scott Craik and one verified contact route in 10 pt. Keep the reverse for the working line. Use a live wordmark on the front.
 
+<div class="prints"><div class="print-card print-front" role="img" aria-label="Sample business card front: brAInwav, Jamie Scott Craik, jscraik.com"><b>br<em>AI</em>nwav</b><span>Jamie Scott Craik<br>jscraik.com</span></div><div class="print-card print-back" role="img" aria-label="Sample business card back: Build with AI. Know what worked."><strong>Build with AI.<br>Know what worked.</strong></div></div>
+
 ### Letterhead
 On A4, leave 20 mm margins. Put brAInwav at top left and the date at top right. Set the subject above 11–12 pt body copy. Put contact details and page number in the footer. Keep the same order in a selectable-text PDF.
 
+<div class="prints"><div class="print-letter" role="img" aria-label="Sample letterhead: wordmark top left, date top right, subject, body, then contact details and page number"><p><b>br<em>AI</em>nwav</b><span>23 December 2026</span></p><strong>What changed, and what still needs a check</strong><span>I changed the package description. The local check passed against the edited files.<br><br>The installed plugin still shows the old wording. Next, compare its version with the package I tested.</span><p><span>Jamie Scott Craik, jscraik.com</span><span>1</span></p></div></div>
+
 ### Presentations
 Use 16:9. Give the cover a square artwork area and a separate title. Set titles at 36–48 pt, body at 24–30 pt and captions at 18 pt or larger. Move detailed logs to a linked appendix. Use one claim and one piece of evidence per slide.
+
+<div class="prints"><div class="print-slide print-cover" role="img" aria-label="Sample cover slide: square artwork on the left, title on the right"><i></i><strong>Check a skill before you run it.</strong></div><div class="print-slide print-proof" role="img" aria-label="Sample evidence slide: one claim above one check result"><strong>The local check passed.</strong><span>✓ Local checks passed<br>○ Installed build untested</span></div></div>
 
 > **Local checks passed. The installed build is still untested.**\
 > Show the version and the check output. End with who will test the installed build.

@@ -8,6 +8,8 @@ Edit [the guide](../../packages/brand-kit/BRAND-GUIDE.md) and [design settings](
 
 While `npm run dev:brand` is running, http://localhost:4322/lab/covers draws cover images. Click the cover for a new one, move the sliders, then Save or Download PNG. Saved settings go to `lab/saved-covers.json`. The page is never part of a build.
 
+`node apps/brand/lab/ripple.mjs` redraws the ripple behind the opening words.
+
 ## Interactive guide proposal
 
 The current index links to ten sections in the existing field guide. The proposed nine chapters below reorganise those sections for an interactive edition. The Dropbox brand site inspired the navigation concept. Use brAInwav artwork, type and copy throughout.

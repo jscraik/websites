@@ -16,6 +16,6 @@ test("each chapter has a distinct working destination", () => {
 test("guide stays local and includes the supplied artwork", () => {
   assert.match(html, /noindex,nofollow/);
   const images = [...html.matchAll(/<img\b[^>]*?\bsrc="([^"]+)"/g)];
-  assert.equal(images.length, 7); // The artwork twice, the tab icon and four covers.
+  assert.equal(images.length, 6); // The artwork, the tab icon and four covers.
   for (const [, src] of images) assert.ok(existsSync(new URL(src.replace(/^\//, ""), output)), src);
 });

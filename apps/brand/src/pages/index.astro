@@ -107,13 +107,13 @@ const tiles = [
         <span class="to-light"><Sun aria-hidden="true" size={16} />Light mode</span>
       </button>
     </header>
-    <main id="top">
+    <main id="top" style={`--art:url(${art.src})`}>
       <nav class="mosaic" aria-label="Guide chapters">
         <div class="lead" style={`--ripple:url(${ripple})`}>
           <h1>Build with AI.<br />Know what worked.</h1>
           <p>One foundation for Jamie’s portfolio and the brAInwav studio. Pick a chapter.</p>
         </div>
-        <div class="art" aria-hidden="true" style={`background-image:url(${art.src})`}></div>
+        <div class="art" aria-hidden="true" style="background-image:var(--art)"></div>
         {tiles.map(({ slug, name, kind }) => (
           <a class={kind} href={`#${slug}`}>
             <span class="t">{name}</span>

@@ -1,0 +1,37 @@
+# Taste decisions
+
+What Jamie chose or turned down while building the brand guide. [DIRECTION.md](DIRECTION.md) explains the thinking; this file records the answers. Newest first.
+
+## Chosen
+
+| Date | Decision |
+| --- | --- |
+| 23 December 2026 | The dark page is Grey 400 (#292929). Ink felt too dark as a background. |
+| 23 December 2026 | A ripple pattern behind the guide's opening words. It must be plain to see in both themes. |
+| 23 December 2026 | No edition line or name under the opening. |
+| 22 December 2026 | Mosaic layout: ruled grid, large tiles, square corners, left Contents rail. |
+| 22 December 2026 | Tiles show real brand material: swatches, type, wording and mock-ups. |
+| 22 December 2026 | Newsreader for headings and Geist for text, on both sites. |
+| 22 December 2026 | The editorial theme stays light: Paper page, Ink type, faint grid lines. |
+
+These were chosen while building, without a recorded date:
+
+- The six colours are Orange, Blue, Ink, Deep, Slate and Paper. Green, red and yellow carry messages only.
+- The tab icon is a glowing blue ring with an orange centre.
+- Neighbouring tiles never share a colour.
+
+## Turned down
+
+- Node-and-branch line diagrams, line-icon drawings and large punctuation symbols.
+- Colours that are not in the brand, including teal.
+- A dark panel behind the colour variants.
+- Words that cut into a drawing, with a hard box or a soft one. Fade the drawing in its own shape, or move it.
+- The Ledger and Workbench layouts.
+
+## Proposed, waiting for Jamie
+
+- The ripple appears on the opening only. Repeated on every chapter, it would become wallpaper.
+- The ripple is drawn in Blue with one Orange point, to match the covers and the tab icon.
+- The four cover images are samples to choose from.
+- The business card, letterhead and slides in the guide are drawn samples, not approved designs.
+- The raised and sunken shades in dark mode.

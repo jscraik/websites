@@ -2,6 +2,8 @@
 
 Jamie’s selections · 22 December 2026 · 29 studies
 
+[DECISIONS.md](DECISIONS.md) lists what Jamie chose and turned down.
+
 Use this catalogue to find a reference and check what the evidence supports. [DIRECTION.md](DIRECTION.md) explains how to apply the studies to a page or tool. The [design decisions](../DESIGN.md) record Jamie’s choices and proposals. The [brand guide](../BRAND-GUIDE.md) and [CSS tokens](../tokens.css) describe the kit.
 
 ## What Jamie has chosen
