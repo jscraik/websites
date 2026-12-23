@@ -65,7 +65,7 @@ jobs:
           name: Scan and verify locked dependencies
           command: |
             set -euo pipefail
-            runner_sha=44df4943a3826c523ee0c94dbdb9cd0c5b699eb2
+            runner_sha=0ebbfcd053124211cf42b124dcc5bdf9eee4083f
             runner_dir="$(mktemp -d)"
             trap 'rm -rf -- "$runner_dir"' EXIT
             git -C "$runner_dir" init --quiet
