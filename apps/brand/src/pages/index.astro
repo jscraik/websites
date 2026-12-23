@@ -1,8 +1,8 @@
 ---
 import { getImage } from "astro:assets";
-import { Content, getHeadings } from "@brainwav/brand-kit/guide";
 import { frontmatter as design } from "@brainwav/brand-kit/design";
-import { Button } from "@brainwav/brand-kit/ui/button";
+import { chapters, home, moved, pages } from "../guide";
+import Page from "../components/Page.astro";
 import Showcase from "../components/Showcase";
 import { Fields } from "../components/System";
 import Foundations from "../components/Foundations.astro";
@@ -10,19 +10,13 @@ import Digital from "../components/Digital.astro";
 import Motion from "../components/Motion.astro";
 import Details from "../components/Details.astro";
 import { ComponentPractice } from "../components/Practice";
-import { Moon, Sun } from "lucide-react";
 import neuron from "@brainwav/brand-kit/assets/brainwav.png";
 import ripple from "@brainwav/brand-kit/assets/ripple.png?url";
-import icon from "@brainwav/brand-kit/assets/tab-icon.svg?url";
-import newsreader from "@brainwav/brand-kit/assets/newsreader-variable.woff2?url";
-import geist from "@brainwav/brand-kit/assets/geist-variable.woff2?url";
-import "@brainwav/brand-kit/tokens.css";
-import "@brainwav/brand-kit/theme.css";
-import "../guide.css";
-import "../components/showcase.css";
+import openMessaging from "@brainwav/brand-kit/assets/opening-messaging.png?url";
+import openMotion from "@brainwav/brand-kit/assets/opening-motion.png?url";
+import openHandover from "@brainwav/brand-kit/assets/opening-handover.png?url";
 
 const art = await getImage({ src: neuron, width: 900, format: "webp" });
-const chapters = getHeadings().filter(({ depth }) => depth === 2).map(({ slug, text }) => ({ slug, name: text.replace(/^\d+ \/ /, "") }));
 
 // Tile order is reading order; each entry is one chapter's specimen and place in the grid.
 const tiles = [
@@ -42,170 +36,62 @@ const tiles = [
   return { ...chapter, kind };
 });
 ---
-<!doctype html>
-<html lang="en-GB">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- The phone's browser bar takes the header's colour. Filled in by the script below, so it follows the theme. -->
-    <meta name="theme-color" content="" />
-    <meta name="robots" content="noindex,nofollow" />
-    <title>brAInwav | Brand guide</title>
-    <link rel="icon" href={icon} type="image/svg+xml" />
-    {/* The first screen needs these. Without a hint they wait for the stylesheet. */}
-    {[newsreader, geist].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+<Page title="brAInwav | Brand guide">
+  <Fragment slot="head">
     <link rel="preload" href={art.src} as="image" type="image/webp" />
-    <script is:inline>
-      // A choice made with the button wins; otherwise follow the device.
-      {
-        let saved;
-        try { saved = localStorage.getItem("bw-theme"); } catch {}
-        const device = matchMedia("(prefers-color-scheme: dark)");
-        // Also remembered on the page, for browsers that block storage.
-        document.addEventListener("click", (event) => { if (event.target.closest(".theme, .site")) saved = "chosen"; }, true);
-        document.documentElement.dataset.theme = saved || (device.matches ? "dark" : "light");
-        let site;
-        try { site = localStorage.getItem("bw-site"); } catch {}
-        document.documentElement.dataset.site = site === "technical" ? site : "editorial";
-        device.addEventListener("change", () => {
-          if (saved) return;
-          try { if (localStorage.getItem("bw-theme")) return; } catch {}
-          document.documentElement.dataset.theme = device.matches ? "dark" : "light";
-        });
-      }
+    {/* This part of the page moved, so an old link to it follows. */}
+    <script is:inline define:vars={{ moved }}>
+      const follow = () => { if (moved[location.hash]) location.replace(moved[location.hash]); };
+      follow();
+      addEventListener("hashchange", follow);
     </script>
-  </head>
-  <body>
-    <aside class="rail">
-      <button type="button" data-plain="upright tab at the edge of the page" popovertarget="toc">Contents</button>
-    </aside>
-    <div id="toc" popover>
-      <Button type="button" variant="outline" className="ml-auto flex" popoverTarget="toc" popoverTargetAction="hide">Close</Button>
-      <nav aria-label="All chapters">
-        {chapters.map(({ slug, name }) => <a href={`#${slug}`} onclick="this.closest('[popover]').hidePopover()">{name}</a>)}
-      </nav>
-      <hr />
-      <nav aria-label="Other sections">
-        <a href="#foundations" onclick="this.closest('[popover]').hidePopover()">Foundations</a>
-        <a href="#typography" onclick="this.closest('[popover]').hidePopover()">Type</a>
-        <a href="#colour-lab" onclick="this.closest('[popover]').hidePopover()">Colour</a>
-        <a href="#spacing-lab" onclick="this.closest('[popover]').hidePopover()">Spacing</a>
-        <a href="#motion" onclick="this.closest('[popover]').hidePopover()">Motion</a>
-        <a href="#details" onclick="this.closest('[popover]').hidePopover()">Small details</a>
-        <a href="#components" onclick="this.closest('[popover]').hidePopover()">Components</a>
-      </nav>
-    </div>
-    <header>
-      <a href="#top">br<span class="bw-ai">AI</span>nwav</a>
-      <span>Brand guide</span>
-      <button type="button" data-plain="narrow header control" class="contents" popovertarget="toc">Contents</button>
-      <div class="site" role="group" aria-label="Show the guide as">
-        <button type="button" data-plain="half of the site switch" data-pick="editorial" title="jscraik.com">Editorial</button>
-        <button type="button" data-plain="half of the site switch" data-pick="technical" title="brainwav.io">Technology</button>
+  </Fragment>
+  <main id="top" style={`--art:url(${art.src});--open-messaging:url(${openMessaging});--open-motion:url(${openMotion});--open-handover:url(${openHandover})`}>
+    <nav class="mosaic" aria-label="Guide chapters">
+      <div class="lead" style={`--ripple:url(${ripple})`}>
+        <h1>Build with AI.<br />Know what worked.</h1>
+        <p>One foundation for Jamie’s portfolio and the brAInwav studio. Pick a chapter.</p>
       </div>
-      <button type="button" data-plain="narrow header control" class="theme">
-        <span class="to-dark"><Moon aria-hidden="true" size={16} />Dark mode</span>
-        <span class="to-light"><Sun aria-hidden="true" size={16} />Light mode</span>
-      </button>
-    </header>
-    <main id="top" style={`--art:url(${art.src})`}>
-      <nav class="mosaic" aria-label="Guide chapters">
-        <div class="lead" style={`--ripple:url(${ripple})`}>
-          <h1>Build with AI.<br />Know what worked.</h1>
-          <p>One foundation for Jamie’s portfolio and the brAInwav studio. Pick a chapter.</p>
-        </div>
-        <div class="art" aria-hidden="true" style="background-image:var(--art)"></div>
-        {tiles.map(({ slug, name, kind }) => (
-          <a class={kind} href={`#${slug}`}>
-            <span class="t">{name}</span>
-            <div class="sp" aria-hidden="true">
-              {name === "Purpose" && <span class="verbs">Resume.<br />Direct.<br />Verify.</span>}
-              {name === "Colour" && ["ai-orange", "blue", "paper", "ink"].map((name) => <i style={`background:var(--bw-${name})`} class={name === "ink" ? "dark" : ""}>{design.colors[name].toUpperCase()}</i>)}
-              {name === "Type and imagery" && <><b>Aa</b><small>Newsreader<br />Geist</small></>}
-              {name === "Voice" && <><s>Everything works.</s><strong>The installed copy still needs a test.</strong></>}
-              {name === "Artwork" && <span class="mark">br<em>AI</em>nwav</span>}
-              {name === "Positioning" && <><strong>Skills SDK</strong><span>by brAInwav</span></>}
-              {name === "Messaging" && <>Know<br />what<br />worked.</>}
-              {name === "Digital" && <div><strong>Check a skill before you run it.</strong><span>Read the quick start</span></div>}
-              {name === "Print and presentations" && <><div class="back">Build with AI.<br />Know what worked.</div><div class="front"><b>br<em>AI</em>nwav</b>Jamie Scott Craik</div></>}
-              {name === "Handover" && <><span>✓ Local checks passed</span><span>○ Installed build untested</span><span>→ Next: compare versions</span></>}
-            </div>
-          </a>
+      <div class="art" aria-hidden="true" style="background-image:var(--art)"></div>
+      {tiles.map(({ slug, name, kind }) => (
+        <a class={kind} href={pages[name] ?? `#${slug}`}>
+          <span class="t">{name}</span>
+          <div class="sp" aria-hidden="true">
+            {name === "Purpose" && <span class="verbs">Resume.<br />Direct.<br />Verify.</span>}
+            {name === "Colour" && ["ai-orange", "blue", "paper", "ink"].map((name) => <i style={`background:var(--bw-${name})`} class={name === "ink" ? "dark" : ""}>{design.colors[name].toUpperCase()}</i>)}
+            {name === "Type and imagery" && <><b>Aa</b><small>Newsreader<br />Geist</small></>}
+            {name === "Voice" && <><s>Everything works.</s><strong>The installed copy still needs a test.</strong></>}
+            {name === "Artwork" && <span class="mark">br<em>AI</em>nwav</span>}
+            {name === "Positioning" && <><strong>Skills SDK</strong><span>by brAInwav</span></>}
+            {name === "Messaging" && <>Know<br />what<br />worked.</>}
+            {name === "Digital" && <div><strong>Check a skill before you run it.</strong><span>Read the quick start</span></div>}
+            {name === "Print and presentations" && <><div class="back">Build with AI.<br />Know what worked.</div><div class="front"><b>br<em>AI</em>nwav</b>Jamie Scott Craik</div></>}
+            {name === "Handover" && <><span>✓ Local checks passed</span><span>○ Installed build untested</span><span>→ Next: compare versions</span></>}
+          </div>
+        </a>
+      ))}
+    </nav>
+    <article class="bw-reading">
+      {home.map(({ html, name, href, about }) => (
+          <>
+            <Fragment set:html={html} />
+            {href && <p>{about} <a href={href}>Open {name}</a></p>}
+          </>
         ))}
-      </nav>
-      <article class="bw-reading"><Content /></article>
-      <Digital />
-      <Foundations />
-      <Motion />
-      <Details />
-      <section id="components" class="show" aria-labelledby="components-title">
-        <div class="show-intro">
-          <h2 id="components-title">Components</h2>
-          <p>Try each one. “Portfolio” means jscraik.com already has the pattern; “New” is proposed for brainwav.io.</p>
-        </div>
-        {/* The demos start just before you reach them, so the first screen loads no React. */}
-        <Fields client:visible={{ rootMargin: "600px" }} />
-        <ComponentPractice client:visible={{ rootMargin: "600px" }} />
-        <Showcase client:visible={{ rootMargin: "600px" }} chapters={chapters} />
-      </section>
-    </main>
-    <script is:inline>
-      // iOS only shows :active styles once the page listens for touches.
-      document.addEventListener("touchstart", () => {}, { passive: true });
-      const root = document.documentElement, theme = document.querySelector(".theme"), sites = document.querySelectorAll(".site button");
-      const tint = () => { document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.querySelector("header")).backgroundColor; };
-      tint();
-      matchMedia("(prefers-color-scheme: dark)").addEventListener("change", tint);
-      // A table wider than the screen can be reached and scrolled with the keyboard, in Safari too.
-      const reach = new ResizeObserver((entries) => entries.forEach(({ target }) => {
-        if (target.scrollWidth > target.clientWidth) target.setAttribute("tabindex", "0");
-        else target.removeAttribute("tabindex");
-      }));
-      document.querySelectorAll("article table").forEach((table) => reach.observe(table));
-      // Chapter titles are "#" under a "##" chapter number. They look right, but a screen reader would
-      // hear a dozen page titles, so announce each one a level below its number.
-      document.querySelectorAll("article > h2 ~ h1").forEach((title) => title.setAttribute("aria-level", "3"));
-      // Picking a chapter takes keyboard and screen reader focus there, so Tab carries on from it.
-      document.getElementById("toc").addEventListener("click", (event) => {
-        const link = event.target.closest("a[href^='#']");
-        const section = link && document.getElementById(link.hash.slice(1));
-        if (!section) return;
-        document.getElementById("toc").hidePopover();
-        setTimeout(() => {
-          if (!section.hasAttribute("tabindex")) section.setAttribute("tabindex", "-1");
-          section.focus({ preventScroll: true });
-        });
-      });
-      // Mark the section you are reading each time the contents menu opens.
-      document.getElementById("toc").addEventListener("beforetoggle", (event) => {
-        if (event.newState !== "open") return;
-        let here, nearest = -Infinity;
-        for (const link of event.target.querySelectorAll("a")) {
-          link.removeAttribute("aria-current");
-          const section = document.getElementById(link.hash.slice(1));
-          if (!section) continue;
-          const top = section.getBoundingClientRect().top;
-          if (top <= 160 && top > nearest) { nearest = top; here = link; }
-        }
-        here?.setAttribute("aria-current", "location");
-      });
-      const look = (mode, site = root.dataset.site) => {
-        // Swap every colour at once; each control has its own timing and would trail behind.
-        root.classList.add("switching");
-        root.dataset.theme = mode;
-        root.dataset.site = site;
-        sites.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.pick === site)));
-        getComputedStyle(root).color;
-        tint();
-        requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("switching")));
-        try { localStorage.setItem("bw-theme", mode); localStorage.setItem("bw-site", site); } catch {}
-      };
-      theme.addEventListener("click", () => look(root.dataset.theme === "dark" ? "light" : "dark"));
-      // Each site brings its own theme: jscraik.com is light, brainwav.io is dark.
-      sites.forEach((button) => {
-        button.setAttribute("aria-pressed", String(button.dataset.pick === root.dataset.site));
-        button.addEventListener("click", () => look(button.dataset.pick === "technical" ? "dark" : "light", button.dataset.pick));
-      });
-    </script>
-  </body>
-</html>
+    </article>
+    <Digital />
+    <Foundations />
+    <Motion />
+    <Details />
+    <section id="components" class="show" aria-labelledby="components-title">
+      <div class="show-intro">
+        <h2 id="components-title">Components</h2>
+        <p>Try each one. “Portfolio” means jscraik.com already has the pattern; “New” is proposed for brainwav.io.</p>
+      </div>
+      {/* The demos start just before you reach them, so the first screen loads no React. */}
+      <Fields client:visible={{ rootMargin: "600px" }} />
+      <ComponentPractice client:visible={{ rootMargin: "600px" }} />
+      <Showcase client:visible={{ rootMargin: "600px" }} chapters={chapters} />
+    </section>
+  </main>
+</Page>

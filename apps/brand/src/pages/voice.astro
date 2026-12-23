@@ -1,0 +1,87 @@
+---
+import picture from "@brainwav/brand-kit/assets/opening-voice.webp?url";
+import { ArrowRight } from "lucide-react";
+import { chapter, pages } from "../guide";
+import Page from "../components/Page.astro";
+import VoiceCheck from "../components/VoiceCheck";
+import "../components/chapter.css";
+
+const { name, title, next, body } = chapter("Voice");
+
+// All read from the chapter itself, so this page cannot say something different.
+const rows = [...body.matchAll(/<tr>\s*<td>(.*?)<\/td>\s*<td>(.*?)<\/td>\s*<td>(.*?)<\/td>\s*<\/tr>/gs)].map(([, quality, use, avoid]) => ({ quality, use, avoid }));
+const list = (label: string) => {
+  const found = body.match(new RegExp(`<strong>${label}</strong>\\s*(.*?)\\.</p>`, "s"));
+  if (!found) throw new Error(`Voice has no ${label} list`);
+  return found[1].trim().split(/,\s*/);
+};
+const prefer = list("Prefer"), avoid = list("Avoid");
+const intro = body.match(/<p>(.*?)<\/p>/s)![1];
+const tones = [["Tutorial", "Curious", "paper", "ink"], ["Review", "Brief", "ink", "paper"], ["Something breaks", "Calm", "blue", "ink"], ["Release note", "Quietly pleased", "ai-orange", "ink"]];
+---
+<Page title="Voice | brAInwav brand guide" here={pages[name]}>
+  <link slot="head" rel="preload" href={picture} as="image" type="image/webp" />
+  <main id="top" class="ch">
+    <section class="ch-open" aria-labelledby="chapter-title">
+      <div class="ch-lead bleed paint slate">
+        <div>
+          <p>{name}</p>
+          <h1 id="chapter-title">{title}</h1>
+        </div>
+        <img class="ch-picture" src={picture} width="1152" height="960" alt="A head in profile, speaking, built from blocks that each hold a word this brand uses, such as check, compare and next step" />
+      </div>
+      <ul class="ch-bands ch-tones">
+        {tones.map(([when, tone, field, on]) => <li style={`background:var(--bw-${field});color:var(--bw-${on})`}><span>{when}</span><strong>{tone}</strong></li>)}
+      </ul>
+    </section>
+
+    <section class="ch-part stacked" aria-labelledby="say-title">
+      <div>
+        <h2 id="say-title">Say what happened</h2>
+        <p set:html={intro} />
+      </div>
+      <ul class="ch-says">
+        {rows.map(({ quality, use, avoid }) => (
+          <li><b>{quality}</b><strong set:html={use} /><span><span class="sr-only">Instead of: </span><s set:html={avoid} /></span></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="ch-part" aria-labelledby="words-title">
+      <div>
+        <h2 id="words-title">Pick plain words</h2>
+        <p>The blocks are words to use. The crossed-out ones promise more than you can show.</p>
+      </div>
+      <div class="ch-words">
+        <ul aria-label="Words to use">{prefer.map((word) => <li>{word}</li>)}</ul>
+        <ul class="not" aria-label="Words to leave out">{avoid.map((word) => <li><s>{word}</s></li>)}</ul>
+      </div>
+    </section>
+
+    <section class="ch-part" aria-labelledby="help-title">
+      <div>
+        <h2 id="help-title">When something goes wrong</h2>
+        <p>Say what to do next. Ask for one detail at a time, and keep jokes out of it.</p>
+      </div>
+      <ul class="ch-help">
+        <li><b>Error</b><strong>Choose a folder that contains SKILL.md.</strong></li>
+        <li><b>Support</b><strong>Which version is installed? We can compare it with the one you tested.</strong></li>
+      </ul>
+    </section>
+
+    <section class="ch-part" aria-labelledby="try-title">
+      <div>
+        <h2 id="try-title">Try your own sentence</h2>
+        <p>It looks for words to leave out and sentences over 20 words. Only you can judge the tone.</p>
+      </div>
+      <VoiceCheck avoid={avoid} client:visible={{ rootMargin: "600px" }} />
+    </section>
+
+    <details class="ch-details">
+      <summary>Show the details: house style, tone and every example</summary>
+      <div class="bw-reading" set:html={body} />
+    </details>
+
+    <a class="ch-next paint ink" href={pages[next.name] ?? `/#${next.slug}`}><span>Next chapter</span><strong>{next.name}<ArrowRight aria-hidden="true" size={40} /></strong></a>
+  </main>
+</Page>

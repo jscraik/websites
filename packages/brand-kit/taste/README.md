@@ -1,8 +1,10 @@
 # Taste library
 
-Jamie’s selections · 22 December 2026 · 29 studies
+Jamie’s selections · 39 studies
 
 [DECISIONS.md](DECISIONS.md) lists what Jamie chose and turned down.
+
+Jamie likes ASCII art, large dots, printed halftones and pictures built from words. See [Images built from the work](DIRECTION.md#images-built-from-the-work) for proposed uses and the limits on where to use them.
 
 Use this catalogue to find a reference and check what the evidence supports. [DIRECTION.md](DIRECTION.md) explains how to apply the studies to a page or tool. The [design decisions](../DESIGN.md) record Jamie’s choices and proposals. The [brand guide](../BRAND-GUIDE.md) and [CSS tokens](../tokens.css) describe the kit.
 
@@ -80,6 +82,28 @@ Each study links to its source and offers a possible application. The numbers fo
 | --- | --- |
 | [28 · AI for UI skills catalogue](DIRECTION.md#28--ai-for-ui-skills-catalogue) | A quiet task index, a bold opening and a faded trail of commands. Cyan line drawings glow inside dark, finely textured displays. |
 | [29 · AI for UI workflow lesson](DIRECTION.md#29--ai-for-ui-workflow-lesson) | Two levels of navigation flank a narrow reading column. Wider examples give related illustrations and before-and-after comparisons room to breathe. |
+
+### Identity, presentation and discovery
+
+| Study | What to look for |
+| --- | --- |
+| [30 · Omega Yeast](DIRECTION.md#30--omega-yeast) | One characteristic of each strain gives a family of related products visual variety. |
+| [31 · Mouthwash Studio](DIRECTION.md#31--mouthwash-studio) | Finished work, research and experiments have distinct places. |
+| [32 · Eagle](DIRECTION.md#32--eagle) | A search, its results and a selected file explain the product together. |
+| [33 · Shots](DIRECTION.md#33--shots) | Compare how much of the device a screenshot needs. |
+| [34 · Awwwards](DIRECTION.md#34--awwwards) | Find examples by the design problem you are solving. |
+| [35 · Entrepedia](DIRECTION.md#35--entrepedia) | Name the outcome before asking the reader to act. |
+
+### Graphic references
+
+| Study | What to look for |
+| --- | --- |
+| [36 · Air Max](DIRECTION.md#36--air-max) | One dot grid holds the lettering and the silhouette together. |
+| [37 · Butterfly](DIRECTION.md#37--butterfly) | A single outline joins a geometric wing to a printed one. |
+| [38 · One Stroke Dragon](DIRECTION.md#38--one-stroke-dragon) | A portrait at a distance, individual words up close. |
+| [39 · Pensatori Irrazionali](DIRECTION.md#39--pensatori-irrazionali) | A generous mobile crop leaves the introduction room to breathe. |
+
+Jamie also supplied [an X post](https://x.com/i/status/2112453063286169622) and [a video posted by @premiumtantan](https://x.com/premiumtantan/status/2110398817380315357/video/1). Neither loaded during review. They remain leads, separate from the four stills, until their contents can be checked.
 
 ### Jose Ocando across pages
 

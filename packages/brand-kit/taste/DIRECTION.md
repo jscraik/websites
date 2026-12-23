@@ -1,6 +1,6 @@
 # Jamie’s design taste
 
-Working direction · 22 December 2026 · Companion to the [reference notes](README.md)
+Working direction · Companion to the [reference notes](README.md)
 
 **Proposed direction.** I want to know where to look straight away, then find a detail worth staying for. In a project list, that might be a beautifully set name and a sentence that makes me curious. In a tool, it’s the moment I change something and see exactly what happened.
 
@@ -11,6 +11,22 @@ That’s a proposed first-person brief. Jamie chose the references. The interpre
 Two names appear in both saved lists. **Mobbin and Retool** are useful because each has to do two different jobs. A site can spend space introducing one idea. Inside the product, that same space might be better spent showing six more results or keeping the selected item beside its controls.
 
 That also explains how [Josh Puckett’s project list](https://joshpuckett.me/) and the image-led [Jose Ocando Work page](https://www.joseocando.com/work) described in the notes can belong together. Both make it easy to pick a project. The deciding question is **what will help someone choose?** A sentence can distinguish two utilities faster than two screenshots of terminals. A crop can distinguish two visual projects faster than two paragraphs.
+
+## Images built from the work
+
+**Jamie’s preference.** Jamie likes ASCII art. The [decision log](DECISIONS.md) also records a liking for large solid dots, printed dots and blocks of colour filled with words. Each technique gives the eye something different to discover.
+
+**Proposed direction.** Make an image someone can recognise across the room. Give them a reason to move closer. On a cover about checking a release, the first thing they see might be a blue trace with one orange point. Up close, the trace resolves into the names of checks used in that release. If the words could go on any project, choose more specific material.
+
+For an ASCII study, set a fixed grid in Geist Mono. Try a space, a full stop, a colon, a plus sign and a hash in order of increasing density. Judge the silhouette at thumbnail size, then inspect the marks at full size. A halftone uses dots to describe tone. A word portrait uses language as well as tone. Keep solid dots for colour samples, where gaps between characters would change the apparent shade.
+
+| Where | What to try | What stays clear |
+| --- | --- | --- |
+| Personal portfolio | Open a case study with one original photograph or a close crop of the result. Try a halftone for an editorial portrait. | Jamie’s role and a link to the work. |
+| brAInwav studio | Compare two covers with the same title position. Let the subject determine the drawing. | Newsreader title, Ink or Paper field, Blue structure and one Orange emphasis. |
+| Product interface | Show the selected object, its version and the result of a check together. | Readable Geist labels, selectable values and the next action. |
+
+Keep the [existing artwork rules](../BRAND-GUIDE.md#cover-images). Character drawings belong on covers, the opening ripple and the Messaging, Motion and Handover openings. Keep the neuron intact. A cover study does not establish a product mark or a new placement.
 
 ## Three ways to apply it
 
@@ -270,6 +286,70 @@ The linked Mobbin example concerns feedback. The earlier notes describe warm off
 
 **What connects the two pages.** The catalogue gives each idea its own screen because each leads somewhere different. The lesson puts five ideas on one screen because the reader is comparing them. That distinction is useful even on a light page with no glow.
 
+## Identity, presentation and discovery
+
+### 30 · Omega Yeast
+
+[Love + Money](https://loveandmoney.com/work/omega) drew on fermentation science to distinguish strains across the catalogue. [The Brand Identity](https://the-brandidentity.com/project/fermentation-science-shapes-love-moneys-identity-for-omega-yeast) describes how the team chose which characteristics should affect the image. The useful design decision is what to hold constant across hundreds of variations.
+
+**For a pair of covers.** Keep the frame, type and palette fixed. For Skills SDK, group characters into modules to suggest assembly. For SkillsProof, align marks into a recognisable trace to suggest verification. Hide the titles and ask which drawing belongs to which task. Avoid implying a measured pass rate through invented counts.
+
+### 31 · Mouthwash Studio
+
+[Mouthwash](https://mouthwash.studio/) names the disciplines behind selected projects and gives essays, experiments and tools a place under research. A reader can distinguish commissioned work from an investigation before opening either.
+
+**For the studio.** Put a finished tool beside a short account of what Jamie tried while building it. Label the experiment and name Jamie’s contribution. Add a separate index when there are enough pieces to browse.
+
+### 32 · Eagle
+
+[Eagle](https://en.eagle.cool/) makes a search for blue architecture concrete. The folder, query, photographs and selected file’s tags and dimensions tell one story. The detail view explains why that result belongs in the set.
+
+**For SkillsBar.** Keep the chosen skill visible alongside its installed version and location. Let the reader choose another row and see exactly which fields change. Label sample data and keep the long name readable.
+
+### 33 · Shots
+
+[Shots](https://shots.so/) starts with a screenshot and offers ways to frame it for different destinations. A device edge earns its space when it explains where an interaction happens.
+
+**For a launch.** Compare three stills of the same task. Try a tight crop, a desktop view showing where the menu opens and a cover illustration. Keep the one that best answers the reader’s question. A version number should survive the final crop when it is the point of the example.
+
+### 34 · Awwwards
+
+The [Sites of the Day archive](https://www.awwwards.com/websites/sites_of_the_day/) offers routes into the collection by subject and technique. Someone looking at portfolios can also follow a narrower interest such as scrolling.
+
+**For this library.** File a reference under the decision it helps with. “Keep a long name beside its version” is easier to act on than “inspiration”. Record what to borrow, what to leave behind and whether it still helps on the tenth visit.
+
+### 35 · Entrepedia
+
+[Entrepedia](https://www.entrepedia.co/) names the deliverables in its opening line and offers a single next step. You can judge whether the service is relevant before reading about the process.
+
+**For a product page.** Try “Check a skill before you run it.” Follow with a real example and a link to the relevant instructions. Use evidence from the project for any claims about results.
+
+## Graphic references
+
+### 36 · Air Max
+
+The large letters and the sweeping mark share a grid of pale dots. The face remains recognisable against the grainy photograph. The small lettering rewards a close look but would be difficult to read on a phone.
+
+**For a campaign image.** Try one band of dots crossing an original portrait, leaving the eyes clear. Keep the title and any essential information in live type. Leave the sportswear marks with the reference.
+
+### 37 · Butterfly
+
+One wing is a field of coloured circles, small rings and symbols. The other is a monochrome halftone. The shared outer contour makes the butterfly legible before the eye catches the change in technique.
+
+**For an editorial illustration.** Draw one original object twice. Try a fingerprint with continuous ridges on one side and rows of solid dots on the other. See whether the join still reads in Ink and Paper before introducing Blue or Orange.
+
+### 38 · One Stroke Dragon
+
+Repeated words sit on rectangular strips of different tones. Together they describe the light on a face. The large, plain title below gives the eye somewhere to rest after inspecting the portrait.
+
+**For a technical cover.** Choose real terms from the work and test whether their spacing can describe a recognisable form. Keep the headline outside the drawing. Leave private logs, invented commands and decorative code out of it.
+
+### 39 · Pensatori Irrazionali
+
+On the phone, overlapping ribbons enter from the right edge. A broad empty area separates them from the short introduction below. The crop implies a collection larger than the screen.
+
+**For a mobile project opening.** Let one edge of an original project artefact run out of frame. Keep its identifying detail, the introduction and the project link visible. Check the still composition before considering movement.
+
 ## How the references work together
 
 | When designing… | Start with | Borrow a second idea | Where to stop |
@@ -305,7 +385,8 @@ The font pair is settled. What remains open is which face sets project names in 
 
 ## Evidence and limits
 
-- Jamie selected 21 sites and four web apps on Mobbin, two personal portfolios and two AI for UI pages, giving 29 studies. Retool and Mobbin each appear twice because their sites and working interfaces solve different problems.
+- The first 29 studies cover 21 sites and four web apps on Mobbin, two personal portfolios and two AI for UI pages. Retool and Mobbin each appear twice because their sites and working interfaces solve different problems.
+- Studies 30–35 draw on published project descriptions and website content, including the Awwwards archive. Studies 36–39 use Jamie’s four supplied stills in order. The two [X links](README.md#graphic-references) could not be verified. No animation or authorship is inferred from the stills.
 - Studies 28 and 29 use Jamie’s desktop screenshots and accompanying page text. The approximate panel width compares visible proportions in the lesson screenshot. The described playback controls were not tested.
 - Both portfolios and 20 site homepages were sampled directly in Safari on 22 December 2026 using page structure, computed styles and element positions. Live versions can differ from the saved editions. The links labelled Mobbin lead to public examples matched by name. The exact originally saved frames are unknown.
 - The Mobbin connector returned internal errors. The public Runner and app pages exposed labels but their preview areas were blank in the captured views. Runner’s visual treatment therefore comes from the [earlier notes](README.md). App studies use those notes, Jamie’s visible Mobbin interface, public listings and linked product guides. Guide typography has not been attributed to app screens.

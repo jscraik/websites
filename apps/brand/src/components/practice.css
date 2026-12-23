@@ -13,6 +13,8 @@
 .try-study .try-sheet p { max-width: none; }
 .try-title { margin-bottom: 8px; }
 .try-sheet[data-type="1"] .try-title, .try-sheet[data-type="2"] .try-title { font: var(--bw-heading-weight) var(--bw-text-h1)/1.1 var(--bw-heading); }
+/* Fixed weights, because the example names them. The site switch would change them otherwise. */
+.try-sheet[data-type="1"] .try-title { font-weight: 400; }
 .try-sheet[data-type="2"] .try-title { font-weight: 650; }
 .try-study code { display: block; font: var(--bw-text-label)/1.5 var(--bw-mono); color: var(--bw-muted); }
 .try-sheet[data-type] code { margin-top: 24px; }

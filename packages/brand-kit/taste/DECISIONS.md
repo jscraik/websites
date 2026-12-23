@@ -6,6 +6,8 @@ What Jamie chose or turned down while building the brand guide. [DIRECTION.md](D
 
 | Date | Decision |
 | --- | --- |
+| 23 December 2026 | Pictures made of characters (ASCII) open a few chapters: Messaging, Motion and Handover. The other chapters show real things. |
+| 23 December 2026 | Big solid dots, printed dots and colour blocks filled with words are a style Jamie loves. Redraw the idea with brAInwav subjects and colours; never reuse the reference pictures. |
 | 23 December 2026 | The dark page is Grey 400 (#292929). Ink felt too dark as a background. |
 | 23 December 2026 | A ripple pattern behind the guide's opening words. It must be plain to see in both themes. |
 | 23 December 2026 | No edition line or name under the opening. |
@@ -30,6 +32,8 @@ These were chosen while building, without a recorded date:
 
 ## Proposed, waiting for Jamie
 
+- Chapter pages: Colour opens with the ring in dots, Type and imagery with dot lettering drawn from the real fonts, and Voice with a speaking head built from the words the brand prefers. The layout is a trial for the other seven.
+- The exact pictures: an orange “AI”, a ball slowing to a stop, and a tick.
 - The ripple appears on the opening only. Repeated on every chapter, it would become wallpaper.
 - The ripple is drawn in Blue with one Orange point, to match the covers and the tab icon.
 - The four cover images are samples to choose from.

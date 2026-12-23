@@ -156,7 +156,7 @@ Use Geist Mono, with ui-monospace, SFMono-Regular, Consolas or monospace as fall
 Try the choices in [the type examples](#typography).
 
 ### Show the work
-Choose one readable screenshot with sample data or a naturally lit photo of a real workspace. Crop distractions and remove private details. Use [Lucide](https://lucide.dev) icons, with a text label. Skip robot faces, stock handshakes and decorative code. The cover series is the one place where characters make a picture.
+Choose one readable screenshot with sample data or a naturally lit photo of a real workspace. Crop distractions and remove private details. Use [Lucide](https://lucide.dev) icons, with a text label. Skip robot faces, stock handshakes and decorative code. Draw with characters in three places only: the covers, the ripple behind the opening words, and the openings of Messaging, Motion and Handover. Where colour itself matters, use solid dots instead; characters make a colour look darker.
 
 ## 06 / Voice
 # Write for someone picking this up tomorrow.

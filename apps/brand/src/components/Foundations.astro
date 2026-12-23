@@ -1,9 +1,8 @@
 ---
 // The decided basics, shown, followed by the two files they come from.
-import { Content as Design, frontmatter as design } from "@brainwav/brand-kit/design";
+import { Content as Design } from "@brainwav/brand-kit/design";
 import { Content as Taste } from "@brainwav/brand-kit/taste";
-import ColourTable from "./System";
-import { TypeStudies, ColourStudies, SpacingStudies } from "./Practice";
+import { SpacingStudies } from "./Practice";
 import { ArrowLeft, ArrowRight, Check, ChevronDown, CircleAlert, CircleCheck, Copy, LoaderCircle, Moon, Sun, TriangleAlert, X } from "lucide-react";
 
 const icons = [
@@ -12,16 +11,11 @@ const icons = [
   [Moon, "Dark mode"], [CircleCheck, "Passed"], [CircleAlert, "Error"], [TriangleAlert, "Warning"],
 ] as const;
 const space = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128];
-// From DESIGN.md, like the type table in chapter 05.
-const type = design.type.levels.map(({ name, size, family }) => {
-  const px = [...design.type.sizes[size].matchAll(/([\d.]+)rem/g)].map((match) => Number(match[1]) * 16);
-  return { name, size, family, range: [...new Set([px[0], px.at(-1)])].join("–") };
-});
 ---
 <section id="foundations" class="fd" aria-labelledby="foundations-title">
   <div class="show-intro">
     <h2 id="foundations-title">Foundations</h2>
-    <p>Icons, type, colour, spacing and depth, each in one place. “Proposed” values are used until you change them.</p>
+    <p>Icons, spacing and depth, each in one place. “Proposed” values are used until you change them.</p>
   </div>
   <div class="fd-grid">
     <div class="fd-cell wide paint ink">
@@ -31,22 +25,6 @@ const type = design.type.levels.map(({ name, size, family }) => {
       <ul class="sizes">{[16, 18, 24].map((s) => <li><Sun aria-hidden="true" size={s} /><span>{s} px {s === 16 ? "in buttons" : s === 18 ? "in links" : "on its own row"}</span></li>)}</ul>
     </div>
   </div>
-  <section class="fd-group" id="typography" aria-labelledby="typography-title">
-    <div class="fd-cell paint slate">
-      <h3 id="typography-title">Type</h3>
-      <p>Newsreader for headings, Geist for body and labels.</p>
-      <ul class="scale">{type.map(({ name, size, family, range }) => <li><span style={`font-size:min(var(--bw-text-${size}),4rem);font-family:var(--bw-${family})`}>{name}</span><code>{range} px</code></li>)}</ul>
-    </div>
-    <TypeStudies client:visible={{ rootMargin: "600px" }} />
-  </section>
-  <section class="fd-group" id="colour-lab" aria-labelledby="colour-title">
-    <div class="fd-cell paint orange">
-      <h3 id="colour-title">Colour</h3>
-      <p>Every text colour on every surface. Switch light and dark at the top.</p>
-    </div>
-    <ColourTable client:visible={{ rootMargin: "600px" }} />
-    <ColourStudies client:visible={{ rootMargin: "600px" }} />
-  </section>
   <section class="fd-group" id="spacing-lab" aria-labelledby="spacing-title">
     <div class="fd-cell paint blue">
       <h3 id="spacing-title">Spacing</h3>
@@ -101,8 +79,6 @@ const type = design.type.levels.map(({ name, size, family }) => {
   .sizes li { display: inline-flex; align-items: center; gap: 8px; color: var(--body); font-size: var(--bw-text-label); }
   .bars li { display: grid; grid-template-columns: 3rem 1fr; align-items: center; min-height: 28px; font: var(--bw-text-label) var(--bw-mono); color: var(--body); }
   .bars i { height: 20px; max-width: 100%; background: var(--accent-ink); }
-  .scale li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 4px 0; border-bottom: 1px solid var(--line); line-height: 1.2; }
-  .scale code { color: var(--body); font: var(--bw-text-label) var(--bw-mono); }
   .depth { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 24px; padding: 24px; background: var(--bg); font-size: var(--bw-text-label); }
   .depth > div { display: grid; align-content: center; justify-items: start; gap: 12px; min-height: 9rem; padding: 16px; background: var(--tile); }
   .depth .flat { box-shadow: inset 0 0 0 1px var(--line); }

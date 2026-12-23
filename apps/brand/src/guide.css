@@ -238,6 +238,18 @@ article > h2 + h1 { position: relative; margin: -1px 0 3rem; padding: 2rem 0 4re
 /* The ink swatch sits on an ink tile, so it needs an edge. */
 .colour i.dark { box-shadow: inset 0 0 0 1px var(--bw-white-55); }
 
+/* Three chapters open with a picture made of characters. The words and the picture each have their own half, so they never touch.
+   Only these three: on every chapter it would become wallpaper. */
+article > :is([id="07--messaging"], [id="10--handover"]) + h1 { display: flex; align-items: flex-end; min-height: 32rem; padding-right: 50%; background: var(--open) right center / min(36rem, 46%) auto no-repeat var(--c); }
+article > [id="07--messaging"] + h1 { --open: var(--open-messaging); text-wrap: wrap; }
+article > [id="10--handover"] + h1 { --open: var(--open-handover); }
+#motion .show-intro { padding-top: calc(17.31vw + 8rem); background: var(--open-motion) center 4rem / 92% auto no-repeat var(--c); }
+@media (max-width: 48rem) {
+  article > :is([id="07--messaging"], [id="10--handover"]) + h1 { min-height: 0; padding: 19rem 0 3rem; background-position: left 1.5rem; background-size: min(100%, 21rem) auto; }
+  /* The end of the ball's path stays in view, at a size you can still make out. */
+  #motion .show-intro { padding-top: 14rem; background-position: right 4vw top 3rem; background-size: auto 9rem; }
+}
+
 /* Editorial or Technology: the whole guide shown as one site or the other. */
 .site { display: grid; grid-template-columns: 1fr 1fr; padding: 0 2px; border-radius: var(--bw-radius-control); box-shadow: inset 0 0 0 1px var(--line); }
 .site button { position: relative; isolation: isolate; min-height: 44px; padding: 0 .875rem; border: 0; background: transparent; color: var(--fg); font: inherit; font-size: var(--bw-text-label); cursor: pointer; }

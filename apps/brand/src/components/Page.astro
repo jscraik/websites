@@ -1,0 +1,142 @@
+---
+// The frame every guide page shares: header, Contents, and the theme and site switches.
+import { Button } from "@brainwav/brand-kit/ui/button";
+import { Moon, Sun } from "lucide-react";
+import icon from "@brainwav/brand-kit/assets/tab-icon.svg?url";
+import newsreader from "@brainwav/brand-kit/assets/newsreader-variable.woff2?url";
+import geist from "@brainwav/brand-kit/assets/geist-variable.woff2?url";
+import { chapters, pages } from "../guide";
+import "@brainwav/brand-kit/tokens.css";
+import "@brainwav/brand-kit/theme.css";
+import "../guide.css";
+import "./showcase.css";
+
+// `here` is the address of a chapter page. The home page leaves it out.
+const { title, here } = Astro.props as { title: string; here?: string };
+const home = here ? "/" : "";
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- The phone's browser bar takes the header's colour. Filled in by the script below, so it follows the theme. -->
+    <meta name="theme-color" content="" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>{title}</title>
+    <link rel="icon" href={icon} type="image/svg+xml" />
+    {/* The first screen needs these. Without a hint they wait for the stylesheet. */}
+    {[newsreader, geist].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+    <slot name="head" />
+    <script is:inline>
+      // A choice made with the button wins; otherwise follow the device.
+      {
+        let saved;
+        try { saved = localStorage.getItem("bw-theme"); } catch {}
+        const device = matchMedia("(prefers-color-scheme: dark)");
+        // Also remembered on the page, for browsers that block storage.
+        document.addEventListener("click", (event) => { if (event.target.closest(".theme, .site")) saved = "chosen"; }, true);
+        document.documentElement.dataset.theme = saved || (device.matches ? "dark" : "light");
+        let site;
+        try { site = localStorage.getItem("bw-site"); } catch {}
+        document.documentElement.dataset.site = site === "technical" ? site : "editorial";
+        device.addEventListener("change", () => {
+          if (saved) return;
+          try { if (localStorage.getItem("bw-theme")) return; } catch {}
+          document.documentElement.dataset.theme = device.matches ? "dark" : "light";
+        });
+      }
+    </script>
+  </head>
+  <body>
+    <aside class="rail">
+      <button type="button" data-plain="upright tab at the edge of the page" popovertarget="toc">Contents</button>
+    </aside>
+    <div id="toc" popover>
+      <Button type="button" variant="outline" className="ml-auto flex" popoverTarget="toc" popoverTargetAction="hide">Close</Button>
+      <nav aria-label="All chapters">
+        {chapters.map(({ slug, name }) => <a href={pages[name] ?? `${home}#${slug}`} aria-current={pages[name] === here ? "page" : undefined} onclick="this.closest('[popover]').hidePopover()">{name}</a>)}
+      </nav>
+      <hr />
+      <nav aria-label="Other sections">
+        <a href={`${home}#foundations`} onclick="this.closest('[popover]').hidePopover()">Foundations</a>
+        <a href={`${home}#spacing-lab`} onclick="this.closest('[popover]').hidePopover()">Spacing</a>
+        <a href={`${home}#motion`} onclick="this.closest('[popover]').hidePopover()">Motion</a>
+        <a href={`${home}#details`} onclick="this.closest('[popover]').hidePopover()">Small details</a>
+        <a href={`${home}#components`} onclick="this.closest('[popover]').hidePopover()">Components</a>
+      </nav>
+    </div>
+    <header>
+      <a href={here ? "/" : "#top"}>br<span class="bw-ai">AI</span>nwav</a>
+      <span>Brand guide</span>
+      <button type="button" data-plain="narrow header control" class="contents" popovertarget="toc">Contents</button>
+      <div class="site" role="group" aria-label="Show the guide as">
+        <button type="button" data-plain="half of the site switch" data-pick="editorial" title="jscraik.com">Editorial</button>
+        <button type="button" data-plain="half of the site switch" data-pick="technical" title="brainwav.io">Technology</button>
+      </div>
+      <button type="button" data-plain="narrow header control" class="theme">
+        <span class="to-dark"><Moon aria-hidden="true" size={16} />Dark mode</span>
+        <span class="to-light"><Sun aria-hidden="true" size={16} />Light mode</span>
+      </button>
+    </header>
+    <slot />
+    <script is:inline>
+      // iOS only shows :active styles once the page listens for touches.
+      document.addEventListener("touchstart", () => {}, { passive: true });
+      const root = document.documentElement, theme = document.querySelector(".theme"), sites = document.querySelectorAll(".site button");
+      const tint = () => { document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.querySelector("header")).backgroundColor; };
+      tint();
+      matchMedia("(prefers-color-scheme: dark)").addEventListener("change", tint);
+      // A table wider than the screen can be reached and scrolled with the keyboard, in Safari too.
+      const reach = new ResizeObserver((entries) => entries.forEach(({ target }) => {
+        if (target.scrollWidth > target.clientWidth) target.setAttribute("tabindex", "0");
+        else target.removeAttribute("tabindex");
+      }));
+      document.querySelectorAll("article table").forEach((table) => reach.observe(table));
+      // Chapter titles are "#" under a "##" chapter number. They look right, but a screen reader would
+      // hear a dozen page titles, so announce each one a level below its number.
+      document.querySelectorAll("article > h2 ~ h1").forEach((title) => title.setAttribute("aria-level", "3"));
+      // Picking a chapter takes keyboard and screen reader focus there, so Tab carries on from it.
+      document.getElementById("toc").addEventListener("click", (event) => {
+        const link = event.target.closest("a[href^='#']");
+        const section = link && document.getElementById(link.hash.slice(1));
+        if (!section) return;
+        document.getElementById("toc").hidePopover();
+        setTimeout(() => {
+          if (!section.hasAttribute("tabindex")) section.setAttribute("tabindex", "-1");
+          section.focus({ preventScroll: true });
+        });
+      });
+      // Mark the section you are reading each time the contents menu opens.
+      document.getElementById("toc").addEventListener("beforetoggle", (event) => {
+        if (event.newState !== "open") return;
+        let here, nearest = -Infinity;
+        for (const link of event.target.querySelectorAll("a[href^='#']")) {
+          link.removeAttribute("aria-current");
+          const section = document.getElementById(link.hash.slice(1));
+          if (!section) continue;
+          const top = section.getBoundingClientRect().top;
+          if (top <= 160 && top > nearest) { nearest = top; here = link; }
+        }
+        here?.setAttribute("aria-current", "location");
+      });
+      const look = (mode, site = root.dataset.site) => {
+        // Swap every colour at once; each control has its own timing and would trail behind.
+        root.classList.add("switching");
+        root.dataset.theme = mode;
+        root.dataset.site = site;
+        sites.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.pick === site)));
+        getComputedStyle(root).color;
+        tint();
+        requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("switching")));
+        try { localStorage.setItem("bw-theme", mode); localStorage.setItem("bw-site", site); } catch {}
+      };
+      theme.addEventListener("click", () => look(root.dataset.theme === "dark" ? "light" : "dark"));
+      // Each site brings its own theme: jscraik.com is light, brainwav.io is dark.
+      sites.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.pick === root.dataset.site));
+        button.addEventListener("click", () => look(button.dataset.pick === "technical" ? "dark" : "light", button.dataset.pick));
+      });
+    </script>
+  </body>
+</html>

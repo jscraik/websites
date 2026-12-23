@@ -4,12 +4,14 @@ import { test } from "node:test";
 
 const read = path => readFileSync(new URL(path, import.meta.url), "utf8");
 const html = read("../dist/index.html");
+const colour = read("../dist/colour/index.html");
+const type = read("../dist/type/index.html");
 const kit = "../../../packages/brand-kit/";
 const theme = read(kit + "ui/theme.css");
 const tokens = read(kit + "tokens.css");
 
 test("direct links land on one interactive section, even before client scripts run", () => {
-  for (const id of ["typography", "colour-lab", "spacing-lab", "motion", "details", "components"]) {
+  for (const id of ["spacing-lab", "motion", "details", "components"]) {
     assert.ok(html.includes('href="#' + id + '"'), "Add " + id + " to Contents");
     assert.equal(html.split(' id="' + id + '"').length, 2, "Give " + id + " one unique target");
     assert.match(html, new RegExp('<section[^>]* id="' + id + '"'));
@@ -19,7 +21,7 @@ test("direct links land on one interactive section, even before client scripts r
 test("comparisons expose labelled choices and a live result for the sample form", () => {
   for (const name of ["heading", "column-width", "project-names", "sample-result", "status-cue",
     "emphasis", "vertical-gaps", "sample-list", "layout", "feedback", "response-time"]) {
-    const choices = html.match(new RegExp('<input[^>]*name="study-' + name + '"[^>]*>', "g")) ?? [];
+    const choices = (html + colour + type).match(new RegExp('<input[^>]*name="study-' + name + '"[^>]*>', "g")) ?? [];
     assert.ok(choices.length >= 2, "Restore the choices for " + name);
     assert.equal(choices.filter(choice => choice.includes("checked")).length, 1, name);
   }

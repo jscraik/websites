@@ -1,0 +1,98 @@
+---
+import { frontmatter as design } from "@brainwav/brand-kit/design";
+import letters from "@brainwav/brand-kit/assets/opening-type.svg?url";
+import { ArrowRight } from "lucide-react";
+import { chapter, pages } from "../guide";
+import Page from "../components/Page.astro";
+import { TypeStudies } from "../components/Practice";
+import "../components/chapter.css";
+
+const { name, title, next, body } = chapter("Type and imagery");
+
+const fonts = [
+  ["Newsreader", "Titles and headings", "heading", "Check a skill before you run it.", "paper", "ink"],
+  ["Geist", "Paragraphs, buttons and labels", "sans", "Compare the two versions before you repeat the test.", "ink", "paper"],
+  ["Geist Mono", "Commands, paths and versions", "mono", "skills-sdk v1.2.0", "slate", "paper"],
+];
+// From DESIGN.md, like the type table under the details.
+const sizes = design.type.levels.map(({ name, size, family, use }) => {
+  const px = [...design.type.sizes[size].matchAll(/([\d.]+)rem/g)].map((match) => Number(match[1]) * 16);
+  return { name, size, family, use, range: [...new Set([px[0], px.at(-1)])].join("–") };
+});
+const words = "Check the installed copy.";
+---
+<Page title="Type and imagery | brAInwav brand guide" here={pages[name]}>
+  <link slot="head" rel="preload" href={letters} as="image" type="image/svg+xml" />
+  <main id="top" class="ch">
+    <section class="ch-open" aria-labelledby="chapter-title">
+      <div class="ch-lead paint orange">
+        <div>
+          <p>{name}</p>
+          <h1 id="chapter-title">{title}</h1>
+        </div>
+        <img class="ch-picture" src={letters} width="1120" height="740" alt="A capital A in Newsreader made of solid dots, beside a small a in Geist made of printed dots" />
+      </div>
+      <ul class="ch-bands ch-fonts">
+        {fonts.map(([label, job, family, sample, field, on]) => (
+          <li style={`background:var(--bw-${field});color:var(--bw-${on})`}>
+            <strong style={`font-family:var(--bw-${family})`}>{label}</strong>
+            <span>{job}</span>
+            <q style={`font-family:var(--bw-${family})`}>{sample}</q>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="ch-part stacked" id="typography" aria-labelledby="sizes-title">
+      <div>
+        <h2 id="sizes-title">Six sizes</h2>
+        <p>Shown at the size they are on this screen. The first four shrink on a phone.</p>
+      </div>
+      <ul class="ch-sizes">
+        {sizes.map(({ name, size, family, use, range }) => (
+          <li>
+            <span style={`font-size:var(--bw-text-${size});font-family:var(--bw-${family})${family === "heading" ? ";font-weight:var(--bw-heading-weight)" : ""}`}>{words}</span>
+            <small><code>{name} · {range} px</code>{use}</small>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="ch-part" aria-labelledby="weights-title">
+      <div>
+        <h2 id="weights-title">One font, two voices</h2>
+        <p>Both sites use Newsreader for headings. Only the weight changes.</p>
+      </div>
+      <ul class="ch-weights">
+        <li><strong>{words}</strong><span>Editorial, Regular 400<br />jscraik.com</span></li>
+        <li><strong>{words}</strong><span>Technology, 650<br />brainwav.io</span></li>
+      </ul>
+    </section>
+
+    <TypeStudies client:visible={{ rootMargin: "600px" }} />
+
+    <section class="ch-part" aria-labelledby="work-title">
+      <div>
+        <h2 id="work-title">Show the work</h2>
+        <p>Use one readable screenshot with sample data, or a naturally lit photo of a real workspace. Icons are in <a href="/#foundations">Foundations</a>.</p>
+      </div>
+      <div class="ch-shots">
+        <figure>
+          <div class="shot" aria-hidden="true"><div class="crop"><b>Skills SDK</b><span>Local checks<em>✓ Passed</em></span><span>Installed copy<em>○ Untested</em></span></div></div>
+          <figcaption><b>✓ Do</b>Crop to the part that matters.</figcaption>
+        </figure>
+        <figure>
+          <div class="shot poor" aria-hidden="true"><div class="full"><i></i><i></i><i></i><i></i></div></div>
+          <figcaption><b>✕ Don’t</b>Shrink the whole screen until nobody can read it.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <details class="ch-details">
+      <summary>Show the details: every size, backup fonts and picture rules</summary>
+      <div class="bw-reading" set:html={body} />
+    </details>
+
+    <a class="ch-next paint slate" href={pages[next.name] ?? `/#${next.slug}`}><span>Next chapter</span><strong>{next.name}<ArrowRight aria-hidden="true" size={40} /></strong></a>
+  </main>
+</Page>
