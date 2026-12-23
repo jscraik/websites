@@ -6,6 +6,7 @@ const read = path => readFileSync(new URL(path, import.meta.url), "utf8");
 const html = read("../dist/index.html");
 const colour = read("../dist/colour/index.html");
 const type = read("../dist/type/index.html");
+const artwork = read("../dist/artwork/index.html");
 const kit = "../../../packages/brand-kit/";
 const theme = read(kit + "ui/theme.css");
 const tokens = read(kit + "tokens.css");
@@ -20,6 +21,16 @@ test("example shortcuts reach unique targets and the size study starts at 24 px"
   }
   assert.equal(html.match(/name="icon-size"/g)?.length, 3)
   assert.match(html, /<input(?=[^>]*name="icon-size")(?=[^>]*value="24")[^>]*checked/)
+})
+
+test("icon construction offers the size proofs and starts with the full icon and guides", () => {
+  const study = artwork.split('id="app-icon-construction"')[1].split("</section>")[0]
+  assert.equal(study.match(/name="icon-width"/g)?.length, 10)
+  assert.equal(study.match(/name="icon-field"/g)?.length, 3)
+  assert.match(study, /<img[^>]*width="1024"[^>]*alt="brAInwav icon · Full neuron"/)
+  assert.match(study, /viewBox="0 0 1024 1024"/)
+  assert.equal(study.match(/<circle /g)?.length, 4)
+  assert.match(study, /data-actual="false"/)
 })
 
 test("typography opens with the guide settings before hydration", () => {

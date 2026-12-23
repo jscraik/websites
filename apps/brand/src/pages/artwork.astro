@@ -8,6 +8,7 @@ import ring from "@brainwav/brand-kit/assets/tab-icon.svg?url";
 import { ArrowRight } from "lucide-react";
 import { chapter, pages } from "../guide";
 import FitCheck from "../components/FitCheck";
+import IconConstruction from "../components/IconConstruction";
 import Page from "../components/Page.astro";
 import "../components/chapter.css";
 
@@ -83,6 +84,28 @@ const choices = [["160 px and wider", "The neuron", "paper"], ["96 to 159 px", "
         <div><b>br<span>AI</span>nwav</b><small>On Ink</small></div>
         <div><b>br<span>AI</span>nwav</b><small>On Paper</small></div>
       </div>
+    </section>
+
+    <section class="ch-part stacked" id="app-icon-construction" aria-labelledby="construction-title">
+      <div>
+        <h2 id="construction-title">App icon construction</h2>
+        <p>Follow the orange centre as the icon shrinks. At what size do the branches disappear?</p>
+      </div>
+      <IconConstruction client:visible={{ rootMargin: "400px" }} icon={icon} small={iconSmall} ring={ring} />
+      <details>
+        <summary>Preparing an Apple app icon</summary>
+        <div class="grid gap-4 pt-4">
+          <p><strong>Start with Apple’s template.</strong> The examples above use the web icons. For iOS, iPadOS and macOS, use a 1024 × 1024 px square and leave the corners to the system mask.</p>
+          <p><strong>Separate the artwork.</strong> Try the branches, ring and centre as three foreground groups. Export flat shapes as SVG, convert text to outlines and use transparent PNGs for raster layers.</p>
+          <p><strong>Set the material in Icon Composer.</strong> Choose the background and adjust highlights, shadows, refraction and translucency. Reduce the glass effect if it obscures the branches.</p>
+          <p><strong>Check the small sizes.</strong> Compare Default, Dark and Mono. Try a white centre in Mono and check the clear and tinted previews against light and dark backgrounds.</p>
+          <p><strong>Test in Xcode.</strong> Add the saved <code>.icon</code> file to the project, select it as the app icon and run the build. Can you pick it out in the Dock and Finder?</p>
+          <div class="flex flex-wrap gap-x-6">
+            <a class="inline-flex min-h-11 items-center underline" href="https://developer.apple.com/design/human-interface-guidelines/app-icons/">Apple’s app icon guidelines</a>
+            <a class="inline-flex min-h-11 items-center underline" href="https://developer.apple.com/icon-composer/">Icon Composer</a>
+          </div>
+        </div>
+      </details>
     </section>
 
     <section class="ch-part" aria-labelledby="ring-title">

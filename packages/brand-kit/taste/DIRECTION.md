@@ -120,6 +120,19 @@ For each choice, show a working example beside one that fails and name the diffe
 
 References from Figma cover [designing a logo](https://www.figma.com/resource-library/how-to-design-a-logo/), [types of logos](https://www.figma.com/resource-library/types-of-logos/) and [writing a style guide](https://www.figma.com/resource-library/what-is-a-style-guide/).
 
+### How to judge an app icon
+
+- **Optical balance.** Centre the ring on the grid. Hide the guides and check whether the branches pull the eye to one side.
+- **Proportions.** Use the supplied App Icon Template’s 1024 px square, eight divisions, diagonals and circles to compare shapes. Keep the orange centre and blue ring in proportion within each supplied file.
+- **Clear space.** Compare the mark on Paper, Ink and charcoal. Try a gap of one sixteenth of the width outside the tile as a layout experiment. Keep it separate from the platform mask.
+- **Recognition.** Find the icon among other tabs at 16 px. Check the silhouette before zooming in to inspect detail.
+- **Simplification.** Use the Artwork chapter’s size examples to compare the full neuron, the simpler branches and the ring alone. Keep the centre recognisable through each change.
+- **Context.** Test the smallest use on the target device. For iOS, iPadOS and macOS, follow [Apple’s app icon guidance](https://developer.apple.com/design/human-interface-guidelines/app-icons/). Supply square layers and let the system mask the corners. The rounded web preview is for comparison only.
+
+For a native app, start with Apple’s 1024 × 1024 px template. Try three foreground groups in [Icon Composer](https://developer.apple.com/icon-composer/), one each for the branches, ring and centre. Keep highlights and shadows adjustable. If the material hides the branches at Dock size, reduce the effect before changing the drawing.
+
+Compare Default, Dark and Mono. Try a white centre against grey in Mono, then inspect the clear and tinted results on light and dark backgrounds. Check the saved `.icon` in a running Xcode build. Record which appearances and devices you tried. [Apple’s design walkthrough](https://developer.apple.com/videos/play/wwdc2025/361/) shows the export and handover steps.
+
 ## Where my taste stops
 
 | Recorded rejection | What to do instead |
