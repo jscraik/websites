@@ -236,3 +236,7 @@ docs validation. The PR-only release rehearsal verifies this dependency without
 a production context.
 
 The separate advisory OSV job uses the root lockfile inventory in .osv-audit.json. The required typecheck status and production release prerequisites remain independent of that job.
+
+The main-only publication executor installs `jq` when it is missing and verifies
+it before `validate:source`. The release rehearsal does not run that bootstrap,
+so the hosted `publish-pages` run is its first live check.
