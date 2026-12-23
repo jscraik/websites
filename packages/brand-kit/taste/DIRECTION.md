@@ -12,6 +12,22 @@ When I’m browsing, give me room to be curious. When I’m working, keep my pla
 
 This brief interprets the [recorded choices](DECISIONS.md). Use the [reference catalogue](README.md#how-much-weight-to-give-a-reference) for evidence and [DESIGN.md](../DESIGN.md) for implementation. The studies below explore possibilities. A saved site alone never changes a brand rule.
 
+### What stays open for brainwav.io
+
+**Jamie has not designed brainwav.io yet.** The brand foundations, product names and confirmed link labels can inform experiments. The site structure, navigation hierarchy, page layouts, journeys and final visual treatment remain open. Label every studio screen as a proposal. A working demonstration in this guide never approves a website design.
+
+### How to test a design against this taste
+
+These are proposed checks. Start with the reader’s task and keep the words and artwork fixed while changing one thing.
+
+- **Browsing.** Give the eye one object to explore. Compare an equal split, the [golden ratio](https://www.figma.com/resource-library/golden-ratio/) and two thirds. Keep the split that gives the title room and lets the detail reward a closer look. Keep the existing type and spacing scales.
+- **Working.** Test [aesthetics](https://www.figma.com/resource-library/what-are-design-aesthetics/) and [simplicity](https://www.figma.com/resource-library/simplicity-design-principles/) together. Ask which version passed and what still needs checking. Remove a flourish if it competes with the answer. Keep a warning visible even when the supporting detail folds away.
+- **Acting.** Check [button states](https://www.figma.com/resource-library/button-states/) with a keyboard and a pointer. Can you tell where focus is, why a control is unavailable and how to recover after failure? Preserve the reader’s input and position.
+- **Reaching.** Try [Fitts’ law](https://www.figma.com/resource-library/fitts-law/) with different distances and target widths. Bring repeated actions within reach, keep destructive actions distinct and retain the 44 px minimum outside deliberately small test targets.
+- **Finding a way through.** Compare [website structures](https://www.figma.com/resource-library/website-structure/) using one goal. Follow the [whole journey](https://www.figma.com/resource-library/what-is-ux-design/) from arrival through a wrong turn, recovery and completion. Record where the reader hesitated as well as how many steps they took.
+
+**Choose a surface from the task.** For a [web or mobile experience](https://www.figma.com/resource-library/web-app-vs-mobile-app/), ask how someone arrives and what they need when they return. Try opening a shared link, losing the connection and resuming work. Check which device features the task actually needs before choosing a platform.
+
 ## What makes my work recognisable
 
 Give the reader one thing to notice first and a second detail that helps explain it. Keep the surrounding type, controls and spacing steady. Start with one expressive treatment per composition. A second treatment earns its place when comparing the two is the subject, as in the butterfly study.

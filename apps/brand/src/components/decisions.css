@@ -1,0 +1,45 @@
+.exercise { color: var(--bw-fg); background: var(--bw-bg); }
+.exercise .try-example { align-content: start; }
+.exercise .try-sheet { border: 1px solid var(--bw-line); }
+.exercise .try-options input:focus-visible, .exercise input:focus-visible, .reach-field button:focus-visible {
+  outline: 2px solid var(--bw-focus);
+  outline-offset: 4px;
+}
+.exercise output { font: var(--bw-text-label)/1.55 var(--bw-mono); font-variant-numeric: tabular-nums; }
+.ratio-slider { display: grid; font-variant-numeric: tabular-nums; }
+.ratio-slider input { width: 100%; height: 44px; accent-color: var(--bw-focus); }
+.ratio-study { position: relative; display: grid; min-height: 240px; width: 100%; background: var(--bw-paper); color: var(--bw-ink); border: 1px solid var(--bw-line); }
+.ratio-study[data-phone="true"] { max-width: 375px; margin: auto; }
+.ratio-study > div { padding: 16px; align-self: center; }
+.ratio-study strong, .route-proof strong { font: var(--bw-heading-weight) var(--bw-text-h2)/1.1 var(--bw-heading); }
+.exercise .ratio-study p { color: inherit; margin-top: 12px; }
+.study-wave { display: block; width: 100%; height: 100%; min-width: 0; background: var(--bw-ink); }
+.ratio-study svg:not(.study-wave), .ratio-study span { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ratio-study span {
+  background-image: linear-gradient(var(--bw-blue) 1px, transparent 1px), linear-gradient(90deg,var(--bw-blue) 1px, transparent 1px);
+  background-size: 12.5% 12.5%;
+  opacity: .5;
+}
+.release-study, .route-proof, .state-proof { display: grid; grid-template-columns: minmax(0,1fr); justify-items: start; }
+.release-study[data-space="true"], .route-proof, .state-proof { gap: 16px; }
+.release-study .study-wave { height: 96px; }
+.release-study[data-emphasis="true"] strong { font: var(--bw-heading-weight) var(--bw-text-h3)/1.2 var(--bw-heading); }
+.release-study[data-emphasis="false"] strong { font-weight: inherit; }
+.state-proof > button { min-width: min(100%, 176px); }
+.state-proof output { min-height: 3.1em; }
+.state-proof[data-preview="Pressed"] > button { scale: .97; }
+.state-proof[data-preview="Hover"] > button { filter: brightness(.9); }
+.state-proof[data-preview="Focus"] > button { outline: 2px solid var(--bw-focus); outline-offset: 4px; }
+.proof-spinner { width: 16px; height: 16px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .proof-spinner { animation: study-spin .8s linear infinite; }
+}
+@keyframes study-spin { to { transform: rotate(1turn); } }
+.reach-field { position: relative; height: 224px; background: var(--bw-surface-2); }
+.reach-group { display: flex; align-items: center; justify-content: center; position: absolute; top: 50%; transform: translate(-50%,-50%); }
+.reach-group > div { display: flex; flex: none; }
+.reach-group[data-group="true"]::before, .reach-group[data-group="true"]::after {
+  content: ""; position: absolute; inset: 0; border: 1px solid var(--bw-muted); border-radius: 50%;
+  transform: translateY(calc(-100% - 8px));
+}
+.reach-group[data-group="true"]::after { transform: translateY(calc(100% + 8px)); }

@@ -2,6 +2,7 @@
 // The decided basics, shown, followed by the files they come from.
 import { sources } from "../sources";
 import { SpacingStudies } from "./Practice";
+import { Composition, Simplicity } from "./Decisions";
 import Measurements from "./Measurements.astro";
 import { Toggle } from "@brainwav/brand-kit/ui/toggle";
 import { ArrowLeft, ArrowRight, Check, ChevronDown, CircleAlert, CircleCheck, Copy, LoaderCircle, Moon, Sun, TriangleAlert, X } from "lucide-react";
@@ -17,7 +18,8 @@ const icons = [
     <h2 id="foundations-title">Foundations</h2>
     <p>How much room does an icon need? What makes a panel look like it sits above the page?</p>
     <nav class="study-links" aria-label="Foundations examples">
-      <a href="#icon-sizes">Icon sizes</a><a href="#surface-depth">Shape and depth</a><a href="#guide-sources">Source files</a>
+      <a href="#icon-sizes">Icon sizes</a><a href="#surface-depth">Shape and depth</a>
+      <a href="#proportion">Proportion</a><a href="#simplicity">Simplicity</a><a href="#guide-sources">Source files</a>
     </nav>
   </div>
   <div class="fd-grid">
@@ -62,6 +64,8 @@ const icons = [
       </div>
     </div>
   </div>
+  <Composition client:visible={{ rootMargin: "600px" }} />
+  <Simplicity client:visible={{ rootMargin: "600px" }} />
   <div class="source" id="guide-sources">
     <h3>Source files</h3>
     {sources.map(({ id, label, html }) => <details><summary>{label}<ChevronDown size={18} aria-hidden="true" /></summary><div class="bw-reading" id={id} set:html={html} /></details>)}

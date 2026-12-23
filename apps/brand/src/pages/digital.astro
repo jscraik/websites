@@ -7,6 +7,7 @@ import Page from "../components/Page.astro";
 import DotScreen from "../components/DotScreen.astro";
 import AgentCheck from "../components/AgentCheck";
 import SiteDemo from "../components/SiteDemo";
+import { Journey } from "../components/Decisions";
 import PostPicture from "../components/PostPicture";
 import Digital from "../components/Digital.astro";
 import "../components/chapter.css";
@@ -43,11 +44,12 @@ const places = [["Website", "One action", "Put it beside the benefit.", "paper",
     <section class="ch-part stacked" aria-labelledby="web-title">
       <div>
         <h2 id="web-title">On a website</h2>
-        <p>Every page has the same header and footer. The page you are on is filled with colour, and your name ends the page in dots. In between, one button does the work.</p>
+        <p>Try the shared header and footer. The brainwav.io example is a proposal. Its pages, navigation and layout are still open.</p>
       </div>
       <SiteDemo client:visible={{ rootMargin: "400px" }} words={words} />
     </section>
 
+    <Journey client:visible={{ rootMargin: "600px" }} />
     <section class="ch-part" aria-labelledby="social-title">
       <div>
         <h2 id="social-title">In a post</h2>

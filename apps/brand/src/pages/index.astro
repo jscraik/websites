@@ -1,4 +1,5 @@
 ---
+import { ButtonStates } from "../components/Decisions";
 import { frontmatter as design } from "@brainwav/brand-kit/design";
 import { chapters, home, moved } from "../guide";
 import Page from "../components/Page.astro";
@@ -120,13 +121,14 @@ const tiles = [
         <h2 id="components-title">Components</h2>
         <p>Try an empty form or simulate a failed save. “Portfolio” marks patterns used on jscraik.com. “New” marks proposals for brainwav.io.</p>
         <nav class="study-links" aria-label="Component examples">
-          <a href="#component-button">Buttons</a><a href="#component-enquiry-form">Forms</a>
+          <a href="#button-states">Button states</a><a href="#component-button">Buttons</a><a href="#component-enquiry-form">Forms</a>
           <a href="#component-carousel">Carousel</a><a href="#component-toasts">Toasts</a><a href="#component-status-messages">Status messages</a>
         </nav>
       </div>
       {/* The demos start just before you reach them, so the first screen loads no React. */}
       <Fields client:visible={{ rootMargin: "600px" }} />
       <ComponentPractice client:visible={{ rootMargin: "600px" }} />
+      <ButtonStates client:visible={{ rootMargin: "600px" }} />
       <Showcase client:visible={{ rootMargin: "600px" }} chapters={chapters} />
     </section>
   </main>

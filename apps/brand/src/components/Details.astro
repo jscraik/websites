@@ -3,16 +3,18 @@
 import { Button } from "@brainwav/brand-kit/ui/button";
 import { Input } from "@brainwav/brand-kit/ui/input";
 import { Toggle } from "@brainwav/brand-kit/ui/toggle";
+import { Reach } from "./Decisions";
 ---
 <section id="details" class="mt" aria-labelledby="details-title">
   <div class="show-intro">
     <h2 id="details-title">Small details</h2>
     <p>Try a quick flick, hold a button or move through a list with the arrow keys. Compare how each side responds.</p>
     <nav class="study-links" aria-label="Small details examples">
-      <a href="#quick-flick">Gestures</a><a href="#steady-numbers">Layout shifts</a>
+      <a href="#reach">Fitts’ law</a><a href="#quick-flick">Gestures</a><a href="#steady-numbers">Layout shifts</a>
       <a href="#keyboard-speed">Keyboard</a><a href="#change-direction">Interruptions</a><a href="#phone-height">Mobile layout</a>
     </nav>
   </div>
+  <Reach client:visible={{ rootMargin: "600px" }} />
   <div class="mt-cells">
     <div class="mt-cell">
       <h3 id="quick-flick">A quick flick closes it</h3>

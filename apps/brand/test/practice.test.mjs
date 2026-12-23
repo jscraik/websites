@@ -45,6 +45,25 @@ test("platform comparisons expose three studies and a shared 32 px proof", () =>
   assert.match(study, /Android adaptive icons/)
 })
 
+test("decision studies start with a readable summary and a 44 px target", () => {
+  for (const id of ["proportion", "simplicity", "reach", "button-states"]) {
+    assert.equal(html.split(`id="${id}"`).length, 2)
+    assert.ok(html.includes(`href="#${id}"`))
+  }
+  assert.match(html, /class="reach-group"[^>]*width:44px;height:44px/)
+  assert.match(html, /aria-label="Hit target 1 of 6"/)
+  assert.match(html, /Version 1\.2\.0 · Installed build untested/)
+  assert.equal(html.match(/name="study-preview-state"/g)?.length, 9)
+  assert.match(html, /data-preview="Default"/)
+})
+
+test("Digital keeps the example journey separate from the proposed studio design", () => {
+  const digital = read("../dist/digital/index.html")
+  assert.match(digital, /brainwav\.io example is a proposal/)
+  assert.match(digital, /Illustrative help centre/)
+  assert.equal(digital.match(/name="study-website-structure"/g)?.length, 3)
+})
+
 test("typography opens with the guide settings before hydration", () => {
   assert.match(type, /href="#type-lab"/)
   assert.equal(type.split('id="type-lab"').length, 2)

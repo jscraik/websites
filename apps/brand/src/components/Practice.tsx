@@ -6,7 +6,7 @@ import { Toggle } from "@brainwav/brand-kit/ui/toggle"
 import { CircleCheck } from "lucide-react"
 import "./practice.css"
 
-function Options({ title, values, value, change }: {
+export function Options({ title, values, value, change }: {
   title: string, values: string[], value: number, change: (index: number) => void
 }) {
   const name = "study-" + title.toLowerCase().replaceAll(" ", "-")
