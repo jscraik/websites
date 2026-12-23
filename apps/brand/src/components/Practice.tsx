@@ -1,3 +1,5 @@
+import { Radio } from "@brainwav/brand-kit/ui/radio"
+import { Slider } from "@brainwav/brand-kit/ui/slider"
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { Button } from "@brainwav/brand-kit/ui/button"
 import { Input } from "@brainwav/brand-kit/ui/input"
@@ -12,7 +14,7 @@ export function Options({ title, values, value, change }: {
   const name = "study-" + title.toLowerCase().replaceAll(" ", "-")
   return <fieldset className="try-options"><legend>{title}</legend>
     {values.map((label, index) => <label key={label}>
-      <input type="radio" name={name} checked={value === index} onChange={() => change(index)} />
+      <Radio name={name} checked={value === index} onChange={() => change(index)} />
       {label}
     </label>)}
   </fieldset>
@@ -133,7 +135,7 @@ function Gutter() {
   const size = [8, 24, 32, 48, 64][step]
   return <Study level="h3" title="How much room is left for the title?" hint="The frame fits your screen up to 480 px. Start with the proposed 24 px gutter and watch where the last word wraps.">
     <label className="try-slider">Gutter · {size} px per side
-      <input type="range" min="0" max="4" value={step} aria-valuetext={size + " pixels"} onChange={e => change(e.target.valueAsNumber)} />
+      <Slider min="0" max="4" value={step} aria-valuetext={size + " pixels"} onChange={e => change(e.target.valueAsNumber)} />
     </label>
     <output>Title width · {width ?? "…"} px</output>
     <div ref={frame} className="try-frame" style={{ paddingInline: size }}><div>Check the installed version</div></div>
@@ -213,7 +215,7 @@ function SpacingScale() {
         const overlap = preview.getBoundingClientRect().bottom - event.currentTarget.getBoundingClientRect().top
         if (overlap > 0) window.scrollBy({ top: -overlap - 4, behavior: "instant" })
       }}>
-        <span><input type="radio" name="spacing-step" value={size} checked={gap === size} onChange={() => setGap(size)} />{size} px</span>
+        <span><Radio name="spacing-step" value={size} checked={gap === size} onChange={() => setGap(size)} />{size} px</span>
         <i aria-hidden="true" style={{ width: size }} />
         <span>{use}</span>
       </label>)}

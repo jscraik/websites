@@ -1,6 +1,7 @@
-import { CircleCheckIcon, LoaderCircleIcon } from "lucide-react"
+import { LoaderCircleIcon } from "lucide-react"
 import { Button } from "./button"
 import { Field } from "./field"
+import { FormStatus } from "./form-status"
 import { Input } from "./input"
 import { emailError, useForm, useReady } from "./use-form"
 
@@ -35,10 +36,7 @@ export function EmailField({ label = "Email address", button = "Check email", hi
           </div>
         )}
       </Field>
-      <p role="status" className="m-0 min-h-5 text-sm wrap-anywhere text-success">
-        {form.status === "sent" && <span data-slot="form-note"><CircleCheckIcon aria-hidden className="mr-1.5 inline size-4 align-[-3px]" />{done}</span>}
-        {form.status === "failed" && <span data-slot="form-note" className="text-destructive">That didn’t send. Try again.</span>}
-      </p>
+      <FormStatus status={form.status} sent={done} failed="That didn’t send. Try again." className="min-h-5" />
     </form>
   )
 }

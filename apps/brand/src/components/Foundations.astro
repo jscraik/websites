@@ -1,4 +1,5 @@
 ---
+import { Radio } from "@brainwav/brand-kit/ui/radio";
 // The decided basics, shown, followed by the files they come from.
 import { sources } from "../sources";
 import { frontmatter as design } from "@brainwav/brand-kit/design";
@@ -33,7 +34,7 @@ const icons = [
       <fieldset class="sizes">
         <legend>Where will the icon appear?</legend>
         {[16, 18, 24].map((s) => <label>
-          <input type="radio" name="icon-size" value={s} checked={s === 24} />
+          <Radio name="icon-size" value={s} defaultChecked={s === 24} />
           {s === 16 ? "In a button" : s === 18 ? "In a link" : "On its own row"}
           <span>{s} px</span>
         </label>)}
@@ -124,9 +125,7 @@ const icons = [
   .sizes label { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; font-size: var(--bw-text-label); border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
   .sizes span { margin-left: auto; white-space: nowrap; font-family: var(--bw-mono); }
   .sizes label:has(:checked) span { color: var(--bw-ai-orange); }
-  .sizes input { accent-color: var(--bw-ai-orange); }
-  .fd-grid input { margin: 0; width: 16px; height: 16px; flex: none; cursor: pointer; }
-  .fd-grid input:focus-visible, .fd summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+  .fd summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
   .icons svg * { vector-effect: non-scaling-stroke; }
   .fd-grid:has([value="16"]:checked) .icons svg { width: 16px; height: 16px; }
   .fd-grid:has([value="18"]:checked) .icons svg { width: 18px; height: 18px; }

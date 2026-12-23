@@ -35,7 +35,6 @@
 .platform-controls fieldset { min-width: 0; padding: 0; border: 0; margin: 0; }
 .platform-controls legend { font-weight: 600; }
 .platform-controls label { display: inline-flex; gap: 4px; align-items: center; min-height: 44px; margin-right: 12px; cursor: pointer; }
-.platform-controls input { accent-color: var(--bw-focus); margin: 0; }
 .platform-strip { background: var(--bw-paper); color: var(--bw-ink); }
 .platform-strip[data-dark="true"] { background: var(--bw-ink); color: var(--bw-paper); }
 .platform-strip > div { display: grid; grid-template-rows: 48px auto; place-items: center; gap: 12px; padding: 24px 0; font-size: var(--bw-text-label); }

@@ -74,7 +74,7 @@ test("typed values, unknown names and plain controls are caught", () => {
   assert.deepEqual(rules(screen, '<p className="bg-gray-100 text-xs p-[13px]">Hi</p>'), ["typed-colour", "typed-text-size", "typed-size"]);
   assert.deepEqual(rules(screen, "<button>Save</button>"), ["plain-control"]);
   assert.deepEqual(rules(screen, '<input type="checkbox" />'), ["plain-control"]);
-  assert.deepEqual(rules(screen, '<input type="radio" /><a href="#fade">Go</a>'), []);
+  assert.deepEqual(rules(screen, '<input type="radio" /><a href="#fade">Go</a>'), ["plain-control"]);
 });
 
 test("a second main button in one view is caught", () => {
@@ -84,4 +84,12 @@ test("a second main button in one view is caught", () => {
 test("a recorded problem passes once, and a second copy fails", () => {
   const found = check("apps/brand/src/a.css", "a { font-size: 13px }\nb { font-size: 13px }");
   assert.equal(compare(found, { "apps/brand/src/a.css | typed-text-size | font-size: 13px": 1 }).fresh.length, 1);
+});
+
+test("hand-built radios and sliders point at the shared ones", () => {
+  const [radio] = check(screen, '<input type="radio" name="size" />');
+  assert.equal(radio.rule, "plain-control");
+  assert.match(radio.fix, /shared radio/);
+  const [slider] = check(screen, '<input type="range" />');
+  assert.match(slider.fix, /shared slider/);
 });

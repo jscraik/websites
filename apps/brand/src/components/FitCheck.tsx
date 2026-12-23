@@ -1,3 +1,4 @@
+import { Slider } from "@brainwav/brand-kit/ui/slider"
 import { useState } from "react"
 
 // The guide's own limits: the neuron works from 160 px on any screen, and from 96 px on a sharp one.
@@ -29,7 +30,7 @@ export default function FitCheck({ neuron, icon, ring }: { neuron: string; icon:
       </div>
       <div className="answer" role="status"><strong>{use}</strong><p>{why}</p></div>
       <label>Space: {space} px wide
-        <input type="range" min={smallest} max={largest} step={8} value={space} onChange={(event) => setSpace(+event.target.value)} />
+        <Slider min={smallest} max={largest} step={8} value={space} onChange={(event) => setSpace(+event.target.value)} />
         <span className="zones" aria-hidden="true" style={{ gridTemplateColumns: zones.map(({ steps }) => `${steps}fr`).join(" ") }}>
           {zones.map(({ fit: zone, label }) => <span key={zone} data-on={zone === fit || undefined}>{label}</span>)}
         </span>

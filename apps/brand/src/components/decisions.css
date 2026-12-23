@@ -7,7 +7,6 @@
 }
 .exercise output { font: var(--bw-text-label)/1.55 var(--bw-mono); font-variant-numeric: tabular-nums; }
 .ratio-slider { display: grid; font-variant-numeric: tabular-nums; }
-.ratio-slider input { width: 100%; height: 44px; accent-color: var(--bw-focus); }
 .ratio-study { position: relative; display: grid; min-height: 240px; width: 100%; background: var(--bw-paper); color: var(--bw-ink); border: 1px solid var(--bw-line); }
 .ratio-study[data-phone="true"] { max-width: 375px; margin: auto; }
 .ratio-study > div { padding: 16px; align-self: center; }

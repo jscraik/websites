@@ -16,10 +16,8 @@
   cursor: pointer;
   font-variant-numeric: tabular-nums;
 }
-.icon-settings input { accent-color: var(--bw-focus); }
 .icon-sizes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .icon-sizes label { padding: 0; gap: 4px; font-size: var(--bw-text-label); }
-.icon-sizes input { margin: 0; }
 @media (max-width: 359px), (min-width: 900px) and (max-width: 999px) {
   .icon-sizes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }

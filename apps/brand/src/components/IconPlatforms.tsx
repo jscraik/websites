@@ -1,3 +1,4 @@
+import { Radio } from "@brainwav/brand-kit/ui/radio"
 import { useState } from "react"
 import { Toggle } from "@brainwav/brand-kit/ui/toggle"
 import "./icon-platforms.css"
@@ -61,7 +62,7 @@ export default function IconPlatforms({ icon, small, ring }: { icon: string; sma
       <fieldset>
         <legend>Compare the same canvas size</legend>
         {[16, 24, 32, 48].map(n => <label key={n}>
-          <input type="radio" name="platform-size" checked={size === n} onChange={() => setSize(n)} />{n} px
+          <Radio name="platform-size" checked={size === n} onChange={() => setSize(n)} />{n} px
         </label>)}
       </fieldset>
       <Toggle variant="filled" pressed={dark} onPressedChange={setDark}>Dark background</Toggle>

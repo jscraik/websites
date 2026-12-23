@@ -1,3 +1,4 @@
+import { Radio } from "@brainwav/brand-kit/ui/radio"
 import { useState } from "react"
 import { Toggle } from "@brainwav/brand-kit/ui/toggle"
 import "./icon-construction.css"
@@ -36,7 +37,7 @@ export default function IconConstruction({ icon, small, ring }: { icon: string; 
         <legend>Icon size (px)</legend>
         <div className="icon-sizes">
           {sizes.map(n => <label key={n}>
-            <input type="radio" name="icon-width" checked={size === n} onChange={() => setSize(n)} />
+            <Radio name="icon-width" checked={size === n} onChange={() => setSize(n)} />
             {n}
           </label>)}
         </div>
@@ -44,7 +45,7 @@ export default function IconConstruction({ icon, small, ring }: { icon: string; 
       <fieldset>
         <legend>Background</legend>
         {fields.map(name => <label key={name}>
-          <input type="radio" name="icon-field" checked={field === name} onChange={() => setField(name)} />
+          <Radio name="icon-field" checked={field === name} onChange={() => setField(name)} />
           {name}
         </label>)}
       </fieldset>

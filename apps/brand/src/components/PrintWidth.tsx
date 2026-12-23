@@ -1,3 +1,4 @@
+import { Slider } from "@brainwav/brand-kit/ui/slider"
 import { useState } from "react"
 
 // The supplied artwork is 1024 px wide. The guide asks for 300 pixels an inch, and never less than 50 mm.
@@ -25,7 +26,7 @@ export default function PrintWidth({ art }: { art: string }) {
       </div>
       <div className="answer" role="status"><strong>{use}</strong><p>{why}</p></div>
       <label>Printed width: {width} mm
-        <input type="range" min={smallest} max={largest} step={1} value={width} onChange={(event) => setWidth(+event.target.value)} />
+        <Slider min={smallest} max={largest} step={1} value={width} onChange={(event) => setWidth(+event.target.value)} />
         <span className="zones" aria-hidden="true" style={{ gridTemplateColumns: zones.map(({ steps }) => `${steps}fr`).join(" ") }}>
           {zones.map(({ fit: zone, label }) => <span key={zone} data-on={zone === fit || undefined}>{label}</span>)}
         </span>

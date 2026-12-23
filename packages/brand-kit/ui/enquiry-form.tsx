@@ -1,7 +1,9 @@
 import * as React from "react"
-import { CircleAlertIcon, CircleCheckIcon, LoaderCircleIcon, SendIcon } from "lucide-react"
+import { LoaderCircleIcon, SendIcon } from "lucide-react"
 import { Button } from "./button"
 import { Checkbox } from "./checkbox"
+import { Choice } from "./choice"
+import { FormStatus } from "./form-status"
 import { Field } from "./field"
 import { Input } from "./input"
 import { Textarea } from "./textarea"
@@ -57,19 +59,13 @@ export function EnquiryForm({ onSubmit, defaultValues, done = "Thanks. Your mess
             }} />
         )}
       </Field>
-      <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
-        <Checkbox checked={form.values.copy} onCheckedChange={(value) => form.set("copy", value === true)} />
-        Send me a copy
-      </label>
+      <Choice control={<Checkbox checked={form.values.copy} onCheckedChange={(value) => form.set("copy", value === true)} />}>Send me a copy</Choice>
       <div className="flex flex-wrap items-center gap-4">
         <Button type="submit" disabled={!ready} aria-disabled={sending || undefined} className="min-w-40">
           {form.busy ? <LoaderCircleIcon className="motion-safe:animate-spin" /> : <SendIcon />}
           {form.busy ? "Sending…" : "Send message"}
         </Button>
-        <p role="status" className="m-0 text-sm">
-          {form.status === "sent" && <span data-slot="form-note" className="text-success"><CircleCheckIcon aria-hidden className="mr-1.5 inline size-4 align-[-3px]" />{done}</span>}
-          {form.status === "failed" && <span data-slot="form-note" className="text-destructive"><CircleAlertIcon aria-hidden className="mr-1.5 inline size-4 align-[-3px]" />That didn’t send. Your message is still here, so try again.</span>}
-        </p>
+        <FormStatus status={form.status} sent={done} failed="That didn’t send. Your message is still here, so try again." />
       </div>
     </form>
   )
