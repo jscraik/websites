@@ -18,7 +18,7 @@
     "build:all": "npm run build && npm run build --workspaces --if-present",
     "brand:theme": "node packages/brand-kit/scripts/theme.mjs",
     "brand:check": "node packages/brand-kit/scripts/check-styles.mjs",
-    "test:brand": "npm run build:brand && npm test --workspace @brainwav/brand",
+    "test:brand": "npm run check --workspace @brainwav/brand && npm run build:brand && npm test --workspace @brainwav/brand",
     "check": "astro check",
     "lint": "npm run validate:fast",
     "fmt": "npm run fmt:check -- --write",

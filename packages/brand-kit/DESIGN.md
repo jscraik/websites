@@ -150,6 +150,14 @@ type:
     label: .875rem
   weights: { heading-editorial: 400, heading-technical: 650, body: 400 }
   line-heights: { heading: 1.1, body: 1.55 }
+  # The type table in BRAND-GUIDE.md and the type list on the guide are made from these.
+  levels:
+    - { name: Opening, size: display, family: heading, use: "The first heading on a page, once" }
+    - { name: H1, size: h1, family: heading, use: One outcome }
+    - { name: H2, size: h2, family: heading, use: A new task }
+    - { name: H3, size: h3, family: heading, use: A step or a subtitle }
+    - { name: Body, size: body, family: sans, use: Explanation }
+    - { name: Label, size: label, family: sans, use: "Labels, captions and tags" }
 ---
 
 # brAInwav design decisions
@@ -307,7 +315,8 @@ Jamie supplied these rules on 22 December 2026. They replace the earlier 400 ms 
 
 ### Component rules
 
-- Use a shared shadcn/ui component from [`ui/`](ui/README.md) first. [`components.yaml`](ui/components.yaml) says which one to choose and when not to use it. For anything interactive they do not cover, add the shadcn/ui component there. Use a plain `a` or `button` where that is all it is.
+- Use a shared shadcn/ui component from [`ui/`](ui/README.md) first. [`components.yaml`](ui/components.yaml) says which one to choose and when not to use it. For anything interactive they do not cover, add the shadcn/ui component there. Use a plain `a` for a link. In an `.astro` file the shared components work without a `client:` directive; find them from a script by a `data-` attribute.
+- Only draw your own `button` when the shared one cannot do the job, such as a menu row or a grid cell. Say why in `data-plain="…"`, or the check stops it.
 - On a screen, classes on a shared component only place it: margin, width, flex or grid. To change how one looks, use a variant, or change the component in `ui/` so every screen gets it.
 - `npm run brand:check` enforces these rules, the colour roles and the shared text sizes. It says what to use instead.
 - Do not add another UI or animation library, or build a custom control, without Jamie's approval.
@@ -365,7 +374,7 @@ Jamie supplied these on 22 December 2026.
 
 Run `npm run test:brand` from the repository root. It fails when a generated file no longer matches this one.
 
-To change a colour, size, radius, shadow or font, edit the settings at the top of this file and run `npm run brand:theme`. That updates `tokens.css`, `ui/theme.css` and the colour chapter of `BRAND-GUIDE.md`. Never edit the parts of those files marked "from DESIGN.md".
+To change a colour, size, radius, shadow, font or type level, edit the settings at the top of this file and run `npm run brand:theme`. That updates `tokens.css`, `ui/theme.css` and the colour and type tables of `BRAND-GUIDE.md`. Never edit the parts of those files marked "from DESIGN.md".
 
 ## Before you hand over
 

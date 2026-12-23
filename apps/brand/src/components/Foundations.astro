@@ -1,6 +1,6 @@
 ---
 // The decided basics, shown, followed by the two files they come from.
-import { Content as Design } from "@brainwav/brand-kit/design";
+import { Content as Design, frontmatter as design } from "@brainwav/brand-kit/design";
 import { Content as Taste } from "@brainwav/brand-kit/taste";
 import ColourTable from "./System";
 import { TypeStudies, ColourStudies, SpacingStudies } from "./Practice";
@@ -12,7 +12,11 @@ const icons = [
   [Moon, "Dark mode"], [CircleCheck, "Passed"], [CircleAlert, "Error"], [TriangleAlert, "Warning"],
 ] as const;
 const space = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128];
-const type = [["Opening", "up to 88", 64], ["H1", "40–56", 48], ["H2", "28–36", 32], ["H3", "20–24", 22], ["Body", "16–18", 16], ["Label", "14", 14]] as const;
+// From DESIGN.md, like the type table in chapter 05.
+const type = design.type.levels.map(({ name, size, family }) => {
+  const px = [...design.type.sizes[size].matchAll(/([\d.]+)rem/g)].map((match) => Number(match[1]) * 16);
+  return { name, size, family, range: [...new Set([px[0], px.at(-1)])].join("–") };
+});
 ---
 <section id="foundations" class="fd" aria-labelledby="foundations-title">
   <div class="show-intro">
@@ -31,7 +35,7 @@ const type = [["Opening", "up to 88", 64], ["H1", "40–56", 48], ["H2", "28–3
     <div class="fd-cell paint slate">
       <h3 id="typography-title">Type</h3>
       <p>Newsreader for headings, Geist for body and labels.</p>
-      <ul class="scale">{type.map(([name, range, px]) => <li><span style={`font-size:${px}px;font-family:var(${px > 16 ? "--bw-heading" : "--bw-sans"})`}>{name}</span><code>{range} px</code></li>)}</ul>
+      <ul class="scale">{type.map(({ name, size, family, range }) => <li><span style={`font-size:min(var(--bw-text-${size}),4rem);font-family:var(--bw-${family})`}>{name}</span><code>{range} px</code></li>)}</ul>
     </div>
     <TypeStudies client:visible={{ rootMargin: "600px" }} />
   </section>
@@ -102,9 +106,9 @@ const type = [["Opening", "up to 88", 64], ["H1", "40–56", 48], ["H2", "28–3
   .depth { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 24px; padding: 24px; background: var(--bg); font-size: var(--bw-text-label); }
   .depth > div { display: grid; align-content: center; justify-items: start; gap: 12px; min-height: 9rem; padding: 16px; background: var(--tile); }
   .depth .flat { box-shadow: inset 0 0 0 1px var(--line); }
-  .depth .raised { border-radius: 16px; box-shadow: var(--bw-shadow-raised); }
-  .depth .raised span { padding: 8px 12px; border-radius: 8px; background: var(--tile-2); }
-  .depth .floating { border-radius: 16px; box-shadow: var(--bw-shadow-floating); }
+  .depth .raised { border-radius: var(--bw-radius-card); box-shadow: var(--bw-shadow-raised); }
+  .depth .raised span { padding: 8px 12px; border-radius: var(--bw-radius-control); background: var(--tile-2); }
+  .depth .floating { border-radius: var(--bw-radius-card); box-shadow: var(--bw-shadow-floating); }
   .depth .target { align-content: center; justify-self: start; width: 44px; height: 44px; min-height: 0; padding: 0; justify-items: center; background: var(--fg); color: var(--bg); font-size: var(--bw-text-label); position: relative; }
   .depth .target small { position: absolute; top: 52px; left: 0; width: 10rem; color: var(--body); }
   .source { display: grid; gap: 1px; background: var(--line); }

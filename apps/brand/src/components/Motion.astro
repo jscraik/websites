@@ -1,4 +1,6 @@
 ---
+import { Button } from "@brainwav/brand-kit/ui/button";
+import { Toggle } from "@brainwav/brand-kit/ui/toggle";
 // Jamie's motion rules from DESIGN.md, each one shown right and wrong.
 const curves = [
   ["ease-out", "var(--bw-ease-out)", "Entering or leaving the screen"],
@@ -12,7 +14,7 @@ const tools = ["Copy", "Save", "Share"];
   <div class="show-intro">
     <h2 id="motion-title">Motion</h2>
     <p>Your rules, shown right and wrong. Press, hover and compare.</p>
-    <button type="button" class="mt-btn mt-slow" aria-pressed="false">Slow motion</button>
+    <Toggle variant="filled" className="self-start" pressed={false} data-slow>Slow motion</Toggle>
   </div>
   <p class="mt-calm">Reduced motion is on for this device, so things fade instead of moving.</p>
   <div class="mt-cells">
@@ -22,7 +24,7 @@ const tools = ["Copy", "Save", "Share"];
       <div class="mt-tracks">
         {curves.map(([name, curve, use]) => <div class="mt-track"><span><b>{name}</b> {use}</span><div><i data-curve={curve}></i></div></div>)}
       </div>
-      <button type="button" class="mt-btn" data-race>Play all four</button>
+      <Button type="button" variant="outline" className="self-start" data-race>Play all four</Button>
     </div>
 
     <div class="mt-cell on">
@@ -32,7 +34,7 @@ const tools = ["Copy", "Save", "Share"];
         <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-ghost" aria-hidden="true"><i></i><i></i><i></i></div><div class="mt-dialog mt-near"><b>Delete project?</b><span><em>Cancel</em><em class="go">Delete</em></span></div></div><small class="mt-note">scale .95 → 1 · 200ms in, 150ms out</small></figure>
         <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="mt-ghost" aria-hidden="true"><i></i><i></i><i></i></div><div class="mt-dialog mt-zero"><b>Delete project?</b><span><em>Cancel</em><em class="go">Delete</em></span></div></div><small class="mt-note">scale 0 → 1 · grows from nothing</small></figure>
       </div>
-      <button type="button" class="mt-btn" data-toggle aria-pressed="true">Show and hide</button>
+      <Toggle variant="filled" className="self-start" pressed={true} data-toggle>Show and hide</Toggle>
     </div>
 
     <div class="mt-cell">
@@ -42,15 +44,15 @@ const tools = ["Copy", "Save", "Share"];
         <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage top"><div class="mt-row"><b>Skills SDK</b><span class="mt-chip">Options</span></div><ul class="mt-menu mt-from-button mt-under"><li>Rename</li><li>Copy link</li></ul></div><small class="mt-note">origin: top right, at the button</small></figure>
         <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage top"><div class="mt-row"><b>Skills SDK</b><span class="mt-chip">Options</span></div><ul class="mt-menu mt-from-middle mt-under"><li>Rename</li><li>Copy link</li></ul></div><small class="mt-note">origin: centre of the menu</small></figure>
       </div>
-      <button type="button" class="mt-btn" data-toggle aria-pressed="false">Open and close</button>
+      <Toggle variant="filled" className="self-start" pressed={false} data-toggle>Open and close</Toggle>
     </div>
 
     <div class="mt-cell">
       <h3>Buttons answer a press</h3>
       <p>Shrink to 97%. You feel it more than you see it.</p>
       <div class="mt-pair">
-        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-ask"><b>Release notes</b><span>Ready to share with the team.</span><button type="button" class="mt-btn mt-fill mt-press">Publish</button></div></div><small class="mt-note">scale .97 · 120ms</small></figure>
-        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="mt-ask"><b>Release notes</b><span>Ready to share with the team.</span><button type="button" class="mt-btn mt-fill">Publish</button></div></div><small class="mt-note">no answer to the press</small></figure>
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-ask"><b>Release notes</b><span>Ready to share with the team.</span><Button type="button" variant="outline">Publish</Button></div></div><small class="mt-note">scale .97 · 150ms</small></figure>
+        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="mt-ask mt-dead"><b>Release notes</b><span>Ready to share with the team.</span><Button type="button" variant="outline">Publish</Button></div></div><small class="mt-note">no answer to the press</small></figure>
       </div>
     </div>
 
@@ -67,8 +69,8 @@ const tools = ["Copy", "Save", "Share"];
       <h3>Tooltips in a row</h3>
       <p>The first one waits. Its neighbours answer at once.</p>
       <div class="mt-pair">
-        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-doc"><b>Release notes</b><div class="mt-tools" data-skip>{tools.map((t) => <button type="button" class="mt-btn">{t}<span class="mt-label" aria-hidden="true">{t} this</span></button>)}</div></div></div><small class="mt-note">wait 500ms once, then none</small></figure>
-        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="mt-doc"><b>Release notes</b><div class="mt-tools">{tools.map((t) => <button type="button" class="mt-btn">{t}<span class="mt-label" aria-hidden="true">{t} this</span></button>)}</div></div></div><small class="mt-note">wait 500ms every time</small></figure>
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-doc"><b>Release notes</b><div class="mt-tools" data-skip>{tools.map((t) => <Button type="button" variant="outline" className="relative">{t}<span class="mt-label" aria-hidden="true">{t} this</span></Button>)}</div></div></div><small class="mt-note">wait 500ms once, then none</small></figure>
+        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="mt-doc"><b>Release notes</b><div class="mt-tools">{tools.map((t) => <Button type="button" variant="outline" className="relative">{t}<span class="mt-label" aria-hidden="true">{t} this</span></Button>)}</div></div></div><small class="mt-note">wait 500ms every time</small></figure>
       </div>
     </div>
 
@@ -76,8 +78,8 @@ const tools = ["Copy", "Save", "Share"];
       <h3>Room to tap</h3>
       <p>The dashed line is what your finger can hit. Count your hits.</p>
       <div class="mt-pair">
-        <figure><figcaption class="mt-do">Do: 44 px</figcaption><div class="mt-stage"><button type="button" class="mt-tiny big" aria-label="Add, large target">+</button><output>0 hits</output></div><small class="mt-note">44 × 44 px to hit</small></figure>
-        <figure><figcaption class="mt-dont">Don’t: 24 px</figcaption><div class="mt-stage"><button type="button" class="mt-tiny" aria-label="Add, small target">+</button><output>0 hits</output></div><small class="mt-note">24 × 24 px to hit</small></figure>
+        <figure><figcaption class="mt-do">Do: 44 px</figcaption><div class="mt-stage"><button type="button" data-plain="shows a target that is too small" class="mt-tiny big" aria-label="Add, large target">+</button><output>0 hits</output></div><small class="mt-note">44 × 44 px to hit</small></figure>
+        <figure><figcaption class="mt-dont">Don’t: 24 px</figcaption><div class="mt-stage"><button type="button" data-plain="shows a target that is too small" class="mt-tiny" aria-label="Add, small target">+</button><output>0 hits</output></div><small class="mt-note">24 × 24 px to hit</small></figure>
       </div>
     </div>
 
@@ -88,7 +90,7 @@ const tools = ["Copy", "Save", "Share"];
         <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-swap mt-blur"><span>Saving</span><span>Saved ✓</span></div></div><small class="mt-note">crossfade + 2px blur</small></figure>
         <figure><figcaption class="mt-dont">Without</figcaption><div class="mt-stage"><div class="mt-swap"><span>Saving</span><span>Saved ✓</span></div></div><small class="mt-note">crossfade, two words at once</small></figure>
       </div>
-      <button type="button" class="mt-btn" data-toggle aria-pressed="false">Change state</button>
+      <Toggle variant="filled" className="self-start" pressed={false} data-toggle>Change state</Toggle>
     </div>
     <div class="mt-cell wide">
       <h3>Several things at once</h3>
@@ -102,7 +104,7 @@ const tools = ["Copy", "Save", "Share"];
         <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage" data-good><div class="mt-page"><b data-part>SkillsProof</b><span data-part>Which checks passed.</span><em data-part>Read more</em><small data-part>New</small></div></div><small class="mt-note">250 → 150ms · gaps shrink</small></figure>
         <figure><figcaption class="mt-dont">Don’t: even</figcaption><div class="mt-stage"><div class="mt-page"><b data-part>SkillsProof</b><span data-part>Which checks passed.</span><em data-part>Read more</em><small data-part>New</small></div></div><small class="mt-note">300ms each · 150ms apart</small></figure>
       </div>
-      <button type="button" class="mt-btn" data-play="lead">Play</button>
+      <Button type="button" variant="outline" className="self-start" data-play="lead">Play</Button>
     </div>
 
     <div class="mt-cell">
@@ -112,7 +114,7 @@ const tools = ["Copy", "Save", "Share"];
         <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage" data-good><ul class="mt-list"><li>Draft</li><li>Review</li><li>Publish</li></ul></div><small class="mt-note">fade and move together</small></figure>
         <figure><figcaption class="mt-dont">Don’t: jump</figcaption><div class="mt-stage"><ul class="mt-list"><li>Draft</li><li>Review</li><li>Publish</li></ul></div><small class="mt-note">fade, then jump</small></figure>
       </div>
-      <button type="button" class="mt-btn" data-play="leave">Remove and put back</button>
+      <Button type="button" variant="outline" className="self-start" data-play="leave">Remove and put back</Button>
     </div>
 
     <div class="mt-cell">
@@ -122,7 +124,7 @@ const tools = ["Copy", "Save", "Share"];
         <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage" data-good><div class="mt-panel"><span>Profile</span><span>Billing</span><span>Sign out</span></div></div><small class="mt-note">one move · 200ms</small></figure>
         <figure><figcaption class="mt-dont">Don’t: twice</figcaption><div class="mt-stage"><div class="mt-panel"><span>Profile</span><span>Billing</span><span>Sign out</span></div></div><small class="mt-note">the box, then every row</small></figure>
       </div>
-      <button type="button" class="mt-btn" data-play="panel">Play</button>
+      <Button type="button" variant="outline" className="self-start" data-play="panel">Play</Button>
     </div>
 
     <div class="mt-cell">
@@ -132,7 +134,7 @@ const tools = ["Copy", "Save", "Share"];
         <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage" data-good><div class="mt-views"><span class="mt-pill">Checking 3 files…</span><span class="mt-result"><b>All passed ✓</b><i>README.md</i><i>SKILL.md</i><i>package.json</i></span></div></div><small class="mt-note">the two overlap</small></figure>
         <figure><figcaption class="mt-dont">Don’t: queue</figcaption><div class="mt-stage"><div class="mt-views"><span class="mt-pill">Checking 3 files…</span><span class="mt-result"><b>All passed ✓</b><i>README.md</i><i>SKILL.md</i><i>package.json</i></span></div></div><small class="mt-note">the new one waits 250ms</small></figure>
       </div>
-      <button type="button" class="mt-btn" data-play="swap">Play</button>
+      <Button type="button" variant="outline" className="self-start" data-play="swap">Play</Button>
     </div>
   </div>
 </section>
@@ -142,9 +144,10 @@ const tools = ["Copy", "Save", "Share"];
   const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   const pace = () => (section.classList.contains("slow") ? 5 : 1);
 
-  section.querySelector(".mt-slow")!.addEventListener("click", (event) => {
-    (event.currentTarget as HTMLElement).setAttribute("aria-pressed", String(section.classList.toggle("slow")));
-  });
+  // The shared toggle reads data-state for its look and aria-pressed for screen readers.
+  const setOn = (toggle: HTMLElement, on: boolean) => { toggle.setAttribute("aria-pressed", String(on)); toggle.dataset.state = on ? "on" : "off"; };
+
+  section.querySelector("[data-slow]")!.addEventListener("click", (event) => setOn(event.currentTarget as HTMLElement, section.classList.toggle("slow")));
 
   section.querySelector("[data-race]")!.addEventListener("click", () => {
     if (still()) return;
@@ -156,9 +159,7 @@ const tools = ["Copy", "Save", "Share"];
     });
   });
 
-  section.querySelectorAll<HTMLButtonElement>("[data-toggle]").forEach((button) => button.addEventListener("click", () => {
-    button.setAttribute("aria-pressed", String(button.closest(".mt-cell")!.classList.toggle("on")));
-  }));
+  section.querySelectorAll<HTMLButtonElement>("[data-toggle]").forEach((button) => button.addEventListener("click", () => setOn(button, button.closest(".mt-cell")!.classList.toggle("on"))));
 
   // Several things at once. Every run cancels the last, so pressing twice never stacks.
   section.querySelectorAll<HTMLButtonElement>("[data-play]").forEach((button) => button.addEventListener("click", () => {
@@ -268,25 +269,24 @@ const tools = ["Copy", "Save", "Share"];
   .mt-note { color: var(--body); font: var(--bw-text-label) / 1.4 var(--bw-mono); }
   /* Small stand-ins for a real screen, so each rule is shown on something you would build. */
   .mt-ghost { position: absolute; inset: 16px; display: grid; align-content: start; gap: 8px; }
-  .mt-ghost i { height: 12px; border-radius: 8px; background: var(--line); opacity: .4; }
+  .mt-ghost i { height: 12px; border-radius: var(--bw-radius-control); background: var(--line); opacity: .4; }
   .mt-ghost i:first-child { width: 50%; }
-  .mt-dialog { position: relative; display: grid; gap: 12px; width: min(100%, 12rem); padding: 16px; border-radius: 16px; background: var(--tile); box-shadow: var(--bw-shadow-floating); }
+  .mt-dialog { position: relative; display: grid; gap: 12px; width: min(100%, 12rem); padding: 16px; border-radius: var(--bw-radius-card); background: var(--tile); box-shadow: var(--bw-shadow-floating); }
   .mt-dialog span { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
-  .mt-dialog em { padding: 4px 8px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--line); font-style: normal; }
+  .mt-dialog em { padding: 4px 8px; border-radius: var(--bw-radius-control); box-shadow: inset 0 0 0 1px var(--line); font-style: normal; }
   .mt-dialog em.go { background: var(--fg); color: var(--bg); box-shadow: none; }
   .mt-stage:has(.mt-ask, .dt-usage, .mt-result, .mt-doc) { height: auto; min-height: 11rem; }
   .mt-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; align-self: stretch; }
-  .mt-ask { display: grid; gap: 8px; width: min(100%, 13rem); padding: 16px; border-radius: 16px; background: var(--tile); box-shadow: var(--bw-shadow-raised); }
-  .mt-ask span { color: var(--body); }
+  .mt-ask { display: grid; gap: 8px; width: min(100%, 13rem); padding: 16px; border-radius: var(--bw-radius-card); background: var(--tile); box-shadow: var(--bw-shadow-raised); }
+  .mt-ask > span { color: var(--body); }
+  /* The wrong way on purpose: this one ignores a press. */
+  .mt-dead button:active { scale: none; }
   /* The right way is in colour, the wrong way is not. The colour stays the same in dark mode, so everything on it does too. */
-  .mt-do + .mt-stage { --fg: var(--bw-ink); --body: var(--bw-ink); --tile: var(--bw-paper); --bg: var(--bw-paper); --focus: var(--bw-ink); --input: var(--bw-ink); --ring: var(--bw-ink); --line: var(--bw-ink-55); background: var(--bw-blue); color: var(--bw-ink); }
+  .mt-do + .mt-stage { --fg: var(--bw-ink); --body: var(--bw-ink); --tile: var(--bw-paper); --bg: var(--bw-paper); --focus: var(--bw-ink); --input: var(--bw-ink); --ring: var(--bw-ink); --line: var(--bw-ink-55); --background: var(--bw-paper); --foreground: var(--bw-ink); --accent: var(--bw-paper); --accent-foreground: var(--bw-ink); --border: var(--bw-ink-55); background: var(--bw-blue); color: var(--bw-ink); }
   #details .mt-do + .mt-stage { background: var(--bw-ai-orange); }
-  .mt-btn { min-height: 44px; padding: 0 1rem; border: 0; border-radius: 8px; background: transparent; box-shadow: inset 0 0 0 1px var(--line); color: var(--fg); font: inherit; font-size: var(--bw-text-label); cursor: pointer; }
-  .mt-cell > .mt-btn { align-self: flex-start; }
-  .mt-btn[aria-pressed="true"], .mt-fill { background: var(--fg); color: var(--bg); }
-  .mt-card { display: grid; place-items: center; width: min(100%, 8rem); height: 5rem; border-radius: 16px; background: var(--tile); box-shadow: var(--bw-shadow-raised); }
-  .mt-chip { display: grid; place-items: center; align-self: flex-start; min-height: 36px; padding: 0 12px; border-radius: 8px; background: var(--fg); color: var(--bg); }
-  .mt-menu { align-self: stretch; margin: 0; padding: 4px; border-radius: 16px; background: var(--tile); box-shadow: var(--bw-shadow-floating); list-style: none; }
+  .mt-card { display: grid; place-items: center; width: min(100%, 8rem); height: 5rem; border-radius: var(--bw-radius-card); background: var(--tile); box-shadow: var(--bw-shadow-raised); }
+  .mt-chip { display: grid; place-items: center; align-self: flex-start; min-height: 36px; padding: 0 12px; border-radius: var(--bw-radius-control); background: var(--fg); color: var(--bg); }
+  .mt-menu { align-self: stretch; margin: 0; padding: 4px; border-radius: var(--bw-radius-card); background: var(--tile); box-shadow: var(--bw-shadow-floating); list-style: none; }
   .mt-menu li { padding: 8px; }
 
   /* Hidden until its card is switched on. Exit times sit here, entry times under .on. */
@@ -302,22 +302,22 @@ const tools = ["Copy", "Save", "Share"];
   .mt-page { display: grid; justify-items: start; gap: 6px; text-align: left; }
   .mt-page b { font: var(--bw-heading-weight) var(--bw-text-h3) var(--bw-heading); }
   .mt-page span { color: var(--body); }
-  .mt-page em { padding: 4px 10px; border-radius: 8px; background: var(--fg); color: var(--bg); font-style: normal; }
-  .mt-page small { padding: 2px 8px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--line); }
+  .mt-page em { padding: 4px 10px; border-radius: var(--bw-radius-control); background: var(--fg); color: var(--bg); font-style: normal; }
+  .mt-page small { padding: 2px 8px; border-radius: var(--bw-radius-control); box-shadow: inset 0 0 0 1px var(--line); }
   .mt-list { position: relative; align-self: stretch; display: grid; gap: 4px; margin: auto 0; padding: 0; list-style: none; min-height: 8.5rem; align-content: start; }
-  .mt-list li { display: flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 8px; background: var(--tile); box-shadow: var(--bw-shadow-raised); }
+  .mt-list li { display: flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: var(--bw-radius-control); background: var(--tile); box-shadow: var(--bw-shadow-raised); }
   .mt-list li.gone { position: absolute; top: 0; left: 0; right: 0; visibility: hidden; }
-  .mt-panel { align-self: stretch; display: grid; padding: 4px; border-radius: 16px; background: var(--tile); box-shadow: var(--bw-shadow-floating); }
+  .mt-panel { align-self: stretch; display: grid; padding: 4px; border-radius: var(--bw-radius-card); background: var(--tile); box-shadow: var(--bw-shadow-floating); }
   .mt-panel span { padding: 8px; }
   .mt-views { display: grid; align-items: center; justify-items: center; align-self: stretch; }
   .mt-views > span { grid-area: 1 / 1; }
-  .mt-pill { padding: 8px 16px; border-radius: 16px; background: var(--tile); box-shadow: var(--bw-shadow-raised); }
-  .mt-result { display: grid; gap: 4px; justify-self: stretch; padding: 12px 16px; border-radius: 16px; background: var(--tile); box-shadow: var(--bw-shadow-floating); }
+  .mt-pill { padding: 8px 16px; border-radius: var(--bw-radius-card); background: var(--tile); box-shadow: var(--bw-shadow-raised); }
+  .mt-result { display: grid; gap: 4px; justify-self: stretch; padding: 12px 16px; border-radius: var(--bw-radius-card); background: var(--tile); box-shadow: var(--bw-shadow-floating); }
   .mt-result i { padding-top: 4px; border-top: 1px solid var(--line); font-style: normal; }
   .mt-link { place-items: start; align-content: center; gap: 4px; width: min(100%, 11rem); padding: 0 12px; }
   .mt-link span { color: var(--body); }
   .mt-hover-child .mt-link { width: 100%; }
-  .mt-doc { display: grid; justify-items: center; gap: 44px; padding: 16px 8px 12px; border-radius: 16px; background: var(--tile); box-shadow: var(--bw-shadow-raised); }
+  .mt-doc { display: grid; justify-items: center; gap: 44px; padding: 16px 8px 12px; border-radius: var(--bw-radius-card); background: var(--tile); box-shadow: var(--bw-shadow-raised); }
   .mt-views > span + span { opacity: 0; }
 
   .mt-tracks { display: grid; gap: 12px; }
@@ -328,23 +328,16 @@ const tools = ["Copy", "Save", "Share"];
   .mt-track i { display: block; width: 32px; height: 32px; background: var(--fg); }
 
   .mt-tools { display: flex; gap: 4px; }
-  .mt-tools .mt-btn { position: relative; padding: 0 .6rem; }
   /* The hover areas touch, so crossing the gap never counts as leaving. */
-  .mt-tools .mt-btn::before { content: ""; position: absolute; inset: -2px; }
-  .mt-label { position: absolute; bottom: calc(100% + 8px); left: 50%; translate: -50% 0; padding: 4px 8px; border-radius: 8px; background: var(--fg); color: var(--bg); font-size: var(--bw-text-label); white-space: nowrap; pointer-events: none; opacity: 0; transform-origin: bottom center; }
+  .mt-tools button::before { content: ""; position: absolute; inset: -2px; }
+  .mt-label { position: absolute; bottom: calc(100% + 8px); left: 50%; translate: -50% 0; padding: 4px 8px; border-radius: var(--bw-radius-control); background: var(--fg); color: var(--bg); font-size: var(--bw-text-label); white-space: nowrap; pointer-events: none; opacity: 0; transform-origin: bottom center; }
   .mt-tools button.open .mt-label { opacity: 1; scale: 1; }
 
-  .mt-tiny { position: relative; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 8px; background: var(--fg); color: var(--bg); cursor: pointer; }
+  .mt-tiny { position: relative; width: 24px; height: 24px; padding: 0; border: 0; border-radius: var(--bw-radius-control); background: var(--fg); color: var(--bg); cursor: pointer; }
   .mt-tiny::after { content: ""; position: absolute; inset: 0; outline: 1px dashed var(--focus); }
   .mt-tiny.big::after { inset: -10px; }
   .mt-tiny:active { scale: .97; }
 
-  .mt-press:active { scale: .97; }
-  /* The guide's own buttons answer a press. Buttons inside a stage are the examples, so they are left alone. */
-  @media (prefers-reduced-motion: no-preference) {
-    :is(.mt-cell, .show-intro, .dt-picks) > .mt-btn { transition: scale 150ms var(--bw-ease-out); }
-    :is(.mt-cell, .show-intro, .dt-picks) > .mt-btn:active { scale: .97; }
-  }
   .mt-hover-child { display: grid; place-items: center; width: min(100%, 11rem); }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .mt-hover-child:hover .mt-card, .mt-hover-self:hover { translate: 0 -24px; }
@@ -357,7 +350,6 @@ const tools = ["Copy", "Save", "Share"];
     .mt-label { scale: .95; }
     .mt-near, .mt-zero, .mt-menu { transition: opacity calc(150ms * var(--pace)) var(--bw-ease-out), scale calc(150ms * var(--pace)) var(--bw-ease-out), visibility calc(150ms * var(--pace)); }
     .mt .on :is(.mt-near, .mt-zero, .mt-menu) { transition-duration: calc(200ms * var(--pace)); }
-    .mt-press { transition: scale calc(120ms * var(--pace)) var(--bw-ease-out); }
     .mt-hover-child .mt-card, .mt-hover-self { transition: translate calc(150ms * var(--pace)) ease; }
     .mt-label { transition: opacity calc(150ms * var(--pace)) var(--bw-ease-out), scale calc(150ms * var(--pace)) var(--bw-ease-out); }
     .mt .instant .mt-label { transition: none; }

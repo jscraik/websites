@@ -2,6 +2,7 @@
 import { getImage } from "astro:assets";
 import { Content, getHeadings } from "@brainwav/brand-kit/guide";
 import { frontmatter as design } from "@brainwav/brand-kit/design";
+import { Button } from "@brainwav/brand-kit/ui/button";
 import Showcase from "../components/Showcase";
 import { Fields } from "../components/System";
 import Foundations from "../components/Foundations.astro";
@@ -76,10 +77,10 @@ const tiles = [
   </head>
   <body>
     <aside class="rail">
-      <button type="button" popovertarget="toc">Contents</button>
+      <button type="button" data-plain="upright tab at the edge of the page" popovertarget="toc">Contents</button>
     </aside>
     <div id="toc" popover>
-      <button type="button" class="toc-close" popovertarget="toc" popovertargetaction="hide">Close</button>
+      <Button type="button" variant="outline" className="ml-auto flex" popoverTarget="toc" popoverTargetAction="hide">Close</Button>
       <nav aria-label="All chapters">
         {chapters.map(({ slug, name }) => <a href={`#${slug}`} onclick="this.closest('[popover]').hidePopover()">{name}</a>)}
       </nav>
@@ -97,12 +98,12 @@ const tiles = [
     <header>
       <a href="#top">br<span class="bw-ai">AI</span>nwav</a>
       <span>Brand guide</span>
-      <button type="button" class="contents" popovertarget="toc">Contents</button>
+      <button type="button" data-plain="narrow header control" class="contents" popovertarget="toc">Contents</button>
       <div class="site" role="group" aria-label="Show the guide as">
-        <button type="button" data-pick="editorial" title="jscraik.com">Editorial</button>
-        <button type="button" data-pick="technical" title="brainwav.io">Technology</button>
+        <button type="button" data-plain="half of the site switch" data-pick="editorial" title="jscraik.com">Editorial</button>
+        <button type="button" data-plain="half of the site switch" data-pick="technical" title="brainwav.io">Technology</button>
       </div>
-      <button type="button" class="theme">
+      <button type="button" data-plain="narrow header control" class="theme">
         <span class="to-dark"><Moon aria-hidden="true" size={16} />Dark mode</span>
         <span class="to-light"><Sun aria-hidden="true" size={16} />Light mode</span>
       </button>

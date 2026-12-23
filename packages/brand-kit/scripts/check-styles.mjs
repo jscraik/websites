@@ -85,13 +85,25 @@ export function check(path, original) {
     add(match.index, "typed-colour", match[0], `Use a colour role such as var(--bw-fg).${same.length ? ` This value is ${same.join(" or ")} in DESIGN.md.` : ""} The roles table in DESIGN.md says which one to pick.`);
   }
   for (const match of source.matchAll(/--bw-\w[\w-]*(?!\s*:)(?![\w-])/g)) {
-    if (!tokens.has(match[0]) && !/^\s*:/.test(source.slice(match.index + match[0].length))) {
+    if (!tokens.has(match[0]) && !source.startsWith("${", match.index + match[0].length) && !/^\s*:/.test(source.slice(match.index + match[0].length))) {
       add(match.index, "unknown-name", match[0], "DESIGN.md has no value with this name. Use one it lists, or ask Jamie to add it.");
     }
   }
   if (screen) {
     for (const match of source.matchAll(/(?<![\w-])font(?:-size)?\s*:\s*([^;}"'`]+)/g)) {
       if (/[\d.](?:px|rem)\b/.test(match[1])) add(match.index, "typed-text-size", match[0].trim(), `Use a shared size: ${Object.keys(design.type.sizes).map((name) => `var(--bw-text-${name})`).join(", ")}.`);
+    }
+    for (const match of source.matchAll(/border-radius\s*:\s*([^;}"'`]+)/g)) {
+      if (/[\d.](?:px|rem)\b/.test(match[1]) && !match[1].includes("--bw-radius")) add(match.index, "typed-corner", match[0].trim(), `Use a shared corner: ${Object.keys(design.radius).map((name) => `var(--bw-radius-${name})`).join(" or ")}. For a corner inside another, use calc() on the outer one.`);
+    }
+    // A thin line or a flat block of colour drawn with box-shadow is fine. A blurred one must be shared.
+    for (const match of source.matchAll(/box-shadow\s*:\s*([^;}"'`]+)/g)) {
+      if (/(?:^|,)\s*(?!inset\b)(?:-?[\d.]+[a-z]*\s+){2}(?!0(?![\d.]))[\d.]+/.test(match[1])) add(match.index, "typed-shadow", match[0].trim(), `Use a shared shadow: ${Object.keys(design.shadows).map((name) => `var(--bw-shadow-${name})`).join(" or ")}.`);
+    }
+    for (const match of source.matchAll(/(?<![\w-])transition(?:-duration|-timing-function)?\s*:\s*([^;}"'`]+)/g)) {
+      const slow = [...match[1].matchAll(/([\d.]+)(ms|s)\b/g)].some(([, time, unit]) => time * (unit === "s" ? 1000 : 1) > 300);
+      if (slow) add(match.index, "slow-motion", match[0].trim(), "Interface motion lasts 300ms at most. The duration table in DESIGN.md says how long each kind takes.");
+      if (/\bease-in\b(?!-)/.test(match[1])) add(match.index, "slow-start", match[0].trim(), "ease-in starts slowly, so it feels late. Use var(--bw-ease-out).");
     }
     for (const match of path.endsWith(".tsx") ? [] : source.matchAll(/[^{};\n]*\[data-slot[^{]*\{([^}]*)/g)) {
       if (/(?:color|background|padding|border|radius|shadow|font|height)[\w-]*\s*:/.test(match[1])) add(match.index, "restyled-component", match[0].trim().slice(0, 80), "Change the component in packages/brand-kit/ui, so every screen gets it.");
@@ -106,6 +118,9 @@ export function check(path, original) {
       if (from) imported.set(local ?? from, { file, from });
     }
   }
+  for (const match of source.matchAll(/import\s+\*\s+as\s+\w+\s+from\s*["']@brainwav\/brand-kit\/ui\/[\w-]+["']/g)) {
+    if (screen) add(match.index, "hidden-component", match[0], "Import the component by name, for example import { Button } from \"@brainwav/brand-kit/ui/button\", so its use can be checked.");
+  }
   const mainButtons = [];
   for (const { name, index, attributes } of tags(source)) {
     const given = attribute(attributes, "className|class");
@@ -113,6 +128,7 @@ export function check(path, original) {
     for (const item of list) {
       if (palette.test(bare(item))) add(index, "typed-colour", item, "Use a role class such as text-foreground, text-muted-foreground, bg-card or bg-muted.");
       else if (screen && /^text-(?:xs|lg|\d?xl)$/.test(bare(item))) add(index, "typed-text-size", item, "Use text-display, text-h1, text-h2, text-h3, text-base or text-label.");
+      else if (screen && !imported.has(name) && /^(?:shadow|rounded(?:-[trblse]{1,2})?)-(?!none$|full$|inherit$|sm$|md$|lg$|\(--bw-)/.test(bare(item))) add(index, /^shadow/.test(bare(item)) ? "typed-shadow" : "typed-corner", item, "Use rounded-md for a control, or a shared --bw-radius- or --bw-shadow- value from DESIGN.md.");
       else if (screen && !imported.has(name) && /-\[[^\]]*\d(?:px|rem|em)\]$/.test(item)) add(index, "typed-size", item, "Use a spacing step or shared size from DESIGN.md.");
     }
     if (!screen) continue;
@@ -124,12 +140,16 @@ export function check(path, original) {
       const offers = variants(file);
       const fix = `On a shared component, classes may only place it (margin, width, flex or grid). ${offers ? `${from} offers ${offers}. ` : ""}If none fits, change packages/brand-kit/ui/${file}.tsx so every screen gets it.`;
       if (wrong.length) add(index, "restyled-component", `<${name}> ${wrong.join(" ")}`, fix);
+      for (const [, spread] of attributes.matchAll(/\{\s*\.\.\.([\s\S]*?)\}(?=[\s/{]|$)/g)) {
+        const named = spread.match(/^\w+$/) && source.match(new RegExp(`\\b(?:const|let)\\s+${spread}\\b[^=]*=([\\s\\S]*?)(?:;|\\n\\s*\\n|\\n(?=\\S)|$)`))?.[1];
+        if (/\b(?:className|style)\b/.test(named || spread)) add(index, "restyled-component", `<${name}> {...${spread}}`, fix);
+      }
       if (attribute(attributes, "style")) add(index, "restyled-component", `<${name}> style`, fix);
       if (file === "button" && from === "Button") {
         const variant = attribute(attributes, "variant");
         if (!variant || variant.text === "default") mainButtons.push(index);
       }
-    } else if (path.endsWith(".tsx") || name !== "button") {
+    } else if (name !== "button" || path.endsWith(".tsx") || !attribute(attributes, "data-plain")?.text.trim()) {
       const type = name === "input" ? attribute(attributes, "type") : undefined;
       const key = type && !type.code ? `${name}:${type.text}` : name;
       const [replacement, note] = Object.entries(notes).find(([, entry]) => entry.replaces?.includes(key)) ?? [];

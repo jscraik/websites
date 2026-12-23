@@ -24,6 +24,33 @@ test("restyling a shared component is caught, and the message names what it offe
   assert.deepEqual(rules("apps/brand/src/a.css", '[data-slot="button"] { padding: 40px }'), ["restyled-component"]);
 });
 
+test("ways round the limits are caught too", () => {
+  const button = kit("Button", "button");
+  assert.deepEqual(rules(screen, button + 'const extra = { className: "px-8" }\n<Button variant="outline" {...extra}>Save</Button>'), ["restyled-component"]);
+  assert.deepEqual(rules(screen, button + '<Button variant="outline" {...{ style: { padding: 40 } }}>Save</Button>'), ["restyled-component"]);
+  assert.deepEqual(rules(screen, button + '<Button variant="outline" {...control}>Save</Button>'), []);
+  assert.deepEqual(rules(screen, 'import * as Kit from "@brainwav/brand-kit/ui/button"\n<Kit.Button className="px-8" />'), ["hidden-component"]);
+});
+
+test("a plain button in an Astro file needs a reason", () => {
+  const page = "apps/brand/src/pages/sample.astro";
+  assert.deepEqual(rules(page, '<button type="button">Save</button>'), ["plain-control"]);
+  assert.deepEqual(rules(page, '<button type="button" data-plain="">Save</button>'), ["plain-control"]);
+  assert.deepEqual(rules(page, '<button type="button" data-plain="menu row">Save</button>'), []);
+  assert.deepEqual(rules(screen, '<button data-plain="menu row">Save</button>'), ["plain-control"]);
+});
+
+test("typed corners, shadows and slow movement are caught", () => {
+  const css = (body) => rules("apps/brand/src/a.css", `a { ${body} }`);
+  assert.deepEqual(css("border-radius: 21px"), ["typed-corner"]);
+  assert.deepEqual(css("border-radius: calc(var(--bw-radius-card) - 4px)"), []);
+  assert.deepEqual(css("box-shadow: 0 9px 9px var(--bw-ink)"), ["typed-shadow"]);
+  assert.deepEqual(css("box-shadow: inset 0 0 0 1px var(--bw-line), 0 0 0 100vmax var(--bw-blue)"), []);
+  assert.deepEqual(css("transition: opacity 900ms ease-in"), ["slow-motion", "slow-start"]);
+  assert.deepEqual(css("transition: opacity .2s ease-in-out"), []);
+  assert.deepEqual(rules(screen, '<div className="rounded-3xl shadow-2xl rounded-md">Hi</div>'), ["typed-corner", "typed-shadow"]);
+});
+
 test("placing a shared component is allowed", () => {
   assert.deepEqual(rules(screen, kit("Button", "button") + '<Button className={wide === "p-4" ? "min-w-40 mt-4" : "sm:w-full"}>Save</Button>'), []);
 });

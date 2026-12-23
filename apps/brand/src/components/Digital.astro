@@ -1,4 +1,5 @@
 ---
+import { Button } from "@brainwav/brand-kit/ui/button";
 // Chapter 08, shown: the design words and animation words on a working specimen.
 const N = 8;
 ---
@@ -19,7 +20,7 @@ const N = 8;
       </div>
       <div>
         <div class="cells" role="group" aria-label="Six cells; choose one">
-          {Array.from({ length: 6 }, (_, i) => <button type="button" aria-label={`Cell ${i + 1}`} aria-pressed={i === 2 ? "true" : "false"}></button>)}
+          {Array.from({ length: 6 }, (_, i) => <button type="button" data-plain="a cell in a grid" aria-label={`Cell ${i + 1}`} aria-pressed={i === 2 ? "true" : "false"}></button>)}
         </div>
         <p><span class="pin"><b>7</b>grid</span></p>
         <p><span class="next">Next required</span> <span class="pin"><b>{N}</b>contrast ratio <output data-ratio></output></span></p>
@@ -29,11 +30,11 @@ const N = 8;
 
   <p class="calm">Reduced motion is on for this device, so the movement demos stay still.</p>
   <div class="moves">
-    <div><button type="button" data-move="ease">Ease-out</button><div><i class="box" data-ease="cubic-bezier(.22,.61,.36,1)"></i><p>ease-out: fast start, gentle stop</p><i class="box dim" data-ease="linear"></i><p>linear: same speed, feels robotic</p></div></div>
-    <div><button type="button" data-move="acc" aria-expanded="false">Accordion</button><div><p>height opens and closes</p><div class="fold"><div><p>Stacked sections that open and close.</p></div></div></div></div>
-    <div><button type="button" data-move="stagger">Stagger</button><div><div class="four"><i></i><i></i><i></i><i></i></div><p>one after another, each gap shorter than the last</p></div></div>
-    <div><button type="button" data-move="fade">Crossfade</button><div><div class="fade"><span>Next required</span><span>Checks passed</span></div><p>one dissolves into the other</p></div></div>
-    <div><button type="button" class="press">Press and hold</button><div><p>press feedback: it shrinks slightly, so it feels pushed</p></div></div>
+    <div><Button type="button" variant="outline" data-move="ease">Ease-out</Button><div><i class="box" data-ease="cubic-bezier(.22,.61,.36,1)"></i><p>ease-out: fast start, gentle stop</p><i class="box dim" data-ease="linear"></i><p>linear: same speed, feels robotic</p></div></div>
+    <div><Button type="button" variant="outline" data-move="acc" aria-expanded="false">Accordion</Button><div><p>height opens and closes</p><div class="fold"><div><p>Stacked sections that open and close.</p></div></div></div></div>
+    <div><Button type="button" variant="outline" data-move="stagger">Stagger</Button><div><div class="four"><i></i><i></i><i></i><i></i></div><p>one after another, each gap shorter than the last</p></div></div>
+    <div><Button type="button" variant="outline" data-move="fade">Crossfade</Button><div><div class="fade"><span>Next required</span><span>Checks passed</span></div><p>one dissolves into the other</p></div></div>
+    <div><Button type="button" variant="outline">Press and hold</Button><div><p>press feedback: it shrinks slightly, so it feels pushed</p></div></div>
   </div>
 </div>
 
@@ -79,7 +80,7 @@ const N = 8;
 <style is:global>
   .dg { display: grid; gap: 1.5rem; margin: 1.5rem 0 2rem; font: 400 var(--bw-text-label) / 1.5 var(--bw-sans); }
   .dg p { margin: 0; max-width: none; font: inherit; }
-  .spec-card { display: grid; gap: 1rem; margin: 0; padding: clamp(16px, 4vw, 32px); border-radius: 16px; background: var(--tile); box-shadow: var(--bw-shadow-raised); }
+  .spec-card { display: grid; gap: 1rem; margin: 0; padding: clamp(16px, 4vw, 32px); border-radius: var(--bw-radius-card); background: var(--tile); box-shadow: var(--bw-shadow-raised); }
   .dg .big { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; font: var(--bw-heading-weight) var(--bw-text-h1) / 1 var(--bw-heading); }
   .dg .name { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; font: var(--bw-heading-weight) var(--bw-text-h2) / 1.2 var(--bw-heading); }
   .dg .text { color: var(--body); line-height: 1.7; }
@@ -90,20 +91,15 @@ const N = 8;
   .dg .cols > div { display: grid; align-content: start; gap: .9rem; }
   .dg .tags { display: flex; flex-wrap: wrap; gap: .75rem; color: var(--body); }
   .dg .acc { display: flex; flex-wrap: wrap; align-items: start; gap: .75rem; }
-  .dg .acc summary { display: flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid var(--fg); border-radius: 8px; cursor: pointer; }
+  .dg .acc summary { display: flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid var(--fg); border-radius: var(--bw-radius-control); cursor: pointer; }
   .dg .acc details p { padding-top: .5rem; max-width: 28ch; color: var(--body); }
   .dg .cells { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; padding: 1px; background: var(--body); }
   .dg .cells button { aspect-ratio: 2 / 1.1; min-height: 44px; padding: 0; border: 0; background: var(--tile); cursor: pointer; }
   .dg .cells button[aria-pressed="true"] { background: var(--tile-2); box-shadow: inset 0 0 0 3px var(--accent-ink); }
   .dg .next { color: var(--accent-ink); font-size: var(--bw-text-body); }
-  .dg .moves { border-radius: 16px; background: var(--tile); box-shadow: var(--bw-shadow-raised); }
+  .dg .moves { border-radius: var(--bw-radius-card); background: var(--tile); box-shadow: var(--bw-shadow-raised); }
   .dg .moves > div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); align-items: center; gap: 1.5rem; padding: 20px; }
   .dg .moves > div + div { border-top: 1px solid var(--line); }
-  .dg .moves button { min-height: 44px; border: 0; border-radius: 8px; background: transparent; box-shadow: inset 0 0 0 1px var(--line); color: var(--fg); font: inherit; cursor: pointer; }
-  .dg .moves button:active { scale: .97; }
-  .dg .moves .press:active { scale: .97; }
-  /* Holding it should press it, not select its words or open a menu. */
-  .dg .moves .press { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   .dg .moves p { color: var(--body); font-size: var(--bw-text-label); }
   .dg .box { display: block; width: 3rem; height: 3rem; margin-bottom: 4px; background: var(--fg); }
   .dg .box.dim { margin-top: 8px; background: var(--body); opacity: .6; }

@@ -17,7 +17,7 @@ export function Field({ label, hint, error, children }: {
       <Label htmlFor={id}>{label}</Label>
       {children({ id, "aria-invalid": Boolean(error), "aria-describedby": `${id}-note` })}
       {/* The line is always there, so an error never pushes the page down. */}
-      <p id={`${id}-note`} aria-live="polite" className={`min-h-5 text-sm wrap-anywhere ${error ? "text-destructive" : "text-muted-foreground"}`}>
+      <p id={`${id}-note`} aria-live="polite" className={`m-0 min-h-5 text-sm wrap-anywhere ${error ? "text-destructive" : "text-muted-foreground"}`}>
         {error && <CircleAlertIcon aria-hidden className="mr-1.5 inline size-4 align-[-3px]" />}
         {error || hint}
       </p>

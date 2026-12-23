@@ -48,6 +48,9 @@ button:
     - when: Something stays on or off after the press
       why: A button does not say which state it is in.
       instead: toggle, or checkbox inside a form
+    - when: Drawing a row in a menu, a cell in a grid or a task you drag
+      why: The shared button is a centred action with its own edge.
+      instead: A plain button in an `.astro` file, with the reason in `data-plain`
     - when: Copying text
       why: The reader needs to know whether the copy worked.
       instead: copy-button

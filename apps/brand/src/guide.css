@@ -11,7 +11,7 @@ header a { display: inline-flex; align-items: center; min-height: 44px; color: v
 header > span { font-size: var(--bw-text-label); color: var(--body); }
 .bw-ai { color: var(--accent-ink); }
 .rail { position: fixed; inset: 0 auto 0 0; z-index: 3; width: 3.5rem; display: flex; align-items: center; justify-content: center; background: var(--bg); border-right: 1px solid var(--line); }
-.rail button { width: 44px; padding: 1rem 0; border: 0; border-radius: 8px; background: var(--fg); color: var(--bg); font: inherit; writing-mode: vertical-rl; rotate: 180deg; cursor: pointer; }
+.rail button { width: 44px; padding: 1rem 0; border: 0; border-radius: var(--bw-radius-control); background: var(--fg); color: var(--bg); font: inherit; writing-mode: vertical-rl; rotate: 180deg; cursor: pointer; }
 #toc { position: fixed; inset: 0 auto 0 3.5rem; margin: 0; height: 100%; max-height: none; width: min(18rem, calc(100vw - 3.5rem)); padding: 1rem; overflow: auto; border: 0; box-shadow: var(--bw-shadow-floating); background: var(--tile-2); color: var(--fg); }
 #toc a { display: flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; }
 
@@ -54,9 +54,9 @@ small { font-size: var(--bw-text-label); }
 .sign-tile .sp > span { font-size: max(8cqw, var(--bw-text-label)); color: var(--accent-ink); }
 .msg-tile .sp { font: var(--bw-heading-weight) 19cqmin / .98 var(--bw-heading); letter-spacing: -.02em; }
 .web-tile .sp { align-items: flex-end; margin-bottom: -24px; }
-.web-tile .sp > div { width: 82%; padding: 16px 16px 32px; border-radius: 8px 8px 0 0; box-shadow: var(--bw-shadow-raised); }
+.web-tile .sp > div { width: 82%; padding: 16px 16px 32px; border-radius: var(--bw-radius-control) var(--bw-radius-control) 0 0; box-shadow: var(--bw-shadow-raised); }
 .web-tile strong { display: block; margin-bottom: 8px; font: var(--bw-heading-weight) clamp(var(--bw-text-body), 5cqw, var(--bw-text-h3)) / 1.15 var(--bw-heading); }
-.web-tile .sp span { display: inline-block; padding: 4px 10px; border-radius: 8px; background: var(--bw-ai-orange); font-size: var(--bw-text-label); }
+.web-tile .sp span { display: inline-block; padding: 4px 10px; border-radius: var(--bw-radius-control); background: var(--bw-ai-orange); font-size: var(--bw-text-label); }
 .print-tile .sp { position: relative; }
 .print-tile .sp > div { position: absolute; height: 76%; aspect-ratio: 85 / 55; display: flex; flex-direction: column; justify-content: flex-end; padding: 4cqw; white-space: nowrap; font-size: min(3.4cqw, var(--bw-text-label)); box-shadow: var(--bw-shadow-raised); }
 .print-tile .back { left: 4%; bottom: 14%; justify-content: flex-start; background: var(--bw-ai-orange); font-family: var(--bw-heading); transform: rotate(-8deg); }
@@ -137,14 +137,14 @@ table { display: block; overflow-x: auto; border-collapse: collapse; }
 td, th { padding: .65rem; border-bottom: 1px solid; text-align: left; min-width: 8rem; }
 .demo, blockquote { margin: 2rem 0; padding: 2rem; background: var(--bw-ink); color: var(--bw-paper); }
 .demo span { color: var(--bw-ai-orange); }
-.demo b { display: inline-block; background: var(--bw-ai-orange); color: var(--bw-ink); padding: .65rem; border-radius: 8px; }
+.demo b { display: inline-block; background: var(--bw-ai-orange); color: var(--bw-ink); padding: .65rem; border-radius: var(--bw-radius-control); }
 .swatches { display: flex; flex-wrap: wrap; }
 .swatches b { flex: 1; padding: 2rem 1rem; box-shadow: inset 0 0 0 1px var(--bw-outline); }
 .swatches b:nth-child(2) { background: var(--bw-blue); }
 .swatches b:nth-child(3) { background: var(--bw-ai-orange); }
 .swatches b:last-child { background: var(--bw-ink); color: var(--bw-paper); }
 article h3 { font-size: var(--bw-text-h3); margin-top: 2.5rem; }
-.theme { white-space: nowrap; min-height: 44px; padding: 0 1rem; border: 0; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--line); background: transparent; color: var(--fg); font: inherit; font-size: var(--bw-text-label); cursor: pointer; }
+.theme { white-space: nowrap; min-height: 44px; padding: 0 1rem; border: 0; border-radius: var(--bw-radius-control); box-shadow: inset 0 0 0 1px var(--line); background: transparent; color: var(--fg); font: inherit; font-size: var(--bw-text-label); cursor: pointer; }
 .theme span { display: inline-flex; align-items: center; gap: .5rem; }
 .theme .to-light, :root[data-theme="dark"] .theme .to-dark { display: none; }
 :root[data-theme="dark"] .theme .to-light { display: inline-flex; }
@@ -171,12 +171,12 @@ a, button, summary, input, textarea, select, label { touch-action: manipulation;
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 button, summary { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 /* The grey tap flash goes only where a press already shows. With reduced motion there is no press, so it stays. */
-@media (prefers-reduced-motion: no-preference) { .theme, .contents, .rail button, .site button, .toc-close, .mosaic a, .slide { -webkit-tap-highlight-color: transparent; } }
+@media (prefers-reduced-motion: no-preference) { .theme, .contents, .rail button, .site button, .mosaic a, .slide { -webkit-tap-highlight-color: transparent; } }
 /* A chapter or section focused from Contents is a place to start, not a control. */
 [tabindex="-1"]:focus { outline: none; }
 .switching, .switching * { transition: none !important; }
 @media (prefers-reduced-motion: no-preference) { .theme:active, .contents:active, .rail button:active { scale: .97; } }
-header .contents { display: none; min-height: 44px; padding: 0 .65rem; border: 0; border-radius: 8px; background: var(--fg); color: var(--bg); font: inherit; font-size: var(--bw-text-label); cursor: pointer; }
+header .contents { display: none; min-height: 44px; padding: 0 .65rem; border: 0; border-radius: var(--bw-radius-control); background: var(--fg); color: var(--bg); font: inherit; font-size: var(--bw-text-label); cursor: pointer; }
 #toc hr { margin: .5rem 0; border: 0; border-top: 1px solid var(--line); }
 @media (prefers-reduced-motion: no-preference) {
   .theme, .contents, .rail button { transition: scale 150ms var(--bw-ease-out); }
@@ -198,15 +198,13 @@ header .contents { display: none; min-height: 44px; padding: 0 .65rem; border: 0
 
 /* The chapter menu scrolls by itself and closes from inside. */
 #toc { overscroll-behavior: contain; }
-.toc-close { display: block; min-height: 44px; margin-left: auto; padding: 0 1rem; border: 0; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--line); background: transparent; color: var(--fg); font: inherit; font-size: var(--bw-text-label); cursor: pointer; }
-@media (prefers-reduced-motion: no-preference) { .toc-close:active { scale: .97; } }
 
 /* Tiles are large, so they shrink less than buttons do. */
 @media (prefers-reduced-motion: no-preference) { .mosaic a:active { scale: .99; } }
 @media (prefers-reduced-motion: no-preference) { .mosaic a { transition: scale 150ms var(--bw-ease-out); } }
 /* A thumb scrolling past should not press every tile it touches. */
 @media (pointer: coarse) { .mosaic a:active { transition-delay: 100ms; } }
-#toc a { padding-inline: .5rem; border-radius: 8px; }
+#toc a { padding-inline: .5rem; border-radius: var(--bw-radius-control); }
 #toc a[aria-current] { background: var(--tile); box-shadow: inset 0 0 0 1px var(--body); } /* Weight stays the same, so the words never move. */
 article h1 { letter-spacing: -.02em; }
 
@@ -241,11 +239,11 @@ article > h2 + h1 { position: relative; margin: -1px 0 3rem; padding: 2rem 0 4re
 .colour i.dark { box-shadow: inset 0 0 0 1px var(--bw-white-55); }
 
 /* Editorial or Technology: the whole guide shown as one site or the other. */
-.site { display: grid; grid-template-columns: 1fr 1fr; padding: 0 2px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--line); }
+.site { display: grid; grid-template-columns: 1fr 1fr; padding: 0 2px; border-radius: var(--bw-radius-control); box-shadow: inset 0 0 0 1px var(--line); }
 .site button { position: relative; isolation: isolate; min-height: 44px; padding: 0 .875rem; border: 0; background: transparent; color: var(--fg); font: inherit; font-size: var(--bw-text-label); cursor: pointer; }
 /* The mark sits 4 px inside the frame, so its corners are 8 − 4. The whole 44 px stays pressable. */
 .site button[aria-pressed="true"] { color: var(--bg); }
-.site button[aria-pressed="true"]::before { content: ""; position: absolute; inset: 4px 2px; z-index: -1; border-radius: 4px; background: var(--fg); }
+.site button[aria-pressed="true"]::before { content: ""; position: absolute; inset: 4px 2px; z-index: -1; border-radius: calc(var(--bw-radius-control) - 4px); background: var(--fg); }
 .theme { display: inline-flex; align-items: center; }
 @media (prefers-reduced-motion: no-preference) { .site button { transition: scale 150ms var(--bw-ease-out); } .site button:active { scale: .97; } }
 /* On a phone it takes the first row and scrolls away; the row with Contents stays. */

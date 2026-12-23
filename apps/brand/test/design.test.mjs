@@ -4,16 +4,18 @@ import { test } from "node:test";
 import { parse } from "yaml";
 import { build, contrast, readDesign, stale } from "../../../packages/brand-kit/scripts/theme.mjs";
 
-test("tokens, theme and colour chapter match DESIGN.md", () => {
+test("tokens, theme and the colour and type tables match DESIGN.md", () => {
   assert.deepEqual(stale(), [], "Change the value in DESIGN.md, then run npm run brand:theme");
 });
 
 test("a changed colour reaches every generated file", () => {
   const design = readDesign();
   design.colors.blue = "#123456";
+  design.type.sizes.body = "1.25rem";
   const files = build(design);
   assert.match(files["tokens.css"], /--bw-blue:#123456;/);
   assert.match(files["BRAND-GUIDE.md"], /\| Blue \| #123456 \| 18 52 86 \|/);
+  assert.match(files["BRAND-GUIDE.md"], /\| Body \| Geist 400 \| 20 px \|/);
 });
 
 test("DESIGN.md explains every role and names no unknown colour", () => {

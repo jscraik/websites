@@ -35,7 +35,7 @@ export function EmailField({ label = "Email address", button = "Check email", hi
           </div>
         )}
       </Field>
-      <p role="status" className="min-h-5 text-sm wrap-anywhere text-success">
+      <p role="status" className="m-0 min-h-5 text-sm wrap-anywhere text-success">
         {form.status === "sent" && <span data-slot="form-note"><CircleCheckIcon aria-hidden className="mr-1.5 inline size-4 align-[-3px]" />{done}</span>}
         {form.status === "failed" && <span data-slot="form-note" className="text-destructive">That didn’t send. Try again.</span>}
       </p>

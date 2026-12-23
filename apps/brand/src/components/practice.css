@@ -23,7 +23,7 @@
 .try-status, .try-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-weight: 600; }
 .try-status { margin-top: 16px; }
 .try-hidden { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
-.try-actions span { padding: 12px 16px; border-radius: 8px; background: var(--primary); color: var(--primary-foreground); }
+.try-actions span { padding: 12px 16px; border-radius: var(--bw-radius-control); background: var(--primary); color: var(--primary-foreground); }
 .try-actions[data-single="true"] span + span { background: var(--secondary); color: var(--secondary-foreground); }
 .try-gaps { margin: 0; }
 .try-gaps div { display: grid; }

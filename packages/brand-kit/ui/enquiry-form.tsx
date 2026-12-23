@@ -66,7 +66,7 @@ export function EnquiryForm({ onSubmit, defaultValues, done = "Thanks. Your mess
           {form.busy ? <LoaderCircleIcon className="motion-safe:animate-spin" /> : <SendIcon />}
           {form.busy ? "Sending…" : "Send message"}
         </Button>
-        <p role="status" className="text-sm">
+        <p role="status" className="m-0 text-sm">
           {form.status === "sent" && <span data-slot="form-note" className="text-success"><CircleCheckIcon aria-hidden className="mr-1.5 inline size-4 align-[-3px]" />{done}</span>}
           {form.status === "failed" && <span data-slot="form-note" className="text-destructive"><CircleAlertIcon aria-hidden className="mr-1.5 inline size-4 align-[-3px]" />That didn’t send. Your message is still here, so try again.</span>}
         </p>

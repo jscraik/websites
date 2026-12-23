@@ -1,6 +1,8 @@
 ---
 // How things should feel in the hand, each one shown right and wrong. Uses the cell styles from Motion.astro.
+import { Button } from "@brainwav/brand-kit/ui/button";
 import { Input } from "@brainwav/brand-kit/ui/input";
+import { Toggle } from "@brainwav/brand-kit/ui/toggle";
 ---
 <section id="details" class="mt" aria-labelledby="details-title">
   <div class="show-intro">
@@ -15,7 +17,7 @@ import { Input } from "@brainwav/brand-kit/ui/input";
         <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage dt-phone"><div class="dt-sheet" data-sheet="speed"><i></i><b>Filters</b><span>Drag me down</span></div></div><small class="mt-note">far enough, or fast enough</small></figure>
         <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage dt-phone"><div class="dt-sheet" data-sheet="distance"><i></i><b>Filters</b><span>Drag me down</span></div></div><small class="mt-note">only past half way</small></figure>
       </div>
-      <button type="button" class="mt-btn" data-flick="sheet">Flick both</button>
+      <Button type="button" variant="outline" className="self-start" data-flick="sheet">Flick both</Button>
     </div>
 
     <div class="mt-cell">
@@ -25,7 +27,7 @@ import { Input } from "@brainwav/brand-kit/ui/input";
         <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage dt-room"><div class="dt-box" data-throw="ahead"></div></div><small class="mt-note">where the throw was heading</small></figure>
         <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage dt-room"><div class="dt-box" data-throw="nearest"></div></div><small class="mt-note">the nearest corner</small></figure>
       </div>
-      <button type="button" class="mt-btn" data-flick="throw">Throw both</button>
+      <Button type="button" variant="outline" className="self-start" data-flick="throw">Throw both</Button>
     </div>
 
     <div class="mt-cell">
@@ -34,7 +36,7 @@ import { Input } from "@brainwav/brand-kit/ui/input";
       <div class="mt-pair">
         {[["mt-do", "Do", true], ["mt-dont", "Don’t", false]].map(([kind, label, repeat]) => (
           <figure><figcaption class={kind as string}>{label}</figcaption><div class="mt-stage"><div class="dt-step" data-repeat={repeat ? "" : undefined}>
-            <button type="button" class="mt-btn" data-by="-1" aria-label="Fewer seats">−</button><output>5</output><button type="button" class="mt-btn" data-by="1" aria-label="More seats">+</button>
+            <Button type="button" variant="outline" size="icon" data-by="-1" aria-label="Fewer seats">−</Button><output>5</output><Button type="button" variant="outline" size="icon" data-by="1" aria-label="More seats">+</Button>
           </div><span>seats</span></div><small class="mt-note">{kind === "mt-do" ? "400ms, then every 60ms" : "one press, one step"}</small></figure>
         ))}
       </div>
@@ -47,7 +49,7 @@ import { Input } from "@brainwav/brand-kit/ui/input";
         <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="dt-usage dt-count tabular"><span>Checks run this week</span><p><b data-count>1,204</b> checks</p><dl><dt>Passed</dt><dd>1,187</dd><dt>Failed</dt><dd>17</dd></dl></div></div><small class="mt-note">tabular-nums</small></figure>
         <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="dt-usage dt-count"><span>Checks run this week</span><p><b data-count>1,204</b> checks</p><dl><dt>Passed</dt><dd>1,187</dd><dt>Failed</dt><dd>17</dd></dl></div></div><small class="mt-note">proportional digits</small></figure>
       </div>
-      <button type="button" class="mt-btn" data-run="count">Count up</button>
+      <Button type="button" variant="outline" className="self-start" data-run="count">Count up</Button>
     </div>
 
     <div class="mt-cell">
@@ -57,7 +59,7 @@ import { Input } from "@brainwav/brand-kit/ui/input";
         <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage top"><div class="dt-post held"><i></i><b>Skills SDK</b><span>Read the case study</span></div></div><small class="mt-note">space held from the start</small></figure>
         <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage top"><div class="dt-post"><i></i><b>Skills SDK</b><span>Read the case study</span></div></div><small class="mt-note">words jump when it lands</small></figure>
       </div>
-      <button type="button" class="mt-btn" data-run="load">Load again</button>
+      <Button type="button" variant="outline" className="self-start" data-run="load">Load again</Button>
     </div>
 
     <div class="mt-cell">
@@ -75,8 +77,8 @@ import { Input } from "@brainwav/brand-kit/ui/input";
       <div class="mt-pair">
         {[["mt-do", "Do", true], ["mt-dont", "Don’t", false]].map(([kind, label, safe]) => (
           <figure><figcaption class={kind as string}>{label}</figcaption><div class="mt-stage dt-menus" data-safe={safe ? "" : undefined}>
-            <div class="dt-menu" data-parent><button type="button" data-opens aria-expanded="false">Move <span aria-hidden="true">›</span></button><button type="button">Share</button><button type="button">Rename</button></div>
-            <div class="dt-menu" data-sub hidden><button type="button">Inbox</button><button type="button">Files</button><button type="button">Done</button></div>
+            <div class="dt-menu" data-parent><button type="button" data-plain="menu row" data-opens aria-expanded="false">Move <span aria-hidden="true">›</span></button><button type="button" data-plain="menu row">Share</button><button type="button" data-plain="menu row">Rename</button></div>
+            <div class="dt-menu" data-sub hidden><button type="button" data-plain="menu row">Inbox</button><button type="button" data-plain="menu row">Files</button><button type="button" data-plain="menu row">Done</button></div>
           </div><small class="mt-note">{kind === "mt-do" ? "knows where you’re heading" : "reacts to every item"}</small></figure>
         ))}
       </div>
@@ -88,7 +90,7 @@ import { Input } from "@brainwav/brand-kit/ui/input";
       <div class="mt-pair">
         {[["mt-do", "Do", true], ["mt-dont", "Don’t", false]].map(([kind, label, careful]) => (
           <figure><figcaption class={kind as string}>{label}</figcaption><div class="mt-stage" data-dialog={careful ? "careful" : "careless"}>
-            <button type="button" class="mt-btn">Rename</button>
+            <Button type="button" variant="outline">Rename</Button>
             <div class="dt-scrim" hidden><div class="dt-dialog" role="dialog" aria-modal="true" aria-label="Rename project"><label>Name<Input type="text" defaultValue="Skills SDK" autoComplete="off" spellCheck={false} /></label></div></div>
           </div><small class="mt-note">{kind === "mt-do" ? "the press must start outside" : "any release outside closes"}</small></figure>
         ))}
@@ -101,7 +103,7 @@ import { Input } from "@brainwav/brand-kit/ui/input";
       <div class="mt-pair">
         {[["mt-do", "Do", true], ["mt-dont", "Don’t", false]].map(([kind, label, room]) => (
           <figure><figcaption class={kind as string}>{label}</figcaption><div class="mt-stage"><ul class="dt-tasks" data-room={room ? "" : undefined}>
-            {["Write the test", "Fix the link", "Check on a phone"].map((task) => <li><button type="button">{task}</button></li>)}
+            {["Write the test", "Fix the link", "Check on a phone"].map((task) => <li><button type="button" data-plain="a task you drag">{task}</button></li>)}
           </ul><p class="sr-only" role="status"></p></div><small class="mt-note">{kind === "mt-do" ? "the others move aside, 200ms" : "nothing moves until you drop"}</small></figure>
         ))}
       </div>
@@ -115,14 +117,14 @@ import { Input } from "@brainwav/brand-kit/ui/input";
           <figure><figcaption class={kind}>{label}</figcaption><div class="mt-stage"><div class:list={["dt-rows", extra]}><i></i><span>Docs</span><span>Tests</span><span>Review</span><span>Release</span></div></div><small class="mt-note">{kind === "mt-do" ? "jumps at once" : "trails for 280ms"}</small></figure>
         ))}
       </div>
-      <button type="button" class="mt-btn" data-run="keys">Press ↓ four times</button>
+      <Button type="button" variant="outline" className="self-start" data-run="keys">Press ↓ four times</Button>
     </div>
 
     <div class="mt-cell">
       <h3>Change your mind halfway</h3>
       <p>Press again before it finishes. The left one turns round from where it is. The right one jumps to its end point first.</p>
       <div class="dt-picks" role="group" aria-label="Example">
-        {[["sheet", "Sheet"], ["order", "Reorder"], ["slides", "Carousel"]].map(([id, name], i) => <button type="button" class="mt-btn" data-scene={id} aria-pressed={String(i === 0)}>{name}</button>)}
+        {[["sheet", "Sheet"], ["order", "Reorder"], ["slides", "Carousel"]].map(([id, name], i) => <Toggle variant="filled" pressed={i === 0} data-scene={id}>{name}</Toggle>)}
       </div>
       <div class="mt-pair">
         {[["mt-do", "Do", "now"], ["mt-dont", "Don’t", "end"]].map(([kind, label, from]) => (
@@ -134,9 +136,9 @@ import { Input } from "@brainwav/brand-kit/ui/input";
         ))}
       </div>
       <div class="dt-picks">
-        <button type="button" class="mt-btn" data-run="once">Press once</button>
-        <button type="button" class="mt-btn" data-run="turn">Press five times fast</button>
-        <button type="button" class="mt-btn" data-run="slow" aria-pressed="false">Slow motion</button>
+        <Button type="button" variant="outline" className="self-start" data-run="once">Press once</Button>
+        <Button type="button" variant="outline" className="self-start" data-run="turn">Press five times fast</Button>
+        <Toggle variant="filled" pressed={false} data-run="slow">Slow motion</Toggle>
       </div>
     </div>
 
@@ -145,7 +147,7 @@ import { Input } from "@brainwav/brand-kit/ui/input";
       <p>Press Copy. The label changes, but the button and its neighbour stay where they are.</p>
       <div class="mt-pair">
         {[["mt-do", "Do", "keeps"], ["mt-dont", "Don’t", ""]].map(([kind, label, extra]) => (
-          <figure><figcaption class={kind}>{label}</figcaption><div class="mt-stage"><div class="dt-copy"><button type="button" class:list={["mt-btn", extra]} data-copy><span>Copy</span><span>Copied to clipboard</span></button><button type="button" class="mt-btn">Share</button></div></div><small class="mt-note">{kind === "mt-do" ? "space for both labels" : "the button grows and pushes"}</small></figure>
+          <figure><figcaption class={kind}>{label}</figcaption><div class="mt-stage"><div class="dt-copy"><Button type="button" variant="outline" data-copy><span class:list={["dt-labels", extra]}><span>Copy</span><span>Link copied</span></span></Button><Button type="button" variant="outline">Share</Button></div></div><small class="mt-note">{kind === "mt-do" ? "space for both labels" : "the button grows and pushes"}</small></figure>
         ))}
       </div>
     </div>
@@ -178,6 +180,8 @@ import { Input } from "@brainwav/brand-kit/ui/input";
 
 <script>
   const section = document.getElementById("details")!;
+  // The shared toggle reads data-state for its look and aria-pressed for screen readers.
+  const setOn = (toggle: HTMLElement, on: boolean) => { toggle.setAttribute("aria-pressed", String(on)); toggle.dataset.state = on ? "on" : "off"; };
   const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   type Point = { x: number; y: number };
   const place = (el: HTMLElement, { x, y }: Point) => { el.style.translate = `${x}px ${y}px`; };
@@ -419,7 +423,7 @@ import { Input } from "@brainwav/brand-kit/ui/input";
   const stop = () => presses.forEach(clearTimeout);
   cell.querySelectorAll<HTMLButtonElement>("[data-scene]").forEach((button, _, all) => button.addEventListener("click", () => {
     stop();
-    all.forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+    all.forEach((other) => setOn(other, other === button));
     scene = button.dataset.scene!;
     state = scene === "sheet" ? 1 : 0; // The sheet starts open, so the example is never an empty box.
     cell.querySelectorAll<HTMLElement>("[data-show]").forEach((el) => { el.hidden = el.dataset.show !== scene; });
@@ -432,17 +436,18 @@ import { Input } from "@brainwav/brand-kit/ui/input";
   });
   cell.querySelector("[data-run=slow]")!.addEventListener("click", (event) => {
     slow = !slow;
-    (event.currentTarget as HTMLElement).setAttribute("aria-pressed", String(slow));
+    setOn(event.currentTarget as HTMLElement, slow);
   });
   new ResizeObserver(rest).observe(turns[0]);
   rest();
 
   section.querySelectorAll<HTMLElement>("[data-copy]").forEach((button) => {
+    const labels = button.querySelector(".dt-labels")!;
     let timer = 0;
     button.addEventListener("click", () => {
       clearTimeout(timer);
-      button.classList.add("done");
-      timer = window.setTimeout(() => button.classList.remove("done"), 1500);
+      labels.classList.add("done");
+      timer = window.setTimeout(() => labels.classList.remove("done"), 1500);
     });
   });
 
@@ -474,16 +479,15 @@ import { Input } from "@brainwav/brand-kit/ui/input";
   .dt-phone, .dt-room { overflow: hidden; touch-action: pan-y; }
   .dt-sheet, .dt-box { position: absolute; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; }
   .dt-sheet[data-held], .dt-box[data-held] { cursor: grabbing; }
-  .dt-sheet { inset: auto 12px 0; display: grid; gap: 4px; padding: 8px 16px 24px; border-radius: 16px 16px 0 0; background: var(--tile); box-shadow: var(--bw-shadow-floating); }
+  .dt-sheet { inset: auto 12px 0; display: grid; gap: 4px; padding: 8px 16px 24px; border-radius: var(--bw-radius-card) var(--bw-radius-card) 0 0; background: var(--tile); box-shadow: var(--bw-shadow-floating); }
   /* Pulled up, it shows more of itself instead of a gap. */
   .dt-sheet::after { content: ""; position: absolute; inset: 100% 0 auto; height: 24px; background: inherit; }
-  .dt-sheet i { justify-self: center; width: 32px; height: 4px; margin-bottom: 8px; border-radius: 8px; background: var(--body); }
+  .dt-sheet i { justify-self: center; width: 32px; height: 4px; margin-bottom: 8px; border-radius: var(--bw-radius-control); background: var(--body); }
   .dt-sheet span, .dt-post span { color: var(--body); }
-  .dt-box { top: 12px; left: 12px; width: 64px; height: 44px; border-radius: 8px; background: var(--fg); }
+  .dt-box { top: 12px; left: 12px; width: 64px; height: 44px; border-radius: var(--bw-radius-control); background: var(--fg); }
   .dt-step { display: flex; align-items: center; gap: 8px; }
-  .dt-step .mt-btn { width: 44px; padding: 0; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
   .dt-step output { min-width: 3ch; text-align: center; }
-  .dt-usage { display: grid; gap: 4px; width: min(100%, 13rem); padding: 12px 16px; border-radius: 16px; background: var(--tile); box-shadow: var(--bw-shadow-raised); }
+  .dt-usage { display: grid; gap: 4px; width: min(100%, 13rem); padding: 12px 16px; border-radius: var(--bw-radius-card); background: var(--tile); box-shadow: var(--bw-shadow-raised); }
   .dt-usage > span, .dt-usage dt { color: var(--body); }
   .dt-usage p { margin: 0; }
   .dt-usage dl { display: grid; grid-template-columns: 1fr auto; gap: 4px; margin: 0; padding-top: 8px; border-top: 1px solid var(--line); }
@@ -492,27 +496,27 @@ import { Input } from "@brainwav/brand-kit/ui/input";
   .dt-count b { font: 400 var(--bw-text-h2) / 1 var(--bw-sans); font-variant-numeric: proportional-nums; }
   .dt-count.tabular b { font-variant-numeric: tabular-nums; }
   .dt-post { display: grid; gap: 4px; align-self: stretch; }
-  .dt-post i { height: 72px; border-radius: 8px; background: var(--fg); }
+  .dt-post i { height: 72px; border-radius: var(--bw-radius-control); background: var(--fg); }
   .dt-post.held.waiting i { background: var(--line); }
   .dt-post.waiting:not(.held) i { display: none; }
-  .dt-corner { width: min(9rem, 100%); padding: 12px; border-radius: 24px; background: var(--tile); box-shadow: var(--bw-shadow-raised); }
-  .dt-corner i { display: block; height: 5rem; border-radius: 12px; background: var(--fg); }
-  .dt-corner.same i { border-radius: 24px; }
+  .dt-corner { width: min(9rem, 100%); padding: 12px; border-radius: calc(var(--bw-radius-card) + 8px); background: var(--tile); box-shadow: var(--bw-shadow-raised); }
+  .dt-corner i { display: block; height: 5rem; border-radius: calc(var(--bw-radius-card) - 4px); background: var(--fg); }
+  .dt-corner.same i { border-radius: calc(var(--bw-radius-card) + 8px); }
   .dt-menus { flex-direction: row; align-items: flex-start; justify-content: flex-start; gap: 0; }
-  .dt-menu { flex: 0 1 7rem; min-width: 0; padding: 4px; border-radius: 12px; background: var(--tile); box-shadow: var(--bw-shadow-floating); }
-  .dt-menu button { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 44px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: var(--fg); font: inherit; cursor: pointer; }
+  .dt-menu { flex: 0 1 7rem; min-width: 0; padding: 4px; border-radius: calc(var(--bw-radius-card) - 4px); background: var(--tile); box-shadow: var(--bw-shadow-floating); }
+  .dt-menu button { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 44px; padding: 0 8px; border: 0; border-radius: var(--bw-radius-control); background: transparent; color: var(--fg); font: inherit; cursor: pointer; }
   .dt-menu button[aria-expanded="true"] { background: var(--bg); }
   @media (hover: hover) and (pointer: fine) { .dt-menu button:hover { background: var(--bg); } }
   .dt-scrim { position: absolute; inset: 0; display: grid; place-items: center; background: var(--line); }
   .dt-scrim[hidden], .dt-menu[hidden] { display: none; }
-  .dt-dialog { width: min(80%, 12rem); padding: 16px; border-radius: 16px; background: var(--tile); box-shadow: var(--bw-shadow-floating); }
+  .dt-dialog { width: min(80%, 12rem); padding: 16px; border-radius: var(--bw-radius-card); background: var(--tile); box-shadow: var(--bw-shadow-floating); }
   .dt-dialog label { display: grid; gap: 4px; }
   .dt-tasks { display: grid; gap: 4px; align-self: stretch; margin: 0; padding: 0; list-style: none; }
-  .dt-tasks li { position: relative; border-radius: 8px; background: var(--tile); box-shadow: var(--bw-shadow-raised); touch-action: none; }
+  .dt-tasks li { position: relative; border-radius: var(--bw-radius-control); background: var(--tile); box-shadow: var(--bw-shadow-raised); touch-action: none; }
   .dt-tasks li[data-held] { z-index: 1; box-shadow: var(--bw-shadow-floating); }
-  .dt-tasks button { width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--fg); font: inherit; text-align: left; cursor: grab; user-select: none; -webkit-user-select: none; }
+  .dt-tasks button { width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--bw-radius-control); background: transparent; color: var(--fg); font: inherit; text-align: left; cursor: grab; user-select: none; -webkit-user-select: none; }
   .dt-rows { position: relative; align-self: stretch; }
-  .dt-rows i { position: absolute; inset: 0 0 auto; height: 36px; border-radius: 8px; background: var(--tile); box-shadow: var(--bw-shadow-raised); }
+  .dt-rows i { position: absolute; inset: 0 0 auto; height: 36px; border-radius: var(--bw-radius-control); background: var(--tile); box-shadow: var(--bw-shadow-raised); }
   .dt-rows span { position: relative; display: flex; align-items: center; height: 36px; padding: 0 12px; }
   .dt-picks { display: flex; flex-wrap: wrap; gap: 8px; }
   .dt-scene { position: absolute; inset: 0; overflow: hidden; }
@@ -520,19 +524,19 @@ import { Input } from "@brainwav/brand-kit/ui/input";
   .dt-scene .dt-sheet { cursor: default; translate: 0 calc(100% + 24px); }
   .dt-swap { align-content: center; gap: 8px; padding: 12px; }
   .dt-swap:not([hidden]) { display: grid; }
-  .dt-swap span { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; background: var(--tile); box-shadow: var(--bw-shadow-raised); }
+  .dt-swap span { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: var(--bw-radius-control); background: var(--tile); box-shadow: var(--bw-shadow-raised); }
   .dt-track { display: flex; height: 100%; }
   .dt-track b { display: flex; flex: 0 0 100%; align-items: flex-end; padding: 16px; font: var(--bw-heading-weight) var(--bw-text-h2) / 1.1 var(--bw-heading); }
   .dt-copy { display: flex; align-self: stretch; flex-wrap: wrap; justify-content: center; gap: 8px; }
-  .dt-copy [data-copy].keeps { display: grid; place-items: center; }
-  .dt-copy .keeps span { grid-area: 1 / 1; }
-  .dt-copy .keeps span + span, .dt-copy .keeps.done span:first-child { visibility: hidden; }
-  .dt-copy .keeps.done span + span { visibility: visible; }
-  .dt-copy [data-copy]:not(.keeps):not(.done) span + span, .dt-copy [data-copy]:not(.keeps).done span:first-child { display: none; }
+  .dt-labels.keeps { display: grid; place-items: center; }
+  .dt-labels.keeps span { grid-area: 1 / 1; }
+  .dt-labels.keeps span + span, .dt-labels.keeps.done span:first-child { visibility: hidden; }
+  .dt-labels.keeps.done span + span { visibility: visible; }
+  .dt-labels:not(.keeps):not(.done) span + span, .dt-labels:not(.keeps).done span:first-child { display: none; }
   .dt-hard { border: 2px solid var(--body); box-shadow: none; }
-  .dt-mini { position: relative; display: flex; flex-direction: column; justify-content: flex-end; width: 7rem; height: 9rem; padding: 8px; border-radius: 16px; background: var(--tile); box-shadow: var(--bw-shadow-raised); overflow: hidden; text-align: center; }
+  .dt-mini { position: relative; display: flex; flex-direction: column; justify-content: flex-end; width: 7rem; height: 9rem; padding: 8px; border-radius: var(--bw-radius-card); background: var(--tile); box-shadow: var(--bw-shadow-raised); overflow: hidden; text-align: center; }
   .dt-mini.fits { padding-bottom: 40px; }
-  .dt-mini b { padding: 6px; border-radius: 8px; background: var(--bw-ai-orange); color: var(--bw-ink); font-weight: 400; }
+  .dt-mini b { padding: 6px; border-radius: var(--bw-radius-control); background: var(--bw-ai-orange); color: var(--bw-ink); font-weight: 400; }
   .dt-mini i { position: absolute; inset: auto 0 0; padding: 4px 0; background: var(--bw-slate); color: var(--bw-paper); font-style: normal; }
   .dt-long { position: relative; height: 15rem; overflow: auto; overscroll-behavior: contain; background: var(--bg); font-size: var(--bw-text-label); font-variant-numeric: tabular-nums; }
   .dt-long div { position: relative; }

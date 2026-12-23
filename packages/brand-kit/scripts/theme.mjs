@@ -101,6 +101,14 @@ const guide = {
     `<b style="background:${text(token)};color:${text(on)}">${name}<span>${hex(design, token)}</span></b>`).join("")}</div>`,
   messages: (design) => "Green, yellow and red carry messages. Always pair them with an icon and words. On light pages, message text uses the darker partner: "
     + `${["green", "yellow", "red"].map((name) => `${name} ${hex(design, `${name}-700`)}`).join(", ")}.`,
+  type: ({ type }) => ["| Level | Family and weight | Screen size | Line height | Job |", "|---|---|---|---|---|",
+    ...type.levels.map(({ name, size, family, use }) => {
+      const heading = family === "heading";
+      const px = [...type.sizes[size].matchAll(/([\d.]+)rem/g)].map((match) => match[1] * 16);
+      const range = px.length > 1 ? `${px[0]}–${px.at(-1)} px` : `${px[0]} px`;
+      const weight = heading ? `${type.weights["heading-editorial"]} or ${type.weights["heading-technical"]}` : type.weights.body;
+      return `| ${name} | ${type.families[family].split(",")[0]} ${weight} | ${range} | ${type["line-heights"][heading ? "heading" : "body"]} | ${use} |`;
+    })].join("\n"),
   scales: (design) => {
     const families = Object.entries(design.scales);
     const steps = Object.keys(families[0][1]);

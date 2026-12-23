@@ -136,16 +136,20 @@ A hex code marks one of the brand’s colours. The other steps are variants of i
 ## 05 / Type and imagery
 # Let the result lead.
 
+<!-- from DESIGN.md: type -->
+
 | Level | Family and weight | Screen size | Line height | Job |
 |---|---|---|---|---|
-| H1 | Newsreader 400 | 40–56 px | 1.1 | One outcome |
-| H2 | Newsreader 400 | 28–36 px | 1.2 | A new task |
-| H3 | Newsreader 400 | 20–24 px | 1.3 | A step |
-| Body | Geist 400 | 16–18 px | 1.55 | Explanation |
-| Caption | Geist 400 | 14–16 px | 1.45 | Scope and source |
-| Label | Geist 400 | 14–16 px | 1.3 | Action or state |
+| Opening | Newsreader 400 or 650 | 40–88 px | 1.1 | The first heading on a page, once |
+| H1 | Newsreader 400 or 650 | 40–56 px | 1.1 | One outcome |
+| H2 | Newsreader 400 or 650 | 28–36 px | 1.1 | A new task |
+| H3 | Newsreader 400 or 650 | 20–24 px | 1.1 | A step or a subtitle |
+| Body | Geist 400 | 16 px | 1.55 | Explanation |
+| Label | Geist 400 | 14 px | 1.55 | Labels, captions and tags |
 
-Set titles and headings in Newsreader, with Georgia or serif as fallback. Use Regular on editorial pages and weight 650 on technical ones. Set subtitles and paragraphs in Geist Regular. Fall back to system-ui, -apple-system, Segoe UI, Arial or sans-serif. Keep normal tracking, with up to −0.02em on large titles. Aim for 60–75 characters per line. Let headings wrap at narrow widths.
+<!-- end type -->
+
+Set titles and headings in Newsreader, with Georgia or serif as fallback. Use Regular on editorial pages and weight 650 on technical ones. Set subtitles in Newsreader at the H3 size, and paragraphs in Geist Regular. Fall back to system-ui, -apple-system, Segoe UI, Arial or sans-serif. Keep normal tracking, with up to −0.02em on large titles. Keep reading text to 65 characters per line at most. Let headings wrap at narrow widths.
 
 Use Geist Mono, with ui-monospace, SFMono-Regular, Consolas or monospace as fallbacks, at 400 or 600 for commands, paths and versions. Keep code copyable.
 
