@@ -102,6 +102,9 @@
 @media (prefers-reduced-motion: no-preference) {
   [data-slot="button"], [data-slot="toggle"], [data-slot="toggle-group-item"] { -webkit-tap-highlight-color: transparent; }
 }
+/* A form's answer arrives after a wait, so it fades in. Nothing moves. */
+[data-slot="form-note"] { transition: opacity 150ms var(--bw-ease-out); }
+@starting-style { [data-slot="form-note"] { opacity: 0; } }
 /* !important because a `font` shorthand would otherwise reset it. */
 code, output, td, time { font-variant-numeric: tabular-nums !important; }
 .bw-reading :where(p, li) { max-width: 65ch; }
