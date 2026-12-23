@@ -37,8 +37,8 @@ export function EnquiryForm({ onSubmit, defaultValues, done = "Thanks. Your mess
   })
 
   return (
-    <form noValidate onSubmit={form.submit} className="grid gap-3">
-      <div className="grid gap-3 sm:grid-cols-2">
+    <form noValidate onSubmit={form.submit} className="grid grid-cols-1 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Field label="Name" error={form.error("name")}>
           {(control) => <Input {...control} {...bind("name")} autoComplete="name" />}
         </Field>
@@ -50,7 +50,7 @@ export function EnquiryForm({ onSubmit, defaultValues, done = "Thanks. Your mess
         {(control) => (
           <Textarea {...control} {...bind("message")} rows={4}
             onKeyDown={(event) => {
-              if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
+              if (event.key === "Enter" && (event.metaKey || event.ctrlKey) && !event.repeat && !event.nativeEvent.isComposing) {
                 event.preventDefault()
                 event.currentTarget.form?.requestSubmit()
               }
@@ -63,8 +63,8 @@ export function EnquiryForm({ onSubmit, defaultValues, done = "Thanks. Your mess
       </label>
       <div className="flex flex-wrap items-center gap-4">
         <Button type="submit" disabled={!ready || sending} className="min-w-40">
-          {sending ? <LoaderCircleIcon className="motion-safe:animate-spin" /> : <SendIcon />}
-          {sending ? "Sending…" : "Send message"}
+          {form.busy ? <LoaderCircleIcon className="motion-safe:animate-spin" /> : <SendIcon />}
+          {form.busy ? "Sending…" : "Send message"}
         </Button>
         <p role="status" className="text-sm">
           {form.status === "sent" && <span className="text-success"><CircleCheckIcon aria-hidden className="mr-1.5 inline size-4 align-[-3px]" />{done}</span>}

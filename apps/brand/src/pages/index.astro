@@ -7,9 +7,12 @@ import System from "../components/System";
 import Foundations from "../components/Foundations.astro";
 import Digital from "../components/Digital.astro";
 import Motion from "../components/Motion.astro";
+import Details from "../components/Details.astro";
 import Practice, { ComponentPractice } from "../components/Practice";
 import { Moon, Sun } from "lucide-react";
 import neuron from "@brainwav/brand-kit/assets/brainwav.png";
+import newsreader from "@brainwav/brand-kit/assets/newsreader-variable.woff2?url";
+import geist from "@brainwav/brand-kit/assets/geist-variable.woff2?url";
 import "@brainwav/brand-kit/tokens.css";
 import "@brainwav/brand-kit/theme.css";
 import "../guide.css";
@@ -43,6 +46,9 @@ const tiles = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex,nofollow" />
     <title>brAInwav | Brand guide</title>
+    {/* The first screen needs these. Without a hint they wait for the stylesheet. */}
+    {[newsreader, geist].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+    <link rel="preload" href={art.src} as="image" type="image/webp" />
     <script is:inline>
       // A choice made with the button wins; otherwise follow the device.
       {
@@ -50,8 +56,11 @@ const tiles = [
         try { saved = localStorage.getItem("bw-theme"); } catch {}
         const device = matchMedia("(prefers-color-scheme: dark)");
         // Also remembered on the page, for browsers that block storage.
-        document.addEventListener("click", (event) => { if (event.target.closest(".theme")) saved = "chosen"; }, true);
+        document.addEventListener("click", (event) => { if (event.target.closest(".theme, .site")) saved = "chosen"; }, true);
         document.documentElement.dataset.theme = saved || (device.matches ? "dark" : "light");
+        let site;
+        try { site = localStorage.getItem("bw-site"); } catch {}
+        document.documentElement.dataset.site = site === "technical" ? site : "editorial";
         device.addEventListener("change", () => {
           if (saved) return;
           try { if (localStorage.getItem("bw-theme")) return; } catch {}
@@ -77,15 +86,18 @@ const tiles = [
         <a href="#colour-lab" onclick="this.closest('[popover]').hidePopover()">Colour comparisons</a>
         <a href="#spacing-lab" onclick="this.closest('[popover]').hidePopover()">Spacing</a>
         <a href="#motion" onclick="this.closest('[popover]').hidePopover()">Motion</a>
+        <a href="#details" onclick="this.closest('[popover]').hidePopover()">Small details</a>
         <a href="#components" onclick="this.closest('[popover]').hidePopover()">Components</a>
       </nav>
     </div>
     <header>
       <a href="#top">br<span class="bw-ai">AI</span>nwav</a>
-      <span>Brand guide · Working edition</span>
-      <a class="jump wide-only" href="#foundations">Foundations</a>
-      <a class="jump" href="#components">Components</a>
+      <span>Brand guide</span>
       <button type="button" class="contents" popovertarget="toc">Contents</button>
+      <div class="site" role="group" aria-label="Show the guide as">
+        <button type="button" data-pick="editorial" title="jscraik.com">Editorial</button>
+        <button type="button" data-pick="technical" title="brainwav.io">Technology</button>
+      </div>
       <button type="button" class="theme">
         <span class="to-dark"><Moon aria-hidden="true" size={16} />Dark mode</span>
         <span class="to-light"><Sun aria-hidden="true" size={16} />Light mode</span>
@@ -119,22 +131,24 @@ const tiles = [
       <article class="bw-reading"><Content /></article>
       <Digital />
       <Foundations />
-      <System client:load />
-      <Practice client:load />
+      {/* The demos start just before you reach them, so the first screen loads no React. */}
+      <System client:visible={{ rootMargin: "600px" }} />
+      <Practice client:visible={{ rootMargin: "600px" }} />
       <Motion />
+      <Details />
       <section id="components" class="show" aria-labelledby="components-title">
         <div class="show-intro">
           <h2 id="components-title">Components</h2>
           <p>Try each one. “Portfolio” means jscraik.com already has the pattern; “New” is proposed for brainwav.io.</p>
         </div>
-        <ComponentPractice client:load />
-        <Showcase client:load chapters={chapters} />
+        <ComponentPractice client:visible={{ rootMargin: "600px" }} />
+        <Showcase client:visible={{ rootMargin: "600px" }} chapters={chapters} />
       </section>
     </main>
     <script is:inline>
       // iOS only shows :active styles once the page listens for touches.
       document.addEventListener("touchstart", () => {}, { passive: true });
-      const root = document.documentElement, theme = document.querySelector(".theme");
+      const root = document.documentElement, theme = document.querySelector(".theme"), sites = document.querySelectorAll(".site button");
       // Mark the section you are reading each time the contents menu opens.
       document.getElementById("toc").addEventListener("beforetoggle", (event) => {
         if (event.newState !== "open") return;
@@ -148,14 +162,21 @@ const tiles = [
         }
         here?.setAttribute("aria-current", "location");
       });
-      theme.addEventListener("click", () => {
-        const dark = root.dataset.theme !== "dark";
+      const look = (mode, site = root.dataset.site) => {
         // Swap every colour at once; each control has its own timing and would trail behind.
         root.classList.add("switching");
-        root.dataset.theme = dark ? "dark" : "light";
+        root.dataset.theme = mode;
+        root.dataset.site = site;
+        sites.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.pick === site)));
         getComputedStyle(root).color;
         requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("switching")));
-        try { localStorage.setItem("bw-theme", root.dataset.theme); } catch {}
+        try { localStorage.setItem("bw-theme", mode); localStorage.setItem("bw-site", site); } catch {}
+      };
+      theme.addEventListener("click", () => look(root.dataset.theme === "dark" ? "light" : "dark"));
+      // Each site brings its own theme: jscraik.com is light, brainwav.io is dark.
+      sites.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.pick === root.dataset.site));
+        button.addEventListener("click", () => look(button.dataset.pick === "technical" ? "dark" : "light", button.dataset.pick));
       });
     </script>
   </body>

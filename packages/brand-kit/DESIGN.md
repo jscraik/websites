@@ -136,9 +136,10 @@ radius:
   card: 16px
 type:
   families:
-    heading: 'Newsreader,Georgia,serif'
-    sans: 'Geist,system-ui,-apple-system,"Segoe UI",Arial,sans-serif'
-    mono: '"Geist Mono",ui-monospace,SFMono-Regular,Consolas,monospace'
+    # The “fallback” faces are Georgia, Arial and Courier New resized in tokens.css, so nothing moves when the real font arrives.
+    heading: 'Newsreader,"Newsreader fallback",Georgia,serif'
+    sans: 'Geist,"Geist fallback",system-ui,-apple-system,"Segoe UI",Arial,sans-serif'
+    mono: '"Geist Mono","Geist Mono fallback",ui-monospace,SFMono-Regular,Consolas,monospace'
   # Fluid between a phone and a wide screen.
   sizes:
     display: clamp(2.5rem, 7vw, 5.5rem)
@@ -175,7 +176,7 @@ type:
 
 ### Type
 
-- Newsreader for headings and personal statements. Regular on editorial pages, 650 on technical ones.
+- Newsreader for headings and personal statements. Regular on editorial pages, 650 on technical ones. The kit’s file holds weights 400 to 700 and Western European letters only.
 - Geist for body text, controls, navigation and dense lists.
 - Geist Mono for code, commands, versions and status.
 - Font files and licences are in [`assets/`](assets/). Do not load fonts from another service.
@@ -243,7 +244,7 @@ Components use roles, never palette names or raw values. Each role is a CSS vari
 | ok, bad, warn | Passed, failed and warning messages | Colour alone. Add an icon and words. |
 
 - Tailwind class names from shadcn/ui differ in one place: `bg-accent` is the quiet hover fill (`surface-2`). The orange action fill is `bg-primary`.
-- brainwav.io uses the dark values.
+- brainwav.io uses the dark values. The brand website’s Editorial and Technology switch shows both: `data-site="technical"` on the root sets the heading weight, and picking a site also picks its theme.
 - The technical theme is dark. Jamie has seen it in the prototype but has not approved it on its own.
 
 ### Layout
@@ -252,6 +253,8 @@ Components use roles, never palette names or raw values. Each role is a CSS vari
 - One strong visual moment per page, then calm.
 - Show real material, not punctuation marks or line icons standing in for it.
 - Show real work with its real name. Test with the longest real title.
+- Long text wraps and its box grows. Never cut off a button label, a status message or an error. Only the second line of context in a list may be shortened, after two lines.
+- Say what is missing when a list is empty. The page writes that line, not the component.
 - Spacing steps in px: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128.
 - Page gutter: `clamp(24px, 5vw, 64px)`.
 
@@ -293,7 +296,9 @@ Jamie supplied these rules on 22 December 2026. They replace the earlier 400 ms 
 | Movement shakes | `will-change: transform`, only once you see it |
 | Hover flickers | Move a child, not the hovered element |
 | A popover grows from the wrong place | Set `transform-origin` to its trigger |
-| Tooltips in a row feel slow | No delay or animation after the first |
+| Tooltips flash up as the mouse passes | Wait 500 ms for the first. Open at once for the keyboard |
+| Tooltips in a row feel slow | No delay or animation after the first, until 300 ms after the last closes |
+| A spinner blinks on a quick reply | Show it after 150 ms, then keep it for at least 300 ms |
 | A small button is hard to tap | 44 px hit area, with a pseudo-element if needed |
 | It still feels off | A blur under 20 px to mask the change |
 

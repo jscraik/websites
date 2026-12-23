@@ -93,8 +93,9 @@
 }
 
 /* Jamie's motion and text rules (DESIGN.md). */
-[data-slot="accordion-content"][data-state="open"] { animation-duration: 200ms; }
-[data-slot="accordion-content"][data-state="closed"] { animation-duration: 160ms; }
+[data-slot="accordion-panel"] { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 160ms var(--bw-ease-out), visibility 160ms; }
+[data-state="open"] > [data-slot="accordion-panel"] { grid-template-rows: 1fr; visibility: visible; transition-duration: 200ms; }
+[data-slot="accordion-panel"] > div { min-height: 0; overflow: hidden; }
 [data-slot="button"], [data-slot="toggle-group-item"], [data-slot="item"] { transition-timing-function: ease; }
 /* !important because a `font` shorthand would otherwise reset it. */
 code, output, td, time { font-variant-numeric: tabular-nums !important; }

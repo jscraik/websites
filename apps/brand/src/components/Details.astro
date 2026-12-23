@@ -1,0 +1,535 @@
+---
+// How things should feel in the hand, each one shown right and wrong. Uses the cell styles from Motion.astro.
+import { Input } from "@brainwav/brand-kit/ui/input";
+---
+<section id="details" class="mt" aria-labelledby="details-title">
+  <div class="show-intro">
+    <h2 id="details-title">Small details</h2>
+    <p>What you feel more than see. Drag, throw, hold and compare.</p>
+  </div>
+  <div class="mt-cells">
+    <div class="mt-cell">
+      <h3>A quick flick closes it</h3>
+      <p>Speed counts as well as distance. The right one only counts distance, so it ignores the same quick flick.</p>
+      <div class="mt-pair">
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage dt-phone"><div class="dt-sheet" data-sheet="speed"><i></i><b>Filters</b><span>Drag me down</span></div></div></figure>
+        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage dt-phone"><div class="dt-sheet" data-sheet="distance"><i></i><b>Filters</b><span>Drag me down</span></div></div></figure>
+      </div>
+      <button type="button" class="mt-btn" data-flick="sheet">Flick both</button>
+    </div>
+
+    <div class="mt-cell">
+      <h3>It lands where you threw it</h3>
+      <p>Throw the box at a corner. It should keep going. The right one falls back to whichever corner is nearest.</p>
+      <div class="mt-pair">
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage dt-room"><div class="dt-box" data-throw="ahead"></div></div></figure>
+        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage dt-room"><div class="dt-box" data-throw="nearest"></div></div></figure>
+      </div>
+      <button type="button" class="mt-btn" data-flick="throw">Throw both</button>
+    </div>
+
+    <div class="mt-cell">
+      <h3>Holding means again</h3>
+      <p>Hold the plus. It steps once, waits a moment, then keeps going. The right one stops at one.</p>
+      <div class="mt-pair">
+        {[["mt-do", "Do", true], ["mt-dont", "Don’t", false]].map(([kind, label, repeat]) => (
+          <figure><figcaption class={kind as string}>{label}</figcaption><div class="mt-stage"><div class="dt-step" data-repeat={repeat ? "" : undefined}>
+            <button type="button" class="mt-btn" data-by="-1" aria-label="Fewer seats">−</button><output>5</output><button type="button" class="mt-btn" data-by="1" aria-label="More seats">+</button>
+          </div><span>seats</span></div></figure>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-cell">
+      <h3>Numbers that stay put</h3>
+      <p>Every digit is the same width, so nothing beside it moves while it counts.</p>
+      <div class="mt-pair">
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><p class="dt-count tabular"><b data-count>1,204</b> checks</p></div></figure>
+        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><p class="dt-count"><b data-count>1,204</b> checks</p></div></figure>
+      </div>
+      <button type="button" class="mt-btn" data-run="count">Count up</button>
+    </div>
+
+    <div class="mt-cell">
+      <h3>Save the space first</h3>
+      <p>Hold a picture’s place before it arrives, so the words never jump.</p>
+      <div class="mt-pair">
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage top"><div class="dt-post held"><i></i><b>Skills SDK</b><span>Read the case study</span></div></div></figure>
+        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage top"><div class="dt-post"><i></i><b>Skills SDK</b><span>Read the case study</span></div></div></figure>
+      </div>
+      <button type="button" class="mt-btn" data-run="load">Load again</button>
+    </div>
+
+    <div class="mt-cell">
+      <h3>Corners that fit</h3>
+      <p>Inner corner = outer corner minus the gap. On the left, 24 − 12 = 12 px. On the right, both are 24 px.</p>
+      <div class="mt-pair">
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="dt-corner"><i></i></div></div></figure>
+        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="dt-corner same"><i></i></div></div></figure>
+      </div>
+    </div>
+
+    <div class="mt-cell">
+      <h3>Cut the corner to a submenu</h3>
+      <p>Open “Move”, then head straight for Done. You cross other items on the way, and it should stay open.</p>
+      <div class="mt-pair">
+        {[["mt-do", "Do", true], ["mt-dont", "Don’t", false]].map(([kind, label, safe]) => (
+          <figure><figcaption class={kind as string}>{label}</figcaption><div class="mt-stage dt-menus" data-safe={safe ? "" : undefined}>
+            <div class="dt-menu" data-parent><button type="button" data-opens aria-expanded="false">Move <span aria-hidden="true">›</span></button><button type="button">Share</button><button type="button">Rename</button></div>
+            <div class="dt-menu" data-sub hidden><button type="button">Inbox</button><button type="button">Files</button><button type="button">Done</button></div>
+          </div></figure>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-cell">
+      <h3>A slip doesn’t close it</h3>
+      <p>Open it, then select the name by dragging out past the edge of the box. Your half-typed work should survive.</p>
+      <div class="mt-pair">
+        {[["mt-do", "Do", true], ["mt-dont", "Don’t", false]].map(([kind, label, careful]) => (
+          <figure><figcaption class={kind as string}>{label}</figcaption><div class="mt-stage" data-dialog={careful ? "careful" : "careless"}>
+            <button type="button" class="mt-btn">Rename</button>
+            <div class="dt-scrim" hidden><div class="dt-dialog" role="dialog" aria-label="Rename project"><label>Name<Input type="text" defaultValue="Skills SDK" autoComplete="off" spellCheck={false} /></label></div></div>
+          </div></figure>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-cell">
+      <h3>The list makes room</h3>
+      <p>Drag a task. The others move aside, so you see where it will land. Or pick one and press ↑ or ↓.</p>
+      <div class="mt-pair">
+        {[["mt-do", "Do", true], ["mt-dont", "Don’t", false]].map(([kind, label, room]) => (
+          <figure><figcaption class={kind as string}>{label}</figcaption><div class="mt-stage"><ul class="dt-tasks" data-room={room ? "" : undefined}>
+            {["Write the test", "Fix the link", "Check on a phone"].map((task) => <li><button type="button">{task}</button></li>)}
+          </ul></div></figure>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-cell">
+      <h3>Keys never wait</h3>
+      <p>A highlight you move with the keyboard jumps straight there. Easing makes it trail behind your fingers.</p>
+      <div class="mt-pair">
+        {[["mt-do", "Do", ""], ["mt-dont", "Don’t", "eased"]].map(([kind, label, extra]) => (
+          <figure><figcaption class={kind}>{label}</figcaption><div class="mt-stage"><div class:list={["dt-rows", extra]}><i></i><span>Docs</span><span>Tests</span><span>Review</span><span>Release</span></div></div></figure>
+        ))}
+      </div>
+      <button type="button" class="mt-btn" data-run="keys">Press ↓ four times</button>
+    </div>
+
+    <div class="mt-cell">
+      <h3>Change your mind halfway</h3>
+      <p>Press again before it finishes. The left one turns round from where it is. The right one jumps to its end point first.</p>
+      <div class="dt-picks" role="group" aria-label="Example">
+        {[["sheet", "Sheet"], ["order", "Reorder"], ["slides", "Carousel"]].map(([id, name], i) => <button type="button" class="mt-btn" data-scene={id} aria-pressed={String(i === 0)}>{name}</button>)}
+      </div>
+      <div class="mt-pair">
+        {[["mt-do", "Do", "now"], ["mt-dont", "Don’t", "end"]].map(([kind, label, from]) => (
+          <figure><figcaption class={kind}>{label}</figcaption><div class="mt-stage dt-phone dt-turn" data-from={from}>
+            <div class="dt-scene" data-show="sheet"><div class="dt-sheet" data-part><b>Share</b><span>Copy link</span></div></div>
+            <div class="dt-scene dt-swap" data-show="order" hidden><span data-part>Write the test</span><span data-part>Fix the link</span></div>
+            <div class="dt-scene" data-show="slides" hidden><div class="dt-track" data-part><b class="paint ink">Purpose</b><b class="paint blue">Colour</b><b class="paint slate">Voice</b></div></div>
+          </div></figure>
+        ))}
+      </div>
+      <div class="dt-picks">
+        <button type="button" class="mt-btn" data-run="once">Press once</button>
+        <button type="button" class="mt-btn" data-run="turn">Press five times fast</button>
+        <button type="button" class="mt-btn" data-run="slow" aria-pressed="false">Slow motion</button>
+      </div>
+    </div>
+
+    <div class="mt-cell">
+      <h3>Same button, same size</h3>
+      <p>Press Copy. The label changes, but the button and its neighbour stay where they are.</p>
+      <div class="mt-pair">
+        {[["mt-do", "Do", "keeps"], ["mt-dont", "Don’t", ""]].map(([kind, label, extra]) => (
+          <figure><figcaption class={kind}>{label}</figcaption><div class="mt-stage"><div class="dt-copy"><button type="button" class:list={["mt-btn", extra]} data-copy><span>Copy</span><span>Copied to clipboard</span></button><button type="button" class="mt-btn">Share</button></div></div></figure>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-cell">
+      <h3>Soft edges, both themes</h3>
+      <p>A card lifts with a soft shadow, which turns into a thin light ring in dark mode. A hard outline looks drawn on.</p>
+      <div class="mt-pair">
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-card">Card</div></div></figure>
+        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="mt-card dt-hard">Card</div></div></figure>
+      </div>
+    </div>
+
+    <div class="mt-cell">
+      <h3>Mind the browser bar</h3>
+      <p>On a phone, size the page to what you can see (<code>100dvh</code>). At <code>100vh</code> the bar covers the button.</p>
+      <div class="mt-pair">
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="dt-mini fits"><b>Send</b><i>browser bar</i></div></div></figure>
+        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="dt-mini"><b>Send</b><i>browser bar</i></div></div></figure>
+      </div>
+    </div>
+
+    <div class="mt-cell wide">
+      <h3>Draw only what you can see</h3>
+      <p>A sample list of 5,000 checks. Scroll it: only the rows in view exist, so it stays quick. <output class="dt-drawn"></output></p>
+      <div class="dt-long" tabindex="0" role="list" aria-label="Sample list of 5,000 checks"><div></div></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const section = document.getElementById("details")!;
+  const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  type Point = { x: number; y: number };
+  const place = (el: HTMLElement, { x, y }: Point) => { el.style.translate = `${x}px ${y}px`; };
+  const where = (el: HTMLElement): Point => {
+    const [x = 0, y = 0] = getComputedStyle(el).translate.split(" ").map((v) => parseFloat(v) || 0);
+    return { x, y };
+  };
+  // Always starts from where the element is now, so catching it halfway never jumps.
+  const glide = (el: HTMLElement, to: Point, duration = 300) => {
+    const from = where(el);
+    el.getAnimations().forEach((a) => a.cancel());
+    place(el, to);
+    if (still()) return;
+    el.animate([{ translate: `${from.x}px ${from.y}px` }, { translate: `${to.x}px ${to.y}px` }], { duration, easing: getComputedStyle(section).getPropertyValue("--bw-ease-out").trim() });
+  };
+
+  // While held, the element is the pointer. On release it hands over its speed, in px per ms.
+  const draggable = (el: HTMLElement, move: (p: Point) => Point, release: (speed: Point) => void) => {
+    let start: Point | null = null, from: Point = { x: 0, y: 0 }, trail: (Point & { t: number })[] = [];
+    el.addEventListener("pointerdown", (event) => {
+      if (start || event.button) return;
+      el.setPointerCapture(event.pointerId);
+      from = where(el);
+      el.getAnimations().forEach((a) => a.cancel());
+      place(el, from);
+      start = { x: event.clientX, y: event.clientY };
+      trail = [{ ...start, t: event.timeStamp }];
+      el.dataset.held = "";
+    });
+    el.addEventListener("pointermove", (event) => {
+      if (!start || !el.hasPointerCapture(event.pointerId)) return;
+      place(el, move({ x: from.x + event.clientX - start.x, y: from.y + event.clientY - start.y }));
+      trail = [...trail.filter((p) => event.timeStamp - p.t < 100), { x: event.clientX, y: event.clientY, t: event.timeStamp }];
+    });
+    const end = (event: PointerEvent) => {
+      if (!start) return;
+      start = null;
+      delete el.dataset.held;
+      const first = trail[0], last = trail[trail.length - 1], time = last.t - first.t;
+      // Resting before letting go means it was placed, not thrown.
+      const thrown = event.type === "pointerup" && time > 0 && event.timeStamp - last.t < 90;
+      release(thrown ? { x: (last.x - first.x) / time, y: (last.y - first.y) / time } : { x: 0, y: 0 });
+    };
+    el.addEventListener("pointerup", end);
+    el.addEventListener("pointercancel", end);
+  };
+
+  // The same short, fast movement for both sides, for anyone who can't drag.
+  const pretend = (el: HTMLElement, by: Point, release: (speed: Point) => void) => {
+    const { x, y } = where(el);
+    glide(el, { x: x + by.x, y: y + by.y }, 50);
+    setTimeout(() => release({ x: by.x / 40, y: by.y / 40 }), still() ? 0 : 50);
+  };
+
+  const flicks: Record<string, (() => void)[]> = { sheet: [], throw: [] };
+
+  section.querySelectorAll<HTMLElement>("[data-sheet]").forEach((sheet) => {
+    const speedCounts = sheet.dataset.sheet === "speed";
+    let back = 0;
+    const release = (speed: Point) => {
+      const height = sheet.offsetHeight, { y } = where(sheet);
+      const close = speedCounts ? y > height * .25 || (y > 0 && speed.y > .4) : y > height * .5;
+      glide(sheet, { x: 0, y: close ? height + 8 : 0 }, close ? 200 : 300);
+      clearTimeout(back);
+      if (close) back = window.setTimeout(() => glide(sheet, { x: 0, y: 0 }), 1200);
+    };
+    // Above its top it gives a little, then less and less.
+    draggable(sheet, ({ y }) => ({ x: 0, y: y < 0 ? y / (1.5 + Math.abs(y) / 20) : y }), release);
+    sheet.addEventListener("pointerdown", () => clearTimeout(back));
+    flicks.sheet.push(() => { clearTimeout(back); glide(sheet, { x: 0, y: 0 }, 0); pretend(sheet, { x: 0, y: 20 }, release); });
+  });
+
+  section.querySelectorAll<HTMLElement>("[data-throw]").forEach((box) => {
+    const room = box.parentElement!, ahead = box.dataset.throw === "ahead";
+    const edge = () => ({ x: room.clientWidth - box.offsetWidth - 24, y: room.clientHeight - box.offsetHeight - 24 });
+    const release = (speed: Point) => {
+      const now = where(box), far = edge(), carry = ahead ? 499 : 0;
+      const near = (v: number, max: number) => (v > max / 2 ? max : 0);
+      glide(box, { x: near(now.x + speed.x * carry, far.x), y: near(now.y + speed.y * carry, far.y) }, 400);
+    };
+    draggable(box, (p) => p, release);
+    flicks.throw.push(() => { const { x, y } = where(box), far = edge(); pretend(box, { x: x > far.x / 2 ? -20 : 20, y: y > far.y / 2 ? -16 : 16 }, release); });
+  });
+
+  section.querySelectorAll<HTMLButtonElement>("[data-flick]").forEach((button) =>
+    button.addEventListener("click", () => flicks[button.dataset.flick!].forEach((run) => run())));
+
+  section.querySelectorAll<HTMLElement>(".dt-step").forEach((stepper) => {
+    const output = stepper.querySelector("output")!, repeat = "repeat" in stepper.dataset;
+    let timer = 0;
+    const stop = () => clearTimeout(timer);
+    stepper.querySelectorAll<HTMLButtonElement>("button").forEach((button) => {
+      const step = () => { output.textContent = String(Math.min(99, Math.max(1, Number(output.textContent) + Number(button.dataset.by)))); };
+      const again = () => { step(); timer = window.setTimeout(again, 60); };
+      button.addEventListener("click", (event) => { if (!repeat || !event.detail) step(); });
+      if (!repeat) return;
+      button.addEventListener("pointerdown", (event) => {
+        if (event.button) return;
+        stop();
+        step();
+        timer = window.setTimeout(again, 400);
+      });
+      ["pointerup", "pointerleave", "pointercancel", "blur"].forEach((name) => button.addEventListener(name, stop));
+    });
+  });
+
+  let counting = 0;
+  section.querySelector("[data-run=count]")!.addEventListener("click", () => {
+    clearInterval(counting);
+    let value = 1204, left = 30;
+    counting = window.setInterval(() => {
+      value += 7 + (left % 4) * 31;
+      section.querySelectorAll("[data-count]").forEach((el) => { el.textContent = value.toLocaleString("en-GB"); });
+      if (!--left) clearInterval(counting);
+    }, 90);
+  });
+
+  let loading = 0;
+  section.querySelector("[data-run=load]")!.addEventListener("click", () => {
+    clearTimeout(loading);
+    const posts = section.querySelectorAll(".dt-post");
+    posts.forEach((post) => post.classList.add("waiting"));
+    loading = window.setTimeout(() => posts.forEach((post) => post.classList.remove("waiting")), 1000);
+  });
+
+  // Heading for the submenu? Then the items crossed on the way don't count.
+  const inside = (p: Point, a: Point, b: Point, c: Point) => {
+    const side = (u: Point, v: Point) => (p.x - v.x) * (u.y - v.y) - (u.x - v.x) * (p.y - v.y);
+    const s = [side(a, b), side(b, c), side(c, a)];
+    return !(s.some((n) => n < 0) && s.some((n) => n > 0));
+  };
+  section.querySelectorAll<HTMLElement>(".dt-menus").forEach((stage) => {
+    const parent = stage.querySelector<HTMLElement>("[data-parent]")!, sub = stage.querySelector<HTMLElement>("[data-sub]")!;
+    const opener = stage.querySelector<HTMLElement>("[data-opens]")!, safe = "safe" in stage.dataset;
+    let last: Point = { x: 0, y: 0 }, timer = 0;
+    const show = (open: boolean) => { sub.hidden = !open; opener.setAttribute("aria-expanded", String(open)); };
+    parent.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse") return;
+      const now = { x: event.clientX, y: event.clientY }, item = (event.target as Element).closest("button");
+      clearTimeout(timer);
+      const box = sub.getBoundingClientRect();
+      const heading = safe && !sub.hidden && item !== opener && inside(now, last, { x: box.left, y: box.top - 8 }, { x: box.left, y: box.bottom + 8 });
+      last = now;
+      if (!item) return;
+      if (item === opener) { if (sub.hidden) timer = window.setTimeout(() => show(true), 100); }
+      else if (heading) timer = window.setTimeout(() => show(false), 300);
+      else show(false);
+    });
+    sub.addEventListener("pointerenter", () => clearTimeout(timer));
+    stage.addEventListener("pointerleave", (event) => { clearTimeout(timer); if (event.pointerType === "mouse") show(false); });
+    opener.addEventListener("click", (event) => { clearTimeout(timer); show(event.detail && matchMedia("(hover: hover)").matches ? true : sub.hidden); });
+    stage.addEventListener("keydown", (event) => { if (event.key === "Escape" && !sub.hidden) { show(false); opener.focus(); } });
+    sub.addEventListener("click", () => { show(false); opener.focus(); });
+  });
+
+  section.querySelectorAll<HTMLElement>("[data-dialog]").forEach((stage) => {
+    const trigger = stage.querySelector("button")!, scrim = stage.querySelector<HTMLElement>(".dt-scrim")!, input = stage.querySelector("input")!;
+    let startedOutside = false;
+    const close = () => { scrim.hidden = true; trigger.focus(); };
+    trigger.addEventListener("click", () => { scrim.hidden = false; if (matchMedia("(pointer: fine)").matches) input.focus(); });
+    scrim.addEventListener("pointerdown", (event) => { startedOutside = event.target === scrim; });
+    // Press inside and let go outside, and the browser still sends a click to the scrim.
+    scrim.addEventListener("click", (event) => { if (event.target === scrim && (startedOutside || stage.dataset.dialog === "careless")) close(); });
+    scrim.addEventListener("keydown", (event) => { if (event.key === "Escape" || (event.key === "Enter" && !event.isComposing)) close(); });
+  });
+
+  section.querySelectorAll<HTMLElement>(".dt-tasks").forEach((list) => {
+    const room = "room" in list.dataset, items = () => [...list.children] as HTMLElement[];
+    const STEP = 48;
+    const put = (li: HTMLElement, to: number) => { const rest = items().filter((other) => other !== li); list.insertBefore(li, rest[to] ?? null); };
+    items().forEach((li) => {
+      const button = li.querySelector("button")!;
+      const target = (y: number) => Math.min(2, Math.max(0, items().indexOf(li) + Math.round(y / STEP)));
+      draggable(li, ({ y }) => {
+        const from = items().indexOf(li), to = target(y);
+        if (room) items().forEach((other, i) => {
+          if (other !== li) other.style.translate = `0px ${i > from && i <= to ? -STEP : i < from && i >= to ? STEP : 0}px`;
+        });
+        return { x: 0, y };
+      }, () => {
+        const { y } = where(li), from = items().indexOf(li), to = target(y);
+        // Every task finishes from where it is on screen, even if you let go while the others are still moving.
+        const seen = new Map(items().map((item, i) => [item, where(item).y + i * STEP]));
+        if (to !== from) put(li, to);
+        items().forEach((item, i) => {
+          item.style.transition = "none";
+          item.getAnimations().forEach((a) => a.cancel());
+          place(item, { x: 0, y: room || item === li ? seen.get(item)! - i * STEP : 0 });
+          glide(item, { x: 0, y: 0 }, 200);
+          item.offsetWidth;
+          item.style.transition = "";
+        });
+        button.focus({ preventScroll: true });
+      });
+      button.addEventListener("keydown", (event) => {
+        const by = event.key === "ArrowUp" ? -1 : event.key === "ArrowDown" ? 1 : 0;
+        if (!by) return;
+        event.preventDefault();
+        put(li, Math.min(2, Math.max(0, items().indexOf(li) + by)));
+        button.focus();
+      });
+    });
+  });
+
+  let keys = 0;
+  section.querySelector("[data-run=keys]")!.addEventListener("click", () => {
+    clearInterval(keys);
+    const marks = section.querySelectorAll<HTMLElement>(".dt-rows i");
+    let row = 0;
+    const move = () => marks.forEach((mark) => { mark.style.translate = `0 ${row * 100}%`; });
+    move();
+    keys = window.setInterval(() => { row += 1; if (row > 3) { row = 0; clearInterval(keys); } move(); }, 140);
+  });
+
+  // One press moves every part to its next place. "now" starts from what is on screen, "end" from where the last move was heading.
+  const turns = [...section.querySelectorAll<HTMLElement>(".dt-turn")];
+  const cell = turns[0].closest<HTMLElement>(".mt-cell")!;
+  let presses: number[] = [], state = 1, scene = "sheet", slow = false;
+  const parts = (stage: HTMLElement) => [...stage.querySelectorAll<HTMLElement>(`[data-show=${scene}] [data-part]`)];
+  const spot = (part: HTMLElement, i: number): Point => {
+    if (scene === "sheet") return { x: 0, y: state % 2 ? 0 : part.offsetHeight + 24 };
+    if (scene === "order") return { x: 0, y: state % 2 ? (i ? -52 : 52) : 0 };
+    return { x: -(state % 3) * part.parentElement!.clientWidth, y: 0 };
+  };
+  const rest = () => turns.forEach((stage) => parts(stage).forEach((part, i) => { part.getAnimations().forEach((a) => a.cancel()); place(part, spot(part, i)); }));
+  const press = () => {
+    const ends = turns.map((stage) => parts(stage).map(spot));
+    state += 1;
+    turns.forEach((stage, s) => parts(stage).forEach((part, i) => {
+      if (stage.dataset.from === "end") { part.getAnimations().forEach((a) => a.cancel()); place(part, ends[s][i]); }
+      glide(part, spot(part, i), slow ? 1400 : 280);
+    }));
+  };
+  const stop = () => presses.forEach(clearTimeout);
+  cell.querySelectorAll<HTMLButtonElement>("[data-scene]").forEach((button, _, all) => button.addEventListener("click", () => {
+    stop();
+    all.forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+    scene = button.dataset.scene!;
+    state = scene === "sheet" ? 1 : 0; // The sheet starts open, so the example is never an empty box.
+    cell.querySelectorAll<HTMLElement>("[data-show]").forEach((el) => { el.hidden = el.dataset.show !== scene; });
+    rest();
+  }));
+  cell.querySelector("[data-run=once]")!.addEventListener("click", () => { stop(); press(); });
+  cell.querySelector("[data-run=turn]")!.addEventListener("click", () => {
+    stop();
+    presses = [0, 1, 2, 3, 4].map((i) => window.setTimeout(press, i * (slow ? 500 : 100)));
+  });
+  cell.querySelector("[data-run=slow]")!.addEventListener("click", (event) => {
+    slow = !slow;
+    (event.currentTarget as HTMLElement).setAttribute("aria-pressed", String(slow));
+  });
+  new ResizeObserver(rest).observe(turns[0]);
+  rest();
+
+  section.querySelectorAll<HTMLElement>("[data-copy]").forEach((button) => {
+    let timer = 0;
+    button.addEventListener("click", () => {
+      clearTimeout(timer);
+      button.classList.add("done");
+      timer = window.setTimeout(() => button.classList.remove("done"), 1500);
+    });
+  });
+
+  const long = section.querySelector<HTMLElement>(".dt-long")!, drawn = section.querySelector(".dt-drawn")!, TOTAL = 5000, ROW = 40;
+  const spacer = long.firstElementChild as HTMLElement;
+  spacer.style.height = `${TOTAL * ROW}px`;
+  let firstRow = -1;
+  const draw = () => {
+    const first = Math.max(0, Math.floor(long.scrollTop / ROW) - 1);
+    if (first === firstRow) return;
+    firstRow = first;
+    const count = Math.min(TOTAL - first, Math.ceil(long.clientHeight / ROW) + 3);
+    spacer.replaceChildren(...Array.from({ length: count }, (_, i) => {
+      const row = document.createElement("p"), number = first + i + 1;
+      row.setAttribute("role", "listitem");
+      row.setAttribute("aria-setsize", String(TOTAL));
+      row.setAttribute("aria-posinset", String(number));
+      row.style.top = `${(first + i) * ROW}px`;
+      row.textContent = `Check ${number.toLocaleString("en-GB")}`;
+      return row;
+    }));
+    drawn.textContent = `${count} of 5,000 rows drawn.`;
+  };
+  long.addEventListener("scroll", draw, { passive: true });
+  draw();
+</script>
+
+<style is:global>
+  .dt-phone, .dt-room { overflow: hidden; touch-action: pan-y; }
+  .dt-sheet, .dt-box { position: absolute; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; }
+  .dt-sheet[data-held], .dt-box[data-held] { cursor: grabbing; }
+  .dt-sheet { inset: auto 12px 0; display: grid; gap: 4px; padding: 8px 16px 24px; border-radius: 16px 16px 0 0; background: var(--tile); box-shadow: var(--bw-shadow-floating); }
+  /* Pulled up, it shows more of itself instead of a gap. */
+  .dt-sheet::after { content: ""; position: absolute; inset: 100% 0 auto; height: 24px; background: inherit; }
+  .dt-sheet i { justify-self: center; width: 32px; height: 4px; margin-bottom: 8px; border-radius: 8px; background: var(--body); }
+  .dt-sheet span, .dt-post span { color: var(--body); }
+  .dt-box { top: 12px; left: 12px; width: 64px; height: 44px; border-radius: 8px; background: var(--fg); }
+  .dt-step { display: flex; align-items: center; gap: 8px; }
+  .dt-step .mt-btn { width: 44px; padding: 0; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+  .dt-step output { min-width: 3ch; text-align: center; }
+  .mt-stage .dt-count { margin: 0; }
+  .dt-count b { font: 400 var(--bw-text-h2) / 1 var(--bw-sans); font-variant-numeric: proportional-nums; }
+  .dt-count.tabular b { font-variant-numeric: tabular-nums; }
+  .dt-post { display: grid; gap: 4px; align-self: stretch; }
+  .dt-post i { height: 72px; border-radius: 8px; background: var(--fg); }
+  .dt-post.held.waiting i { background: var(--line); }
+  .dt-post.waiting:not(.held) i { display: none; }
+  .dt-corner { width: min(9rem, 100%); padding: 12px; border-radius: 24px; background: var(--tile); box-shadow: var(--bw-shadow-raised); }
+  .dt-corner i { display: block; height: 5rem; border-radius: 12px; background: var(--fg); }
+  .dt-corner.same i { border-radius: 24px; }
+  .dt-menus { flex-direction: row; align-items: flex-start; justify-content: flex-start; gap: 0; }
+  .dt-menu { flex: 0 1 7rem; min-width: 0; padding: 4px; border-radius: 12px; background: var(--tile); box-shadow: var(--bw-shadow-floating); }
+  .dt-menu button { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 44px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: var(--fg); font: inherit; cursor: pointer; }
+  .dt-menu button[aria-expanded="true"] { background: var(--bg); }
+  @media (hover: hover) and (pointer: fine) { .dt-menu button:hover { background: var(--bg); } }
+  .dt-scrim { position: absolute; inset: 0; display: grid; place-items: center; background: var(--line); }
+  .dt-scrim[hidden], .dt-menu[hidden] { display: none; }
+  .dt-dialog { width: min(80%, 12rem); padding: 16px; border-radius: 16px; background: var(--tile); box-shadow: var(--bw-shadow-floating); }
+  .dt-dialog label { display: grid; gap: 4px; }
+  .dt-tasks { display: grid; gap: 4px; align-self: stretch; margin: 0; padding: 0; list-style: none; }
+  .dt-tasks li { position: relative; border-radius: 8px; background: var(--tile); box-shadow: var(--bw-shadow-raised); touch-action: none; }
+  .dt-tasks li[data-held] { z-index: 1; box-shadow: var(--bw-shadow-floating); }
+  .dt-tasks button { width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--fg); font: inherit; text-align: left; cursor: grab; user-select: none; -webkit-user-select: none; }
+  .dt-rows { position: relative; align-self: stretch; }
+  .dt-rows i { position: absolute; inset: 0 0 auto; height: 36px; border-radius: 8px; background: var(--tile); box-shadow: var(--bw-shadow-raised); }
+  .dt-rows span { position: relative; display: flex; align-items: center; height: 36px; padding: 0 12px; }
+  .dt-picks { display: flex; flex-wrap: wrap; gap: 8px; }
+  .dt-scene { position: absolute; inset: 0; overflow: hidden; }
+  .dt-scene[hidden] { display: none; }
+  .dt-scene .dt-sheet { cursor: default; translate: 0 calc(100% + 24px); }
+  .dt-swap { align-content: center; gap: 8px; padding: 12px; }
+  .dt-swap:not([hidden]) { display: grid; }
+  .dt-swap span { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; background: var(--tile); box-shadow: var(--bw-shadow-raised); }
+  .dt-track { display: flex; height: 100%; }
+  .dt-track b { display: flex; flex: 0 0 100%; align-items: flex-end; padding: 16px; font: var(--bw-heading-weight) var(--bw-text-h2) / 1.1 var(--bw-heading); }
+  .dt-copy { display: flex; align-self: stretch; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .dt-copy [data-copy].keeps { display: grid; place-items: center; }
+  .dt-copy .keeps span { grid-area: 1 / 1; }
+  .dt-copy .keeps span + span, .dt-copy .keeps.done span:first-child { visibility: hidden; }
+  .dt-copy .keeps.done span + span { visibility: visible; }
+  .dt-copy [data-copy]:not(.keeps):not(.done) span + span, .dt-copy [data-copy]:not(.keeps).done span:first-child { display: none; }
+  .dt-hard { border: 2px solid var(--body); box-shadow: none; }
+  .dt-mini { position: relative; display: flex; flex-direction: column; justify-content: flex-end; width: 7rem; height: 9rem; padding: 8px; border-radius: 16px; background: var(--tile); box-shadow: var(--bw-shadow-raised); overflow: hidden; text-align: center; }
+  .dt-mini.fits { padding-bottom: 40px; }
+  .dt-mini b { padding: 6px; border-radius: 8px; background: var(--bw-ai-orange); color: var(--bw-ink); font-weight: 400; }
+  .dt-mini i { position: absolute; inset: auto 0 0; padding: 4px 0; background: var(--bw-slate); color: var(--bw-paper); font-style: normal; }
+  .dt-long { position: relative; height: 15rem; overflow: auto; overscroll-behavior: contain; background: var(--bg); font-size: var(--bw-text-label); font-variant-numeric: tabular-nums; }
+  .dt-long div { position: relative; }
+  .dt-long p { position: absolute; left: 0; right: 0; display: flex; align-items: center; height: 40px; margin: 0; padding: 0 12px; border-bottom: 1px solid var(--line); }
+  .dt-drawn { color: var(--fg); font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: no-preference) {
+    .dt-tasks[data-room] li:not([data-held]) { transition: translate 200ms var(--bw-ease-out); }
+    .dt-rows.eased i { transition: translate 280ms ease-in-out; }
+  }
+</style>

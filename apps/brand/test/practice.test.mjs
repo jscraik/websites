@@ -9,7 +9,7 @@ const theme = read(kit + "ui/theme.css");
 const tokens = read(kit + "tokens.css");
 
 test("direct links land on one interactive section, even before client scripts run", () => {
-  for (const id of ["typography", "colour-lab", "spacing-lab", "motion", "components"]) {
+  for (const id of ["typography", "colour-lab", "spacing-lab", "motion", "details", "components"]) {
     assert.ok(html.includes('href="#' + id + '"'), "Add " + id + " to Contents");
     assert.equal(html.split(' id="' + id + '"').length, 2, "Give " + id + " one unique target");
     assert.match(html, new RegExp('<section[^>]* id="' + id + '"'));
@@ -58,4 +58,11 @@ test("shared components and comparison examples use theme colours", () => {
   }
   for (const file of ["Practice.tsx", "practice.css"]) checkColours(file, read("../src/components/" + file));
   assert.throws(() => checkColours("sample", "color: #abc"), /sample:1 use a semantic role/);
+});
+
+test("the worst-case content for development never reaches the built guide", () => {
+  const dist = new URL("../dist/", import.meta.url);
+  for (const file of readdirSync(dist, { recursive: true }).filter((name) => /\.(html|js)$/.test(name))) {
+    assert.doesNotMatch(readFileSync(new URL(file, dist), "utf8"), /northwind-industries|data-switch/, file);
+  }
 });

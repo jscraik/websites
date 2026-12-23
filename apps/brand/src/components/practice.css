@@ -1,16 +1,18 @@
 .try-study { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; padding: 32px 4vw; border-top: 1px solid var(--bw-line); overflow-wrap: anywhere; }
-.try-study h3 { margin: 0 0 12px; font: 400 var(--bw-text-h3)/1.15 var(--bw-heading); }
+.try-study h3 { margin: 0 0 12px; font: var(--bw-heading-weight) var(--bw-text-h3)/1.15 var(--bw-heading); }
 .try-study p { margin: 0; max-width: 38ch; color: var(--bw-muted); }
 .try-example { display: grid; gap: 16px; min-width: 0; grid-template-columns: minmax(0, 1fr); }
 .try-options { padding: 0; margin: 0; border: none; min-width: 0; }
 .try-options legend, .try-study dt, .try-study small { padding: 0; font-size: var(--bw-text-label); color: var(--bw-muted); }
 .try-options label { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; padding-right: 24px; cursor: pointer; }
 .try-options input, .try-slider input { accent-color: var(--bw-focus); margin: 0; cursor: pointer; }
-.try-options label:has(:checked) { font-weight: 600; }
+.try-options label { color: var(--bw-muted); }
+.try-options label:has(:checked) { color: var(--bw-fg); }
+.try-slider { font-variant-numeric: tabular-nums; }
 .try-sheet, .try-list, .try-actions { background: var(--bw-surface); padding: 24px; margin: 0; }
 .try-study .try-sheet p { max-width: none; }
 .try-title { margin-bottom: 8px; }
-.try-sheet[data-type="1"] .try-title, .try-sheet[data-type="2"] .try-title { font: 400 var(--bw-text-h1)/1.1 var(--bw-heading); }
+.try-sheet[data-type="1"] .try-title, .try-sheet[data-type="2"] .try-title { font: var(--bw-heading-weight) var(--bw-text-h1)/1.1 var(--bw-heading); }
 .try-sheet[data-type="2"] .try-title { font-weight: 650; }
 .try-study code { display: block; font: var(--bw-text-label)/1.5 var(--bw-mono); color: var(--bw-muted); }
 .try-sheet[data-type] code { margin-top: 24px; }
@@ -32,7 +34,7 @@
 .try-slider { display: grid; max-width: 480px; }
 .try-slider input { width: 100%; height: 44px; }
 .try-frame { width: min(100%,480px); background: var(--bw-surface-2); }
-.try-frame div { padding-block: 32px; background: var(--bw-surface); font: 400 var(--bw-text-h2)/1.1 var(--bw-heading); }
+.try-frame div { padding-block: 32px; background: var(--bw-surface); font: var(--bw-heading-weight) var(--bw-text-h2)/1.1 var(--bw-heading); }
 .try-inspector { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 16px; width: min(100%, 352px); }
 .try-inspector p { grid-column: 1 / -1; }
 .try-inspector[data-wrap="false"] span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

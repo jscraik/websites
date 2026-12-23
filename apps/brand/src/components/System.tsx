@@ -38,7 +38,7 @@ function Sample({ ink, surface, theme }: { ink: string; surface: string; theme: 
 }
 
 function Part({ title, children }: { title: string; children: React.ReactNode }) {
-  return <div className="grid content-start gap-3 border-t border-border p-6"><h3>{title}</h3>{children}</div>
+  return <div className="grid content-start gap-3 border-t border-border px-[4vw] py-10"><h3>{title}</h3>{children}</div>
 }
 
 export default function System() {
@@ -55,7 +55,7 @@ export default function System() {
         <h2 id="system-title">The system</h2>
         <p>Every text colour on every surface, then the parts not shown elsewhere. Switch light and dark at the top.</p>
       </div>
-      <div className="overflow-x-auto px-6 pb-6">
+      <div className="overflow-x-auto px-[4vw] py-10">
         <table className="w-full border-collapse">
           <thead><tr><th scope="col" className="text-left">Job</th>{surfaces.map(([name]) => <th scope="col" key={name} className="text-left">{name}</th>)}</tr></thead>
           <tbody>

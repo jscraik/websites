@@ -43,7 +43,7 @@ test("every shared component says when to use it, when not to, and what to use i
 test("buttons and toggles have no size under 44 px", () => {
   for (const file of ["button.tsx", "toggle.tsx"]) {
     const source = readFileSync(new URL(`../../../packages/brand-kit/ui/${file}`, import.meta.url), "utf8");
-    const sizes = [...source.match(/size: \{([\s\S]*?)\n      \}/)[1].matchAll(/"(?:h|size)-(\d+)\b/g)].map((match) => match[1] * 4);
+    const sizes = [...source.match(/size: \{([\s\S]*?)\n      \}/)[1].matchAll(/"(?:min-h|h|size)-(\d+)\b/g)].map((match) => match[1] * 4);
     assert.ok(sizes.length, `${file} has sizes`);
     for (const size of sizes) assert.ok(size >= 44, `${file} has a ${size} px size`);
   }
@@ -63,5 +63,13 @@ test("white text on the delete button stays readable, at rest and on hover", () 
     ["dark:bg-destructive", scales.red[900], colors["charcoal-2"]], ["dark:hover:bg-destructive", scales.red[900], colors["charcoal-2"]]]) {
     const ratio = contrast("#ffffff", mix(red, page, strength(name)));
     assert.ok(ratio >= 4.5, `${name} gives ${ratio}:1`);
+  }
+});
+
+test("long labels and messages wrap instead of being cut off or running out of their box", () => {
+  for (const file of ["button.tsx", "toggle.tsx", "alert.tsx", "item.tsx", "field.tsx", "label.tsx"]) {
+    const source = readFileSync(new URL(`../../../packages/brand-kit/ui/${file}`, import.meta.url), "utf8");
+    assert.match(source, /wrap-anywhere/, `${file} needs wrap-anywhere`);
+    assert.doesNotMatch(source, /whitespace-nowrap|line-clamp-1\b/, `${file} cuts off long text`);
   }
 });

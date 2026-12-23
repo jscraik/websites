@@ -1,6 +1,12 @@
-@font-face{font-family:"Newsreader";font-weight:200 800;font-display:swap;src:url(assets/newsreader-variable.woff2) format("woff2")}
+@font-face{font-family:"Newsreader";font-weight:400 700;font-display:swap;src:url(assets/newsreader-variable.woff2) format("woff2")}
 @font-face{font-family:"Geist";font-weight:100 900;font-display:swap;src:url(assets/geist-variable.woff2) format("woff2")}
 @font-face{font-family:"Geist Mono";font-weight:100 900;font-display:swap;src:url(assets/geist-mono-variable.woff2) format("woff2")}
+/* Stand-ins while the fonts load: local fonts resized to match. Widths measured in Chrome on this guide’s own text; measure again if a font file changes. */
+@font-face{font-family:"Newsreader fallback";font-weight:400 599;src:local("Georgia");size-adjust:94.64%;ascent-override:77.67%;descent-override:28.01%;line-gap-override:0%}
+@font-face{font-family:"Newsreader fallback";font-weight:600 700;src:local("Georgia Bold"),local("Georgia-Bold");size-adjust:86.76%;ascent-override:84.72%;descent-override:30.55%;line-gap-override:0%}
+@font-face{font-family:"Geist fallback";font-weight:100 599;src:local("Arial"),local("ArialMT");size-adjust:102.59%;ascent-override:97.95%;descent-override:28.75%;line-gap-override:0%}
+@font-face{font-family:"Geist fallback";font-weight:600 900;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:102.01%;ascent-override:98.52%;descent-override:28.92%;line-gap-override:0%}
+@font-face{font-family:"Geist Mono fallback";src:local("Courier New"),local("CourierNewPSMT");size-adjust:99.98%;ascent-override:100.52%;descent-override:29.5%;line-gap-override:0%}
 /* from DESIGN.md: edit it there, then run npm run brand:theme */
 :root {
   --bw-ink:#141414;
@@ -95,16 +101,18 @@
   --bw-ease-out:cubic-bezier(.22,.61,.36,1);
   --bw-radius-control:8px;
   --bw-radius-card:16px;
-  --bw-heading:Newsreader,Georgia,serif;
-  --bw-sans:Geist,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-  --bw-mono:"Geist Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+  --bw-heading:Newsreader,"Newsreader fallback",Georgia,serif;
+  --bw-sans:Geist,"Geist fallback",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --bw-mono:"Geist Mono","Geist Mono fallback",ui-monospace,SFMono-Regular,Consolas,monospace;
   --bw-text-display:clamp(2.5rem, 7vw, 5.5rem);
   --bw-text-h1:clamp(2.5rem, 5vw, 3.5rem);
   --bw-text-h2:clamp(1.75rem, 3vw, 2.25rem);
   --bw-text-h3:clamp(1.25rem, 2vw, 1.5rem);
   --bw-text-body:1rem;
   --bw-text-label:.875rem;
+  --bw-heading-weight:400;
 }
+[data-site="technical"] {--bw-heading-weight:650;}
 /* On dark surfaces shadows cannot be seen, so a thin light ring replaces them. */
 .bw-dark,[data-theme="dark"] {
   --bw-shadow-raised:0 0 0 1px rgb(255 255 255 / .09);
@@ -120,4 +128,4 @@
 .bw-action {background:var(--bw-ai-orange);color:var(--bw-ink);border:2px solid currentColor;padding:.6em 1em;font-weight:500}
 .bw-dark .bw-action {color:var(--bw-ink)}
 
-.bw-reading :is(h1,h2,h3) {font-family:var(--bw-heading);font-weight:400}
+.bw-reading :is(h1,h2,h3) {font-family:var(--bw-heading);font-weight:var(--bw-heading-weight)}

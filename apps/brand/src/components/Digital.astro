@@ -76,8 +76,8 @@ const N = 8;
   .dg { display: grid; gap: 1.5rem; margin: 1.5rem 0 2rem; font: 400 var(--bw-text-label) / 1.5 var(--bw-sans); }
   .dg p { margin: 0; max-width: none; font: inherit; }
   .spec-card { display: grid; gap: 1rem; margin: 0; padding: clamp(16px, 4vw, 32px); border-radius: 16px; background: var(--tile); box-shadow: var(--bw-shadow-raised); }
-  .dg .big { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; font: 400 var(--bw-text-h1) / 1 var(--bw-heading); }
-  .dg .name { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; font: 400 var(--bw-text-h2) / 1.2 var(--bw-heading); }
+  .dg .big { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; font: var(--bw-heading-weight) var(--bw-text-h1) / 1 var(--bw-heading); }
+  .dg .name { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; font: var(--bw-heading-weight) var(--bw-text-h2) / 1.2 var(--bw-heading); }
   .dg .text { color: var(--body); line-height: 1.7; }
   .dg .pin { display: inline-flex; align-items: center; gap: .5rem; color: var(--focus); font: 500 var(--bw-text-label) var(--bw-sans); letter-spacing: 0; }
   .dg .pin b { display: grid; flex: none; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--fg); color: var(--bg); font-size: var(--bw-text-label); }
@@ -97,7 +97,7 @@ const N = 8;
   .dg .moves > div + div { border-top: 1px solid var(--line); }
   .dg .moves button { min-height: 44px; border: 0; border-radius: 8px; background: transparent; box-shadow: inset 0 0 0 1px var(--line); color: var(--fg); font: inherit; cursor: pointer; }
   .dg .moves button:active { scale: .97; }
-  .dg .moves .press:active { scale: .92; }
+  .dg .moves .press:active { scale: .97; }
   /* Holding it should press it, not select its words or open a menu. */
   .dg .moves .press { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   .dg .moves p { color: var(--body); font-size: var(--bw-text-label); }

@@ -25,14 +25,14 @@ const tools = ["Copy", "Save", "Share"];
       <button type="button" class="mt-btn" data-race>Play all four</button>
     </div>
 
-    <div class="mt-cell">
+    <div class="mt-cell on">
       <h3>Appearing and leaving</h3>
       <p>Start at 95%, never at nothing. Leaving is quicker than arriving.</p>
       <div class="mt-pair">
         <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-card mt-near">Saved</div></div></figure>
         <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="mt-card mt-zero">Saved</div></div></figure>
       </div>
-      <button type="button" class="mt-btn" data-toggle aria-pressed="false">Show and hide</button>
+      <button type="button" class="mt-btn" data-toggle aria-pressed="true">Show and hide</button>
     </div>
 
     <div class="mt-cell">
@@ -166,6 +166,9 @@ const tools = ["Copy", "Save", "Share"];
     const out = getComputedStyle(section).getPropertyValue("--bw-ease-out").trim();
     button.closest(".mt-cell")!.querySelectorAll<HTMLElement>(".mt-stage").forEach((stage) => {
       const good = stage.hasAttribute("data-good"), calm = still();
+      // Where the list is right now, so a second press turns it round instead of starting again.
+      const rows = [...stage.querySelectorAll<HTMLElement>("li")];
+      const before = rows.map((el) => ({ top: el.getBoundingClientRect().top, seen: getComputedStyle(el).visibility === "hidden" ? 0 : Number(getComputedStyle(el).opacity) }));
       stage.getAnimations({ subtree: true }).forEach((a) => a.cancel());
       // Reduced motion: everything fades in together, with no movement or delay.
       const enter = (el: Element, from: string, duration: number, delay = 0) =>
@@ -192,17 +195,18 @@ const tools = ["Copy", "Save", "Share"];
       }
       if (kind === "leave") {
         const [first, ...rest] = stage.querySelectorAll<HTMLElement>("li");
-        const step = first.offsetHeight + 4, going = !first.classList.contains("gone") && !first.dataset.leaving;
-        const move = (from: number) => calm || rest.forEach((el) => el.animate([{ translate: `0 ${from}px` }, { translate: "0" }], { duration: ms(200), easing: "ease-in-out" }));
+        const going = !first.classList.contains("gone") && !first.dataset.leaving;
+        const move = () => calm || rest.forEach((el, i) => el.animate([{ translate: `0 ${before[i + 1].top - el.getBoundingClientRect().top}px` }, { translate: "0" }], { duration: ms(200), easing: out }));
+        const fade = (to: number, duration: number) => first.animate([{ opacity: before[0].seen, visibility: "visible" }, { opacity: to, visibility: "visible" }], { duration: ms(duration), easing: out });
         delete first.dataset.leaving;
         if (!going) {
           first.classList.remove("gone");
-          enter(first, "0", 200);
-          if (good) move(-step);
+          fade(1, 200);
+          if (good) move();
         } else if (good) {
           first.classList.add("gone");
-          leave(first, 150);
-          move(step);
+          fade(0, 150);
+          move();
         } else {
           first.dataset.leaving = "yes";
           leave(first, 250).finished.then(() => { delete first.dataset.leaving; first.classList.add("gone"); }, () => {});
@@ -220,14 +224,17 @@ const tools = ["Copy", "Save", "Share"];
       cool = window.setTimeout(() => { warm = false; row.classList.remove("instant"); }, 300);
     };
     row.querySelectorAll("button").forEach((button) => {
-      const show = () => {
+      const show = (wait: number) => {
         clearTimeout(timer); clearTimeout(cool);
         row.querySelectorAll("button").forEach((b) => b.classList.remove("open"));
-        row.classList.toggle("instant", skip && warm);
-        timer = window.setTimeout(() => { button.classList.add("open"); warm = true; }, skip && warm ? 0 : 500);
+        row.classList.toggle("instant", (skip && warm) || !wait);
+        timer = window.setTimeout(() => { button.classList.add("open"); warm = true; }, skip && warm ? 0 : wait);
       };
-      button.addEventListener("pointerenter", show);
-      button.addEventListener("focus", show);
+      // Only a mouse can hover, and a click focuses too: labels open for a resting mouse or the keyboard.
+      button.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") show(500); });
+      button.addEventListener("focus", () => { if (button.matches(":focus-visible")) show(0); });
+      button.addEventListener("pointerdown", hide);
+      button.addEventListener("keydown", (event) => { if (event.key === "Escape") hide(); });
       button.addEventListener("pointerleave", hide);
       button.addEventListener("blur", hide);
     });
@@ -242,12 +249,12 @@ const tools = ["Copy", "Save", "Share"];
 <style is:global>
   .mt { --pace: 1; border-bottom: 1px solid var(--line); }
   .mt.slow { --pace: 5; }
-  .mt .show-intro h2 { margin: 0; font: 400 var(--bw-text-h1) / 1 var(--bw-heading); letter-spacing: -.02em; }
-  .mt-calm { display: none; margin: 0; padding: 0 4vw 1rem; color: var(--body); }
+  .mt .show-intro h2 { margin: 0; font: var(--bw-heading-weight) var(--bw-text-display) / 1 var(--bw-heading); letter-spacing: -.025em; }
+  .mt-calm { display: none; margin: 0; padding: 1rem 4vw; color: var(--body); }
   .mt-cells { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border-top: 1px solid var(--line); }
-  .mt-cell { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 24px; background: var(--tile); }
+  .mt-cell { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 40px 4vw; background: var(--tile); }
   .mt-cell.wide { grid-column: 1 / -1; }
-  .mt h3 { margin: 0; font: 400 var(--bw-text-h3) / 1.2 var(--bw-heading); }
+  .mt h3 { margin: 0; font: var(--bw-heading-weight) var(--bw-text-h3) / 1.2 var(--bw-heading); }
   .mt-cell > p { margin: 0; color: var(--body); font-size: var(--bw-text-label); }
   .mt-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: auto; }
   .mt figure { display: grid; grid-template-rows: auto 1fr; gap: 8px; margin: 0; min-width: 0; }
@@ -258,6 +265,9 @@ const tools = ["Copy", "Save", "Share"];
   .mt-dont { color: var(--bw-bad); }
   .mt-stage { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; height: 11rem; padding: 12px; background: var(--bg); font-size: var(--bw-text-label); }
   .mt-stage.top { justify-content: flex-start; }
+  /* The right way is in colour, the wrong way is not. The colour stays the same in dark mode, so everything on it does too. */
+  .mt-do + .mt-stage { --fg: var(--bw-ink); --body: var(--bw-ink); --tile: var(--bw-paper); --bg: var(--bw-paper); --focus: var(--bw-ink); --input: var(--bw-ink); --ring: var(--bw-ink); --line: var(--bw-ink-55); background: var(--bw-blue); color: var(--bw-ink); }
+  #details .mt-do + .mt-stage { background: var(--bw-ai-orange); }
   .mt-btn { min-height: 44px; padding: 0 1rem; border: 0; border-radius: 8px; background: transparent; box-shadow: inset 0 0 0 1px var(--line); color: var(--fg); font: inherit; font-size: var(--bw-text-label); cursor: pointer; }
   .mt-cell > .mt-btn { align-self: flex-start; }
   .mt-btn[aria-pressed="true"], .mt-fill { background: var(--fg); color: var(--bg); }
@@ -271,13 +281,13 @@ const tools = ["Copy", "Save", "Share"];
   .mt .on :is(.mt-near, .mt-zero, .mt-menu) { opacity: 1; visibility: visible; scale: 1; }
   .mt-from-button { transform-origin: top left; }
   .mt-from-middle { transform-origin: center; }
-  .mt-swap { display: grid; font: 400 var(--bw-text-h3) var(--bw-heading); text-align: center; }
+  .mt-swap { display: grid; font: var(--bw-heading-weight) var(--bw-text-h3) var(--bw-heading); text-align: center; }
   .mt-swap span { grid-area: 1 / 1; }
   .mt-swap span + span, .mt .on .mt-swap span:first-child { opacity: 0; }
   .mt .on .mt-swap span + span { opacity: 1; }
 
   .mt-page { display: grid; justify-items: start; gap: 6px; text-align: left; }
-  .mt-page b { font: 400 var(--bw-text-h3) var(--bw-heading); }
+  .mt-page b { font: var(--bw-heading-weight) var(--bw-text-h3) var(--bw-heading); }
   .mt-page span { color: var(--body); }
   .mt-page em { padding: 4px 10px; border-radius: 8px; background: var(--fg); color: var(--bg); font-style: normal; }
   .mt-page small { padding: 2px 8px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--line); }
@@ -286,7 +296,7 @@ const tools = ["Copy", "Save", "Share"];
   .mt-list li.gone { position: absolute; top: 0; left: 0; right: 0; visibility: hidden; }
   .mt-panel { align-self: stretch; display: grid; padding: 4px; border-radius: 16px; background: var(--tile); box-shadow: var(--bw-shadow-floating); }
   .mt-panel span { padding: 8px; }
-  .mt-views { display: grid; text-align: center; font: 400 var(--bw-text-h3) var(--bw-heading); }
+  .mt-views { display: grid; text-align: center; font: var(--bw-heading-weight) var(--bw-text-h3) var(--bw-heading); }
   .mt-views span { grid-area: 1 / 1; }
   .mt-views span + span { opacity: 0; }
 
@@ -299,6 +309,8 @@ const tools = ["Copy", "Save", "Share"];
 
   .mt-tools { display: flex; gap: 4px; }
   .mt-tools .mt-btn { position: relative; padding: 0 .6rem; }
+  /* The hover areas touch, so crossing the gap never counts as leaving. */
+  .mt-tools .mt-btn::before { content: ""; position: absolute; inset: -2px; }
   .mt-label { position: absolute; bottom: calc(100% + 8px); left: 50%; translate: -50% 0; padding: 4px 8px; border-radius: 8px; background: var(--fg); color: var(--bg); font-size: var(--bw-text-label); white-space: nowrap; pointer-events: none; opacity: 0; transform-origin: bottom center; }
   .mt-tools button.open .mt-label { opacity: 1; scale: 1; }
 
@@ -338,7 +350,7 @@ const tools = ["Copy", "Save", "Share"];
   }
   @media (max-width: 64rem) { .mt-cells { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 48rem) {
-    .mt-cell { padding: 16px; }
+    .mt-cell { padding: 24px 4vw; }
     .mt-track { grid-template-columns: minmax(0, 1fr); gap: 4px; }
     .mt-tools { flex-direction: column; }
     .mt-label { left: auto; right: calc(100% + 4px); bottom: 10px; translate: 0 0; }

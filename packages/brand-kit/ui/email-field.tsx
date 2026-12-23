@@ -21,21 +21,21 @@ export function EmailField({ label = "Email address", button = "Check email", hi
   const sending = form.status === "sending"
 
   return (
-    <form noValidate onSubmit={form.submit} className="grid gap-2">
+    <form noValidate onSubmit={form.submit} className="grid grid-cols-1 gap-2">
       <Field label={label} hint={hint} error={form.error("email")}>
         {(control) => (
           <div className="flex flex-wrap gap-3">
             <Input {...control} name="email" type="email" autoComplete="email" autoCapitalize="none" spellCheck={false}
               value={form.values.email} onChange={(event) => form.set("email", event.target.value)} onBlur={() => form.blur("email")}
-              className="min-w-48 flex-1 bg-card" />
+              className="min-w-0 grow basis-48 bg-card" />
             <Button type="submit" disabled={!ready || sending} className="min-w-32">
-              {sending && <LoaderCircleIcon className="motion-safe:animate-spin" />}
-              {sending ? "Sending…" : button}
+              {form.busy && <LoaderCircleIcon className="motion-safe:animate-spin" />}
+              {form.busy ? "Sending…" : button}
             </Button>
           </div>
         )}
       </Field>
-      <p role="status" className="min-h-5 text-sm text-success">
+      <p role="status" className="min-h-5 text-sm wrap-anywhere text-success">
         {form.status === "sent" && <><CircleCheckIcon aria-hidden className="mr-1.5 inline size-4 align-[-3px]" />{done}</>}
         {form.status === "failed" && <span className="text-destructive">That didn’t send. Try again.</span>}
       </p>

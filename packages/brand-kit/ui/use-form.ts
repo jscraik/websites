@@ -14,6 +14,7 @@ export function useForm<T extends Record<string, string | boolean>>({ initial, v
   const [values, setValues] = React.useState(initial)
   const [shown, setShown] = React.useState<Partial<Record<keyof T, boolean>>>({})
   const [status, setStatus] = React.useState<Status>("idle")
+  const [busy, setBusy] = React.useState(false)
   const sending = React.useRef(false)
   const errors = validate(values)
 
@@ -40,8 +41,15 @@ export function useForm<T extends Record<string, string | boolean>>({ initial, v
     }
     sending.current = true
     setStatus("sending")
+    // A quick reply shows no spinner. Once one appears it stays 300 ms, so it never blinks.
+    let since = 0
+    const late = setTimeout(() => { since = Date.now(); setBusy(true) }, 150)
+    const settle = async () => {
+      clearTimeout(late)
+      if (since) await new Promise((resolve) => setTimeout(resolve, 300 - (Date.now() - since)))
+    }
     try {
-      await onSubmit(values)
+      try { await onSubmit(values) } finally { await settle() }
       // Clear what was sent, so it cannot go twice. Anything typed since then stays.
       if (!keep) setValues((current) => (current === values ? initial : current))
       setShown({})
@@ -49,12 +57,15 @@ export function useForm<T extends Record<string, string | boolean>>({ initial, v
     } catch {
       setStatus("failed")
     } finally {
+      setBusy(false)
       sending.current = false
     }
   }
 
   return {
     values, status, set, blur, submit,
+    /* Show "Sending…" while this is true. Disable the button for the whole of `status === "sending"`. */
+    busy,
     error: (name: keyof T) => (shown[name] ? errors[name] : undefined),
   }
 }

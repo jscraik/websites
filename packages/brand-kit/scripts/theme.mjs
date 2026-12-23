@@ -61,7 +61,9 @@ function tokens(design) {
     ...Object.entries(radius).map(([name, value]) => declare(`radius-${name}`, value)),
     ...Object.entries(type.families).map(([name, value]) => declare(name, value)),
     ...Object.entries(type.sizes).map(([name, value]) => declare(`text-${name}`, value)),
+    declare("heading-weight", type.weights["heading-editorial"]),
     "}",
+    `[data-site="technical"] {${declare("heading-weight", type.weights["heading-technical"]).trim()}}`,
     "/* On dark surfaces shadows cannot be seen, so a thin light ring replaces them. */",
     '.bw-dark,[data-theme="dark"] {', ...themed("dark"), "}",
   ].join("\n");
