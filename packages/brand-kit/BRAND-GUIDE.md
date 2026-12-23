@@ -129,7 +129,7 @@ Green, yellow and red carry messages. Always pair them with an icon and words. O
 
 <!-- end scales -->
 
-A code marks one of your colours; the steps between are variants of it. Green means passed, yellow means review and red means blocked.
+A hex code marks one of the brand’s colours. The other steps are variants of it. Green means passed, yellow means review and red means blocked.
 
 ## 05 / Type and imagery
 # Let the result lead.
@@ -236,11 +236,11 @@ Use these when a page does something odd.
 | Word | What it means |
 |---|---|
 | Static site generation (SSG) | Pages are pre-built once at deploy time and served as ready-made HTML. |
-| Hydration | JavaScript attaches behavior to server-rendered HTML so it becomes interactive. |
+| Hydration | JavaScript connects to HTML the server already made, so buttons and forms start working. |
 | Progressive enhancement | The page works without JavaScript; scripts layer the richer experience on top. |
 | Semantic HTML | Using elements for what they mean (button, nav, h1) so browsers and assistive tech understand the page. |
-| Focus management | Deliberately moving keyboard focus — into a dialog when it opens, back to the trigger when it closes. |
-| Layout shift | Content jumps around as images, fonts, or data load in, moving what the user was about to click. |
+| Focus management | Moving keyboard focus on purpose: into a dialog when it opens, and back to its button when it closes. |
+| Layout shift | Content jumps as images, fonts or data load, and moves what you were about to click. |
 | Hit area | The region that responds to a tap or click, often padded larger than the visible element. |
 | Breakpoint | A viewport width at which the layout changes. |
 
@@ -250,12 +250,12 @@ Use these when asking for movement, or for less of it.
 
 | Word | What it means |
 |---|---|
-| `ease-out` | Starts fast and decelerates to a gentle stop; feels responsive; the workhorse for elements entering or exiting the screen. |
+| `ease-out` | Starts fast and slows to a gentle stop, so it feels quick. Use it for things entering or leaving the screen. |
 | Accordion / Collapse | A section animates its height open and closed to show or hide content. |
-| Stagger | Sequencing a group's animations with incremental delays to create a cascade; varied by importance so it doesn't feel mechanical. |
-| Crossfade | One view dissolves out while the next dissolves in with a brief overlap, often with a small directional shift and blur; communicates change without the weight of a slide. |
-| Press / Tap feedback | Briefly shrinking a control (`scale(0.97)`) on press so it feels physically depressed; felt, not seen. |
-| Reduced motion | Honoring the user's `prefers-reduced-motion` preference by making animations gentler (opacity/color, no movement) — not deleting them outright. |
+| Stagger | Each item starts a little after the one before. Vary the gap by importance so it does not feel mechanical. |
+| Crossfade | One view fades out while the next fades in, with a short overlap. A small shift or blur can help. It feels lighter than a slide. |
+| Press / Tap feedback | A control shrinks slightly (`scale(0.97)`) when pressed, so it feels pushed. You feel it more than see it. |
+| Reduced motion | When someone turns on `prefers-reduced-motion`, keep fades and colour changes but remove movement. Do not remove all feedback. |
 
 ## 09 / Print and presentations
 # Make the evidence readable.
