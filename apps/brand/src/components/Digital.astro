@@ -1,6 +1,6 @@
 ---
 import { Button } from "@brainwav/brand-kit/ui/button";
-// Chapter 08, shown: the design words and animation words on a working specimen.
+// The design words and animation words from the Digital chapter, on a working specimen.
 const N = 8;
 ---
 <div class="dg" id="digital-visuals">
@@ -40,8 +40,6 @@ const N = 8;
 
 <script>
   const root = document.querySelector<HTMLElement>("#digital-visuals")!;
-  // Sits in chapter 08, above the word tables it illustrates.
-  document.getElementById("design-words")?.before(root);
 
   const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   const easing = "cubic-bezier(.22,.61,.36,1)";

@@ -32,7 +32,7 @@ These were chosen while building, without a recorded date:
 
 ## Proposed, waiting for Jamie
 
-- Chapter pages: Colour opens with the ring in dots, Type and imagery with dot lettering drawn from the real fonts, and Voice with a speaking head built from the words the brand prefers. The layout is a trial for the other seven.
+- Chapter pages: Colour opens with the ring in dots, Type and imagery with dot lettering drawn from the real fonts, and Voice with Jamie’s portrait on a puzzle cube that keeps turning slowly by itself, mixing up and solving as it goes, with a Stop button. Each side is cut into nine squares and shows the same portrait in its own style: tiles, ASCII, reeded glass, words, printed dots and lights. Messaging opens with the orange “AI”, and Digital with a screen in printed dots around one orange button. Home tiles show the same pictures. The layout is a trial for the other five.
 - The exact pictures: an orange “AI”, a ball slowing to a stop, and a tick.
 - The ripple appears on the opening only. Repeated on every chapter, it would become wallpaper.
 - The ripple is drawn in Blue with one Orange point, to match the covers and the tab icon.

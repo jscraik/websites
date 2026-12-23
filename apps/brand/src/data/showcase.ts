@@ -9,7 +9,7 @@ export type ShowcaseData = {
   facts: [question: string, answer: string][]
   sections: string[]
   links: [href: string, title: string, note: string][]
-  chapters?: { slug: string; name: string }[]
+  chapters?: { href: string; name: string }[]
   toast: { title: string; description?: string; undo: string }
   statuses: { passed: string; failed: string; untested: string }
 }

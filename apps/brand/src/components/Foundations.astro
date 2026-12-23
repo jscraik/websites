@@ -1,7 +1,6 @@
 ---
-// The decided basics, shown, followed by the two files they come from.
-import { Content as Design } from "@brainwav/brand-kit/design";
-import { Content as Taste } from "@brainwav/brand-kit/taste";
+// The decided basics, shown, followed by the files they come from.
+import { sources } from "../sources";
 import { SpacingStudies } from "./Practice";
 import { ArrowLeft, ArrowRight, Check, ChevronDown, CircleAlert, CircleCheck, Copy, LoaderCircle, Moon, Sun, TriangleAlert, X } from "lucide-react";
 
@@ -47,18 +46,21 @@ const space = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128];
     </div>
   </div>
   <div class="source">
-    <details><summary>All design decisions (the file agents read)</summary><div class="bw-reading"><Design /></div></details>
-    <details><summary>Taste library · Jamie’s selections and proposed studies</summary><div class="bw-reading"><Taste /></div></details>
+    {sources.map(({ id, label, html }) => <details><summary>{label}</summary><div class="bw-reading" id={id} set:html={html} /></details>)}
   </div>
 </section>
 
 <script>
-  // These files link to their neighbours in the repository; those paths are not pages.
-  document.querySelectorAll<HTMLAnchorElement>(".source a").forEach((a) => {
-    const href = a.getAttribute("href") ?? "";
-    if (!/^(https?:|#)/.test(href)) a.removeAttribute("href");
-  });
-  document.querySelectorAll(".source [id]").forEach((el) => el.removeAttribute("id"));
+  // A link into a closed file opens it first. Some browsers do this themselves; this covers the rest.
+  const reveal = () => {
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const file = target?.closest<HTMLDetailsElement>(".source details");
+    if (!file || file.open) return;
+    file.open = true;
+    target!.scrollIntoView();
+  };
+  reveal();
+  addEventListener("hashchange", reveal);
 </script>
 
 <style is:global>

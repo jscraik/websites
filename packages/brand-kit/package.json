@@ -11,7 +11,9 @@
     "./ui/use-form": "./ui/use-form.ts",
     "./ui/*": "./ui/*.tsx",
     "./design": "./DESIGN.md",
-    "./taste": "./taste/DIRECTION.md"
+    "./taste": "./taste/DIRECTION.md",
+    "./references": "./taste/README.md",
+    "./decisions": "./taste/DECISIONS.md"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",

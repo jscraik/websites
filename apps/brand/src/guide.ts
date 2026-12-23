@@ -1,16 +1,22 @@
 // The guide's chapters, read from BRAND-GUIDE.md, so no page keeps its own copy of the words.
 import { compiledContent, getHeadings } from "@brainwav/brand-kit/guide";
 
-export const chapters = getHeadings().filter(({ depth }) => depth === 2).map(({ slug, text }) => ({ slug, name: text.replace(/^\d+ \/ /, "") }));
-
 // Chapters that have a page of their own. The rest are still on the home page.
-export const pages: Record<string, string> = { Colour: "/colour/", "Type and imagery": "/type/", Voice: "/voice/" };
+export const pages: Record<string, string> = { Colour: "/colour/", "Type and imagery": "/type/", Voice: "/voice/", Messaging: "/messaging/", Digital: "/digital/" };
+
+// Every link to a chapter uses this href, so the tiles, Contents and the carousel all arrive at the same place.
+export const chapters = getHeadings().filter(({ depth }) => depth === 2).map(({ slug, text }) => {
+  const name = text.replace(/^\d+ \/ /, "");
+  return { slug, name, href: pages[name] ?? `/#${slug}` };
+});
 
 // What the home page says in place of a chapter that has moved.
 const about: Record<string, string> = {
   Colour: "Six colours, which pairs are easy to read, and every exact value.",
   "Type and imagery": "Three fonts, six sizes, and how to choose a picture.",
   Voice: "What to say, what to leave out, and a box to test your own sentence.",
+  Messaging: "The tagline, the promise behind it, and how to describe a product.",
+  Digital: "Websites, social posts and email, and the words to use when you ask for a change.",
 };
 
 // Old links to a part that moved with its chapter.
@@ -31,12 +37,19 @@ export function chapter(name: string) {
   return { ...chapters[at], next, before: html.slice(0, start), opening, title: opening.match(/<h1[^>]*>(.*)<\/h1>/s)![1], body: html.slice(titleEnd, end), after: html.slice(end) };
 }
 
+// The core message. The home page shows it for Messaging, because the tagline is already at the top of that page.
+export function promise(body: string) {
+  const found = body.match(/Core message<\/h3>\s*<p>(.*?)<\/p>/s);
+  if (!found) throw new Error("Messaging has no core message");
+  return found[1];
+}
+
 // The home page: whole chapters, or the opening and a link for those with a page of their own.
 export const home = chapters.map(({ name }, index) => {
   const { before, opening, body } = chapter(name);
   const start = index === 0 ? before : "";
   return pages[name]
-    ? { html: start + opening, name, href: pages[name], about: about[name] }
+    ? { html: start + (name === "Messaging" ? opening.replace(/(<h1[^>]*>).*(<\/h1>)/s, (_, open, close) => `${open}<span>${promise(body).replace("AI-assisted", "<span>AI-assisted</span>")}</span>${close}`) : opening), name, href: pages[name], about: about[name] }
     : { html: start + opening + body };
 });
 

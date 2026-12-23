@@ -44,15 +44,22 @@ header > span { font-size: var(--bw-text-label); color: var(--body); }
 .colour i { flex: 1; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12px; font: normal var(--bw-text-label) var(--bw-mono); color: var(--bw-ink); }
 .colour i.dark { color: var(--bw-paper); }
 @container (max-width: 260px) { .colour i { writing-mode: vertical-rl; justify-content: flex-start; padding: 0 0 8px; } }
-.type b { font: var(--bw-heading-weight) min(74cqw, 48cqh) / .8 var(--bw-heading); margin-bottom: 14px; }
 small { font-size: var(--bw-text-label); }
-.voice-tile s { font-size: var(--bw-text-label); color: var(--body); }
-.voice-tile strong { margin-top: .5rem; font: var(--bw-heading-weight) clamp(var(--bw-text-body), 13cqmin, var(--bw-text-h2)) / 1.15 var(--bw-heading); }
-.logo-tile .sp, .logo-tile .mark { align-items: center; justify-content: center; }
-.mark { font-size: min(18cqw, 20cqh); padding: .45em .5em; border: 1px dashed var(--line); outline: 1px solid var(--line); outline-offset: 8px; }
 .sign-tile strong { font: var(--bw-heading-weight) min(17cqw, 20cqh) / 1.1 var(--bw-heading); }
 .sign-tile .sp > span { font-size: max(8cqw, var(--bw-text-label)); color: var(--accent-ink); }
-.msg-tile .sp { font: var(--bw-heading-weight) 19cqmin / .98 var(--bw-heading); letter-spacing: -.02em; }
+/* These tiles show the picture that opens their chapter. */
+.sp > img { display: block; flex: 0 1 auto; width: 100%; min-width: 0; min-height: 0; height: auto; object-fit: contain; }
+.type img { margin-bottom: 16px; object-position: left bottom; }
+.voice-tile img { object-position: center bottom; }
+.msg-tile img { object-position: left bottom; }
+/* Characters this small turn faint, so they are drawn a little thicker in their own colour. */
+.msg-tile img { filter: drop-shadow(0 0 .4px var(--bw-ai-orange)) drop-shadow(0 0 .4px var(--bw-ai-orange)); }
+.log-tile img { filter: drop-shadow(0 0 .4px var(--bw-ink)) drop-shadow(0 0 .4px var(--bw-ink)); }
+.logo-tile .sp { justify-content: center; }
+.logo-tile img { width: min(62cqw, 62cqh); align-self: center; }
+.log-tile .sp { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.log-tile .sp div { display: grid; gap: 10px; min-width: 0; font: var(--bw-text-label) var(--bw-mono); }
+.log-tile img { width: 44%; height: 100%; object-position: right bottom; }
 .web-tile .sp { align-items: flex-end; margin-bottom: -24px; }
 .web-tile .sp > div { width: 82%; padding: 16px 16px 32px; border-radius: var(--bw-radius-control) var(--bw-radius-control) 0 0; box-shadow: var(--bw-shadow-raised); }
 .web-tile strong { display: block; margin-bottom: 8px; font: var(--bw-heading-weight) clamp(var(--bw-text-body), 5cqw, var(--bw-text-h3)) / 1.15 var(--bw-heading); }
@@ -62,7 +69,6 @@ small { font-size: var(--bw-text-label); }
 .print-tile .back { left: 4%; bottom: 14%; justify-content: flex-start; background: var(--bw-ai-orange); font-family: var(--bw-heading); transform: rotate(-8deg); }
 .print-tile .front { right: 2%; bottom: -4%; background: var(--bw-paper); transform: rotate(5deg); }
 .front b { font-size: 1.7em; }
-.log-tile .sp { gap: 10px; font: min(9cqmin, var(--bw-text-label)) var(--bw-mono); }
 @media (prefers-reduced-motion: no-preference) {
   .sp { transition: transform 150ms ease; }
 }
@@ -88,6 +94,7 @@ small { font-size: var(--bw-text-label); }
   .bleed .t { padding: 14px; }
   header > span { display: none; }
   .web-tile .sp { margin-bottom: -14px; }
+  .log-tile img { width: 34%; }
 }
 /* The six brand colours, each at its exact value. */
 .six { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 2rem 0; }
@@ -224,7 +231,7 @@ article h1 { letter-spacing: -.02em; }
 .mosaic a[class] { background: var(--c); color: var(--on); --line: color-mix(in srgb, currentColor 45%, transparent); }
 .mosaic a.colour { color: var(--fg); }
 .colour .t { background: var(--c); color: var(--on); }
-.mosaic a .sp em, .mosaic a .sp > span, .voice-tile s { color: inherit; }
+.mosaic a .sp em, .mosaic a .sp > span { color: inherit; }
 .mosaic a .t { font-weight: 600; }
 .web-tile .sp > div { background: var(--bw-paper); color: var(--bw-ink); }
 .web-tile .sp > div span { color: var(--bw-ink); }
@@ -242,6 +249,7 @@ article > h2 + h1 { position: relative; margin: -1px 0 3rem; padding: 2rem 0 4re
    Only these three: on every chapter it would become wallpaper. */
 article > :is([id="07--messaging"], [id="10--handover"]) + h1 { display: flex; align-items: flex-end; min-height: 32rem; padding-right: 50%; background: var(--open) right center / min(36rem, 46%) auto no-repeat var(--c); }
 article > [id="07--messaging"] + h1 { --open: var(--open-messaging); text-wrap: wrap; }
+article > [id="07--messaging"] + h1 span span { white-space: nowrap; }
 article > [id="10--handover"] + h1 { --open: var(--open-handover); }
 #motion .show-intro { padding-top: calc(17.31vw + 8rem); background: var(--open-motion) center 4rem / 92% auto no-repeat var(--c); }
 @media (max-width: 48rem) {

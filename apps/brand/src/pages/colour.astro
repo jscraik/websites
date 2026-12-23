@@ -95,22 +95,26 @@ const pairs = [["Ink on Paper", "ink", "paper"], ["Ink on Blue", "ink", "blue"],
       <div class="bw-reading" set:html={details} />
     </details>
 
-    <a class="ch-next paint orange" href={pages[next.name] ?? `/#${next.slug}`}><span>Next chapter</span><strong>{next.name}<ArrowRight aria-hidden="true" size={40} /></strong></a>
+    <a class="ch-next paint orange" href={next.href}><span>Next chapter</span><strong>{next.name}<ArrowRight aria-hidden="true" size={40} /></strong></a>
   </main>
 </Page>
 
 <script>
   const said = document.getElementById("copied")!;
+  // One message area, so one timer: a second copy must not be cut short by the first.
+  let quiet = 0;
   document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
     const label = button.querySelector("span")!, code = button.dataset.copy!;
     let timer = 0;
     button.addEventListener("click", async () => {
       let done = true;
       try { await navigator.clipboard.writeText(code); } catch { done = false; }
-      label.textContent = done ? "Copied" : "Failed";
+      label.textContent = done ? "Copied" : `${code} (copy it by hand)`;
       said.textContent = done ? `${code} copied` : `Could not copy. The code is ${code}`;
       clearTimeout(timer);
-      timer = window.setTimeout(() => { label.textContent = code; said.textContent = ""; }, 2000);
+      clearTimeout(quiet);
+      timer = window.setTimeout(() => { label.textContent = code; }, done ? 2000 : 6000);
+      quiet = window.setTimeout(() => { said.textContent = ""; }, 2000);
     });
   });
 </script>

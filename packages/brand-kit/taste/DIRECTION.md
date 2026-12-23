@@ -2,9 +2,38 @@
 
 Working direction · Companion to the [reference notes](README.md)
 
-**Proposed direction.** I want to know where to look straight away, then find a detail worth staying for. In a project list, that might be a beautifully set name and a sentence that makes me curious. In a tool, it’s the moment I change something and see exactly what happened.
+## My creative direction
 
-That’s a proposed first-person brief. Jamie chose the references. The interpretation is open to revision.
+**Confirmed by Jamie.** I like the contrast between a calm, editorial interface and a visually complex, computationally expressive object within it.
+
+I want to know where to look straight away, then find a detail worth staying for. From across the room I might see a face. Up close I can read the words that make its shadows. I like the moment I understand how someone made it.
+
+When I’m browsing, give me room to be curious. When I’m working, keep my place and show me exactly what changed. Let the work demonstrate the technical skill.
+
+This brief interprets the [recorded choices](DECISIONS.md). Use the [reference catalogue](README.md#how-much-weight-to-give-a-reference) for evidence and [DESIGN.md](../DESIGN.md) for implementation. The studies below explore possibilities. A saved site alone never changes a brand rule.
+
+## What makes my work recognisable
+
+Give the reader one thing to notice first and a second detail that helps explain it. Keep the surrounding type, controls and spacing steady. Start with one expressive treatment per composition. A second treatment earns its place when comparing the two is the subject, as in the butterfly study.
+
+**Confirmed preferences.** Newsreader and Geist, the ruled mosaic in the guide, original subjects drawn with solid dots, printed dots, words or ASCII. The editorial page uses Paper and Ink. The dark guide page uses Grey 400. Keep these choices scoped to their [recorded uses](DECISIONS.md#chosen).
+
+**Composition test.** Hide the logo. Does the subject still identify the project? Shrink the artwork. Can you see the shape? Enlarge it. Do the individual marks reward attention? If the same picture could introduce every project, start again with a detail from the work.
+
+### Visual hierarchy and emotional intent
+
+| Surface | First | Supporting detail | Keep quiet | Aim for |
+|---|---|---|---|---|
+| Portfolio opening | A personal statement or one project | A route into the work | Dates and categories | Curiosity |
+| Case study | The result | Jamie’s contribution | Project metadata | Confidence |
+| Guide | A specimen | The reason for the choice | Chapter navigation | Discovery |
+| Tool | The selected object | What can change next | Global controls | Control |
+| AI result | What changed | Evidence and limits | Activity indicator once finished | Clarity |
+| Error | What failed | A safe way to retry with the input intact | Technical detail until requested | Reassurance |
+| Documentation | The task | A working example | Related topics | Orientation |
+| Social cover or experiment | One striking image | A short line explaining it | Attribution and branding | Surprise |
+
+Use the [interaction studies](#how-it-might-feel-in-the-hand) for repeated actions and the [controlled comparisons](#controlled-comparisons) for unsettled choices.
 
 ## What the saves have in common
 
@@ -58,7 +87,30 @@ These are design examples, not claims about shipped behaviour.
 
 **Write like the person who made it.** Lead with what changed, who did it and why it mattered. In [Ocando’s aro case study](https://www.joseocando.com/work/aro), the account distinguishes the studio’s remit from his own contribution. Borrow that clarity. When a result hasn’t been measured, show the decision or the working example.
 
+### Typography, colour and material
+
+Keep constructed lettering in artwork or a deliberate display moment. Let the title and the controls remain readable when the image disappears. A narrow caption beside a generous crop can carry more character than a third typeface.
+
+Give colour a job. On a studio cover, try Blue for the structure and Orange for the one thing worth finding. In a tool, let the selected object and its state take priority. A colourful project may need only Paper around it.
+
+Choose a texture for what it describes. A halftone can bring out the light on a face. A grid can show how many checks ran. A paper grain might suit a print specimen. Remove the texture once and compare. If the only change is harder reading, leave it off.
+
+## Where my taste stops
+
+| Recorded rejection | What to do instead |
+|---|---|
+| Branching nodes, generic line drawings and oversized punctuation as illustrations | Start with a project result, a person or a real object. Keep functional icons for actions. |
+| Teal or other colours outside the kit | Borrow the reference’s composition and redraw it in the approved palette. |
+| A dark panel behind colour variants | Judge the colours on their intended surface. |
+| A box cutting words into an illustration | Move the words or fade the drawing within its own outline. |
+| Edition and name lines under the opening | Let the opening words and ripple carry the introduction. |
+| Ledger and Workbench layouts for the guide | Keep the chosen Mosaic layout. This decision applies to the guide. |
+
+**Still open.** The ripple is confirmed for the opening. Restricting it to that opening remains a [proposal](DECISIONS.md#proposed-waiting-for-jamie). A treatment that works on a cover needs its own reason to appear in a control.
+
 ## How it might feel in the hand
+
+Let a first encounter explain where something came from. On the tenth use, keep the response immediate. Press a control, interrupt a transition, switch selection and return. The newest choice should win. Preserve drafts, focus and the last useful view. Show progress only for work still happening. When it ends, replace it with a result or a way to retry.
 
 *Design studies informed by Emil AI for UI · Interaction Details.* These are comparisons to try. The saved images tell us which designs Jamie likes. They leave the timing and behaviour open.
 
@@ -350,6 +402,44 @@ On the phone, overlapping ribbons enter from the right edge. A broad empty area 
 
 **For a mobile project opening.** Let one edge of an original project artefact run out of frame. Keep its identifying detail, the introduction and the project link visible. Check the still composition before considering movement.
 
+## Effects, critique and feedback
+
+### 40 · Paper Shaders
+
+[Paper](https://shaders.paper.design/) gives us a useful way to revisit the butterfly and the Air Max portrait. [Halftone Dots](https://shaders.paper.design/halftone-dots) sizes its grid against the image box. [Image Dithering](https://shaders.paper.design/image-dithering) sizes its pattern against the screen. A smaller image can therefore lose different details in each treatment.
+
+Try one portrait with the same crop and two colours throughout. Compare the original, halftone, dither and ASCII at cover size and again as a phone thumbnail. Look at the profile first. Can you still pick out the nose and chin? If they merge into the background, change the mark size or simplify the crop. Save the finer texture for the larger cover.
+
+### 41 · Shift Nudge
+
+[Shift Nudge](https://shiftnudge.com/) puts a collection of critiques alongside its training and invites members to bring a screen they are struggling with. That suggests a small change to how the guide could teach judgement.
+
+Take the six project names from the type comparison. Ask which two are easiest to confuse. Let the reader change the face or the gap between rows, one at a time, then show the reason for the preferred setting. Keep the reader’s version available so they can challenge the recommendation.
+
+### 42 · Thinking Orbs
+
+[Thinking Orbs](https://libraries.dev/orbs) describes nine animated states for AI interfaces and uses searching as its code example. Compare that purpose with [Dot Orbit](https://shaders.paper.design/dot-orbit), where the animation can be stopped to inspect the pattern.
+
+**Proposed direction.** Give movement a specific job. On a cover, a cluster can resolve into a recognisable subject. In a tool, show “Searching 12 files” only when the tool knows the count. Stop the movement as soon as a result or error arrives. With motion off, the words alone should tell someone whether to wait, read or retry.
+
+## What carries from one opening to the next
+
+Jamie picked [seven Aura sites](README.md#aura-selections-awaiting-review) across two batches. The pages were unavailable for inspection. The question for this group is whether the attraction survives a change of subject.
+
+Compare the first view of each site with the first piece of work below it. Cover the main image. Can you still tell where to look from the size of the name, the space around it and the position of the first useful link? Restore the image. Which detail makes you want to scroll?
+
+For brAInwav, try the same opening with a dot portrait and a real result from a package check. If both lead naturally into the project, keep the layout as a candidate for other case studies. If only the portrait works, save the idea for a cover. That distinction matters when the next project has a compelling result and very little imagery.
+
+As the library grows, record which earlier example each new save reinforces or challenges. Keep a detail seen across one template platform provisional until it also appears in an unrelated reference or Jamie singles it out.
+
+## What a repeated unit can do
+
+**Working hypothesis.** The subjects of [Jamie’s Neuform selections](README.md#neuform-selections-awaiting-review) suggest a question about the appeal of ASCII and dots. Is part of the pleasure being able to see how the whole thing is made? A split-flap sign lets you pick out a single letter. A speedcube lets you follow one square through a turn. These are comparisons between the objects. The template visuals and interactions still need review.
+
+Compare Klapp with Twistwerk first. Then look at Sonorus, Rille and Azimuth for ways to show a change in sound, terrain or light. Keep Komorebi in the comparison. If a garden holds the same appeal, look at the spacing between elements and how the eye travels through the scene before assuming a grid is essential.
+
+For a brAInwav case study, try one dot per check in a real run. Group checks by stage. Keep the same positions for a second run so a reader can spot the one result that changed. Put the check name and outcome beside the image. If the difference reads in a still, motion can be optional. If the marks suggest a result the data cannot support, use the plain list.
+
 ## How the references work together
 
 | When designing… | Start with | Borrow a second idea | Where to stop |
@@ -383,7 +473,31 @@ On the phone, overlapping ribbons enter from the right edge. A broad empty area 
 
 The font pair is settled. What remains open is which face sets project names in a list. Use six adjacent rows with real names and sentences. Set the names in Newsreader, then in Geist, keeping the sentences in Geist. Keep whichever lets you tell the projects apart faster.
 
+## Controlled comparisons
+
+Keep the subject, crop, copy, theme and viewport fixed unless one of them is the variable. Compare the current choice with one alternative at a time. Try the winner again on a second project before extending it beyond the first.
+
+| Study | Change only | Decide by |
+|---|---|---|
+| Portrait | Photograph, halftone, ASCII or dither | Recognition at thumbnail size and detail up close |
+| Type | Newsreader or Geist for the same six project names | How quickly the reader can distinguish similar projects |
+| Display lettering | Typeset or constructed letters on a cover | Whether the title remains legible at a glance |
+| Composition | Centred or off-centre, then test an edge crop separately | Where the eye lands and what survives on a phone |
+| Surface | Clean, paper, fine grain or coarse grain | Whether the material suits the subject without obscuring it |
+| Motion | Mechanical steps, fluid easing or a spring over the same distance | Whether the change is clear and easy to interrupt |
+| Colour | Monochrome, one accent or a full field | Whether the right detail attracts attention |
+| Particles | Still, orbiting, assembling or dispersing | Whether the subject reads with motion stopped |
+| Project index | A sentence, a crop or a working preview | How easily someone can choose the right project |
+
+### Emerging interests
+
+Physical qualities are a hypothesis. Compare fluted glass on an image with glass behind a control, a smooth gradient with a grainy one, and a manufactured object with an abstract form. Test whether empty space still directs attention after removing a label. Compare warm and cool charcoal only as studies alongside the settled Grey 400. Keep the approved colour until Jamie chooses otherwise.
+
+For each comparison, record the context, the choice, what lost, Jamie’s reason and where the choice stops applying. Leave the reason open if unknown. Use the [decision log](DECISIONS.md) for verdicts. These are study briefs only.
+
 ## Evidence and limits
+
+- Studies 40–42 use public documentation and page text. The comparisons are proposals. The effects, course content and live transitions were not tested. [Particle Badge](README.md#neuform-selections-awaiting-review) remains a catalogue entry.
 
 - The first 29 studies cover 21 sites and four web apps on Mobbin, two personal portfolios and two AI for UI pages. Retool and Mobbin each appear twice because their sites and working interfaces solve different problems.
 - Studies 30–35 draw on published project descriptions and website content, including the Awwwards archive. Studies 36–39 use Jamie’s four supplied stills in order. The two [X links](README.md#graphic-references) could not be verified. No animation or authorship is inferred from the stills.

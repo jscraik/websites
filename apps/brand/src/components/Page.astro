@@ -55,7 +55,7 @@ const home = here ? "/" : "";
     <div id="toc" popover>
       <Button type="button" variant="outline" className="ml-auto flex" popoverTarget="toc" popoverTargetAction="hide">Close</Button>
       <nav aria-label="All chapters">
-        {chapters.map(({ slug, name }) => <a href={pages[name] ?? `${home}#${slug}`} aria-current={pages[name] === here ? "page" : undefined} onclick="this.closest('[popover]').hidePopover()">{name}</a>)}
+        {chapters.map(({ href, name }) => <a href={href} aria-current={pages[name] === here ? "page" : undefined} onclick="this.closest('[popover]').hidePopover()">{name}</a>)}
       </nav>
       <hr />
       <nav aria-label="Other sections">

@@ -1,8 +1,8 @@
 # Taste library
 
-Jamie’s selections · 39 studies
+Jamie’s selections · 42 studies · 14 awaiting visual review
 
-[DECISIONS.md](DECISIONS.md) lists what Jamie chose and turned down.
+**Jamie’s signature.** A calm editorial interface gives one intricate, computationally expressive piece of work room to draw the eye. Start with the [creative brief](DIRECTION.md#my-creative-direction). Check [what Jamie chose and turned down](DECISIONS.md) before carrying a reference into a design.
 
 Jamie likes ASCII art, large dots, printed halftones and pictures built from words. See [Images built from the work](DIRECTION.md#images-built-from-the-work) for proposed uses and the limits on where to use them.
 
@@ -21,6 +21,37 @@ The design document is a draft. Its **Decided** section records these choices.
 One opening heading may reach 88px. The much larger examples below illustrate proportion. Roboto Slab and Montserrat have been retired. Jamie also rejected the branching node diagram. FLORA remains useful for studying how to explain a process with actual inputs and outputs.
 
 **Colour and scope.** The Mosaic prototype established the light editorial direction. The design draft records editorial paper `#fafaf8` and ink `#141414`. The shared CSS and brand settings use the same pair. The existing charcoal portfolio is a separate implementation. The dark technical theme and accent assignments remain proposals. Jamie supplied the motion timings in DESIGN.md. The guide treats 300 ms as the inclusive upper limit for drawers and modals.
+
+## How to add a reference
+
+Save the link or still as it arrives. Preserve a page ID when it identifies a particular version. A favourite can be useful for one detail even when the rest belongs to a different brand.
+
+| Record | Example from the butterfly still, study 37 |
+|---|---|
+| Source and evidence | Jamie supplied a still. Creator and motion are unknown. |
+| Observation | A wing made of coloured circles shares its outline with a printed wing on the other side. |
+| Attraction and confidence | Jamie chose dots. The pleasure of comparing two renderings of one subject is an inference. |
+| Technique | A modular grid next to a photographic halftone. |
+| Relationship | Like the word portrait in study 38, the image changes as you move closer. Here the two treatments also meet at a seam. |
+| Application | Compare two renderings of the same project on a cover. Hold the silhouette steady. |
+| Boundary | Leave the borrowed palette and butterfly behind. Use original material and the kit colours. |
+
+### How much weight to give a reference
+
+Classify the *detail* worth keeping. The same image can support several judgements.
+
+| Class | How to use it |
+|---|---|
+| Signature | A distinctive combination Jamie has confirmed, such as calm typography beside complex imagery. |
+| Foundation | A settled default such as the Newsreader and Geist pairing. Check the [kit](../DESIGN.md) for implementation. |
+| Influence | Borrow a specific decision, such as the crop in study 39. Leave the rest open. |
+| Experiment | Compare an idea against the current choice on the same content. |
+| Rejected | Record the context and the alternative Jamie chose in [DECISIONS.md](DECISIONS.md). |
+| Unverified | Keep the source and the question. Wait for evidence before describing the result. |
+
+Track confidence separately. **Confirmed** means Jamie chose it. **Recurring** means independent examples share a feature. **Hypothesis** means a possible explanation still needs testing. Repeated templates from one creator count as one source for that judgement. A still supports composition. Use a recording for timing and a working example for interruption or keyboard behaviour.
+
+When a new save challenges an earlier choice, keep both and say where each works. Update the [direction](DIRECTION.md) when the comparison changes a design decision. Record Jamie’s verdict in the decision log. Only approved implementation constraints belong in the kit.
 
 ## How to read the evidence
 
@@ -118,6 +149,46 @@ The earlier notes cover more than the measured [Work gallery](https://www.joseoc
 | Inspiration | A wall of clipped references with search and filters | A browsable form for this library | His references; they are his taste |
 | Work | Hairline columns, images placed loosely, a floating search pill | Search and filter for projects | The drag canvas |
 | Footer | Link columns and a large stacked name | End each page with a confident signature | His lockup |
+
+### Effects, critique and feedback
+
+| Study | What to compare |
+|---|---|
+| [40 · Paper Shaders](DIRECTION.md#40--paper-shaders) | Does the same portrait survive a smaller crop in halftone and dither? |
+| [41 · Shift Nudge](DIRECTION.md#41--shift-nudge) | Can the reader spot the difference before reading the critique? |
+| [42 · Thinking Orbs](DIRECTION.md#42--thinking-orbs) | Can someone tell what the tool is doing with motion paused? |
+
+### Aura selections awaiting review
+
+Jamie saved seven Aura sites in two groups. The labels follow their URLs. Both groups and the seven Neuform selections below await visual review.
+
+- [Cantil House](https://cantil-house-47.aura.build/)
+- [Kairo Culinary](https://kairo-culinary.aura.build/)
+- [Northline Creative](https://northline-creative-17.aura.build/)
+- [Caustic Optics](https://caustic-optics.aura.build/)
+
+The second group arrived with Klapp and Sonorus.
+
+- [Najafdesigner Portfolio](https://najafdesigner-portfolio-88.aura.build/)
+- [Futuristic Space](https://futuristic-space-22.aura.build/)
+- [Void 03 Modular](https://void-03-modular-62.aura.build/?via=Vpromotion)
+
+Use the [opening comparison](DIRECTION.md#what-carries-from-one-opening-to-the-next) when reviewing this group. A still can show the reading order. A recording can also show how the opening gives way to the work.
+
+### Neuform selections awaiting review
+
+[Neuform’s related designs](https://neuform.ai/template/kinetic-assembly) credit the first pair to @samnang and the next four to @vanh. The listing confirms titles and credits only. Keep the supplied page IDs for comparison.
+
+- [Klapp](https://neuform.ai/template/klapp-mechanical-split-flap-displays?pageId=3b27d11e-4cc9-49bf-9cec-cf7778a80396) · mechanical split-flap displays
+- [Sonorus](https://neuform.ai/template/sonorus-matter-frequency?pageId=129f20f6-5b56-48c0-b5ff-739beedcfd62) · matter and frequency
+- [Rille](https://neuform.ai/template/rille-pu-u-kahu-flow-lobe-7?pageId=a1b3b242-ea50-4931-9472-781af16cb175) · Pu‘u Kahu flow, lobe 7
+- [Azimuth](https://neuform.ai/template/azimuth-dark-sky-reserve-elan-valley?pageId=d329e6a8-0b0c-4807-8476-42d41d519874) · dark-sky reserve in Elan Valley
+- [Komorebi](https://neuform.ai/template/komorebi-garden-architects-kyoto?pageId=30a47bd1-a897-43a3-beba-a0ecaab21ac6) · garden architects in Kyoto
+- [Twistwerk](https://neuform.ai/template/twistwerk-stickerless-3x3-speedcube?pageId=75cfbfaf-bc0d-4628-b4e1-da11bfa65f6c) · stickerless 3×3 speedcube
+
+Jamie later added [Particle Badge](https://neuform.ai/template/particle-badge?pageId=68bfc67b-6964-48f3-81c5-b0f9a961a5fd). The [Neuform gallery](https://neuform.ai/templates) lists it as a background effect. The preview was unavailable. Compare it with Paper’s Dot Orbit and Thinking Orbs once a recording is available. Does the movement draw a shape, set a mood or signal progress?
+
+See [what a repeated unit can do](DIRECTION.md#what-a-repeated-unit-can-do) for a comparison with ASCII and dot artwork.
 
 ## Typography evidence
 

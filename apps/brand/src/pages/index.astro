@@ -1,12 +1,11 @@
 ---
 import { getImage } from "astro:assets";
 import { frontmatter as design } from "@brainwav/brand-kit/design";
-import { chapters, home, moved, pages } from "../guide";
+import { chapters, home, moved } from "../guide";
 import Page from "../components/Page.astro";
 import Showcase from "../components/Showcase";
 import { Fields } from "../components/System";
 import Foundations from "../components/Foundations.astro";
-import Digital from "../components/Digital.astro";
 import Motion from "../components/Motion.astro";
 import Details from "../components/Details.astro";
 import { ComponentPractice } from "../components/Practice";
@@ -14,6 +13,9 @@ import neuron from "@brainwav/brand-kit/assets/brainwav.png";
 import ripple from "@brainwav/brand-kit/assets/ripple.png?url";
 import openMessaging from "@brainwav/brand-kit/assets/opening-messaging.png?url";
 import openMotion from "@brainwav/brand-kit/assets/opening-motion.png?url";
+import openType from "@brainwav/brand-kit/assets/opening-type.svg?url";
+import openVoice from "@brainwav/brand-kit/assets/opening-voice.webp?url";
+import tabIcon from "@brainwav/brand-kit/assets/tab-icon.svg?url";
 import openHandover from "@brainwav/brand-kit/assets/opening-handover.png?url";
 
 const art = await getImage({ src: neuron, width: 900, format: "webp" });
@@ -53,20 +55,20 @@ const tiles = [
         <p>One foundation for Jamie’s portfolio and the brAInwav studio. Pick a chapter.</p>
       </div>
       <div class="art" aria-hidden="true" style="background-image:var(--art)"></div>
-      {tiles.map(({ slug, name, kind }) => (
-        <a class={kind} href={pages[name] ?? `#${slug}`}>
+      {tiles.map(({ href, name, kind }) => (
+        <a class={kind} href={href}>
           <span class="t">{name}</span>
           <div class="sp" aria-hidden="true">
             {name === "Purpose" && <span class="verbs">Resume.<br />Direct.<br />Verify.</span>}
             {name === "Colour" && ["ai-orange", "blue", "paper", "ink"].map((name) => <i style={`background:var(--bw-${name})`} class={name === "ink" ? "dark" : ""}>{design.colors[name].toUpperCase()}</i>)}
-            {name === "Type and imagery" && <><b>Aa</b><small>Newsreader<br />Geist</small></>}
-            {name === "Voice" && <><s>Everything works.</s><strong>The installed copy still needs a test.</strong></>}
-            {name === "Artwork" && <span class="mark">br<em>AI</em>nwav</span>}
+            {name === "Type and imagery" && <><img src={openType} width="1120" height="740" alt="" /><small>Newsreader<br />Geist</small></>}
+            {name === "Voice" && <img src={openVoice} width="1480" height="1400" alt="" />}
+            {name === "Artwork" && <img src={tabIcon} width="64" height="64" alt="" />}
             {name === "Positioning" && <><strong>Skills SDK</strong><span>by brAInwav</span></>}
-            {name === "Messaging" && <>Know<br />what<br />worked.</>}
+            {name === "Messaging" && <img src={openMessaging} width="1152" height="864" alt="" />}
             {name === "Digital" && <div><strong>Check a skill before you run it.</strong><span>Read the quick start</span></div>}
             {name === "Print and presentations" && <><div class="back">Build with AI.<br />Know what worked.</div><div class="front"><b>br<em>AI</em>nwav</b>Jamie Scott Craik</div></>}
-            {name === "Handover" && <><span>✓ Local checks passed</span><span>○ Installed build untested</span><span>→ Next: compare versions</span></>}
+            {name === "Handover" && <><div><span>✓ Local checks passed</span><span>○ Installed build untested</span><span>→ Next: compare versions</span></div><img src={openHandover} width="1152" height="864" alt="" /></>}
           </div>
         </a>
       ))}
@@ -79,7 +81,6 @@ const tiles = [
           </>
         ))}
     </article>
-    <Digital />
     <Foundations />
     <Motion />
     <Details />

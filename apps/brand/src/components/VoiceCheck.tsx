@@ -1,33 +1,38 @@
 import { useState } from "react"
-import { Button } from "@brainwav/brand-kit/ui/button"
 import { Label } from "@brainwav/brand-kit/ui/label"
 import { Textarea } from "@brainwav/brand-kit/ui/textarea"
+import { ToggleGroup, ToggleGroupItem } from "@brainwav/brand-kit/ui/toggle-group"
 import { checkVoice } from "./voice-check"
 
-const vague = "Unlock seamless skill checks with our game-changing workflow."
-const clear = "The package check passed locally. The installed copy still needs a test."
+const examples: Record<string, string> = {
+  "Vague example": "Unlock seamless skill checks with our game-changing workflow.",
+  "Clear example": "The package check passed locally. The installed copy still needs a test.",
+}
+const yours = "Your sentence"
 
 export default function VoiceCheck({ avoid }: { avoid: string[] }) {
-  const [text, setText] = useState(vague)
+  const [view, setView] = useState(yours)
+  // The examples cannot be typed over, so looking at one never costs you what you wrote.
+  const [draft, setDraft] = useState("")
+  const text = examples[view] ?? draft
   const { empty, found, long } = checkVoice(text, avoid)
   const notes = [
     found.length > 0 && `Leave out: ${found.join(", ")}.`,
-    ...long.map((count) => `One sentence has ${count} words. Try to stay under 20.`),
+    ...long.map((count) => `One sentence has ${count} words. Use 20 words or fewer.`),
   ].filter(Boolean)
   return (
     <div className="grid gap-3">
-      <Label htmlFor="voice-text">Your sentence</Label>
-      <Textarea id="voice-text" value={text} onChange={(event) => setText(event.target.value)} aria-describedby="voice-result" />
+      <ToggleGroup type="single" variant="filled" spacing={1} value={view} onValueChange={(next) => next && setView(next)} aria-label="Text to check" className="flex-wrap">
+        {[yours, ...Object.keys(examples)].map((name) => <ToggleGroupItem key={name} value={name}>{name}</ToggleGroupItem>)}
+      </ToggleGroup>
+      <Label htmlFor="voice-text">{view}</Label>
+      <Textarea id="voice-text" value={text} readOnly={view !== yours} onChange={(event) => setDraft(event.target.value)} aria-describedby="voice-result" />
       <div className="voice-result" id="voice-result" role="status">
-        {empty ? <p>Type a sentence to check it.</p>
+        {empty ? <p>Type a sentence to check it, or choose an example.</p>
           : notes.length ? notes.map((note, index) => <p key={index}>✕ {note}</p>)
-          : <p>✓ No words to leave out, and no sentence over 20 words. Now read it aloud.</p>}
+          : <p>✓ No words to leave out, and every sentence is 20 words or fewer. Now read it aloud.</p>}
       </div>
-      <div className="flex flex-wrap gap-2">
-        <Button variant="outline" onClick={() => setText(vague)}>Vague example</Button>
-        <Button variant="outline" onClick={() => setText(clear)}>Clear example</Button>
-      </div>
-      <p className="note">Your words stay on this page.</p>
+      <p className="note">Your words stay on this page, and choosing an example keeps them.</p>
     </div>
   )
 }

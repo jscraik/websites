@@ -35,11 +35,11 @@ const worst: ShowcaseData = {
     ["#05--type-and-imagery", "", "This link has no title"],
   ],
   chapters: [
-    { slug: "04--colour", name: "Benachrichtigungseinstellungen" },
-    { slug: "05--type-and-imagery", name: "Senior Product Design Engineer, Platform Infrastructure and Developer Experience" },
-    { slug: "04--colour", name: "J" },
-    { slug: "05--type-and-imagery", name: file },
-    { slug: "04--colour", name: "Đặng Thị Ngọc Hân" },
+    { href: "/colour/", name: "Benachrichtigungseinstellungen" },
+    { href: "/type/", name: "Senior Product Design Engineer, Platform Infrastructure and Developer Experience" },
+    { href: "/colour/", name: "J" },
+    { href: "/type/", name: file },
+    { href: "/colour/", name: "Đặng Thị Ngọc Hân" },
   ],
   toast: { title: `“${file}” deleted`, description: url, undo: "Rückgängig machen" },
   statuses: {
@@ -51,7 +51,7 @@ const worst: ShowcaseData = {
 
 const none: ShowcaseData = { ...demo, facts: [], sections: [], links: [], chapters: [], quote: { text: "" } }
 
-const one: ShowcaseData = { ...demo, facts: demo.facts.slice(0, 1), sections: ["Work"], links: demo.links.slice(0, 1), chapters: [{ slug: "04--colour", name: "Colour" }] }
+const one: ShowcaseData = { ...demo, facts: demo.facts.slice(0, 1), sections: ["Work"], links: demo.links.slice(0, 1), chapters: [{ href: "/colour/", name: "Colour" }] }
 
 const count = <T,>(length: number, make: (number: number) => T) => Array.from({ length }, (_, i) => make(i + 1))
 const lots: ShowcaseData = {
@@ -59,7 +59,7 @@ const lots: ShowcaseData = {
   facts: count(200, (n) => [`Question ${n}`, `Answer ${n}`]),
   sections: count(14, (n) => `Section ${n}`),
   links: count(1000, (n) => ["#04--colour", `Link ${n.toLocaleString("en-GB")}`, "One line of context"]),
-  chapters: count(200, (n) => ({ slug: "04--colour", name: `Chapter ${n}` })),
+  chapters: count(200, (n) => ({ href: "/colour/", name: `Chapter ${n}` })),
 }
 
 export const sets: Record<string, ShowcaseData> = { demo, worst, none, one, lots }

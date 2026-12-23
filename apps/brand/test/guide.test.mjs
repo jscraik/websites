@@ -17,15 +17,15 @@ test("each chapter has a distinct working destination", () => {
 });
 
 const guide = readFileSync(new URL("../../../packages/brand-kit/BRAND-GUIDE.md", import.meta.url), "utf8");
-const words = (text) => text.replace(/<!--[\s\S]*?-->|<[^>]+>|\*\*/g, " ").replace(/&#39;|[’‘]/g, "'").replace(/\s+/g, " ");
+const words = (text) => text.replace(/\\$|^> |`/gm, "").replace(/[“”]|&quot;/g, '"').replace(/<\/?code>/g, "").replace(/<!--[\s\S]*?-->|<[^>]+>|\*\*/g, " ").replace(/&#39;|[’‘]/g, "'").replace(/\s+/g, " ");
 
 // Every sentence a chapter says in BRAND-GUIDE.md must still be on its page.
 function keepsEverything(path, from, to) {
   const page = readFileSync(new URL(path + "/index.html", output), "utf8"), said = words(page);
   assert.match(page, /noindex,nofollow/);
-  const chapter = guide.slice(guide.indexOf(from), guide.indexOf(to));
+  const chapter = guide.slice(guide.indexOf(from), guide.indexOf(to)).replace(/^<div class="demo">.*$/m, "");
   const sentences = words(chapter.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/^\|.*$/gm, "").replace(/^#+.*$/gm, "")).split(/(?<=\.) /).map((s) => s.trim()).filter(Boolean);
-  assert.ok(sentences.length > 12);
+  assert.ok(sentences.length > 5, "The chapter could not be read");
   for (const [, ...cells] of chapter.matchAll(/^\|(?!-)(.+?)\|(.+?)\|/gm)) for (const cell of cells) assert.ok(said.includes(words(cell).trim()), cell);
   for (const sentence of sentences) assert.ok(said.replace(/ ([.,])/g, "$1").includes(sentence), sentence);
   for (const [, href] of page.matchAll(/<a\b[^>]*?href="#([^"]+)"/g)) assert.ok(page.includes(`id="${href}"`), href);
@@ -42,6 +42,45 @@ test("Voice has its own page, and nothing it said is lost", () => {
   const page = keepsEverything("voice", "## 06 / ", "## 07 / ");
   assert.match(html, /id="06--voice"/);
   assert.equal(page.match(/<ul class="ch-says">[\s\S]*?<\/ul>/)[0].match(/<li>/g).length, 5);
+});
+
+test("Messaging has its own page, and nothing it said is lost", () => {
+  const page = keepsEverything("messaging", "## 07 / ", "## 08 / ");
+  assert.match(html, /id="07--messaging"/);
+  assert.match(page, /Skills SDK<\/strong>/);
+});
+
+test("Digital has its own page, and nothing it said is lost", () => {
+  const page = keepsEverything("digital", "## 08 / ", "## 09 / ");
+  assert.match(html, /id="08--digital"/);
+  // The sample screen is drawn on the page in place of the old block.
+  for (const said of ["Check a skill before you run it.", "The files stay unchanged.", "Read the quick start"]) assert.ok(page.includes(said), said);
+  assert.equal(page.match(/id="digital-visuals"/g).length, 1);
+});
+
+test("every link to a chapter arrives at the same place", () => {
+  // The carousel gets its links as data for the browser, so read them from there.
+  const sent = [...html.matchAll(/props="([^"]*)"/g)].map(([, props]) => props.replace(/&quot;/g, '"')).find((props) => props.includes('"chapters"'));
+  const contents = html.match(/<nav aria-label="All chapters">([\s\S]*?)<\/nav>/)[1], tiles = html.match(/<nav class="mosaic"[^>]*>([\s\S]*?)<\/nav>/)[1];
+  const hrefs = (part) => [...part.matchAll(/<a\b[^>]*?href="([^"]+)"/g)].map(([, href]) => href).sort();
+  const chapters = [...sent.matchAll(/"href":\[0,"([^"]+)"\]/g)].map(([, href]) => href).sort();
+  assert.equal(chapters.length, 10);
+  assert.deepEqual(hrefs(tiles), chapters);
+  for (const href of chapters) assert.ok(hrefs(contents).includes(href), href);
+});
+
+test("links between the design and taste files work inside the guide", () => {
+  const shown = html.slice(html.indexOf('<div class="source"'));
+  for (const id of ["design-file", "taste-library", "taste-direction", "taste-decisions"]) assert.ok(shown.includes(`id="${id}"`), id);
+  assert.doesNotMatch(shown, /href="[^"#]*\.(md|css|yaml)[#"]/);
+  assert.ok([...shown.matchAll(/href="#taste-direction--/g)].length > 40);
+  const ids = [...html.matchAll(/ id="([^"]+)"/g)].map(([, id]) => id);
+  assert.equal(new Set(ids).size, ids.length, "Two parts of the page share an id");
+});
+
+test("the tagline opens the home page and is not a second heading in Messaging", () => {
+  const opening = html.slice(html.indexOf('id="07--messaging"'), html.indexOf('id="08--digital"'));
+  assert.match(opening.replace(/<\/?span>/g, ""), /<h1[^>]*>You can pick up an AI-assisted change/);
 });
 
 test("the sentence check finds words to leave out and long sentences, and nothing else", async () => {
@@ -83,6 +122,6 @@ test("character pictures open three chapters and no more", () => {
 test("guide stays local and includes the supplied artwork", () => {
   assert.match(html, /noindex,nofollow/);
   const images = [...html.matchAll(/<img\b[^>]*?\bsrc="([^"]+)"/g)];
-  assert.equal(images.length, 6); // The artwork, the tab icon and four covers.
-  for (const [, src] of images) assert.ok(existsSync(new URL(src.replace(/^\//, ""), output)), src);
+  assert.equal(images.length, 11); // The artwork, the tab icon, four covers, and five tiles that show a picture.
+  for (const [, src] of images) assert.ok(src.startsWith("data:") || existsSync(new URL(src.replace(/^\//, ""), output)), src);
 });

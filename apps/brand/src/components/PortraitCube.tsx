@@ -1,0 +1,178 @@
+import { useEffect, useRef, useState } from "react"
+import { Button } from "@brainwav/brand-kit/ui/button"
+import { ToggleGroup, ToggleGroupItem } from "@brainwav/brand-kit/ui/toggle-group"
+import { home, makeCube, type Move } from "./cube"
+
+// Where to stand to see each style. The first four go round the sides, then the top and the bottom.
+const quarter = Math.PI / 2, round = Math.PI * 2
+const round4 = ["Tiles", "ASCII", "Glass", "Words"]
+const styles = [...round4, "Dots", "Lights"]
+const pitches: Record<string, number> = { Dots: 1.12, Lights: -0.95 }
+const twist = 0.2 // The bottom layer rests part-way through a turn, as in the still picture.
+const mix: Move[] = [[1, 1, quarter], [0, 1, -quarter], [2, 0, quarter], [1, -1, quarter], [0, -1, quarter]]
+const moves: Move[] = [...mix, ...mix.toReversed().map(([axis, layer, turn]): Move => [axis, layer, -turn])]
+const moveTime = 0.36, turnTime = 11
+const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2)
+
+type Spring = { at: number; speed: number; to: number; damping: number }
+const spring = (at: number): Spring => ({ at, speed: 0, to: at, damping: 1 })
+const settle = (s: Spring, dt: number) => {
+  const w = round / 0.55
+  for (let i = 0; i < 4; i++) { s.speed += (w * w * (s.to - s.at) - 2 * s.damping * w * s.speed) * (dt / 4); s.at += s.speed * (dt / 4) }
+  if (Math.abs(s.to - s.at) < 0.0005 && Math.abs(s.speed) < 0.005) { s.at = s.to; s.speed = 0 }
+}
+const nearest = (yaw: number, near: number) => yaw + Math.round((near - yaw) / round) * round
+
+const facing = (yaw: number, pitch: number) => (pitch > 0.72 ? "Dots" : pitch < -0.35 ? "Lights" : round4[((Math.round((home.yaw - yaw) / quarter) % 4) + 4) % 4])
+
+type Controls = { show: (style: string) => void; spin: () => void; stop: () => void }
+
+export default function PortraitCube({ still, tiles, sheet, alt }: { still: string; tiles: string; sheet: string; alt: string }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null), controls = useRef<Controls>(null)
+  const [ready, setReady] = useState(false), [spinning, setSpinning] = useState(false), [calm, setCalm] = useState(false)
+  const [side, setSide] = useState(styles[0])
+
+  useEffect(() => {
+    const canvas = canvasRef.current!, gone = new AbortController(), { signal } = gone
+    const quiet = matchMedia("(prefers-reduced-motion: reduce)")
+    const yaw = spring(home.yaw), pitch = spring(home.pitch), rest = spring(twist)
+    let cube: ReturnType<typeof makeCube> = null, frame = 0, last = 0
+    let queue: Move[] = [], turned = 0
+    let auto = false, frozen = false, visible = true, pace = 0, mixed = NaN
+    let held: { id: number; x: number; y: number; yaw: number; pitch: number; moved: boolean; trail: { x: number; y: number; t: number }[] } | null = null
+
+    const draw = () => cube?.draw({ yaw: yaw.at, pitch: pitch.at }, queue.length ? [queue[0][0], queue[0][1], queue[0][2] * ease(turned / moveTime)] : [1, -1, rest.at])
+    const tick = (now: number) => {
+      frame = 0
+      const dt = Math.min((now - last) / 1000, 0.04)
+      last = now
+      if (auto && !held?.moved) {
+        pace += (round / turnTime - pace) * Math.min(dt * 3, 1)
+        yaw.at = yaw.to = yaw.at - pace * dt
+        const gone = (home.yaw - yaw.at) / round, lap = Math.floor(gone)
+        // Three laps: it mixes and solves, tips forward to show the top, then back to show the bottom. It tips as the front
+        // comes round, because that is when the pictures on the top and the bottom are the right way up.
+        const tip = Math.round(gone), off = Math.abs(gone - tip) / 0.32, much = off < 1 ? Math.cos((off * Math.PI) / 2) ** 2 : 0
+        const way = [0, 0.83, -1.2][((tip % 3) + 3) % 3]
+        pitch.to = home.pitch + way * much
+        settle(pitch, dt)
+        if (lap % 3 === 0 && lap !== mixed && !queue.length) { mixed = lap; queue = [...moves]; rest.to = 0 }
+        setSide(facing(yaw.at, pitch.at))
+      } else if (!held?.moved) { settle(yaw, dt); settle(pitch, dt) }
+      // A layer can only turn once the bottom one is back in line.
+      if (queue.length && rest.at === 0 && !frozen) {
+        turned += dt
+        if (turned >= moveTime) {
+          cube!.finish(queue.shift()!); turned = 0
+          if (!queue.length) rest.to = resting
+        }
+      } else settle(rest, dt)
+      draw()
+      if (visible && (auto || (queue.length && !frozen) || held?.moved || [yaw, pitch, rest].some((s) => s.at !== s.to || s.speed))) wake()
+    }
+    const wake = () => { if (!frame) { frame = requestAnimationFrame(tick); if (performance.now() - last > 100) last = performance.now() } }
+    let resting = twist
+    // Taking hold of the cube, or picking a side, ends the spin. Any layers part-way through carry on until it is solved.
+    const take = () => { auto = false; frozen = false; pace = 0; setSpinning(false) }
+    // Aims at a style. A throw passes its own yaw, so the cube carries on the way it was going.
+    const aim = (style: string, near = yaw.at) => {
+      const place = round4.indexOf(style)
+      // The top and bottom are turned almost square on, so the face stays upright.
+      yaw.to = nearest(place < 0 ? -0.15 : home.yaw - place * quarter, near)
+      pitch.to = pitches[style] ?? home.pitch
+      resting = style === styles[0] ? twist : 0
+      if (!queue.length) rest.to = resting
+      setSide(style)
+      if (quiet.matches) for (const s of [yaw, pitch, rest]) { s.at = s.to; s.speed = 0 }
+      wake()
+    }
+    controls.current = {
+      show(style) { take(); yaw.damping = 1; aim(style) },
+      spin() {
+        if (quiet.matches || !cube) return
+        auto = true; frozen = false; yaw.speed = 0; resting = twist
+        if (!queue.length) rest.to = twist
+        setSpinning(true); wake()
+      },
+      // Holds everything exactly where it is.
+      stop() { auto = false; frozen = true; pace = 0; yaw.speed = pitch.speed = 0; pitch.to = pitch.at; setSpinning(false) },
+    }
+
+    canvas.addEventListener("pointerdown", (event) => {
+      if (held || event.button !== 0) return
+      held = { id: event.pointerId, x: event.clientX, y: event.clientY, yaw: yaw.at, pitch: pitch.at, moved: false, trail: [] }
+    }, { signal })
+    const span = () => 3.2 / canvas.clientWidth
+    addEventListener("pointermove", (event) => {
+      if (event.pointerId !== held?.id) return
+      const mouse = event.pointerType === "mouse"
+      let x = event.clientX - held.x, y = event.clientY - held.y
+      if (!held.moved) {
+        if (Math.hypot(x, y) < (mouse ? 2 : 10)) return
+        // Start from here, so the cube does not jump by the distance it waited for.
+        canvas.setPointerCapture(event.pointerId)
+        Object.assign(held, { x: event.clientX, y: event.clientY, yaw: yaw.at, pitch: pitch.at, moved: true })
+        x = y = 0; take(); yaw.speed = pitch.speed = 0
+        canvas.dataset.held = ""
+      }
+      held.trail = [...held.trail.filter(({ t }) => event.timeStamp - t < 90), { x: event.clientX, y: event.clientY, t: event.timeStamp }]
+      yaw.at = yaw.to = held.yaw + x * span()
+      // Past straight up or down it gives less and less.
+      const tilt = held.pitch + y * span(), over = Math.max(Math.abs(tilt) - 1.3, 0)
+      pitch.at = pitch.to = Math.sign(tilt) * (Math.min(Math.abs(tilt), 1.3) + 0.4 * (1 - 1 / ((over * 0.55) / 0.4 + 1)))
+      wake()
+    }, { signal })
+    const release = (event: PointerEvent) => {
+      if (event.pointerId !== held?.id) return
+      const { moved, trail } = held, first = trail.find(({ t }) => event.timeStamp - t < 90), end = trail.at(-1)
+      held = null; delete canvas.dataset.held
+      if (!moved) return
+      const time = first && end ? (end.t - first.t) / 1000 : 0
+      const speedX = time > 0.01 ? ((end!.x - first!.x) / time) * span() : 0, speedY = time > 0.01 ? ((end!.y - first!.y) / time) * span() : 0
+      // Go to the side the throw was heading for.
+      const toYaw = yaw.at + speedX * 0.18, toPitch = pitch.at + speedY * 0.12
+      yaw.speed = quiet.matches ? 0 : speedX; pitch.speed = quiet.matches ? 0 : speedY; yaw.damping = 0.85
+      aim(facing(toYaw, toPitch), toYaw)
+    }
+    addEventListener("pointerup", release, { signal })
+    addEventListener("pointercancel", release, { signal })
+    canvas.addEventListener("webglcontextlost", () => { cancelAnimationFrame(frame); cube = null; setReady(false) }, { signal })
+    const setQuiet = () => { setCalm(quiet.matches); if (quiet.matches && auto) { take(); queue = []; turned = 0; cube?.solve(); aim(styles[0]) } }
+    quiet.addEventListener("change", setQuiet, { signal }); setQuiet()
+
+    const size = new ResizeObserver(() => {
+      const scale = Math.min(devicePixelRatio, 2)
+      canvas.width = Math.round(canvas.clientWidth * scale); canvas.height = Math.round(canvas.clientHeight * scale)
+      draw()
+    })
+    let played = false
+    const seen = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      if (visible && !played) { played = true; controls.current?.spin() }
+      else if (visible) wake()
+    }, { threshold: 0.25 })
+    const load = async (src: string) => { const image = new Image(); image.src = src; await image.decode(); return image }
+    Promise.all([load(tiles), load(sheet)]).then(([small, large]) => {
+      if (signal.aborted) return
+      cube = makeCube(canvas, small, large, getComputedStyle(canvas).getPropertyValue("--bw-ink"))
+      if (!cube) return
+      size.observe(canvas); seen.observe(canvas); setReady(true)
+    }).catch(() => { /* The still picture stays. */ })
+    return () => { gone.abort(); size.disconnect(); seen.disconnect(); cancelAnimationFrame(frame) }
+  }, [tiles, sheet])
+
+  return (
+    <div className="ch-cube" data-ready={ready || undefined} data-side={side} data-spinning={spinning || undefined}>
+      <div className="ch-turn">
+        <img src={still} width="1480" height="1400" alt={alt} draggable={false} />
+        <canvas ref={canvasRef} aria-hidden="true" />
+      </div>
+      <div className="ch-sides">
+        <ToggleGroup type="single" variant="filled" spacing={1} value={side} onValueChange={(next) => next && controls.current?.show(next)} aria-label="Style to show" className="grid grid-cols-3 sm:flex sm:flex-wrap sm:justify-center">
+          {styles.map((name) => <ToggleGroupItem key={name} value={name}>{name}</ToggleGroupItem>)}
+        </ToggleGroup>
+        {!calm && <Button variant="secondary" onClick={() => (spinning ? controls.current?.stop() : controls.current?.spin())}>{spinning ? "Stop" : "Spin"}</Button>}
+      </div>
+    </div>
+  )
+}

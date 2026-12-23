@@ -87,7 +87,7 @@ function Toasts({ data }: { data: ShowcaseData["toast"] }) {
   )
 }
 
-type Chapters = { slug: string; name: string }[]
+type Chapters = { href: string; name: string }[]
 
 /* While developing, ?data=worst shows the same components with awkward content. Left out of the built guide. */
 export default function Showcase({ chapters }: { chapters: Chapters }) {
@@ -207,9 +207,9 @@ function Examples({ data, chapters }: { data: ShowcaseData; chapters: Chapters }
       <Cell title="Carousel" tag="Portfolio" use="Drag, swipe or use the arrows." wide>
         <Carousel opts={{ align: "start", skipSnaps: true, breakpoints: { "(prefers-reduced-motion: reduce)": { duration: 0 } } }} aria-label="Guide chapters">
           <CarouselContent>
-            {chapters.map(({ slug, name }, index) => (
-              <CarouselItem key={`${slug}-${index}`} className="basis-56">
-                <a className={`slide paint ${chapterPaint[index % 10]}`} href={`#${slug}`}><code>{String(index + 1).padStart(2, "0")}</code>{name}</a>
+            {chapters.map(({ href, name }, index) => (
+              <CarouselItem key={index} className="basis-56">
+                <a className={`slide paint ${chapterPaint[index % 10]}`} href={href}><code>{String(index + 1).padStart(2, "0")}</code>{name}</a>
               </CarouselItem>
             ))}
           </CarouselContent>

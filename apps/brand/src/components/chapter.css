@@ -50,6 +50,14 @@
   .ch-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ch-pairs b { min-height: 8rem; }
 }
+/* The “try it” examples take the size and spacing of the parts around them. */
+.ch .try-study { padding-block: 5rem; }
+.ch .try-study :is(h3, h4) { font-size: var(--bw-text-h2); letter-spacing: -.01em; }
+.ch .try-sheet, .ch .try-actions { padding: 2rem; }
+.ch .try-status { margin-top: 2rem; font: 600 var(--bw-text-h2) / 1.2 var(--bw-sans); }
+.ch .try-actions { min-height: 11rem; font-size: var(--bw-text-h3); }
+@media (max-width: 48rem) { .ch .try-study { padding-block: 3rem; } .ch .try-sheet, .ch .try-actions { padding: 1.25rem; } }
+
 /* Type and imagery */
 .ch-part a { color: var(--fg); }
 @media (min-width: 48.01rem) { .ch-lead:has(.ch-picture) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
@@ -92,10 +100,19 @@
   .ch-shots { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 }
 @media (max-width: 30rem) { .ch-weights { grid-template-columns: minmax(0, 1fr); } }
-/* Voice. The picture runs to the right edge and stands on the bands below. */
-.ch-lead.bleed { padding-right: 0; padding-bottom: 0; }
-.ch-lead.bleed > div { padding-bottom: 2rem; }
-.ch-lead.bleed .ch-picture { align-self: end; width: min(100%, 84svh, 60rem); }
+/* Voice */
+.ch-lead > astro-island { display: block; min-width: 0; }
+.ch-cube { display: grid; gap: 1rem; justify-items: center; }
+.ch-turn { position: relative; width: min(100%, 62svh, 44rem); aspect-ratio: 1480 / 1400; }
+.ch-turn > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* The still picture stays for screen readers, and comes back if the moving cube cannot run. */
+.ch-turn canvas { opacity: 0; touch-action: pan-y; cursor: grab; }
+.ch-turn canvas[data-held] { cursor: grabbing; }
+.ch-cube[data-ready] canvas { opacity: 1; }
+.ch-cube[data-ready] img { opacity: 0; }
+.ch-sides { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; visibility: hidden; }
+.ch-cube[data-ready] .ch-sides { visibility: visible; }
+.ch-sides > button { min-width: 6.5rem; }
 .ch-tones { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .ch-tones li { padding-bottom: 1.25rem; }
 .ch-tones li:first-child { box-shadow: none; }
@@ -121,10 +138,56 @@
 .voice-result { min-height: 3.1em; font-weight: 600; }
 .ch-part .voice-result p { max-width: none; color: var(--fg); }
 @media (max-width: 48rem) {
-  .ch-lead.bleed > div { padding: 0 4vw 0 0; }
-  .ch-lead.bleed .ch-picture { width: 100%; }
   .ch-tones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ch-says li, .ch-help { grid-template-columns: minmax(0, 1fr); }
   .ch-help li { min-height: 10rem; }
   .voice-result { min-height: 4.65em; }
+}
+/* Messaging. The tagline breaks between its two sentences when there is room. */
+@media (min-width: 48.01rem) { .ch-lead.even:has(.ch-picture) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } }
+.ch-lead.even h1 { text-wrap: wrap; }
+.ch-core span { white-space: nowrap; }
+.ch-lines li { padding-bottom: 1.25rem; }
+.ch-lines li:first-child { box-shadow: none; }
+.ch-bands.ch-lines li > span { min-height: 0; margin: 0 0 .5rem; font-weight: 600; }
+.ch-bands.ch-lines li > small { margin-top: auto; padding-top: 1rem; }
+.ch-core { padding: 7rem 4vw; }
+.ch-core h2 { margin: 0 0 1rem; font: 600 var(--bw-text-body) / 1.4 var(--bw-sans); }
+.ch-core p { margin: 0; max-width: 20ch; font: var(--bw-heading-weight) var(--bw-text-display) / 1.05 var(--bw-heading); letter-spacing: -.025em; }
+.ch-cover { display: grid; place-items: center; padding: clamp(1.5rem, 5vw, 4rem); background: var(--bw-blue); }
+.ch-cover img { display: block; width: 100%; height: auto; box-shadow: var(--bw-shadow-floating); }
+.ch-listings { display: grid; gap: 1rem; }
+.ch-listings li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 2rem; align-items: start; padding: 1.75rem; border-radius: var(--bw-radius-card); background: var(--tile); box-shadow: var(--bw-shadow-raised); }
+.ch-listings strong { font: var(--bw-heading-weight) var(--bw-text-h2) / 1.15 var(--bw-heading); }
+.ch-listings span { color: var(--body); font: var(--bw-text-label) var(--bw-mono); }
+.ch-listings p { grid-column: 1 / -1; max-width: 52ch; }
+@media (max-width: 48rem) { .ch-core { padding-block: 4rem; } .ch-listings li { grid-template-columns: minmax(0, 1fr); } }
+/* Digital */
+.ch-frames { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 17rem); align-items: end; gap: clamp(1rem, 4vw, 3.5rem); padding: clamp(1.25rem, 5vw, 4rem) clamp(1.25rem, 5vw, 4rem) 0; background: var(--bw-ai-orange); }
+.frame { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--bw-radius-card) var(--bw-radius-card) 0 0; background: var(--bw-ink); color: var(--bw-paper); box-shadow: var(--bw-shadow-floating); }
+.frame .bar { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 1.5rem; border-bottom: 1px solid var(--bw-white-55); font-size: var(--bw-text-label); }
+.frame em { font-style: normal; color: var(--bw-ai-orange); }
+.frame > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1rem 2rem; min-height: 21rem; padding: 1.5rem; }
+.frame strong { grid-column: 1 / -1; align-self: center; max-width: 14ch; text-wrap: balance; font: var(--bw-heading-weight) var(--bw-text-h1) / 1.05 var(--bw-heading); letter-spacing: -.02em; }
+.ch-part .frame p { max-width: 32ch; color: inherit; }
+.frame i { padding: .75rem 1rem; border-radius: var(--bw-radius-control); background: var(--bw-ai-orange); color: var(--bw-ink); font-style: normal; font-weight: 600; }
+.frame.narrow > div { grid-template-columns: minmax(0, 1fr); align-content: end; min-height: 26rem; }
+.frame.narrow strong { align-self: end; font-size: var(--bw-text-h2); }
+.frame.narrow i { text-align: center; }
+.ch-post { background: var(--tile); box-shadow: var(--bw-shadow-raised); }
+.ch-post img { display: block; width: 100%; height: auto; }
+.ch-part .ch-post p { max-width: 44ch; padding: 1.5rem; color: var(--fg); font-size: var(--bw-text-h3); line-height: 1.3; }
+.ch-email { padding: 1.75rem; background: var(--tile); box-shadow: var(--bw-shadow-raised); }
+.ch-part .ch-email p { max-width: 52ch; color: var(--fg); }
+.ch-email > p { padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
+.ch-email b { margin-right: .75rem; color: var(--body); font: var(--bw-text-label) var(--bw-mono); }
+.ch-email > div { display: grid; gap: 1.25rem; padding-top: 1.25rem; font-size: var(--bw-text-h3); line-height: 1.4; }
+.ch .dg { margin: 0; }
+.ch-part .dg :is(.big, .name) { color: var(--fg); }
+@media (max-width: 64rem) { .ch-frames { grid-template-columns: minmax(0, 1fr) minmax(0, 13rem); gap: 1rem; padding-inline: 1.25rem; } .frame > div { column-gap: 1rem; } }
+@media (max-width: 48rem) {
+  .ch-frames { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  /* A computer cannot be shown at its real shape in this width, so only the phone is. */
+  .frame.wide { display: none; }
+  .frame.narrow { width: min(100%, 17rem); }
 }

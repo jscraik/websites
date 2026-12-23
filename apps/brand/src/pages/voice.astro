@@ -1,8 +1,11 @@
 ---
 import picture from "@brainwav/brand-kit/assets/opening-voice.webp?url";
+import sheet from "@brainwav/brand-kit/assets/portrait-styles.webp?url";
+import tiles from "@brainwav/brand-kit/assets/portrait-tiles.png?url";
 import { ArrowRight } from "lucide-react";
 import { chapter, pages } from "../guide";
 import Page from "../components/Page.astro";
+import PortraitCube from "../components/PortraitCube";
 import VoiceCheck from "../components/VoiceCheck";
 import "../components/chapter.css";
 
@@ -23,12 +26,12 @@ const tones = [["Tutorial", "Curious", "paper", "ink"], ["Review", "Brief", "ink
   <link slot="head" rel="preload" href={picture} as="image" type="image/webp" />
   <main id="top" class="ch">
     <section class="ch-open" aria-labelledby="chapter-title">
-      <div class="ch-lead bleed paint slate">
+      <div class="ch-lead paint slate">
         <div>
           <p>{name}</p>
           <h1 id="chapter-title">{title}</h1>
         </div>
-        <img class="ch-picture" src={picture} width="1152" height="960" alt="A head in profile, speaking, built from blocks that each hold a word this brand uses, such as check, compare and next step" />
+        <PortraitCube client:idle still={picture} tiles={tiles} sheet={sheet} alt="A puzzle cube, part-way through a turn. Every side is the same portrait of Jamie in a cap, orange glasses and a blue hoodie, each drawn in a different style" />
       </div>
       <ul class="ch-bands ch-tones">
         {tones.map(([when, tone, field, on]) => <li style={`background:var(--bw-${field});color:var(--bw-${on})`}><span>{when}</span><strong>{tone}</strong></li>)}
@@ -82,6 +85,6 @@ const tones = [["Tutorial", "Curious", "paper", "ink"], ["Review", "Brief", "ink
       <div class="bw-reading" set:html={body} />
     </details>
 
-    <a class="ch-next paint ink" href={pages[next.name] ?? `/#${next.slug}`}><span>Next chapter</span><strong>{next.name}<ArrowRight aria-hidden="true" size={40} /></strong></a>
+    <a class="ch-next paint ink" href={next.href}><span>Next chapter</span><strong>{next.name}<ArrowRight aria-hidden="true" size={40} /></strong></a>
   </main>
 </Page>
