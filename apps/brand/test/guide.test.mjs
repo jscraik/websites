@@ -118,6 +118,9 @@ test("links between the design and taste files work inside the guide", () => {
   for (const id of ["design-file", "taste-library", "taste-direction", "taste-decisions"]) assert.ok(shown.includes(`id="${id}"`), id);
   assert.doesNotMatch(shown, /href="[^"#]*\.(md|css|yaml)[#"]/);
   assert.ok([...shown.matchAll(/href="#taste-direction--/g)].length > 40);
+  // A rule the home page doesn't show is linked on the chapter page that does.
+  assert.ok(shown.includes('href="/artwork/#cover-images"'));
+  assert.ok(readFileSync(new URL("artwork/index.html", output), "utf8").includes('id="cover-images"'));
   const ids = [...html.matchAll(/ id="([^"]+)"/g)].map(([, id]) => id);
   assert.equal(new Set(ids).size, ids.length, "Two parts of the page share an id");
 });

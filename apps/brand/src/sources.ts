@@ -3,6 +3,7 @@ import { compiledContent as design } from "@brainwav/brand-kit/design";
 import { compiledContent as direction } from "@brainwav/brand-kit/taste";
 import { compiledContent as references } from "@brainwav/brand-kit/references";
 import { compiledContent as decisions } from "@brainwav/brand-kit/decisions";
+import { guideHref } from "./guide";
 
 const files = [
   { file: "DESIGN.md", id: "design-file", label: "All design decisions (the file agents read)", read: design },
@@ -20,7 +21,7 @@ export const sources = await Promise.all(files.map(async ({ file, id, label, rea
       const [path, heading] = href.split("#");
       // "ui/README.md" and "docs/…/README.md" are other files with the same name.
       const name = path.replace(/^\.\.\/(?=[A-Z])/, "");
-      if (name === "BRAND-GUIDE.md") return `<a href="#${heading ?? "top"}"${rest}>${text}</a>`;
+      if (name === "BRAND-GUIDE.md") return `<a href="${guideHref(heading)}"${rest}>${text}</a>`;
       const target = path ? files.find((other) => other.file === name)?.id : id;
       return target ? `<a href="#${target}${heading ? `--${heading}` : ""}"${rest}>${text}</a>` : `${text} (a file in the repository)`;
     });

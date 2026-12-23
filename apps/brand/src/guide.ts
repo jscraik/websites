@@ -30,6 +30,15 @@ export const moved = { "#colour-lab": "/colour/#colour-lab", "#typography": "/ty
 
 const html = await compiledContent();
 
+// Where a link to one of the guide's headings goes: the page of the chapter that holds it.
+export function guideHref(heading?: string) {
+  if (!heading) return "#top";
+  const at = html.indexOf(`id="${heading}"`);
+  if (at < 0) throw new Error(`The guide has no heading called ${heading}`);
+  const owner = chapters.filter(({ slug }) => html.indexOf(`<h2 id="${slug}"`) <= at).at(-1);
+  return owner ? `${owner.href}#${heading}` : `#${heading}`;
+}
+
 // The finished text around and inside one chapter: before it, its title, what it says, and after it.
 export function chapter(name: string) {
   const at = chapters.findIndex((c) => c.name === name);
