@@ -15,13 +15,15 @@ const CSS_VALUE_PATTERNS = {
   variables: /--[\w-]+\s*:\s*([^;}{]+)/gi,
 };
 
+const isWeb = (url) => url.protocol === "https:" || url.protocol === "http:";
+
 export function urlsFromAttributes(html, attr, documentURL) {
   const urls = [];
   const pattern = new RegExp(`${attr}=["']([^"']+)["']`, "gi");
   for (const match of html.matchAll(pattern)) {
     try {
       const url = new URL(match[1], documentURL);
-      if (url.protocol === "https:" || url.protocol === "http:") urls.push(url);
+      if (isWeb(url)) urls.push(url);
     } catch {
       // Ignore invalid authoring fragments.
     }
@@ -36,7 +38,8 @@ export function urlsFromSrcset(html, documentURL) {
       const raw = candidate.trim().split(/\s+/)[0];
       if (!raw) continue;
       try {
-        urls.push(new URL(raw, documentURL));
+        const url = new URL(raw, documentURL);
+        if (isWeb(url)) urls.push(url);
       } catch {
         // Ignore invalid candidates.
       }
@@ -63,7 +66,8 @@ export function urlsFromCSS(css, stylesheetURL) {
     const raw = match[2];
     if (!raw || raw.startsWith("data:")) continue;
     try {
-      urls.push(new URL(raw, stylesheetURL));
+      const url = new URL(raw, stylesheetURL);
+      if (isWeb(url)) urls.push(url);
     } catch {
       // Ignore invalid CSS URLs.
     }
