@@ -219,24 +219,25 @@ import { Reach } from "./Decisions";
 
   // While held, the element is the pointer. On release it hands over its speed, in px per ms.
   const draggable = (el: HTMLElement, move: (p: Point) => Point, release: (speed: Point) => void) => {
-    let start: Point | null = null, from: Point = { x: 0, y: 0 }, trail: (Point & { t: number })[] = [];
+    let start: (Point & { id: number }) | null = null, from: Point = { x: 0, y: 0 }, trail: (Point & { t: number })[] = [];
     el.addEventListener("pointerdown", (event) => {
       if (start || event.button) return;
       el.setPointerCapture(event.pointerId);
       from = where(el);
       el.getAnimations().forEach((a) => a.cancel());
       place(el, from);
-      start = { x: event.clientX, y: event.clientY };
-      trail = [{ ...start, t: event.timeStamp }];
+      start = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      trail = [{ x: start.x, y: start.y, t: event.timeStamp }];
       el.dataset.held = "";
     });
     el.addEventListener("pointermove", (event) => {
-      if (!start || !el.hasPointerCapture(event.pointerId)) return;
+      if (event.pointerId !== start?.id) return;
       place(el, move({ x: from.x + event.clientX - start.x, y: from.y + event.clientY - start.y }));
       trail = [...trail.filter((p) => event.timeStamp - p.t < 100), { x: event.clientX, y: event.clientY, t: event.timeStamp }];
     });
     const end = (event: PointerEvent) => {
-      if (!start) return;
+      // Only the finger that picked it up can let it go.
+      if (event.pointerId !== start?.id) return;
       start = null;
       delete el.dataset.held;
       const first = trail[0], last = trail[trail.length - 1], time = last.t - first.t;
