@@ -1,5 +1,7 @@
 # Taste library
 
+Open [style-at-a-glance.png](style-at-a-glance.png) before you design anything, and look at it. It shows Jamie’s taste in one picture, using artwork from the current brand guide.
+
 Jamie’s selections · 67 studies, including five based on exports alone
 
 **Jamie’s signature.** A calm editorial interface gives one intricate, computationally expressive piece of work room to draw the eye. Start with the [creative brief](DIRECTION.md#my-creative-direction). Check [what Jamie chose and turned down](DECISIONS.md) before carrying a reference into a design.

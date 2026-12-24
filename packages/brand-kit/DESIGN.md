@@ -164,6 +164,16 @@ type:
 
 **Status: draft for Jamie to approve.** Read this before building any page or component.
 
+## Look at this first
+
+Open [style-at-a-glance.png](taste/style-at-a-glance.png) before you design anything, and look at it. It shows Jamie’s taste in one picture, using artwork from the current brand guide.
+
+If you cannot view pictures, this is what it shows: a calm page of square blocks on a ruled grid, in flat orange, blue, near-black, dark grey and off-white. Neighbouring blocks never share a colour. Large Newsreader headings sit beside one detailed object: a ripple of keyboard characters, a puzzle cube carrying Jamie’s portrait, a glossy parcel, an orange “AI” made of characters, or letters made of dots.
+
+- The picture gives the feeling. This file gives the exact values and wins if they differ.
+- Use the style, not copies of these objects. Each new page needs its own subject.
+- Check [what Jamie chose and turned down](taste/DECISIONS.md) before suggesting a direction. [DIRECTION.md](taste/DIRECTION.md) explains the thinking.
+
 ## How to use this file
 
 - Build from the decisions under **Decided**.
