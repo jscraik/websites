@@ -269,7 +269,7 @@ toggle-group:
       instead: Links in a `nav`
     - when: Nothing on the page changes when you choose
       why: It suggests a different view is about to appear.
-      instead: radio for one of several, checkbox for any number, or toggle for one setting
+      instead: radio-group for one of several, checkbox for any number, or toggle for one setting
   example: |
     <ToggleGroup type="single" defaultValue="work" aria-label="Section">
       <ToggleGroupItem value="work">Work</ToggleGroupItem>
@@ -286,7 +286,7 @@ use-form:
     const form = useForm({ initial: { name: "Jamie" }, validate: () => ({}), onSubmit: save, keep: true })
 
 # Added 23 December 2026. Drafts until Jamie confirms them.
-radio:
+radio-group:
   replaces: ['input:radio']
   use: One choice from a few, where all of them stay in view. Wrap each in `Choice`.
   not:
@@ -297,7 +297,10 @@ radio:
       why: A radio reads as an answer to a question, not as a change of view.
       instead: toggle-group
   example: |
-    <Choice control={<Radio name="how-often" value="daily" defaultChecked />}>Daily</Choice>
+    <RadioGroup aria-label="How often" defaultValue="daily">
+      <Choice control={<RadioGroupItem value="daily" />}>Daily</Choice>
+      <Choice control={<RadioGroupItem value="weekly" />}>Weekly</Choice>
+    </RadioGroup>
 
 slider:
   replaces: ['input:range']
@@ -308,9 +311,10 @@ slider:
       instead: input with type="number"
     - when: There are only a few choices with names
       why: The names are hidden until the thumb reaches them.
-      instead: radio
+      instead: radio-group
   example: |
-    <label>Printed width: {width} mm<Slider min={20} max={400} value={width} onChange={(event) => setWidth(event.target.valueAsNumber)} /></label>
+    <Slider aria-label="Printed width" aria-valuetext={width + " mm"} min={20} max={400}
+      value={[width]} onValueChange={([next]) => setWidth(next)} />
 
 choice:
   use: A checkbox or radio with its words, and an optional hint, in one row that all presses.

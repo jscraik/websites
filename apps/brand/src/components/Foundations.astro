@@ -1,6 +1,6 @@
 ---
 import "./foundation-examples.css";
-import { Radio } from "@brainwav/brand-kit/ui/radio";
+import IconSizes from "./IconSizes";
 // The decided basics, shown, followed by the files they come from.
 import { sources } from "../sources";
 import { frontmatter as design } from "@brainwav/brand-kit/design";
@@ -31,14 +31,7 @@ const icons = [
     <div class="fd-cell paint ink">
       <h3 id="icon-sizes">Icon sizes</h3>
       <p>Switch sizes and watch the labels stay put. Each Lucide icon starts on the same grid.</p>
-      <fieldset class="sizes">
-        <legend>Where will the icon appear?</legend>
-        {[16, 18, 24].map((s) => <label>
-          <Radio name="icon-size" value={s} defaultChecked={s === 24} />
-          {s === 16 ? "In a button" : s === 18 ? "In a link" : "On its own row"}
-          <span>{s} px</span>
-        </label>)}
-      </fieldset>
+      <IconSizes client:load />
       <Measurements values={[["Icon size", "24 px"], ["Grid", "24 px"], ["Stroke", "2 px"]]} />
     </div>
     <ul class="icons paint ink" aria-label="Lucide icons with labels">
@@ -79,13 +72,6 @@ const icons = [
   </div>
 </section>
 <script>
-  const iconSizes = document.querySelector<HTMLFieldSetElement>(".sizes")!;
-  const iconReading = iconSizes.parentElement!.querySelector("dd")!;
-  function showIconSize() {
-    iconReading.textContent = iconSizes.querySelector<HTMLInputElement>(":checked")!.value + " px";
-  }
-  iconSizes.addEventListener("change", showIconSize);
-  showIconSize();
   // A link into a closed file opens it first. Some browsers do this themselves; this covers the rest.
   const reveal = () => {
     const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));

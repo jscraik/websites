@@ -22,7 +22,9 @@ test("example shortcuts reach unique targets and the size study starts at 24 px"
     assert.ok(links.length >= 3)
     for (const [, href] of links) assert.ok(href.startsWith("#") ? html.includes(` id="${href.slice(1)}"`) : Object.values(routes).includes(href.split("/")[1]), href)
   }
-  assert.equal(html.match(/name="icon-size"/g)?.length, 3)
+  const sizes = html.split('id="icon-context"')[1].split("</fieldset>")[0]
+  assert.equal(sizes.match(/role="radio"/g)?.length, 3)
+  assert.match(sizes, /<button(?=[^>]*role="radio")(?=[^>]*value="24")[^>]*aria-checked="true"/)
   assert.match(html, /<input(?=[^>]*name="icon-size")(?=[^>]*value="24")[^>]*checked/)
 })
 
@@ -32,7 +34,7 @@ test("icon construction offers the size proofs and starts with the full icon and
   assert.equal(study.match(/name="icon-field"/g)?.length, 3)
   assert.match(study, /<img[^>]*width="1024"[^>]*alt="brAInwav icon · Full neuron"/)
   assert.match(study, /viewBox="0 0 1024 1024"/)
-  assert.equal(study.match(/<circle /g)?.length, 4)
+  assert.equal(study.split('viewBox="0 0 1024 1024"')[1].split("</svg>")[0].match(/<circle /g)?.length, 4)
   assert.match(study, /data-actual="false"/)
 })
 
@@ -148,7 +150,7 @@ test("comparisons expose labelled choices and a live result for the sample form"
     assert.ok(choices.length >= 2, "Restore the choices for " + name);
     assert.equal(choices.filter(choice => choice.includes("checked")).length, 1, name);
   }
-  assert.match(html, /type="range"[^>]*aria-valuetext="24 pixels"/);
+  assert.match(html, /<span(?=[^>]*role="slider")(?=[^>]*aria-label="Gutter")[^>]*aria-valuetext="24 pixels"/);
   assert.match(html, /for="sample-version"/);
   assert.match(html, /aria-describedby="sample-result"/);
   assert.match(html, /role="status" id="sample-result"/);

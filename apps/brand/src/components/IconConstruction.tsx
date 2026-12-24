@@ -1,4 +1,4 @@
-import { Radio } from "@brainwav/brand-kit/ui/radio"
+import { RadioGroup, RadioGroupItem } from "@brainwav/brand-kit/ui/radio-group"
 import { useState } from "react"
 import { Toggle } from "@brainwav/brand-kit/ui/toggle"
 import "./icon-construction.css"
@@ -36,18 +36,22 @@ export default function IconConstruction({ icon, small, ring }: { icon: string; 
       <fieldset>
         <legend>Icon size (px)</legend>
         <div className="icon-sizes">
-          {sizes.map(n => <label key={n}>
-            <Radio name="icon-width" checked={size === n} onChange={() => setSize(n)} />
-            {n}
-          </label>)}
+          <RadioGroup className="flex flex-wrap" aria-label="Icon size (px)" name="icon-width" value={String(size)} onValueChange={next => setSize(Number(next))}>
+            {sizes.map(n => <label key={n}>
+              <RadioGroupItem value={String(n)} />
+              {n}
+            </label>)}
+          </RadioGroup>
         </div>
       </fieldset>
       <fieldset>
         <legend>Background</legend>
-        {fields.map(name => <label key={name}>
-          <Radio name="icon-field" checked={field === name} onChange={() => setField(name)} />
-          {name}
-        </label>)}
+        <RadioGroup className="flex flex-wrap" aria-label="Background" name="icon-field" value={String(field)} onValueChange={setField}>
+          {fields.map(name => <label key={name}>
+            <RadioGroupItem value={String(name)} />
+            {name}
+          </label>)}
+        </RadioGroup>
       </fieldset>
       <fieldset>
         <legend>Construction guides</legend>

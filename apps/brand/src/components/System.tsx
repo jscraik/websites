@@ -38,7 +38,7 @@ function Sample({ ink, surface, theme }: { ink: string; surface: string; theme: 
 }
 
 function Part({ title, children }: { title: string; children: React.ReactNode }) {
-  return <div className="grid content-start gap-3 border-t border-border px-[4vw] py-10"><h3>{title}</h3>{children}</div>
+  return <div className="grid content-start gap-3 border-t border-border px-6 md:px-12 py-10"><h3>{title}</h3>{children}</div>
 }
 
 export default function ColourTable() {
@@ -50,7 +50,7 @@ export default function ColourTable() {
   }, [])
 
   return (
-      <div className="overflow-x-auto px-[4vw] py-10" tabIndex={0} role="region" aria-label="Text colours on each surface">
+      <div className="overflow-x-auto px-6 md:px-12 py-10" tabIndex={0} role="region" aria-label="Text colours on each surface">
         <table className="w-full border-collapse">
           <thead><tr><th scope="col" className="text-left">Job</th>{surfaces.map(([name]) => <th scope="col" key={name} className="text-left">{name}</th>)}</tr></thead>
           <tbody>
@@ -99,7 +99,7 @@ export function Fields() {
         </Part>
         <Part title="Checkbox">
           {[["Run local checks", { defaultChecked: true }], ["Test the installed build", {}], ["Publish (not available)", { disabled: true }]].map(([text, props], i) => (
-            <Label key={i} className="flex min-h-11 items-center gap-2"><Checkbox {...(props as object)} />{text as string}</Label>
+            <Label key={i} className="flex min-h-11 items-center"><Checkbox {...(props as object)} />{text as string}</Label>
           ))}
         </Part>
         <Part title="Toggle and separator">

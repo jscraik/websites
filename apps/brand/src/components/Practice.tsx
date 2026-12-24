@@ -1,4 +1,4 @@
-import { Radio } from "@brainwav/brand-kit/ui/radio"
+import { RadioGroup, RadioGroupItem } from "@brainwav/brand-kit/ui/radio-group"
 import { Slider } from "@brainwav/brand-kit/ui/slider"
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { Button } from "@brainwav/brand-kit/ui/button"
@@ -13,10 +13,12 @@ export function Options({ title, values, value, change }: {
 }) {
   const name = "study-" + title.toLowerCase().replaceAll(" ", "-")
   return <fieldset className="try-options"><legend>{title}</legend>
-    {values.map((label, index) => <label key={label}>
-      <Radio name={name} checked={value === index} onChange={() => change(index)} />
-      {label}
-    </label>)}
+    <RadioGroup className="flex flex-wrap" aria-label={title} name={name} value={String(value)} onValueChange={next => change(Number(next))}>
+      {values.map((label, index) => <label key={label}>
+        <RadioGroupItem value={String(index)} />
+        {label}
+      </label>)}
+    </RadioGroup>
   </fieldset>
 }
 
@@ -135,7 +137,7 @@ function Gutter() {
   const size = [8, 24, 32, 48, 64][step]
   return <Study level="h3" title="How much room is left for the title?" hint="The frame fits your screen up to 480 px. Start with the proposed 24 px gutter and watch where the last word wraps.">
     <label className="try-slider">Gutter · {size} px per side
-      <Slider min="0" max="4" value={step} aria-valuetext={size + " pixels"} onChange={e => change(e.target.valueAsNumber)} />
+      <Slider min={0} max={4} value={[step]} onValueChange={([next]) => change(next)} aria-label="Gutter" aria-valuetext={size + " pixels"} />
     </label>
     <output>Title width · {width ?? "…"} px</output>
     <div ref={frame} className="try-frame" style={{ paddingInline: size }}><div>Check the installed version</div></div>
@@ -208,17 +210,19 @@ function SpacingScale() {
     </div>
     <fieldset aria-labelledby="scale-title">
       <div className="spacing-row" aria-hidden="true"><span>Value</span><span>Actual size</span><span>Suggested use</span></div>
-      {spacingSteps.map(([size, use]) => <label key={size} className="spacing-row" onFocus={event => {
-        // Native radio navigation cannot see the sticky example covering a row.
-        const preview = specimen.current
-        if (!preview || getComputedStyle(preview).position !== "sticky") return
-        const overlap = preview.getBoundingClientRect().bottom - event.currentTarget.getBoundingClientRect().top
-        if (overlap > 0) window.scrollBy({ top: -overlap - 4, behavior: "instant" })
-      }}>
-        <span><Radio name="spacing-step" value={size} checked={gap === size} onChange={() => setGap(size)} />{size} px</span>
-        <i aria-hidden="true" style={{ width: size }} />
-        <span>{use}</span>
-      </label>)}
+      <RadioGroup aria-label="Spacing step" name="spacing-step" value={String(gap)} onValueChange={next => setGap(Number(next))}>
+        {spacingSteps.map(([size, use]) => <label key={size} className="spacing-row" onFocus={event => {
+          // Keyboard navigation cannot see the sticky example covering a row.
+          const preview = specimen.current
+          if (!preview || getComputedStyle(preview).position !== "sticky") return
+          const overlap = preview.getBoundingClientRect().bottom - event.currentTarget.getBoundingClientRect().top
+          if (overlap > 0) window.scrollBy({ top: -overlap - 4, behavior: "instant" })
+        }}>
+          <span><RadioGroupItem value={String(size)} />{size} px</span>
+          <i aria-hidden="true" style={{ width: size }} />
+          <span>{use}</span>
+        </label>)}
+      </RadioGroup>
     </fieldset>
   </div>
 }

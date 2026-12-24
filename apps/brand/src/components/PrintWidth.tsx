@@ -26,7 +26,7 @@ export default function PrintWidth({ art }: { art: string }) {
       </div>
       <div className="answer" role="status"><strong>{use}</strong><p>{why}</p></div>
       <label>Printed width: {width} mm
-        <Slider min={smallest} max={largest} step={1} value={width} onChange={(event) => setWidth(+event.target.value)} />
+        <Slider min={smallest} max={largest} step={1} value={[width]} onValueChange={([next]) => setWidth(next)} aria-label="Printed width" aria-valuetext={width + " mm"} />
         <span className="zones" aria-hidden="true" style={{ gridTemplateColumns: zones.map(({ steps }) => `${steps}fr`).join(" ") }}>
           {zones.map(({ fit: zone, label }) => <span key={zone} data-on={zone === fit || undefined}>{label}</span>)}
         </span>

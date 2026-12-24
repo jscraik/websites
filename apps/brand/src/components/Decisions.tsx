@@ -29,7 +29,7 @@ export function Composition() {
   return <Exercise id="proportion" title="How much room does the title need?" hint="Keep the words and artwork fixed. Compare the line breaks, then check how much of the wave you can still see.">
     <Options title="Text share" values={["Equal", "Golden ratio", "Two thirds"]} value={[50,61.8,66.7].indexOf(split)} change={i => setSplit([50,61.8,66.7][i])} />
     <label className="ratio-slider">Text {split}% · Artwork {Number((100-split).toFixed(1))}%
-      <Slider min="35" max="75" step="0.1" value={split} onChange={e => setSplit(e.target.valueAsNumber)} />
+      <Slider min={35} max={75} step={0.1} value={[split]} onValueChange={([next]) => setSplit(next)} aria-label="Text width" aria-valuetext={split + "%"} />
     </label>
     <div className="flex flex-wrap gap-2">
       <Toggle variant="filled" pressed={grid} onPressedChange={setGrid}>Grid</Toggle>

@@ -6,6 +6,8 @@ This repository is an Astro portfolio site. Canonical implementation lives in `s
 
 ## Workspace boundary
 
+The root dev dependencies include `@shadcn/lint` and Oxlint for the private guide. `npm run brand:check` runs the React rules and the repository checks for Astro, CSS and shared controls. `npm run test:brand` includes both checks in the CircleCI brand job.
+
 The repository root owns the portfolio and the single npm lockfile. The private Astro preview in `apps/brand` consumes `@brainwav/brand-kit` from `packages/brand-kit`. Run `npm run test:brand` for its built output. Only root `dist/` belongs to the portfolio release.
 
 ## Read Before Changing Shared Workflow

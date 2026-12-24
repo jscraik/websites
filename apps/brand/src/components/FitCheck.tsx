@@ -30,7 +30,7 @@ export default function FitCheck({ neuron, icon, ring }: { neuron: string; icon:
       </div>
       <div className="answer" role="status"><strong>{use}</strong><p>{why}</p></div>
       <label>Space: {space} px wide
-        <Slider min={smallest} max={largest} step={8} value={space} onChange={(event) => setSpace(+event.target.value)} />
+        <Slider min={smallest} max={largest} step={8} value={[space]} onValueChange={([next]) => setSpace(next)} aria-label="Available space" aria-valuetext={space + " px"} />
         <span className="zones" aria-hidden="true" style={{ gridTemplateColumns: zones.map(({ steps }) => `${steps}fr`).join(" ") }}>
           {zones.map(({ fit: zone, label }) => <span key={zone} data-on={zone === fit || undefined}>{label}</span>)}
         </span>

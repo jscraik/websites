@@ -1,4 +1,4 @@
-import { Radio } from "@brainwav/brand-kit/ui/radio"
+import { RadioGroup, RadioGroupItem } from "@brainwav/brand-kit/ui/radio-group"
 import { useState } from "react"
 import { Toggle } from "@brainwav/brand-kit/ui/toggle"
 import "./icon-platforms.css"
@@ -61,9 +61,11 @@ export default function IconPlatforms({ icon, small, ring }: { icon: string; sma
     <div className="platform-controls">
       <fieldset>
         <legend>Compare the same canvas size</legend>
-        {[16, 24, 32, 48].map(n => <label key={n}>
-          <Radio name="platform-size" checked={size === n} onChange={() => setSize(n)} />{n} px
-        </label>)}
+        <RadioGroup className="flex flex-wrap" aria-label="Compare the same canvas size" name="platform-size" value={String(size)} onValueChange={next => setSize(Number(next))}>
+          {[16, 24, 32, 48].map(n => <label key={n}>
+            <RadioGroupItem value={String(n)} />{n} px
+          </label>)}
+        </RadioGroup>
       </fieldset>
       <Toggle variant="filled" pressed={dark} onPressedChange={setDark}>Dark background</Toggle>
     </div>

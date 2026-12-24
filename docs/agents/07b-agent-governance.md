@@ -31,6 +31,8 @@ coordinator owns scope reconciliation, validation evidence, and delivery.
 
 ## Local brand preview
 
+The root dev dependencies include `@shadcn/lint` and Oxlint for the private guide. `npm run brand:check` runs the React rules and the repository checks for Astro, CSS and shared controls. `npm run test:brand` includes both checks in the CircleCI brand job.
+
 For changes in `apps/brand` or `packages/brand-kit`, run `npm run test:brand`
 from the root. Report the guide checks separately from portfolio validation.
 When the root workspace or lockfile changes, build both with `npm run build:all`.
