@@ -1,5 +1,6 @@
 import { useLayoutEffect, useState } from "react"
 import { CircleCheck, TriangleAlert } from "lucide-react"
+import { Skeleton } from "@brainwav/brand-kit/ui/skeleton"
 import { StudyChoice } from "./StudyChoice"
 
 type Roles = Record<string, { light: string; dark: string }>
@@ -10,7 +11,7 @@ function PaletteValue({ token }: { token: string }) {
   useLayoutEffect(() => {
     update(getComputedStyle(document.documentElement).getPropertyValue("--bw-" + token).trim())
   }, [token])
-  return <code>{token} · {value}</code>
+  return <code>{token} · {value || <Skeleton>0000000</Skeleton>}</code>
 }
 
 function TokenProof({ roles, job, dark }: { roles: Roles; job: string; dark: boolean }) {

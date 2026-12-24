@@ -334,7 +334,7 @@
 .ch-share label > button { margin-top: .125rem; }
 .ch-share strong { display: block; }
 .ch-share .tick { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; padding: 1.5rem; }
-.ch-share .tick > div { display: grid; margin: auto; }
+.ch-share .tick > div { display: grid; width: 100%; margin: auto; }
 .ch-share .tick img { grid-area: 1 / 1; width: 100%; height: auto; }
 .ch-share .tick img:first-child { opacity: .2; }
 @media (prefers-reduced-motion: no-preference) { .ch-share .tick img { transition: clip-path 250ms var(--bw-ease-out); } }

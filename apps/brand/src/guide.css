@@ -25,7 +25,8 @@ body { padding-left: 3.5rem; }
 .lead { --right: 3.4rem; --up: 3.75rem; --reach: 68cqw; position: relative; isolation: isolate; }
 .lead::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ripple) right -9rem bottom -4.5rem / 62rem auto no-repeat; mask: radial-gradient(var(--reach) calc(var(--reach) / 2) at calc(100% - var(--right)) calc(100% - var(--up)), var(--bw-ink) 38%, color-mix(in srgb, var(--bw-ink) 20%, transparent) 66%, transparent); pointer-events: none; }
 @media (max-width: 48rem) { .lead { --up: 1.85rem; --reach: 60cqw; } .lead::before { background-position: right -5rem bottom -3.75rem; background-size: 42rem auto; } }
-.art { grid-column: 4 / span 3; grid-row: 1 / span 2; background: var(--bw-artwork-black) center / contain no-repeat; }
+.art { grid-column: 4 / span 3; grid-row: 1 / span 2; position: relative; background: var(--bw-artwork-black); color: var(--bw-paper); }
+.art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 /* Continue the same print across the seam, fading before the wordmark. */
 @media (min-width: 64.01rem) {
   .lead { z-index: 1; }
@@ -56,7 +57,7 @@ small { font-size: var(--bw-text-label); }
 /* These tiles show the picture that opens their chapter. */
 .sp > img { display: block; flex: 0 1 auto; width: 100%; min-width: 0; min-height: 0; height: auto; object-fit: contain; }
 .type img { margin-bottom: 16px; object-position: left bottom; }
-.voice-cell { position: relative; display: grid; min-width: 0; }
+.voice-cell { position: relative; display: grid; min-width: 0; color: var(--bw-paper); }
 .voice-cell > astro-island { position: absolute; inset: 3.25rem 0 .5rem; display: grid; pointer-events: none; }
 .voice-cell .ch-cube { position: relative; display: grid; place-items: center; min-height: 0; }
 .voice-cell .ch-turn { position: relative; height: 100%; max-width: 100%; aspect-ratio: 1480 / 1400; }
@@ -319,9 +320,11 @@ body:has(> #top .mosaic) > header .site button[aria-pressed="true"]::before {
 .band p { max-width: 38ch; margin: 0 0 1rem; text-wrap: pretty; }
 .band a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-weight: 600; }
 .band a svg { flex: none; }
-.band .picture { display: grid; place-items: center; }
+.band .picture { --tall: 26rem; display: grid; place-items: center; }
 .band .picture > * { display: block; width: auto; max-width: 100%; height: auto; max-height: 26rem; }
 .band .picture > svg { width: 100%; }
+/* Sized from its shape, so it has its full space before it arrives. */
+.band .picture > img { width: min(100%, var(--tall) * var(--shape)); }
 .band .picture > astro-island { width: 100%; max-height: none; }
 .band .ch-cube { position: relative; display: grid; justify-items: center; }
 .band .ch-turn { position: relative; width: min(100%, 38rem); aspect-ratio: 1480 / 1400; }
@@ -332,7 +335,7 @@ body:has(> #top .mosaic) > header .site button[aria-pressed="true"]::before {
 .mosaic .sp > svg { flex: 0 1 auto; width: 100%; min-height: 0; }
 @media (max-width: 48rem) {
   .band { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: 3rem; }
-  .band .picture { order: -1; justify-items: start; }
+  .band .picture { --tall: 17rem; order: -1; justify-items: start; }
   .band .picture > * { max-height: 17rem; }
   .band .picture > svg { width: min(100%, 20rem); }
 }

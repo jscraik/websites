@@ -336,3 +336,18 @@ form-status:
       instead: toaster
   example: |
     <FormStatus status={form.status} sent="Saved." failed="That didn’t save. Try again." />
+
+skeleton:
+  use: Words that arrive after the page does. It holds their exact space, so nothing moves when they appear.
+  not:
+    - when: The content is already in the page's HTML
+      why: Covering finished content makes a fast page feel slow.
+      instead: the content itself
+    - when: The wait has ended with nothing to show, or an error
+      why: A skeleton promises that something is still coming.
+      instead: form-status, or a sentence that says what to do next
+    - when: A picture is still loading
+      why: The page already marks waiting pictures with rings of dots.
+      instead: an img with its width and height
+  example: |
+    <code>{value || <Skeleton>0000000</Skeleton>}</code>

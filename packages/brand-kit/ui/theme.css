@@ -105,6 +105,25 @@
 /* A form's answer arrives after a wait, so it fades in. Nothing moves. */
 [data-slot="form-note"] { transition: opacity 150ms var(--bw-ease-out); }
 @starting-style { [data-slot="form-note"] { opacity: 0; } }
+/* Skeletons wait 300 ms before they show, so a quick load never flashes. Then they breathe slowly. */
+[data-slot="skeleton"] { background: color-mix(in oklch, currentColor 55%, transparent); -webkit-text-fill-color: transparent; }
+[data-slot="skeleton"] { opacity: .32; animation: bw-wait-in 200ms 300ms var(--bw-ease-out) backwards; }
+/* A picture still on its way is rings of dots, in the colour of the words around it. Page.astro marks it and clears the mark.
+   Only large ones, marked "ripple", spread outwards: a page of small ones all moving would be too busy. */
+@property --bw-ring { syntax: "<length>"; inherits: false; initial-value: 48px; }
+img[data-waiting], astro-island[data-waiting] img {
+  opacity: .55;
+  background: radial-gradient(circle, currentColor 2.2px, transparent 2.7px) center / 9px 9px;
+  mask-image: repeating-radial-gradient(circle, rgb(0 0 0 / 1) calc(var(--bw-ring) - 48px), rgb(0 0 0 / .2) calc(var(--bw-ring) - 24px), rgb(0 0 0 / 1) var(--bw-ring));
+  animation: bw-wait-in 200ms 300ms var(--bw-ease-out) backwards;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="skeleton"] { animation: bw-wait-in 200ms 300ms var(--bw-ease-out) backwards, bw-wait 1600ms 500ms ease-in-out infinite; }
+  img[data-waiting="ripple"], astro-island[data-waiting="ripple"] img { animation: bw-wait-in 200ms 300ms var(--bw-ease-out) backwards, bw-ripple 1800ms linear infinite; }
+}
+@keyframes bw-wait-in { from { opacity: 0; } }
+@keyframes bw-wait { 50% { opacity: .16; } }
+@keyframes bw-ripple { to { --bw-ring: 96px; } }
 /* !important because a `font` shorthand would otherwise reset it. */
 code, output, td, time { font-variant-numeric: tabular-nums !important; }
 .bw-reading :where(p, li) { max-width: 65ch; }

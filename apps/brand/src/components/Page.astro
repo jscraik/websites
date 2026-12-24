@@ -93,6 +93,18 @@ const examples = [
     <script is:inline>
       // iOS only shows :active styles once the page listens for touches.
       document.addEventListener("touchstart", () => {}, { passive: true });
+      // Pictures still on their way show rings of dots until they arrive, or fail and show their description.
+      // The rings move on large ones only. Every width is read before anything is marked, so the page is laid out once.
+      // React checks its own pictures, so there the mark goes on the island around them. The first to arrive
+      // clears it, because an island can also hold a picture for another screen size that never loads.
+      [...document.querySelectorAll("img")].map((picture) => [picture, picture.clientWidth >= 240 ? "ripple" : ""]).forEach(([picture, look]) => {
+        if (picture.complete && (picture.naturalWidth || picture.loading !== "lazy")) return;
+        const mark = picture.closest("astro-island") ?? picture;
+        mark.dataset.waiting ||= look;
+        const settle = () => { delete mark.dataset.waiting; };
+        picture.addEventListener("load", settle);
+        picture.addEventListener("error", settle);
+      });
       const root = document.documentElement, theme = document.querySelector(".theme"), sites = document.querySelectorAll(".site button");
       const tint = () => { document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.querySelector("header")).backgroundColor; };
       tint();

@@ -3,7 +3,10 @@
 .mt-wave use { fill: var(--bw-ai-orange); clip-path: inset(0 0 0 89%); }
 #motion .show-intro p { flex: 1 1 28ch; text-wrap: pretty; }
 #motion .show-intro strong { display: block; }
-.mt-controls:not([hidden]) { display: grid; grid-template-columns: auto auto; gap: .5rem; }
+.mt-controls { display: grid; grid-template-columns: auto auto; gap: .5rem; }
+/* They need the script, so they keep their space until it runs. With reduced motion they never appear. */
+.mt-controls[hidden] { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .mt-controls[hidden] { display: none; } }
 .mt-speed { grid-column: 1 / -1; font: var(--bw-text-label) var(--bw-mono); text-align: center; }
 #motion [data-replay] { background: var(--bw-ai-orange); color: var(--bw-ink); }
 #motion .mt-controls button:focus-visible { outline: 2px solid var(--bw-paper); outline-offset: 3px; }

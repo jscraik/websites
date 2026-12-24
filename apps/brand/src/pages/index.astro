@@ -61,13 +61,13 @@ const tiles = [
       addEventListener("hashchange", follow);
     </script>
   </Fragment>
-  <main id="top" style={`--art:url(${neuron})`}>
+  <main id="top">
     <nav class="mosaic" aria-label="Guide chapters" style={`--ripple:url(${ripple})`}>
       <div class="lead">
         <h1>Build with AI.<br />Know what worked.</h1>
         <p>Explore the type, colour and voice that connect Jamie’s portfolio and the brAInwav studio.</p>
       </div>
-      <div class="art" aria-hidden="true" style="background-image:var(--art)"></div>
+      <div class="art" aria-hidden="true"><img src={neuron} width="1024" height="1024" alt="" /></div>
       {tiles.map(({ href, name, kind }) => {
         const link = <a class={kind} href={href}>
           <span class="t">{name}</span>
@@ -101,15 +101,15 @@ const tiles = [
               <div class="picture" aria-hidden={["Voice", "Purpose", "Art Direction"].includes(name) ? undefined : "true"}>
                 {name === "Art Direction" && <ReleasePreview />}
                 {name === "Purpose" && <PurposeExample />}
-                {name === "Positioning" && <img src={parcel.src} width={parcel.width} height={parcel.height} loading="lazy" alt="" />}
-                {name === "Artwork" && <img src={neuron} width="1024" height="1024" loading="lazy" alt="" />}
+                {name === "Positioning" && <img src={parcel.src} width={parcel.width} height={parcel.height} style={`--shape:${parcel.width / parcel.height}`} loading="lazy" alt="" />}
+                {name === "Artwork" && <img src={neuron} width="1024" height="1024" style={`--shape:${1024 / 1024}`} loading="lazy" alt="" />}
                 {name === "Colour" && <DotRing />}
-                {name === "Type and imagery" && <img src={openType} width="1120" height="740" loading="lazy" alt="" />}
+                {name === "Type and imagery" && <img src={openType} width="1120" height="740" style={`--shape:${1120 / 740}`} loading="lazy" alt="" />}
                 {name === "Voice" && <PortraitCube client:visible={{ rootMargin: "400px" }} tile still={openVoice} tiles={voiceTiles} sheet={voiceSheetLarge} alt="" />}
-                {name === "Messaging" && <img src={openMessaging} width="1152" height="864" loading="lazy" alt="" />}
+                {name === "Messaging" && <img src={openMessaging} width="1152" height="864" style={`--shape:${1152 / 864}`} loading="lazy" alt="" />}
                 {name === "Digital" && <DotScreen />}
-                {name === "Handover" && <img src={openHandover} width="1152" height="864" loading="lazy" alt="" />}
-                {name === "Print and presentations" && <img src={openPrint.src} width={openPrint.width} height={openPrint.height} loading="lazy" alt="" />}
+                {name === "Handover" && <img src={openHandover} width="1152" height="864" style={`--shape:${1152 / 864}`} loading="lazy" alt="" />}
+                {name === "Print and presentations" && <img src={openPrint.src} width={openPrint.width} height={openPrint.height} style={`--shape:${openPrint.width / openPrint.height}`} loading="lazy" alt="" />}
               </div>
             </section>
           </>

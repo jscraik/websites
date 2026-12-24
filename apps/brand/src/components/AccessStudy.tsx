@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react"
 import { CircleCheck, CircleX, LoaderCircle, TriangleAlert } from "lucide-react"
 import { Button } from "@brainwav/brand-kit/ui/button"
+import { Skeleton } from "@brainwav/brand-kit/ui/skeleton"
 import { Toggle } from "@brainwav/brand-kit/ui/toggle"
 import { StudyChoice } from "./StudyChoice"
 import { light } from "./System"
@@ -25,7 +26,7 @@ function Contrast() {
     <h3>Can you read the label?</h3>
     <StudyChoice label="Text on the page" value={tone} choose={set} items={["Main", "Quiet", "Action fill"]} />
     <span className="lab-swatch" ref={ref} style={{ color: `var(--bw-${role})` }}>Compare the installed version</span>
-    <p role="status">{ratio > 0 && `${ratio.toFixed(2)}:1 · ${ratio >= 4.5 ? "Meets" : "Below"} the 4.5:1 threshold for normal text.`}</p>
+    <p role="status">{ratio > 0 ? `${ratio.toFixed(2)}:1 · ${ratio >= 4.5 ? "Meets" : "Below"} the 4.5:1 threshold for normal text.` : <Skeleton>00.00:1 · Meets the 4.5:1 threshold for normal text.</Skeleton>}</p>
     <p>Try the guide’s theme switch. An action fill can be too faint for words on a light page.</p>
   </div>
 }

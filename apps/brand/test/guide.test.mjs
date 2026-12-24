@@ -206,7 +206,7 @@ test("Motion opens with a replayable ASCII wave alongside Messaging and Handover
 test("guide stays local and includes the supplied artwork", () => {
   assert.match(html, /noindex,nofollow/);
   const images = [...html.matchAll(/<img\b[^>]*?\bsrc="([^"]+)"/g)];
-  assert.equal(images.length, 13); // Six tiles and seven bands that show a picture file. The rest are drawn on the page.
+  assert.equal(images.length, 14); // The opening neuron, six tiles and seven bands that show a picture file. The rest are drawn on the page.
   assert.equal(html.match(/<section class="band /g).length, 11);
   for (const [, src] of images) assert.ok(src.startsWith("data:") || existsSync(new URL(src.replace(/^\//, ""), output)), src);
 });
@@ -216,4 +216,17 @@ test("a link to the brand guide as a whole opens its home page", () => {
   const files = shown.slice(shown.indexOf('<div class="source"'));
   assert.ok(files.includes('href="/">'), "no link to the guide's home page");
   assert.doesNotMatch(files, /href="#top"/);
+});
+
+test("late content holds its space: pictures by shape, words by skeleton", () => {
+  const bands = [...html.matchAll(/<div class="picture"[^>]*>\s*(<img[^>]*>)/g)].map(([, img]) => img);
+  assert.equal(bands.length, 6);
+  for (const img of bands) {
+    const [, w] = img.match(/width="(\d+)"/), [, h] = img.match(/height="(\d+)"/);
+    assert.equal(Number(img.match(/--shape:\s*([\d.]+)/)?.[1]).toFixed(3), (w / h).toFixed(3), img);
+  }
+  for (const page of ["accessibility", "foundations"]) {
+    const shown = readFileSync(new URL(`${page}/index.html`, output), "utf8");
+    assert.match(shown, /data-slot="skeleton" aria-hidden="true"/, page);
+  }
 });

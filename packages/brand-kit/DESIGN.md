@@ -336,6 +336,7 @@ Jamie supplied these on 22 December 2026.
 - Follow the device's light or dark setting until the reader picks one.
 - When the device asks for more contrast, strengthen lines and muted text.
 - Give each font a fallback with a similar x-height and weight, so loading does not shift the layout. The current fallbacks have not been measured.
+- Hold the exact space for anything that arrives late: `skeleton` for words, a width and height for pictures. Never cover content that is already there.
 - Underline links only. Emphasise other text with weight or colour.
 - Use bold for emphasis in the interface. Keep italic for citations and stress in prose.
 
