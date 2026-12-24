@@ -3,7 +3,8 @@ import { getImage } from "astro:assets";
 import { frontmatter as design } from "@brainwav/brand-kit/design";
 import { chapters, home, moved } from "../guide";
 import Page from "../components/Page.astro";
-import neuron from "@brainwav/brand-kit/assets/brainwav-screen.webp?url";
+import neuron from "@brainwav/brand-kit/assets/brainwav-screen.avif?url";
+import ArtworkHead from "../components/ArtworkHead.astro";
 import ripple from "@brainwav/brand-kit/assets/ripple.png?url";
 import openMessaging from "@brainwav/brand-kit/assets/opening-messaging.png?url";
 import openType from "@brainwav/brand-kit/assets/opening-type.svg?url";
@@ -56,7 +57,7 @@ const tiles = [
     {/* The dots are the biggest thing on the first screen, but only the stylesheet knows about them. */}
     <link rel="preload" href={ripple} as="image" type="image/png" fetchpriority="high" />
     {/* Small screens never show the neuron, so they must not fetch it. */}
-    <link rel="preload" href={neuron} as="image" type="image/webp" media="(min-width: 64.01rem)" />
+    <ArtworkHead media="(min-width: 64.01rem)" />
     {/* This part of the page moved, so an old link to it follows. */}
     <script is:inline define:vars={{ moved }}>
       const follow = () => {

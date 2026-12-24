@@ -1,6 +1,8 @@
 ---
 import picture from "@brainwav/brand-kit/assets/opening-print.webp";
-import art from "@brainwav/brand-kit/assets/brainwav-screen.webp?url";
+import art from "@brainwav/brand-kit/assets/brainwav-screen.avif?url";
+import original from "@brainwav/brand-kit/assets/brainwav-screen.webp?url";
+import ArtworkHead from "../components/ArtworkHead.astro";
 import { ArrowRight } from "lucide-react";
 import { chapter, pages } from "../guide";
 import PrintSheets from "../components/PrintSheets";
@@ -18,7 +20,8 @@ const checks = [["orange", "Does it still look like our orange on this paper?"],
 ---
 <Page title="Print and presentations | brAInwav brand guide" here={pages[name]}>
   <link slot="head" rel="preload" href={picture.src} as="image" type="image/webp" />
-  <main id="top" class="ch" style={`--art:url(${art})`}>
+  <ArtworkHead slot="head" early={false} />
+  <main id="top" class="ch" style={`--art:image-set(url(${art}) type("image/avif"), url(${original}) type("image/webp"))`}>
     <section class="ch-open" aria-labelledby="chapter-title">
       <div class="ch-lead even paint slate">
         <div>

@@ -1,7 +1,8 @@
 ---
 import { getImage } from "astro:assets";
 import neuronFile from "@brainwav/brand-kit/assets/brainwav-screen.webp";
-import neuron from "@brainwav/brand-kit/assets/brainwav-screen.webp?url";
+import neuron from "@brainwav/brand-kit/assets/brainwav-screen.avif?url";
+import ArtworkHead from "../components/ArtworkHead.astro";
 import icon from "@brainwav/brand-kit/assets/brainwav-icon.svg?url";
 import iconSmall from "@brainwav/brand-kit/assets/brainwav-icon-small.svg?url";
 import ring from "@brainwav/brand-kit/assets/tab-icon.svg?url";
@@ -33,7 +34,7 @@ const wrong = ["stretched", "cropped", "shadow", "outlined", "recoloured", "badg
 const choices = [["160 px and wider", "The neuron", "paper"], ["96 to 159 px", "The neuron or name", "blue"], ["Smaller still", "The icon", "orange"]];
 ---
 <Page title="Artwork | brAInwav brand guide" here={pages[name]}>
-  <link slot="head" rel="preload" href={neuron} as="image" type="image/webp" />
+  <ArtworkHead slot="head" />
   <main id="top" class="ch">
     <section class="ch-open" aria-labelledby="chapter-title">
       <div class="ch-lead even paint black">
