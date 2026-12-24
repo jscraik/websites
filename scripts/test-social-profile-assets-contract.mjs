@@ -9,7 +9,7 @@ import { approvedBannerPathsMatch } from "./lib/social-profile-assets-contract.m
 function loadRenderPage(browser) {
   const source = readFileSync(new URL("./generate-social-profile-assets.mjs", import.meta.url), "utf8");
   const start = source.indexOf("async function renderPage(");
-  const end = source.indexOf("\nfunction escapeHtml(", start);
+  const end = source.indexOf("\n}\n", start) + 2;
   assert.ok(start >= 0 && end > start, "render helper boundaries must exist");
   return runInNewContext(`${source.slice(start, end)}\nrenderPage`, { browser });
 }

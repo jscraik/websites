@@ -1,9 +1,9 @@
-import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { PNG } from "pngjs";
 import { approvedBannerPathsMatch } from "./lib/social-profile-assets-contract.mjs";
+import { outputSpecifications, sha256, sortObject } from "./lib/social-profile-values.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const manifestBuffer = await readFile(path.join(ROOT, "src/brand/social-profile-assets.json"));
@@ -234,7 +234,7 @@ check(
 );
 
 const expectedOutputs = {};
-for (const output of outputSpecifications()) {
+for (const output of outputSpecifications(manifest)) {
   try {
     expectedOutputs[output.path] = {
       sha256: sha256(await readFile(path.join(ROOT, output.path))),
@@ -330,6 +330,7 @@ function socialProfileProjectionMatches() {
 async function sourceDigests() {
   const sources = {
     "scripts/generate-social-profile-assets.mjs": sha256(generatorBuffer),
+    "scripts/lib/social-profile-values.mjs": sha256(await readFile(path.join(ROOT, "scripts/lib/social-profile-values.mjs"))),
     "src/brand/social-profile-assets.json": sha256(manifestBuffer),
     "src/styles/brand-tokens.json": sha256(tokensBuffer),
     [manifest.avatar_source]: sha256(await readFile(path.join(ROOT, manifest.avatar_source)))
@@ -369,29 +370,4 @@ async function expectedTypographyMetadata() {
     rendering_stacks,
     rendering_status: manifest.typography.current_rendering_status
   };
-}
-
-function outputSpecifications() {
-  return Object.values(manifest.platforms).flatMap((specification) => [
-    { path: specification.avatar.output, width: specification.avatar.width, height: specification.avatar.height },
-    { path: specification.banner.output, width: specification.banner.width, height: specification.banner.height },
-    {
-      path: specification.banner.master_output,
-      width: specification.banner.width * specification.banner.master_scale,
-      height: specification.banner.height * specification.banner.master_scale
-    },
-    {
-      path: specification.preview_fixture.output,
-      width: specification.preview_fixture.width,
-      height: specification.preview_fixture.height
-    }
-  ]);
-}
-
-function sha256(value) {
-  return createHash("sha256").update(value).digest("hex");
-}
-
-function sortObject(value) {
-  return Object.fromEntries(Object.entries(value).sort(([left], [right]) => left.localeCompare(right)));
 }

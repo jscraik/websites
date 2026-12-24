@@ -1,9 +1,9 @@
 import { launchPatchedChrome, connectPatchedChrome } from "./lib/patched-chrome.mjs";
 import { chromium } from "@playwright/test";
-import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { escapeHtml, formatNumber, outputSpecifications, sha256, sortObject, withAlpha } from "./lib/social-profile-values.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const GENERATOR_PATH = fileURLToPath(import.meta.url);
@@ -12,6 +12,7 @@ const TOKENS_PATH = path.join(ROOT, "src/styles/brand-tokens.json");
 const manifestBuffer = await readFile(MANIFEST_PATH);
 const tokensBuffer = await readFile(TOKENS_PATH);
 const generatorBuffer = await readFile(GENERATOR_PATH);
+const valuesBuffer = await readFile(path.join(ROOT, "scripts/lib/social-profile-values.mjs"));
 const manifest = JSON.parse(manifestBuffer.toString("utf8"));
 const tokens = JSON.parse(tokensBuffer.toString("utf8"));
 const avatarBuffer = await readFile(path.join(ROOT, manifest.avatar_source));
@@ -442,6 +443,7 @@ function resolveFontStacks() {
 async function writeGenerationReceipt() {
   const sources = sortObject({
     "scripts/generate-social-profile-assets.mjs": sha256(generatorBuffer),
+    "scripts/lib/social-profile-values.mjs": sha256(valuesBuffer),
     "src/brand/social-profile-assets.json": sha256(manifestBuffer),
     "src/styles/brand-tokens.json": sha256(tokensBuffer),
     [manifest.avatar_source]: sha256(avatarBuffer),
@@ -449,7 +451,7 @@ async function writeGenerationReceipt() {
   });
   const outputs = {};
 
-  for (const output of outputSpecifications()) {
+  for (const output of outputSpecifications(manifest)) {
     outputs[output.path] = {
       sha256: sha256(await readFile(path.join(ROOT, output.path))),
       width: output.width,
@@ -477,24 +479,6 @@ async function writeGenerationReceipt() {
   await writeFile(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`);
 }
 
-/** Collect manifest-defined outputs and their expected export dimensions. */
-function outputSpecifications() {
-  return Object.values(manifest.platforms).flatMap((specification) => [
-    { path: specification.avatar.output, width: specification.avatar.width, height: specification.avatar.height },
-    { path: specification.banner.output, width: specification.banner.width, height: specification.banner.height },
-    {
-      path: specification.banner.master_output,
-      width: specification.banner.width * specification.banner.master_scale,
-      height: specification.banner.height * specification.banner.master_scale
-    },
-    {
-      path: specification.preview_fixture.output,
-      width: specification.preview_fixture.width,
-      height: specification.preview_fixture.height
-    }
-  ]);
-}
-
 /** Render one asset in an owned context and close it even when page creation fails. */
 async function renderPage({ width, height, scale, outputPath, html }) {
   const context = await browser.newContext({
@@ -511,36 +495,4 @@ async function renderPage({ width, height, scale, outputPath, html }) {
   } finally {
     await context.close();
   }
-}
-
-/** Escape text before interpolating it into generated HTML. */
-function escapeHtml(value) {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
-}
-
-/** Round geometry values to two decimal places for compact generated markup. */
-function formatNumber(value) {
-  return Number(value.toFixed(2));
-}
-
-/** Convert a six-digit hex colour to an rgba colour with the supplied alpha. */
-function withAlpha(hex, alpha) {
-  const channels = hex.match(/[0-9a-f]{2}/gi)?.map((channel) => Number.parseInt(channel, 16));
-  if (channels?.length !== 3) throw new Error(`Expected a six-digit hex colour; received ${hex}.`);
-  return `rgba(${channels.join(", ")}, ${alpha})`;
-}
-
-/** Return the SHA-256 hexadecimal digest of an input buffer or string. */
-function sha256(value) {
-  return createHash("sha256").update(value).digest("hex");
-}
-
-/** Sort the top-level object keys for stable serialisation. */
-function sortObject(value) {
-  return Object.fromEntries(Object.entries(value).sort(([left], [right]) => left.localeCompare(right)));
 }
