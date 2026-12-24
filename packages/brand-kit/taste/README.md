@@ -1,6 +1,6 @@
 # Taste library
 
-Open [style-at-a-glance.png](style-at-a-glance.png) before you design anything, and look at it. It shows Jamie’s taste in one picture, using artwork from the current brand guide.
+Open [style-at-a-glance.png](style-at-a-glance.png) before you design anything, and look at it. It shows Jamie’s taste in one picture: every page of the current brand guide, then the colours and rules.
 
 Jamie’s selections · 67 studies, including five based on exports alone
 

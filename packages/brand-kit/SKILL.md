@@ -7,7 +7,7 @@ description: Apply brAInwav naming, visual styling and voice when asked to brand
 
 ## Start here
 
-For any visual work, open [style-at-a-glance.png](taste/style-at-a-glance.png) first and look at it.
+For any visual work, open [style-at-a-glance.png](taste/style-at-a-glance.png) first and look at it. Check [what Jamie chose and turned down](taste/DECISIONS.md) before suggesting a direction.
 
 Read [brand.yaml](brand.yaml) in this skill folder. Use it as the source for spelling, naming, asset references and voice. Colours, fonts and sizes are in the settings at the top of [DESIGN.md](DESIGN.md). Read [BRAND-GUIDE.md](BRAND-GUIDE.md) only for decision context or worked examples; never copy the founder story by default.
 

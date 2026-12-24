@@ -1,8 +1,8 @@
 # Taste decisions
 
-What Jamie chose or turned down while building the brand guide. [DIRECTION.md](DIRECTION.md) explains the thinking; this file records the answers. Newest first.
+What Jamie chose or turned down while building the brand guide. [DIRECTION.md](DIRECTION.md) explains the thinking; this file records the answers. [DESIGN.md](../DESIGN.md) holds the exact values and rules. Newest first.
 
-Open [style-at-a-glance.png](style-at-a-glance.png) before you design anything, and look at it. It shows Jamie’s taste in one picture, using artwork from the current brand guide.
+Open [style-at-a-glance.png](style-at-a-glance.png) before you design anything, and look at it. It shows Jamie’s taste in one picture: every page of the current brand guide, then the colours and rules.
 
 ## Creative direction
 
@@ -14,7 +14,7 @@ When Jamie compares two versions, record what was being designed, which version 
 
 | Date | Decision |
 | --- | --- |
-| 24 December 2026 | One picture sheet shows agents the style. It uses only artwork from the current brand guide. |
+| 24 December 2026 | One picture sheet shows agents the style. It shows every page of the current brand guide, the six colours and the rules. |
 | 23 December 2026 | Blocks for the header and footer of both sites: square blocks, the current page filled with colour, and the name in big printed dots at the end. Chosen over a plain row and a centred pill. The reason is open. The brainwav.io links are Skills SDK, SkillsProof, Jamie’s work and GitHub. |
 | 23 December 2026 | Jamie likes Northline’s line “A calm route through complex work.” Keep it as an attributed [writing reference](DIRECTION.md#50--northline-creative). The reason is open. No change to the brAInwav tagline. |
 | 23 December 2026 | Pictures made of characters (ASCII) open a few chapters: Messaging, Motion and Handover. The other chapters show real things. |

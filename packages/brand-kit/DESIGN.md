@@ -166,9 +166,9 @@ type:
 
 ## Look at this first
 
-Open [style-at-a-glance.png](taste/style-at-a-glance.png) before you design anything, and look at it. It shows Jamie’s taste in one picture, using artwork from the current brand guide.
+Open [style-at-a-glance.png](taste/style-at-a-glance.png) before you design anything, and look at it. It shows Jamie’s taste in one picture: every page of the current brand guide, then the colours and rules.
 
-If you cannot view pictures, this is what it shows: a calm page of square blocks on a ruled grid, in flat orange, blue, near-black, dark grey and off-white. Neighbouring blocks never share a colour. Large Newsreader headings sit beside one detailed object: a ripple of keyboard characters, a puzzle cube carrying Jamie’s portrait, a glossy parcel, an orange “AI” made of characters, or letters made of dots.
+If you cannot view pictures, this is what it shows: a calm page of square blocks on a ruled grid, in flat orange, blue, near-black, dark grey and off-white. Neighbouring blocks never share a colour. Large Newsreader headings sit beside one detailed object: a ripple of keyboard characters, a puzzle cube carrying Jamie’s portrait, a glossy parcel, an orange “AI” made of characters, letters made of dots, or printed cards. Pages that teach a tool are quieter: one band of colour across the top, then plain controls on off-white.
 
 - The picture gives the feeling. This file gives the exact values and wins if they differ.
 - Use the style, not copies of these objects. Each new page needs its own subject.
