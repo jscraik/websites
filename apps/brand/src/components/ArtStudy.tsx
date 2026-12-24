@@ -33,7 +33,7 @@ export default function ArtStudy({ children }: { children: ReactNode }) {
       {dense && <Trace step={step} move={next => { choose("Whole"); move(next) }} />}
       <div role="status" aria-atomic="true">{current ? <>
         <p className="art-note">{step+1} / {evidence.length} · {current.kind}</p>
-        <h2>{current.label.replace("|", " ")}</h2><p>{current.detail}</p>
+        <h2>{current.label.replaceAll("|", " ")}</h2><p>{current.detail}</p>
       </> : <><h2>{title}</h2><p>{detail}</p>
         <p className="art-reading">{dense ? "The solid path follows the local run. The dashed path shows the checks still needed. Both inform the next step." : "Read the circles by position. Which result can you find faster without the lines?"}</p></>}
       </div>
