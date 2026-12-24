@@ -3,10 +3,10 @@
 import { Button } from "@brainwav/brand-kit/ui/button";
 import { Accessibility, AudioLines, Blocks, Layers, Moon, MousePointer2, Ruler, Sun } from "lucide-react";
 import icon from "@brainwav/brand-kit/assets/tab-icon.svg?url";
-import newsreader from "@brainwav/brand-kit/assets/newsreader-variable.woff2?url";
-import geist from "@brainwav/brand-kit/assets/geist-variable.woff2?url";
+import newsreader from "@brainwav/brand-kit/assets/newsreader-core.woff2?url";
+import geist from "@brainwav/brand-kit/assets/geist-core.woff2?url";
+import mono from "@brainwav/brand-kit/assets/geist-mono-core.woff2?url";
 import { chapters, pages } from "../guide";
-import "@brainwav/brand-kit/tokens.css";
 import "@brainwav/brand-kit/theme.css";
 import "../guide.css";
 import "./showcase.css";
@@ -34,7 +34,7 @@ const examples = [
     <title>{title}</title>
     <link rel="icon" href={icon} type="image/svg+xml" />
     {/* The first screen needs these. Without a hint they wait for the stylesheet. */}
-    {[newsreader, geist].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+    {[newsreader, geist, mono].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <slot name="head" />
     <script is:inline>
       // A choice made with the button wins; otherwise follow the device.
