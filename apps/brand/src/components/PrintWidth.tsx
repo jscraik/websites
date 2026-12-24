@@ -22,7 +22,7 @@ export default function PrintWidth({ art }: { art: string }) {
     <div className="ch-fit ch-width">
       <div className="stage" data-fit={fit}>
         <span className="measure" style={{ width: `${(width / largest) * 100}%` }} aria-hidden="true" />
-        <div className="mark" style={{ width: `${(width / largest) * 100}%` }}><img src={art} width="1024" height="1024" alt="The brAInwav artwork" /></div>
+        <div className="mark" style={{ width: `${(width / largest) * 100}%` }}><img src={art} width="1024" height="1024" loading="lazy" alt="The brAInwav artwork" /></div>
       </div>
       <div className="answer" role="status"><strong>{use}</strong><p>{why}</p></div>
       <label>Printed width: {width} mm

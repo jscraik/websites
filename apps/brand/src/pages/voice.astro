@@ -31,7 +31,7 @@ const tones = [["Tutorial", "Curious", "paper", "ink"], ["Review", "Brief", "ink
           <p>{name}</p>
           <h1 id="chapter-title">{title}</h1>
         </div>
-        <PortraitCube client:idle still={picture} tiles={tiles} sheet={sheet} alt="A puzzle cube, part-way through a turn. Every side is the same portrait of Jamie in a cap, orange glasses and a blue hoodie, each drawn in a different style" />
+        <PortraitCube client:seen still={picture} tiles={tiles} sheet={sheet} alt="A puzzle cube, part-way through a turn. Every side is the same portrait of Jamie in a cap, orange glasses and a blue hoodie, each drawn in a different style" />
       </div>
       <ul class="ch-bands ch-tones">
         {tones.map(([when, tone, field, on]) => <li style={`background:var(--bw-${field});color:var(--bw-${on})`}><span>{when}</span><strong>{tone}</strong></li>)}
@@ -77,7 +77,7 @@ const tones = [["Tutorial", "Curious", "paper", "ink"], ["Review", "Brief", "ink
         <h2 id="try-title">Try your own sentence</h2>
         <p>It looks for words to leave out and sentences over 20 words. Only you can judge the tone.</p>
       </div>
-      <VoiceCheck avoid={avoid} client:visible={{ rootMargin: "600px" }} />
+      <VoiceCheck avoid={avoid} client:seen />
     </section>
 
     <details class="ch-details">

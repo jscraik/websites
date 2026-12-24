@@ -67,7 +67,7 @@ const relationships = pairs.filter(({ field }) => field === "blue" || field === 
           <a href="https://www.figma.com/resource-library/what-is-color-theory/">Figma’s guide to colour theory</a>
         </details>
       </div>
-      <ColourRelationships pairs={relationships} client:visible={{ rootMargin: "600px" }} />
+      <ColourRelationships pairs={relationships} client:seen />
     </section>
 
     <section class="ch-part" aria-labelledby="pairs-title">
@@ -96,7 +96,7 @@ const relationships = pairs.filter(({ field }) => field === "blue" || field === 
     </section>
 
     <ColourModes />
-    <ColourStudies client:visible={{ rootMargin: "600px" }} />
+    <ColourStudies client:seen />
 
     <section class="ch-part stacked" aria-labelledby="shades-title">
       <div>
@@ -111,7 +111,7 @@ const relationships = pairs.filter(({ field }) => field === "blue" || field === 
         <h2 id="lab-title">Every text colour, measured</h2>
         <p>Switch light and dark at the top. The numbers change with it.</p>
       </div>
-      <ColourTable client:visible={{ rootMargin: "600px" }} />
+      <ColourTable client:seen />
     </section>
 
     <details class="ch-details">

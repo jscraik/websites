@@ -37,7 +37,7 @@ const checks = [["orange", "Does it still look like our orange on this paper?"],
         <h2 id="sheets-title">Set it out like this</h2>
         <p>Each piece is drawn to scale. The dashed line is the space to keep clear.</p>
       </div>
-      <PrintSheets client:visible={{ rootMargin: "400px" }} art={art} />
+      <PrintSheets client:seen art={art} />
     </section>
 
     <section class="ch-core paint ink" aria-labelledby="claim-title">
@@ -51,7 +51,7 @@ const checks = [["orange", "Does it still look like our orange on this paper?"],
         <h2 id="width-title">How wide can the artwork print?</h2>
         <p>Paper shows more detail than a screen, so the same picture runs out of sharpness sooner.</p>
       </div>
-      <PrintWidth client:visible={{ rootMargin: "400px" }} art={art} />
+      <PrintWidth client:seen art={art} />
     </section>
 
     <section class="ch-part stacked" aria-labelledby="proof-title">

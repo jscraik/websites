@@ -6,6 +6,10 @@ import { Button } from "@brainwav/brand-kit/ui/button"
 // One stage at a time. The finished picture is there in every one of them.
 const labels = { ready: "Show it being made", loading: "Getting it ready…", making: "Making the picture…", failed: "Didn’t load. Try again" }
 let ImageGeneration: typeof Effect | undefined
+// The effect brings a 3D library with it, so it is only fetched when someone is about to ask for it.
+const fetchEffect = async () => (ImageGeneration ??= (await import("img-fx")).ImageGeneration)
+const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches
+const early = () => { if (!calm()) fetchEffect().catch(() => { /* Pressing the button tries again, and says so if it fails. */ }) }
 
 // Some devices cannot draw in 3D. Without this, the effect would take the picture and its button away with it.
 class Guard extends Component<{ onFail: () => void; children: ReactNode }> {
@@ -26,11 +30,10 @@ export default function PostPicture({ src, width, height, alt }: { src: string; 
   }, [stage])
   async function show() {
     // The pattern moves a lot, so anyone who asks for less movement sees a plain fade.
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) picture.current?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: "ease" })
+    if (calm()) picture.current?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: "ease" })
     else {
-      // The effect brings a 3D library with it, so it is only fetched when someone asks to see it.
       setStage("loading")
-      try { ImageGeneration ??= (await import("img-fx")).ImageGeneration; setStage("making") } catch { setStage("failed") }
+      try { await fetchEffect(); setStage("making") } catch { setStage("failed") }
     }
   }
   const busy = stage === "loading" || stage === "making"
@@ -47,7 +50,7 @@ export default function PostPicture({ src, width, height, alt }: { src: string; 
           </div></Guard>
         )}
       </div>
-      <Button variant="secondary" aria-disabled={busy} className="mt-4" onClick={() => !busy && show()}>{labels[stage]}</Button>
+      <Button variant="secondary" aria-disabled={busy} className="mt-4" onPointerEnter={early} onFocus={early} onClick={() => !busy && show()}>{labels[stage]}</Button>
       <span className="sr-only" role="status">{stage === "ready" ? "" : labels[stage]}</span>
     </>
   )

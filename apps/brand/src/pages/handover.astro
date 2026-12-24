@@ -38,7 +38,7 @@ for (const [file] of files) if (!body.includes(file)) throw new Error(`The Hando
         <h2 id="build-title">Say where it was checked</h2>
         <p>Passing in one place proves nothing about the next. Press each one to change it, and the handover rewrites itself.</p>
       </div>
-      <HandoverBuilder client:visible={{ rootMargin: "400px" }} />
+      <HandoverBuilder client:seen />
     </section>
 
     <section class="ch-part stacked" aria-labelledby="share-title">
@@ -46,7 +46,7 @@ for (const [file] of files) if (!body.includes(file)) throw new Error(`The Hando
         <h2 id="share-title">Before you share</h2>
         <p>Tick these off as you go. Nothing is saved.</p>
       </div>
-      <ShareCheck client:visible={{ rootMargin: "400px" }} items={items} picture={picture} />
+      <ShareCheck client:seen items={items} picture={picture} />
     </section>
 
     <section class="ch-part" aria-labelledby="files-title">

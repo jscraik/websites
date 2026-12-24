@@ -1,4 +1,5 @@
 ---
+import { getImage } from "astro:assets";
 import { frontmatter as design } from "@brainwav/brand-kit/design";
 import { chapters, home, moved } from "../guide";
 import Page from "../components/Page.astro";
@@ -7,6 +8,7 @@ import ripple from "@brainwav/brand-kit/assets/ripple.png?url";
 import openMessaging from "@brainwav/brand-kit/assets/opening-messaging.png?url";
 import openType from "@brainwav/brand-kit/assets/opening-type.svg?url";
 import openVoice from "@brainwav/brand-kit/assets/opening-voice.webp?url";
+import voiceFile from "@brainwav/brand-kit/assets/opening-voice.webp";
 import voiceSheet from "@brainwav/brand-kit/assets/portrait-styles-small.webp?url";
 import voiceSheetLarge from "@brainwav/brand-kit/assets/portrait-styles.webp?url";
 import voiceTiles from "@brainwav/brand-kit/assets/portrait-tiles.png?url";
@@ -22,6 +24,9 @@ import { ArrowRight } from "lucide-react";
 import icon from "@brainwav/brand-kit/assets/brainwav-icon.svg?url";
 import openPrint from "@brainwav/brand-kit/assets/opening-print.webp";
 import openHandover from "@brainwav/brand-kit/assets/opening-handover.png?url";
+
+// The tile is about 200px wide, so it gets a small copy of the portrait.
+const tileVoice = (await getImage({ src: voiceFile, width: 480, format: "webp", quality: 90 })).src;
 
 // Each chapter is introduced in the colour its page opens with.
 const bands: Record<string, string> = { Purpose: "deep", Positioning: "blue", Artwork: "black", Colour: "paper", "Type and imagery": "orange", Voice: "slate", Messaging: "ink", Digital: "blue", "Print and presentations": "slate", Handover: "orange", "Art Direction": "paper" };
@@ -48,7 +53,10 @@ const tiles = [
 ---
 <Page title="brAInwav | Brand guide">
   <Fragment slot="head">
-    <link rel="preload" href={neuron} as="image" type="image/webp" />
+    {/* The dots are the biggest thing on the first screen, but only the stylesheet knows about them. */}
+    <link rel="preload" href={ripple} as="image" type="image/png" fetchpriority="high" />
+    {/* Small screens never show the neuron, so they must not fetch it. */}
+    <link rel="preload" href={neuron} as="image" type="image/webp" media="(min-width: 64.01rem)" />
     {/* This part of the page moved, so an old link to it follows. */}
     <script is:inline define:vars={{ moved }}>
       const follow = () => {
@@ -67,7 +75,7 @@ const tiles = [
         <h1>Build with AI.<br />Know what worked.</h1>
         <p>Explore the type, colour and voice that connect Jamie’s portfolio and the brAInwav studio.</p>
       </div>
-      <div class="art" aria-hidden="true"><img src={neuron} width="1024" height="1024" alt="" /></div>
+      <div class="art" aria-hidden="true"><img src={neuron} width="1024" height="1024" loading="lazy" alt="" /></div>
       {tiles.map(({ href, name, kind }) => {
         const link = <a class={kind} href={href}>
           <span class="t">{name}</span>
@@ -85,7 +93,7 @@ const tiles = [
           </div>
         </a>;
         // The cube lies over its link, beside it in the page, because a button cannot go inside a link.
-        return name === "Voice" ? <div class="voice-cell">{link}<PortraitCube client:visible tile still={openVoice} tiles={voiceTiles} sheet={voiceSheet} alt="" /></div> : link;
+        return name === "Voice" ? <div class="voice-cell">{link}<PortraitCube client:seen tile still={tileVoice} tiles={voiceTiles} sheet={voiceSheet} alt="" /></div> : link;
       })}
     </nav>
     <article class="bw-reading">
@@ -105,7 +113,7 @@ const tiles = [
                 {name === "Artwork" && <img src={neuron} width="1024" height="1024" style={`--shape:${1024 / 1024}`} loading="lazy" alt="" />}
                 {name === "Colour" && <DotRing />}
                 {name === "Type and imagery" && <img src={openType} width="1120" height="740" style={`--shape:${1120 / 740}`} loading="lazy" alt="" />}
-                {name === "Voice" && <PortraitCube client:visible={{ rootMargin: "400px" }} tile still={openVoice} tiles={voiceTiles} sheet={voiceSheetLarge} alt="" />}
+                {name === "Voice" && <PortraitCube client:seen tile still={openVoice} tiles={voiceTiles} sheet={voiceSheetLarge} alt="" />}
                 {name === "Messaging" && <img src={openMessaging} width="1152" height="864" style={`--shape:${1152 / 864}`} loading="lazy" alt="" />}
                 {name === "Digital" && <DotScreen />}
                 {name === "Handover" && <img src={openHandover} width="1152" height="864" style={`--shape:${1152 / 864}`} loading="lazy" alt="" />}

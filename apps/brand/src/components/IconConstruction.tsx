@@ -66,7 +66,7 @@ export default function IconConstruction({ icon, small, ring }: { icon: string; 
     <figure>
       <div className="icon-stage" data-field={field} data-actual={actual} tabIndex={actual ? 0 : undefined}>
         <div className="icon-sheet" style={{ width: actual ? size : Math.max(size, 112) }}>
-          <img src={src} width={size} height={size} alt={`brAInwav icon · ${label}`} />
+          <img src={src} width={size} height={size} loading="lazy" alt={`brAInwav icon · ${label}`} />
           {!actual && <Guides grid={grid} geometry={geometry} />}
           {!actual && space && <span className="icon-gap" aria-hidden="true" />}
         </div>

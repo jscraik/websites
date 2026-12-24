@@ -31,20 +31,20 @@ const icons = [
     <div class="fd-cell paint ink">
       <h3 id="icon-sizes">Icon sizes</h3>
       <p>Switch sizes and watch the labels stay put. Each Lucide icon starts on the same grid.</p>
-      <IconSizes client:load />
+      <IconSizes client:seen />
       <Measurements values={[["Icon size", "24 px"], ["Grid", "24 px"], ["Stroke", "2 px"]]} />
     </div>
     <ul class="icons paint ink" aria-label="Lucide icons with labels">
       {icons.map(([Icon, label]) => <li><Icon aria-hidden="true" size={24} /><span>{label}</span></li>)}
     </ul>
   </div>
-  <IconLibrary client:visible={{ rootMargin: "600px" }} />
-  <TokenStudy client:visible={{ rootMargin: "600px" }} roles={design.roles} />
+  <IconLibrary client:seen />
+  <TokenStudy client:seen roles={design.roles} />
   <div class="fd-grid">
     <div class="fd-cell">
       <h3 id="surface-depth">Shape and depth</h3>
       <p>Turn off depth and watch the check results blend into the card. Switch it back on to see the edges again.</p>
-      <Toggle client:visible variant="filled" className="self-start" defaultPressed data-depth>Show depth</Toggle>
+      <Toggle client:seen variant="filled" className="self-start" defaultPressed data-depth>Show depth</Toggle>
       <p>Keep the page flat. Use a soft shadow for a card and a deeper one for a floating panel. In dark mode a light ring marks the edge.</p>
       <Measurements values={[["Control radius", "8 px"], ["Min. target", "44 px"]]} />
     </div>
@@ -64,8 +64,8 @@ const icons = [
       </div>
     </div>
   </div>
-  <Composition client:visible={{ rootMargin: "600px" }} />
-  <Simplicity client:visible={{ rootMargin: "600px" }} />
+  <Composition client:seen />
+  <Simplicity client:seen />
   <div class="source" id="guide-sources">
     <h3>Source files</h3>
     {sources.map(({ id, label, html }) => <details><summary>{label}<ChevronDown size={18} aria-hidden="true" /></summary><div class="bw-reading" id={id} set:html={html} /></details>)}

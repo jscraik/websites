@@ -46,17 +46,17 @@ const places = [["Website", "One action", "Put it beside the benefit.", "paper",
         <h2 id="web-title">On a website</h2>
         <p>Try the shared header and footer. The brainwav.io example is a proposal. Its pages, navigation and layout are still open.</p>
       </div>
-      <SiteDemo client:visible={{ rootMargin: "400px" }} words={words} />
+      <SiteDemo client:seen words={words} />
     </section>
 
-    <Journey client:visible={{ rootMargin: "600px" }} />
+    <Journey client:seen />
     <section class="ch-part" aria-labelledby="social-title">
       <div>
         <h2 id="social-title">In a post</h2>
         <p>Crop to one thing. Ask a question the picture helps to answer.</p>
       </div>
       <div class="ch-post">
-        <PostPicture client:visible src={cover.src} width={Number(cover.attributes.width)} height={Number(cover.attributes.height)} alt="Sample post picture: check a skill before you run it, with three blue traces and one orange dot" />
+        <PostPicture client:seen src={cover.src} width={Number(cover.attributes.width)} height={Number(cover.attributes.height)} alt="Sample post picture: check a skill before you run it, with three blue traces and one orange dot" />
         <p set:html={caption} />
       </div>
     </section>
@@ -81,7 +81,7 @@ const places = [["Website", "One action", "Put it beside the benefit.", "paper",
         <h2 id="agent-title">While an agent works</h2>
         <p>Say what is happening now. Show movement only while something is moving, and stop it when the result arrives.</p>
       </div>
-      <AgentCheck client:visible={{ rootMargin: "400px" }} />
+      <AgentCheck client:seen />
     </section>
 
     <section class="ch-part stacked" aria-labelledby="words-title">

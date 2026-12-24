@@ -34,7 +34,7 @@ function Platform({ platform, icon }: { platform: typeof platforms[number]; icon
     <header><h3>{name}</h3><span>{spec}</span></header>
     <div className="platform-stage">
       <div className="platform-drawing">
-        <img src={icon} alt={`brAInwav icon for the ${name} comparison`} width="192" height="192" />
+        <img src={icon} alt={`brAInwav icon for the ${name} comparison`} width="192" height="192" loading="lazy" />
         {name === "Windows" && active && <svg aria-hidden="true" viewBox="0 0 48 48">
           {Array.from({ length: 47 }, (_, i) => i + 1).map(n =>
             <path key={n} d={`M0 ${n}H48 M${n} 0V48`} stroke="currentColor" strokeWidth=".15" />)}
@@ -72,7 +72,7 @@ export default function IconPlatforms({ icon, small, ring }: { icon: string; sma
     <p>Try 24 px with the round mask on. Watch where the blue ring meets the edge.</p>
     <div className="platform-strip" data-dark={dark}>
       {platforms.map(({ name }) => <div key={name} data-platform={name}>
-        <img width={size} height={size} src={src} alt="" />
+        <img width={size} height={size} src={src} loading="lazy" alt="" />
         <span>{name}</span>
       </div>)}
     </div>

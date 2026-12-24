@@ -198,7 +198,7 @@ export default function PortraitCube({ still, tiles, sheet, alt, tile = false }:
   if (tile) return (
     <div className="ch-cube" data-stage={stage} data-ready={ready || undefined} data-spinning={spinning || undefined}>
       <div className="ch-turn">
-        <img src={still} width="1480" height="1400" alt={alt} />
+        <img src={still} width="1480" height="1400" loading="lazy" alt={alt} />
         <canvas ref={canvasRef} aria-hidden="true" />
       </div>
       {ready && !calm && <Button variant="ghost" size="icon" aria-label={spinning ? "Stop the cube" : "Spin the cube"} onClick={() => (spinning ? controls.current?.stop() : controls.current?.spin())}>{spinning ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}</Button>}

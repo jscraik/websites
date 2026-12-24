@@ -22,11 +22,11 @@ import { chapters } from "../guide";
       </div>
       {/* The demos start just before you reach them, so the first screen loads no React. */}
       <Families />
-      <ResultStudy client:visible={{ rootMargin: "600px" }} />
-      <div id="input-examples"><Fields client:visible={{ rootMargin: "600px" }} /></div>
-      <ComponentPractice client:visible={{ rootMargin: "600px" }} />
-      <ButtonStates client:visible={{ rootMargin: "600px" }} />
-      <Showcase client:visible={{ rootMargin: "600px" }} chapters={chapters} />
+      <ResultStudy client:seen />
+      <div id="input-examples"><Fields client:seen /></div>
+      <ComponentPractice client:seen />
+      <ButtonStates client:seen />
+      <Showcase client:seen chapters={chapters} />
     </section>
   </main>
 </Page>
