@@ -1,0 +1,29 @@
+---
+import { evidence, paths } from "./release-evidence";
+interface Props { tile?: boolean }
+const { tile = false } = Astro.props;
+// Keep the two routes at thumbnail scale. The chapter carries the full annotations.
+---
+<svg viewBox={tile ? "0 180 720 360" : "0 0 720 720"} aria-hidden="true">
+  {tile ? <use href="#release-preview" /> : (
+    <g id="release-preview">
+      {paths.map((route, side) => (
+        <polyline points={route.map(i => [evidence[i].x, evidence[i].y].join(",")).join(" ")}
+          fill="none" stroke={side ? "var(--bw-ink)" : "var(--bw-focus)"} stroke-width="7"
+          stroke-dasharray={side ? "14 10" : undefined} />
+      ))}
+      {evidence.map(({ x, y, r, id }) => (
+        <g transform={`translate(${x} ${y})`}>
+          {Array.from({length: 32}, (_, i) => (
+            <circle transform={`rotate(${i * 11.25})`} cy={-r - 10 - (i % 3) * 6} r={2 + i % 4}
+              fill={x > 400 ? "var(--bw-ink)" : "var(--bw-focus)"} />
+          ))}
+          <circle r={r} fill={x > 400 || id === "decision" ? "var(--bw-paper)" : "var(--bw-focus)"}
+            stroke={x > 400 || id === "decision" ? "var(--bw-ink)" : "var(--bw-paper)"} stroke-width="5" />
+        </g>
+      ))}
+      <circle cx="360" cy="360" r="88" fill="var(--bw-ai-orange)" />
+      <text x="360" y="405" text-anchor="middle" fill="var(--bw-ink)" font-size="140" font-family="var(--bw-heading)">?</text>
+    </g>
+  )}
+</svg>

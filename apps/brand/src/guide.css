@@ -245,6 +245,17 @@ article h1 { letter-spacing: -.02em; }
 .mosaic a.logo-tile { --c: var(--bw-paper); --on: var(--bw-ink); }
 .mosaic a[class] { background: var(--c); color: var(--on); --line: color-mix(in srgb, currentColor 45%, transparent); }
 .mosaic a.colour { color: var(--fg); }
+.mosaic a.direction-tile {
+  --c: var(--bw-paper);
+  --on: var(--bw-ink);
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: start;
+}
+.direction-tile .sp { height: 100%; justify-content: center; }
+.mosaic .direction-tile .sp > svg { height: 100%; overflow: visible; }
 .mosaic a.colour:focus-visible { outline-color: var(--on); }
 .colour .t { background: var(--c); color: var(--on); }
 .mosaic a .sp em, .mosaic a .sp > span { color: inherit; }

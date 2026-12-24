@@ -11,6 +11,7 @@ import voiceSheet from "@brainwav/brand-kit/assets/portrait-styles-small.webp?ur
 import voiceSheetLarge from "@brainwav/brand-kit/assets/portrait-styles.webp?url";
 import voiceTiles from "@brainwav/brand-kit/assets/portrait-tiles.png?url";
 import PortraitCube from "../components/PortraitCube";
+import ReleasePreview from "../components/ReleasePreview.astro";
 import DotRing from "../components/DotRing.astro";
 import DotScreen from "../components/DotScreen.astro";
 import parcel from "@brainwav/brand-kit/assets/opening-positioning.webp";
@@ -23,7 +24,7 @@ import openPrint from "@brainwav/brand-kit/assets/opening-print.webp";
 import openHandover from "@brainwav/brand-kit/assets/opening-handover.png?url";
 
 // Each chapter is introduced in the colour its page opens with.
-const bands: Record<string, string> = { Purpose: "deep", Positioning: "blue", Artwork: "black", Colour: "paper", "Type and imagery": "orange", Voice: "slate", Messaging: "ink", Digital: "blue", "Print and presentations": "slate", Handover: "orange" };
+const bands: Record<string, string> = { Purpose: "deep", Positioning: "blue", Artwork: "black", Colour: "paper", "Type and imagery": "orange", Voice: "slate", Messaging: "ink", Digital: "blue", "Print and presentations": "slate", Handover: "orange", "Art Direction": "paper" };
 
 
 // Tile order is reading order; each entry is one chapter's specimen and place in the grid.
@@ -38,6 +39,7 @@ const tiles = [
   ["Digital", "w web-tile"],
   ["Print and presentations", "w print-tile"],
   ["Handover", "w white log-tile"],
+  ["Art Direction", "direction-tile"],
 ].map(([name, kind]) => {
   const chapter = chapters.find((c) => c.name === name);
   if (!chapter) throw new Error(`The guide has no chapter called ${name}`);
@@ -70,6 +72,7 @@ const tiles = [
         const link = <a class={kind} href={href}>
           <span class="t">{name}</span>
           <div class="sp" aria-hidden="true">
+            {name === "Art Direction" && <ReleasePreview tile />}
             {name === "Purpose" && <WordBlocks />}
             {name === "Colour" && ["ai-orange", "blue", "paper", "ink"].map((name) => <i style={`background:var(--bw-${name})`} class={name === "ink" ? "dark" : ""}>{design.colors[name].toUpperCase()}</i>)}
             {name === "Type and imagery" && <><img src={openType} width="1120" height="740" alt="" /><small>Newsreader<br />Geist</small></>}
@@ -96,6 +99,7 @@ const tiles = [
                 <a href={href}>Open {name}<ArrowRight aria-hidden="true" size={24} /></a>
               </div>
               <div class="picture" aria-hidden={["Voice", "Purpose"].includes(name) ? undefined : "true"}>
+                {name === "Art Direction" && <ReleasePreview />}
                 {name === "Purpose" && <PurposeExample />}
                 {name === "Positioning" && <img src={parcel.src} width={parcel.width} height={parcel.height} loading="lazy" alt="" />}
                 {name === "Artwork" && <img src={neuron} width="1024" height="1024" loading="lazy" alt="" />}

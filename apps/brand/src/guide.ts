@@ -2,7 +2,7 @@
 import { compiledContent, getHeadings } from "@brainwav/brand-kit/guide";
 
 // The page each chapter has.
-export const pages: Record<string, string> = { Purpose: "/purpose/", Positioning: "/positioning/", Artwork: "/artwork/", Colour: "/colour/", "Type and imagery": "/type/", Voice: "/voice/", Messaging: "/messaging/", Digital: "/digital/", "Print and presentations": "/print/", Handover: "/handover/" };
+export const pages: Record<string, string> = { Purpose: "/purpose/", Positioning: "/positioning/", Artwork: "/artwork/", Colour: "/colour/", "Type and imagery": "/type/", Voice: "/voice/", Messaging: "/messaging/", Digital: "/digital/", "Print and presentations": "/print/", Handover: "/handover/", "Art Direction": "/art-direction/" };
 
 // Every link to a chapter uses this href, so the tiles, Contents and the carousel all arrive at the same place.
 export const chapters = getHeadings().filter(({ depth }) => depth === 2).map(({ slug, text }) => {
@@ -22,6 +22,7 @@ const about: Record<string, string> = {
   Messaging: "The tagline, the promise behind it, and how to describe a product.",
   Digital: "Websites, social posts and email, and the words to use when you ask for a change.",
   "Print and presentations": "Cards, letters and slides to scale, and how large the artwork can print.",
+  "Art Direction": "Compare two pictures of the same release. Follow the checks and see which copy passed.",
   Handover: "How to finish a piece of work: what changed, what passed and what comes next.",
 };
 

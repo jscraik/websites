@@ -7,7 +7,7 @@ import ShareCheck from "../components/ShareCheck";
 import Page from "../components/Page.astro";
 import "../components/chapter.css";
 
-const { name, title, body } = chapter("Handover");
+const { name, title, body, next } = chapter("Handover");
 // The example and the list are read from the chapter itself.
 const example = body.match(/Example handover<\/strong>\s*<br\s*\/?>\s*(.*?)<\/p>/s)?.[1].split(/(?<=\.)\s+/);
 const list = body.match(/Before sharing<\/h3>\s*<ul>(.*?)<\/ul>/s)?.[1];
@@ -64,6 +64,6 @@ for (const [file] of files) if (!body.includes(file)) throw new Error(`The Hando
       <div class="bw-reading" set:html={body} />
     </details>
 
-    <a class="ch-next paint orange" href="/#components"><span>That was the last chapter. Now try the parts</span><strong>Components<ArrowRight aria-hidden="true" size={40} /></strong></a>
+    <a class="ch-next paint paper" href={next.href}><span>Next chapter</span><strong>{next.name}<ArrowRight aria-hidden="true" size={40} /></strong></a>
   </main>
 </Page>

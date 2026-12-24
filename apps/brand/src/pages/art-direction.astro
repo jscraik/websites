@@ -1,16 +1,18 @@
 ---
+import { chapter } from "../guide";
 import Page from "../components/Page.astro";
 import ArtStudy from "../components/ArtStudy";
 import ReleasePrint from "../components/ReleasePrint.astro";
 import { evidence } from "../components/release-evidence";
 import { ArrowRight } from "lucide-react";
 import "../components/chapter.css";
+const { title, body } = chapter("Art Direction");
 ---
 <Page title="Art Direction | brAInwav brand guide" here="/art-direction/">
   <main id="top" class="art-page">
     <header>
-      <div><strong>11 / Art Direction</strong><h1>One ring, two answers.</h1></div>
-      <p>Which copy passed? Switch between print and network at the same scale. See whether the connections help you find the answer.</p>
+      <div><strong>11 / Art Direction</strong><h1>{title}</h1></div>
+      <Fragment set:html={body} />
     </header>
     <ArtStudy client:load><ReleasePrint /></ArtStudy>
     <style is:inline set:html={evidence.map(({id}) => `
@@ -24,7 +26,7 @@ import "../components/chapter.css";
       <div><h2>Give the detail a job</h2><p>Use the words from the work itself. Here, “passed” and “untested” belong to different copies. Keep each result beside the thing it describes.</p></div>
       <div><h2>Test the crop</h2><p>Show the whole ring on a cover. For a small space, crop to one group and put both results in the caption so the limit survives.</p></div>
     </section>
-    <a class="ch-next" href="/type/"><span>Type and imagery</span><strong>Choose a picture <ArrowRight aria-hidden="true" size={32} /></strong></a>
+    <a class="ch-next" href="/foundations/"><span>Interactive examples</span><strong>Foundations <ArrowRight aria-hidden="true" size={32} /></strong></a>
   </main>
 </Page>
 <style is:global>

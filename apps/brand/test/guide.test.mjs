@@ -19,6 +19,8 @@ test("each chapter has a distinct working destination", () => {
 
 test("Art Direction keeps the evidence and the limits in the print", () => {
   const page = readFileSync(new URL("art-direction/index.html", output), "utf8");
+  assert.match(html, /id="11--art-direction"[\s\S]*?Open Art Direction/);
+  assert.match(page, /class="ch-next" href="\/foundations\/"/);
   assert.match(page, /data-view="Whole"/);
   assert.match(page, /data-network="true"/);
   for (const label of ["01 · Print", "02 · Network", "Compare versions"]) assert.ok(page.includes(label), label);
@@ -96,7 +98,8 @@ test("Print and presentations has its own page, and nothing it said is lost", ()
 });
 
 test("Handover has its own page, and nothing it said is lost", () => {
-  keepsEverything("handover", "## 10 / ");
+  const page = keepsEverything("handover", "## 10 / ", "## 11 / ");
+  assert.match(page, /class="ch-next[^"]*" href="\/art-direction\/"/);
   assert.match(html, /id="10--handover"/);
 });
 
@@ -127,7 +130,7 @@ test("every link to a chapter arrives at the same place", () => {
   const contents = html.match(/<nav aria-label="All chapters">([\s\S]*?)<\/nav>/)[1], tiles = html.match(/<nav class="mosaic"[^>]*>([\s\S]*?)<\/nav>/)[1];
   const hrefs = (part) => [...part.matchAll(/<a\b[^>]*?href="([^"]+)"/g)].map(([, href]) => href).sort();
   const chapters = [...sent.matchAll(/"href":\[0,"([^"]+)"\]/g)].map(([, href]) => href).sort();
-  assert.equal(chapters.length, 10);
+  assert.equal(chapters.length, 11);
   assert.deepEqual(hrefs(tiles), chapters);
   for (const href of chapters) assert.ok(hrefs(contents).includes(href), href);
 });
@@ -204,6 +207,6 @@ test("guide stays local and includes the supplied artwork", () => {
   assert.match(html, /noindex,nofollow/);
   const images = [...html.matchAll(/<img\b[^>]*?\bsrc="([^"]+)"/g)];
   assert.equal(images.length, 13); // Six tiles and seven bands that show a picture file. The rest are drawn on the page.
-  assert.equal(html.match(/<section class="band /g).length, 10);
+  assert.equal(html.match(/<section class="band /g).length, 11);
   for (const [, src] of images) assert.ok(src.startsWith("data:") || existsSync(new URL(src.replace(/^\//, ""), output)), src);
 });

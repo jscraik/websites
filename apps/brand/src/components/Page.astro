@@ -64,7 +64,6 @@ const examples = [
       <Button type="button" variant="outline" className="ml-auto flex" popoverTarget="toc" popoverTargetAction="hide">Close</Button>
       <nav aria-label="All chapters">
         {chapters.map(({ href, name }, index) => <a href={href} aria-current={here && pages[name] === here ? "page" : undefined} onclick="this.closest('[popover]').hidePopover()"><code class="chapter-no">{String(index + 1).padStart(2, "0")}</code>{name}</a>)}
-        <a href="/art-direction/" aria-current={here === "/art-direction/" ? "page" : undefined} onclick="this.closest('[popover]').hidePopover()"><code class="chapter-no">11</code>Art Direction</a>
       </nav>
       <hr />
       <nav class="examples" aria-labelledby="examples-title">

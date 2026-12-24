@@ -306,3 +306,8 @@ Use 16:9. Give the cover a square artwork area and a separate title. Set titles 
 Jamie Scott Craik owns brand decisions. Send questions to Jamie through the existing project review channel with the placement, draft and decision needed.
 
 Colours, type and sizes are set in **DESIGN.md**; **tokens.css** is made from it. **brand.yaml** holds names, artwork and voice settings. Use **assets/brainwav.png** for new layouts. The original JPEG remains in **assets/brainwav-original.jpg**. Record changes with the owner, date and a proof. This edition proposes working defaults.
+
+## 11 / Art Direction
+# One ring, two answers.
+
+Which copy passed? Switch between print and network at the same scale. See whether the connections help you find the answer.
