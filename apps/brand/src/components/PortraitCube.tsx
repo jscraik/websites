@@ -27,11 +27,18 @@ const nearest = (yaw: number, near: number) => yaw + Math.round((near - yaw) / r
 
 const facing = (yaw: number, pitch: number) => (pitch > 0.72 ? "Dots" : pitch < -0.35 ? "Lights" : round4[((Math.round((home.yaw - yaw) / quarter) % 4) + 4) % 4])
 
+// The cube is always in exactly one of these. "failed" also covers a device that takes its 3D drawing away: the still picture stays.
+//   loading → resting or failed
+//   resting ⇄ spinning → stopped → spinning or resting
+//   any of those three → dragging → resting
+type Stage = "loading" | "resting" | "spinning" | "stopped" | "dragging" | "failed"
+
 type Controls = { show: (style: string) => void; spin: () => void; stop: () => void }
 
 export default function PortraitCube({ still, tiles, sheet, alt, tile = false }: { still: string; tiles: string; sheet: string; alt: string; tile?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null), controls = useRef<Controls>(null)
-  const [ready, setReady] = useState(false), [spinning, setSpinning] = useState(false), [calm, setCalm] = useState(false)
+  const [stage, setStage] = useState<Stage>("loading"), [calm, setCalm] = useState(false)
+  const ready = stage !== "loading" && stage !== "failed", spinning = stage === "spinning"
   const [side, setSide] = useState(styles[0]), [pane, setPane] = useState<{ image: string; ink: string; paper: string } | null>(null)
   const glassRef = useRef<PaperShaderElement>(null)
 
@@ -41,8 +48,16 @@ export default function PortraitCube({ still, tiles, sheet, alt, tile = false }:
     const yaw = spring(home.yaw), pitch = spring(home.pitch), rest = spring(twist)
     let cube: ReturnType<typeof makeCube> = null, frame = 0, last = 0
     let queue: Move[] = [], turned = 0
-    let auto = false, frozen = false, visible = true, pace = 0, mixed = NaN
-    let held: { id: number; x: number; y: number; yaw: number; pitch: number; moved: boolean; trail: { x: number; y: number; t: number }[] } | null = null
+    let current: Stage = "loading", visible = true, pace = 0, mixed = NaN
+    // Where a finger went down. It is only a drag once it has moved.
+    let press: { id: number; x: number; y: number; yaw: number; pitch: number; trail: { x: number; y: number; t: number }[] } | null = null
+    // The only way to change stage.
+    const go = (next: Stage) => {
+      if (current === "dragging") { press = null; delete canvas.dataset.held }
+      if (next === "dragging") canvas.dataset.held = ""
+      if (next !== "spinning") pace = 0
+      current = next; setStage(next)
+    }
 
     const draw = () => cube?.draw({ yaw: yaw.at, pitch: pitch.at }, queue.length ? [queue[0][0], queue[0][1], queue[0][2] * ease(turned / moveTime)] : [1, -1, rest.at])
     // Bends the glass a little more as the cube turns, and copies it across only when it has changed.
@@ -54,11 +69,11 @@ export default function PortraitCube({ still, tiles, sheet, alt, tile = false }:
       cube!.glass(mount.canvasElement)
       mount.setUniforms({ u_shift: Math.sin(yaw.at * 2) * 0.35 })
     }
-    const tick = (now: number) => {
+    const tick = (time: number) => {
       frame = 0
-      const dt = Math.min((now - last) / 1000, 0.04)
-      last = now
-      if (auto && !held?.moved) {
+      const dt = Math.min((time - last) / 1000, 0.04)
+      last = time
+      if (current === "spinning") {
         pace += (round / turnTime - pace) * Math.min(dt * 3, 1)
         yaw.at = yaw.to = yaw.at - pace * dt
         const gone = (home.yaw - yaw.at) / round, laps = Math.floor(gone)
@@ -70,24 +85,26 @@ export default function PortraitCube({ still, tiles, sheet, alt, tile = false }:
         settle(pitch, dt)
         if (laps % 3 === 0 && laps !== mixed && !queue.length) { mixed = laps; queue = [...moves]; rest.to = 0 }
         setSide(facing(yaw.at, pitch.at))
-      } else if (!held?.moved) { settle(yaw, dt); settle(pitch, dt) }
+      } else if (current !== "dragging") { settle(yaw, dt); settle(pitch, dt) }
       // A layer can only turn once the bottom one is back in line.
-      if (queue.length && rest.at === 0 && !frozen) {
+      if (queue.length && rest.at === 0 && current !== "stopped") {
         turned += dt
         if (turned >= moveTime) {
           cube!.finish(queue.shift()!); turned = 0
           if (!queue.length) rest.to = resting
         }
-      } else if (!frozen) settle(rest, dt)
+      } else if (current !== "stopped") settle(rest, dt)
       bend(); draw()
-      if (visible && (auto || (queue.length && !frozen) || held?.moved || (frozen ? [yaw, pitch] : [yaw, pitch, rest]).some((s) => s.at !== s.to || s.speed))) wake()
+      // When stopped, half-turned layers stay as they are.
+      const busy = current === "spinning" || current === "dragging" || (current === "resting" && queue.length > 0)
+      if (visible && (busy || (current === "stopped" ? [yaw, pitch] : [yaw, pitch, rest]).some((s) => s.at !== s.to || s.speed))) wake()
     }
-    const wake = () => { if (!frame) { frame = requestAnimationFrame(tick); if (performance.now() - last > 100) last = performance.now() } }
+    const wake = () => { if (cube && !frame) { frame = requestAnimationFrame(tick); if (performance.now() - last > 100) last = performance.now() } }
     let resting = twist
-    // Taking hold of the cube, or picking a side, ends the spin. Any layers part-way through carry on until it is solved.
-    const take = () => { auto = false; frozen = false; pace = 0; setSpinning(false) }
-    // Aims at a style. A throw passes its own yaw, so the cube carries on the way it was going.
-    const aim = (style: string, near = yaw.at) => {
+    // Comes to rest on a style. Any layers part-way through carry on until it is solved. A throw passes its own yaw, so the cube carries on the way it was going.
+    const restOn = (style: string, near = yaw.at) => {
+      if (current === "loading" || current === "failed") return
+      go("resting")
       const place = round4.indexOf(style)
       // The top and bottom are turned almost square on, so the face stays upright.
       yaw.to = nearest(place < 0 ? -0.15 : home.yaw - place * quarter, near)
@@ -99,58 +116,56 @@ export default function PortraitCube({ still, tiles, sheet, alt, tile = false }:
       wake()
     }
     controls.current = {
-      show(style) { take(); yaw.damping = 1; aim(style) },
+      show(style) { yaw.damping = 1; restOn(style) },
       spin() {
-        if (quiet.matches || !cube) return
-        auto = true; frozen = false; yaw.speed = 0; resting = twist
+        if (quiet.matches || current === "loading" || current === "failed") return
+        go("spinning"); yaw.speed = 0; resting = twist
         if (!queue.length) rest.to = twist
-        setSpinning(true); wake()
+        wake()
       },
       // Holds everything exactly where it is.
-      stop() { auto = false; frozen = true; pace = 0; yaw.speed = pitch.speed = 0; pitch.to = pitch.at; setSpinning(false) },
+      stop() { if (current !== "spinning") return; go("stopped"); yaw.speed = pitch.speed = 0; pitch.to = pitch.at },
     }
 
     // On a tile the cube sits on a link, so it turns but cannot be dragged.
     if (!tile) canvas.addEventListener("pointerdown", (event) => {
-      if (held || event.button !== 0) return
-      held = { id: event.pointerId, x: event.clientX, y: event.clientY, yaw: yaw.at, pitch: pitch.at, moved: false, trail: [] }
+      if (press || !cube || event.button !== 0) return
+      press = { id: event.pointerId, x: event.clientX, y: event.clientY, yaw: yaw.at, pitch: pitch.at, trail: [] }
     }, { signal })
     const span = () => 3.2 / canvas.clientWidth
     addEventListener("pointermove", (event) => {
-      if (event.pointerId !== held?.id) return
+      if (event.pointerId !== press?.id) return
       const mouse = event.pointerType === "mouse"
-      let x = event.clientX - held.x, y = event.clientY - held.y
-      if (!held.moved) {
+      let x = event.clientX - press.x, y = event.clientY - press.y
+      if (current !== "dragging") {
         if (Math.hypot(x, y) < (mouse ? 2 : 10)) return
         // Start from here, so the cube does not jump by the distance it waited for.
         canvas.setPointerCapture(event.pointerId)
-        Object.assign(held, { x: event.clientX, y: event.clientY, yaw: yaw.at, pitch: pitch.at, moved: true })
-        x = y = 0; take(); yaw.speed = pitch.speed = 0
-        canvas.dataset.held = ""
+        Object.assign(press, { x: event.clientX, y: event.clientY, yaw: yaw.at, pitch: pitch.at })
+        x = y = 0; go("dragging"); yaw.speed = pitch.speed = 0
       }
-      held.trail = [...held.trail.filter(({ t }) => event.timeStamp - t < 90), { x: event.clientX, y: event.clientY, t: event.timeStamp }]
-      yaw.at = yaw.to = held.yaw + x * span()
+      press.trail = [...press.trail.filter(({ t }) => event.timeStamp - t < 90), { x: event.clientX, y: event.clientY, t: event.timeStamp }]
+      yaw.at = yaw.to = press.yaw + x * span()
       // Past straight up or down it gives less and less.
-      const tilt = held.pitch + y * span(), over = Math.max(Math.abs(tilt) - 1.3, 0)
+      const tilt = press.pitch + y * span(), over = Math.max(Math.abs(tilt) - 1.3, 0)
       pitch.at = pitch.to = Math.sign(tilt) * (Math.min(Math.abs(tilt), 1.3) + 0.4 * (1 - 1 / ((over * 0.55) / 0.4 + 1)))
       wake()
     }, { signal })
     const release = (event: PointerEvent) => {
-      if (event.pointerId !== held?.id) return
-      const { moved, trail } = held, first = trail.find(({ t }) => event.timeStamp - t < 90), end = trail.at(-1)
-      held = null; delete canvas.dataset.held
-      if (!moved) return
+      if (event.pointerId !== press?.id) return
+      if (current !== "dragging") { press = null; return } // A tap changes nothing.
+      const { trail } = press, first = trail.find(({ t }) => event.timeStamp - t < 90), end = trail.at(-1)
       const time = first && end ? (end.t - first.t) / 1000 : 0
       const speedX = time > 0.01 ? ((end!.x - first!.x) / time) * span() : 0, speedY = time > 0.01 ? ((end!.y - first!.y) / time) * span() : 0
       // Go to the side the throw was heading for.
       const toYaw = yaw.at + speedX * 0.18, toPitch = pitch.at + speedY * 0.12
       yaw.speed = quiet.matches ? 0 : speedX; pitch.speed = quiet.matches ? 0 : speedY; yaw.damping = 0.85
-      aim(facing(toYaw, toPitch), toYaw)
+      restOn(facing(toYaw, toPitch), toYaw)
     }
     addEventListener("pointerup", release, { signal })
     addEventListener("pointercancel", release, { signal })
-    canvas.addEventListener("webglcontextlost", () => { cancelAnimationFrame(frame); cube = null; setReady(false) }, { signal })
-    const setQuiet = () => { setCalm(quiet.matches); if (quiet.matches && auto) { take(); queue = []; turned = 0; cube?.solve(); aim(styles[0]) } }
+    canvas.addEventListener("webglcontextlost", () => { cancelAnimationFrame(frame); cube = null; go("failed") }, { signal })
+    const setQuiet = () => { setCalm(quiet.matches); if (quiet.matches && current === "spinning") { queue = []; turned = 0; cube?.solve(); restOn(styles[0]) } }
     quiet.addEventListener("change", setQuiet, { signal }); setQuiet()
 
     const size = new ResizeObserver(() => {
@@ -169,19 +184,19 @@ export default function PortraitCube({ still, tiles, sheet, alt, tile = false }:
       if (signal.aborted) return
       const colour = (name: string) => getComputedStyle(canvas).getPropertyValue(`--bw-${name}`).trim(), ink = colour("ink")
       cube = makeCube(canvas, small, large, ink)
-      if (!cube) return
-      size.observe(canvas); seen.observe(canvas); setReady(true)
+      if (!cube) return go("failed")
+      go("resting"); size.observe(canvas); seen.observe(canvas)
       if (tile) return
       const plain = document.createElement("canvas")
       plain.width = plain.height = large.width
       plain.getContext("2d")!.drawImage(large, 0, -3 * large.width)
       setPane({ image: plain.toDataURL("image/webp", 0.9), ink, paper: colour("paper") })
-    }).catch(() => { /* The still picture stays. */ })
+    }).catch(() => { if (!signal.aborted) go("failed") })
     return () => { gone.abort(); size.disconnect(); seen.disconnect(); cancelAnimationFrame(frame) }
   }, [tiles, sheet, tile])
 
   if (tile) return (
-    <div className="ch-cube" data-ready={ready || undefined} data-spinning={spinning || undefined}>
+    <div className="ch-cube" data-stage={stage} data-ready={ready || undefined} data-spinning={spinning || undefined}>
       <div className="ch-turn">
         <img src={still} width="1480" height="1400" alt={alt} />
         <canvas ref={canvasRef} aria-hidden="true" />
@@ -190,7 +205,7 @@ export default function PortraitCube({ still, tiles, sheet, alt, tile = false }:
     </div>
   )
   return (
-    <div className="ch-cube" data-ready={ready || undefined} data-side={side} data-spinning={spinning || undefined}>
+    <div className="ch-cube" data-stage={stage} data-ready={ready || undefined} data-side={side} data-spinning={spinning || undefined}>
       <div className="ch-turn">
         <img src={still} width="1480" height="1400" alt={alt} draggable={false} />
         <canvas ref={canvasRef} aria-hidden="true" />
