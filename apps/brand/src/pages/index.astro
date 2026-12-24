@@ -98,7 +98,7 @@ const tiles = [
                 <p>{about}</p>
                 <a href={href}>Open {name}<ArrowRight aria-hidden="true" size={24} /></a>
               </div>
-              <div class="picture" aria-hidden={["Voice", "Purpose"].includes(name) ? undefined : "true"}>
+              <div class="picture" aria-hidden={["Voice", "Purpose", "Art Direction"].includes(name) ? undefined : "true"}>
                 {name === "Art Direction" && <ReleasePreview />}
                 {name === "Purpose" && <PurposeExample />}
                 {name === "Positioning" && <img src={parcel.src} width={parcel.width} height={parcel.height} loading="lazy" alt="" />}
