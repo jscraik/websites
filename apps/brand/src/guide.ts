@@ -41,7 +41,7 @@ const html = await compiledContent();
 
 // Where a link to one of the guide's headings goes: the page of the chapter that holds it.
 export function guideHref(heading?: string) {
-  if (!heading) return "#top";
+  if (!heading) return "/";
   const at = html.indexOf(`id="${heading}"`);
   if (at < 0) throw new Error(`The guide has no heading called ${heading}`);
   const owner = chapters.filter(({ slug }) => html.indexOf(`<h2 id="${slug}"`) <= at).at(-1);

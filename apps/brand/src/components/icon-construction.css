@@ -17,6 +17,8 @@
   font-variant-numeric: tabular-nums;
 }
 .icon-sizes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+/* The radio group sits between this grid and its choices, so it takes the same columns. */
+.icon-sizes > [role="radiogroup"] { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
 .icon-sizes label { padding: 0; gap: 4px; font-size: var(--bw-text-label); }
 @media (max-width: 359px), (min-width: 900px) and (max-width: 999px) {
   .icon-sizes { grid-template-columns: repeat(4, minmax(0, 1fr)); }

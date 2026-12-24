@@ -210,3 +210,10 @@ test("guide stays local and includes the supplied artwork", () => {
   assert.equal(html.match(/<section class="band /g).length, 11);
   for (const [, src] of images) assert.ok(src.startsWith("data:") || existsSync(new URL(src.replace(/^\//, ""), output)), src);
 });
+
+test("a link to the brand guide as a whole opens its home page", () => {
+  const shown = readFileSync(new URL("foundations/index.html", output), "utf8");
+  const files = shown.slice(shown.indexOf('<div class="source"'));
+  assert.ok(files.includes('href="/">'), "no link to the guide's home page");
+  assert.doesNotMatch(files, /href="#top"/);
+});
