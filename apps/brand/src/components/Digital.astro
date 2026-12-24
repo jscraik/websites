@@ -1,0 +1,130 @@
+---
+import { Button } from "@brainwav/brand-kit/ui/button";
+// The design words and animation words from the Digital chapter, on a working specimen.
+const N = 8;
+---
+<div class="dg" id="digital-visuals">
+  <figure class="spec-card" aria-label="One page with eight design words marked on it">
+    <p class="big">Projects <span class="pin"><b>1</b>hierarchy</span></p>
+    <div class="space"><span class="pin"><b>4</b>negative space</span></div>
+    <div class="cols">
+      <div>
+        <p class="name">SkillsProof <span class="pin"><b>2</b>type scale</span></p>
+        <p class="text">Shows which checks belong to the selected skill package, and which stages still need proof.</p>
+        <p><span class="pin"><b>3</b>leading (gap between those lines)</span></p>
+        <p class="tags">Evidence <span>AI skills</span> <span class="pin"><b>5</b>tag</span></p>
+        <div class="acc">
+          <details><summary>Show detail</summary><p>Each stage lists what was checked and what was not.</p></details>
+          <span class="pin"><b>6</b>accordion</span>
+        </div>
+      </div>
+      <div>
+        <div class="cells" role="group" aria-label="Six cells; choose one">
+          {Array.from({ length: 6 }, (_, i) => <button type="button" data-plain="a cell in a grid" aria-label={`Cell ${i + 1}`} aria-pressed={i === 2 ? "true" : "false"}></button>)}
+        </div>
+        <p><span class="pin"><b>7</b>grid</span></p>
+        <p><span class="next">Next required</span> <span class="pin"><b>{N}</b>contrast ratio <output data-ratio></output></span></p>
+      </div>
+    </div>
+  </figure>
+
+  <p class="calm">Reduced motion is on for this device, so the movement demos stay still.</p>
+  <div class="moves">
+    <div><Button type="button" variant="outline" data-move="ease">Ease-out</Button><div><i class="box" data-ease="ease-out"></i><p>ease-out: fast start, gentle stop</p><i class="box dim" data-ease="linear"></i><p>linear: same speed, feels robotic</p></div></div>
+    <div><Button type="button" variant="outline" data-move="acc" aria-expanded="false">Accordion</Button><div><p>height opens and closes</p><div class="fold"><div><p>Stacked sections that open and close.</p></div></div></div></div>
+    <div><Button type="button" variant="outline" data-move="stagger">Stagger</Button><div><div class="four"><i></i><i></i><i></i><i></i></div><p>one after another, each gap shorter than the last</p></div></div>
+    <div><Button type="button" variant="outline" data-move="fade">Crossfade</Button><div><div class="fade"><span>Next required</span><span>Checks passed</span></div><p>one dissolves into the other</p></div></div>
+    <div><Button type="button" variant="outline">Press and hold</Button><div><p>press feedback: it shrinks slightly, so it feels pushed</p></div></div>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>("#digital-visuals")!;
+
+  const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const easing = getComputedStyle(root).getPropertyValue("--bw-ease-out").trim();
+
+  root.querySelectorAll<HTMLButtonElement>(".cells button").forEach((cell, _, all) => cell.addEventListener("click", () => {
+    all.forEach((other) => other.setAttribute("aria-pressed", String(other === cell)));
+  }));
+
+  // Measured, so it stays true in light and dark.
+  const next = root.querySelector<HTMLElement>(".next")!, card = root.querySelector<HTMLElement>(".spec-card")!;
+  const light = (color: string) => {
+    // The browser may answer in oklch() or rgb(), so paint one pixel and read it back as sRGB.
+    const canvas = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!;
+    canvas.fillStyle = color;
+    canvas.fillRect(0, 0, 1, 1);
+    const [r, g, b] = [...canvas.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => { const c = v / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const measure = () => {
+    const [a, b] = [light(getComputedStyle(next).color), light(getComputedStyle(card).backgroundColor)].sort((x, y) => y - x);
+    root.querySelector("[data-ratio]")!.textContent = `${((a + 0.05) / (b + 0.05)).toFixed(1)}:1`;
+  };
+  measure();
+  new MutationObserver(measure).observe(document.documentElement, { attributeFilter: ["data-theme"] });
+
+  root.querySelectorAll<HTMLButtonElement>("[data-move]").forEach((button) => button.addEventListener("click", () => {
+    const row = button.parentElement!, kind = button.dataset.move;
+    if (kind === "acc") button.setAttribute("aria-expanded", String(row.classList.toggle("open")));
+    if (kind === "fade") row.classList.toggle("open");
+    if (still()) return;
+    if (kind === "ease") row.querySelectorAll<HTMLElement>(".box").forEach((box) => {
+      // It rests on the right, so the gentle stop can be seen. Slow on purpose, to show the curve.
+      box.getAnimations().forEach((a) => a.cancel());
+      box.style.marginLeft = "auto";
+      box.animate([{ translate: `${box.offsetWidth - box.parentElement!.clientWidth}px` }, { translate: "0" }], { duration: 900, easing: box.dataset.ease === "linear" ? "linear" : easing });
+    });
+    if (kind === "stagger") row.querySelectorAll("i").forEach((box, i) => { box.getAnimations().forEach((a) => a.cancel()); box.animate([{ opacity: 0, translate: `0 ${[12, 8, 8, 6][i]}px` }, { opacity: 1, translate: "0" }], { duration: 180, delay: [0, 50, 85, 110][i], easing, fill: "backwards" }); });
+  }));
+</script>
+
+<style is:global>
+  .dg { display: grid; gap: 1.5rem; margin: 1.5rem 0 2rem; font: 400 var(--bw-text-label) / 1.5 var(--bw-sans); }
+  .dg p { margin: 0; max-width: none; font: inherit; }
+  .spec-card { display: grid; gap: 1rem; margin: 0; padding: clamp(16px, 4vw, 32px); border-radius: var(--bw-radius-card); background: var(--tile); box-shadow: var(--bw-shadow-raised); }
+  .dg .big { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; font: var(--bw-heading-weight) var(--bw-text-h1) / 1 var(--bw-heading); }
+  .dg .name { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; font: var(--bw-heading-weight) var(--bw-text-h2) / 1.2 var(--bw-heading); }
+  .dg .text { color: var(--body); line-height: 1.7; }
+  .dg .pin { display: inline-flex; align-items: center; gap: .5rem; color: var(--focus); font: 500 var(--bw-text-label) var(--bw-sans); letter-spacing: 0; }
+  .dg .pin b { display: grid; flex: none; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--fg); color: var(--bg); font-size: var(--bw-text-label); }
+  .dg .space { display: grid; place-items: center; min-height: 4.5rem; border: 1px dashed var(--focus); }
+  .dg .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; padding-top: 1rem; border-top: 1px solid var(--body); }
+  .dg .cols > div { display: grid; align-content: start; gap: .9rem; }
+  .dg .tags { display: flex; flex-wrap: wrap; gap: .75rem; color: var(--body); }
+  .dg .acc { display: flex; flex-wrap: wrap; align-items: start; gap: .75rem; }
+  .dg .acc summary { display: flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid var(--fg); border-radius: var(--bw-radius-control); cursor: pointer; }
+  .dg .acc details p { padding-top: .5rem; max-width: 28ch; color: var(--body); }
+  .dg .cells { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; padding: 1px; background: var(--body); }
+  .dg .cells button { aspect-ratio: 2 / 1.1; min-height: 44px; padding: 0; border: 0; background: var(--tile); cursor: pointer; }
+  .dg .cells button[aria-pressed="true"] { background: var(--tile-2); box-shadow: inset 0 0 0 3px var(--accent-ink); }
+  .dg .next { color: var(--accent-ink); font-size: var(--bw-text-body); }
+  .dg .moves { border-radius: var(--bw-radius-card); background: var(--tile); box-shadow: var(--bw-shadow-raised); }
+  .dg .moves > div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); align-items: center; gap: 1.5rem; padding: 20px; }
+  .dg .moves > div + div { border-top: 1px solid var(--line); }
+  .dg .moves p { color: var(--body); font-size: var(--bw-text-label); }
+  .dg .box { display: block; width: 3rem; height: 3rem; margin-bottom: 4px; background: var(--fg); }
+  .dg .box.dim { margin-top: 8px; background: var(--body); opacity: .6; }
+  .dg .four { display: grid; grid-template-columns: repeat(4, minmax(0, 6rem)); gap: 8px; margin-bottom: 4px; }
+  .dg .four i { height: 3.5rem; box-shadow: inset 0 0 0 1px var(--fg); }
+  .dg .fade { display: grid; font-size: var(--bw-text-body); }
+  .dg .fade span { grid-area: 1 / 1; }
+  .dg .fade span + span, .dg .moves .open .fade span:first-child { opacity: 0; }
+  .dg .moves .open .fade span + span { opacity: 1; }
+  .dg .fold { display: grid; grid-template-rows: 0fr; visibility: hidden; }
+  .dg .fold > div { overflow: hidden; }
+  .dg .open .fold { grid-template-rows: 1fr; visibility: visible; }
+  .dg .calm { display: none; color: var(--body); }
+  @media (prefers-reduced-motion: reduce) { .dg .calm { display: block; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .dg .fold { transition: grid-template-rows 160ms var(--bw-ease-out), visibility 160ms; }
+    .dg .open .fold { transition-duration: 200ms; }
+    .dg .fade span { transition: opacity 200ms ease-in-out; }
+    .dg .moves button, .dg .cells button { transition: scale 150ms var(--bw-ease-out), background-color 150ms ease; }
+  }
+  @media (max-width: 48rem) {
+    .dg .cols { grid-template-columns: minmax(0, 1fr); }
+    .dg .moves > div { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  }
+</style>

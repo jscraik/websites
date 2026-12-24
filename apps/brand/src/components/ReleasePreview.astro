@@ -1,0 +1,58 @@
+---
+import { evidence } from "./release-evidence";
+interface Props { tile?: boolean }
+const { tile = false } = Astro.props;
+const label = (id: string) => evidence.find(item => item.id === id)!.label;
+
+// A repeatable halftone around the two routes. Only the labels describe results.
+let seed = 11;
+const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const dots: {x: number; y: number; r: number}[] = [];
+if (!tile) {
+  for (let i = 0; i < 4000; i++) {
+    const x = Math.round(random() * 720), y = Math.round(random() * 720);
+    const radius = Math.hypot(x - 360, y - 360);
+    const r = Math.ceil(18 * Math.exp(-i / 260) + random() * 3);
+    if (radius + r > 348 || radius - r < 188) continue;
+    if (Math.hypot(Math.abs(x - 360) - 222, y - 360) < 124 + r) continue;
+    if (Math.hypot(x - 360, Math.abs(y - 360) - 252) < 76 + r) continue;
+    if (dots.every(d => Math.hypot(x - d.x, y - d.y) > r + d.r + 3)) dots.push({x, y, r});
+  }
+}
+---
+<svg viewBox={tile ? "0 180 720 360" : "0 0 720 720"} aria-hidden={tile ? "true" : undefined} role={tile ? undefined : "img"}
+  aria-label={tile ? undefined : "Sample release v1.2.0. Local checks passed. Installed build untested. Compare versions."}>
+  {tile ? <>
+    <use href="#release-preview" />
+    <path d="M78 360l40 40 80-80" fill="none" stroke="var(--bw-paper)" stroke-width="18" />
+    <path d="M530 360h104" stroke="var(--bw-ink)" stroke-width="18" />
+  </> : (
+    <g font-family="var(--bw-sans)" text-anchor="middle" fill="var(--bw-ink)">
+      <g id="release-preview" fill="var(--bw-ink)" text-anchor="middle">
+        {["var(--bw-focus)", "var(--bw-ink)"].map((colour, side) => (
+          <g fill={colour}>
+            {dots.filter(d => (d.x >= 360) === Boolean(side)).map(({x,y,r}, i) =>
+              <circle cx={x} cy={y} r={r} fill-opacity={[1,.65,.35][i % 3]} />)}
+            <path d={`M360 108 A222 252 0 0 ${side} 360 612`} stroke={colour}
+              stroke-width="6" stroke-dasharray={side ? "13 10" : undefined} fill="none" />
+          </g>
+        ))}
+        <circle cx="360" cy="108" r="73" />
+        <circle cx="138" cy="360" r="116" fill="var(--bw-focus)" />
+        <circle cx="582" cy="360" r="113" fill="var(--bw-paper)" stroke="var(--bw-ink)" stroke-width="6" />
+        <circle cx="360" cy="360" r="76" fill="var(--bw-ai-orange)" />
+        <text x="360" y="403" font-size="124" font-family="var(--bw-heading)">?</text>
+        <circle cx="360" cy="612" r="72" fill="var(--bw-paper)" stroke="var(--bw-ink)" stroke-width="4" />
+      </g>
+      <text x="360" y="118" font-size="30" fill="var(--bw-paper)" font-family="var(--bw-mono)">{label("release")}</text>
+      <g fill="var(--bw-paper)">
+        <text x="138" y="342" font-size="32">Local</text>
+        <text x="138" y="394" font-size="44" font-weight="600">{label("passed")}</text>
+      </g>
+      <text x="582" y="342" font-size="32">Installed</text>
+      <text x="582" y="394" font-size="40" font-weight="600">{label("untested")}</text>
+      <text x="360" y="607" font-size="27">Compare</text>
+      <text x="360" y="638" font-size="27">versions</text>
+    </g>
+  )}
+</svg>

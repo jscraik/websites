@@ -2,7 +2,7 @@
 # format: <sha256>  <relative-path-from-repo-root>
 cdc6ae8f768e188a0bdd17f2e55e6cb99832a86ead77d06599661a02949dabf6  CODESTYLE.md
 919e17303121c76d42a648231eab5dc6032856ed72212461d6230d4154d0eafd  codestyle/01-foundations.md
-a08401743b191f2bdd4710945503f6c243743935892540d6e9ba967c42131484  codestyle/02-javascript-ui.md
+0fabc86043a5e8d214cb5b8206102b323d12e350ad0d5ec213ad5ba9e59a5ed0  codestyle/02-javascript-ui.md
 dac1917b838c06b7414e6af3530790916626d52eed4b72fbfd5ef80007bdd85d  codestyle/03-rust-tauri.md
 a4767881e86660ae85329377d5a29c6df53d3f4eb1402a83605ffc49fe342008  codestyle/04-docs-config-and-release.md
 18fad516294e36be0d97abf2bf70019d2346f68e7b5bb3771c2c0a9d651a936f  codestyle/05-quality-security-ops.md
@@ -20,5 +20,5 @@ cb55dc3c58887b639cb6af0cb70315c73771394a507776f7b9e4d9af5face6a3  codestyle/16-s
 657d68ebc7a07395baf4d68e4192002d947a3496c72f51179a3e45ca3783b06c  codestyle/17-testing.md
 c647245bdc5b1416c76626955cd0d944995f5269851049baebe033b1c35f385b  codestyle/18-code-review.md
 239c588d70f6839ed10cb1f5f474a933426b38af15d67d3152c7e7db1e6d6680  codestyle/19-development-workflow.md
-fe70bc7a0d1885ac3cdeda0159dc2c0354c6aed8eb89d47ff4944739a62a27e0  codestyle/20-go.md
+f9d005f871e69cf1645d4b8ea4c69830c15bda9efb1df93e94ac8844410b9d63  codestyle/20-go.md
 923a201bfbd5d40a07f978b72143206aedde2bb435972b6b5d91574ea5d92f03  codestyle/README.md

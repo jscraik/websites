@@ -31,6 +31,8 @@ coordinator owns scope reconciliation, validation evidence, and delivery.
 
 ## Local brand preview
 
+The root dev dependencies include `@shadcn/lint` and Oxlint for the private guide. `npm run brand:check` runs the React rules and the repository checks for Astro, CSS and shared controls. `npm run test:brand` includes both checks in the CircleCI brand job.
+
 For changes in `apps/brand` or `packages/brand-kit`, run `npm run test:brand`
 from the root. Report the guide checks separately from portfolio validation.
 When the root workspace or lockfile changes, build both with `npm run build:all`.
@@ -134,10 +136,8 @@ the design authority. Current-live comparisons remain advisory evidence, and
 agents must not silently refresh the bundle, weaken mismatch budgets, or turn
 identity-specific copy and imagery into the structural comparison oracle.
 
-Dependency remediation must preserve the existing audit thresholds. Vite's
-`8.1.6` override addresses GHSA-698v-4r3x-3vcv without a framework upgrade;
-remove that compatibility pin only when the dependency chain resolves a
-patched version and the normal production audit passes.
+Dependency remediation must preserve the existing audit thresholds. The earlier
+Vite `8.1.6` override was removed once Astro resolved a patched Vite release.
 Astro `7.4.7` is the minimum release that clears both advisories reported by
 the production audit. Keep the manifest and lockfile on a patched release.
 Keep dependency notes in the architecture bootstrap aligned with the manifest
@@ -150,9 +150,11 @@ preserve their adapter compatibility proof when updating those dependencies.
 The shared portfolio shell is a route-independent governance boundary:
 `src/styles/shell.css` owns the header, navigation background, and footer
 surfaces, while route-local styles keep each page canvas on the neutral paper
-token. Rendered proof may attach through the approved disposable external
-Chrome/CDP route only after the exact candidate artifact is served; the app HTTP
-port and the CDP endpoint are separate evidence lanes.
+token. Agents follow the browser rules in `AGENTS.md` for rendered checks: the
+built-in browser first, then a Playwright server the user starts, reached with
+`chromium.connect()`. The Chrome/CDP route is an operator tool. Serve the exact
+candidate artifact first; the app HTTP port and the browser connection are
+separate evidence lanes.
 
 The homepage and case-study routes use `src/components/WorkCarousel.astro` for
 the same centred work-card interaction. The SkillsProof demo uses the portfolio
@@ -166,11 +168,6 @@ Chrome launches and the numeric security-version floor. It does not attest an
 external executable, profile or sandbox flags: the approved CDP runtime owner
 retains those checks. Staged browser-remediation PRs are intermediate changes,
 not completion or adoption evidence until the full integration is validated.
-
-Social-profile generation may attach to the approved disposable `CHROME_CDP_URL`
-browser. It closes only its generated contexts and preserves the runtime owner's
-browser. Brand-token edits require actual asset regeneration and a validated
-source-bound receipt; a manual hash substitution does not prove generation.
 
 The governance executor checks Node's LTS status and version before linking
 the installed runtime into mise. Verify that both paths resolve to the same
@@ -197,11 +194,20 @@ run.
 
 A local build or a passing PR check does not prove
 that the Pages context, custom domain, or hosted deployment is ready.
+
 ## Native governance pilot
 
 Compare the new CircleCI checks with the existing jobs at the same PR head. A green run covers the candidate it evaluated. Before retiring the old docs job, verify companion updates and account for its metadata, lifecycle, contradiction and release-path checks. Keep the existing required checks during the pilot.
 
 The native docs pilot checks companion documents, metadata, lifecycle and policy consistency. Use the companion release rehearsal to verify the production dependency graph on the same pull-request head. The current production docs prerequisite and GitHub required checks still apply.
+
+## Brand workspace dependencies
+
+The brand guide workspace adds React, Tailwind CSS and shadcn/ui support. The
+portfolio build does not consume them. After changing these packages or the
+SVGO override pins, run `npm run test:brand`, `npm run build` and both
+dependency audits. When the lockfile changes, also run `npm run build:all`,
+as described in "Local brand preview".
 
 ## Advisory OSV dependency audit
 

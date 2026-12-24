@@ -1,0 +1,21 @@
+---
+import { moved } from "../guide";
+const families = [
+  ["Actions", ["Button", "button-states"], ["Press feedback", "press-feedback"], ["Copy", "component-copy-quote"]],
+  ["Inputs", ["Fields and toggles", "input-examples"], ["Email", "component-email-field"], ["Enquiry form", "component-enquiry-form"]],
+  ["Navigation", ["Segments", "component-segmented"], ["Start here", "component-start-here-links"], ["Carousel", "component-carousel"]],
+  ["Feedback", ["Toasts", "component-toasts"], ["Status messages", "component-status-messages"]],
+  ["Content", ["Release layouts", "result-study"], ["Detail in place", "component-detail-in-place"]],
+  ["Overlays", ["Menus", "menu-origin"], ["Floating panels", "surface-depth"]],
+  ["States", ["Responses", "release-states"], ["Button states", "button-states"], ["Try a button", "component-button"]],
+] as const;
+---
+<nav class="guide-lab" aria-labelledby="families">
+  <h3 id="families">Browse by task</h3>
+  <div class="lab-index">
+    {families.map(([family, ...links]) => <div>
+      <strong>{family}</strong>
+      {links.map(([label, id]) => <a href={moved["#" + id]?.startsWith("/components/") ? "#" + id : moved["#" + id] ?? "#" + id}>{label}</a>)}
+    </div>)}
+  </div>
+</nav>

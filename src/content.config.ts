@@ -106,14 +106,14 @@ const blogEntrySchema = z.object({
   }).strict().superRefine((entry, context) => {
     if (entry.publicationState !== "draft" && !entry.href) {
       context.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         path: ["href"],
         message: "published and unlisted blog entries require a real route"
       });
     }
     if (entry.publicationState === "draft" && entry.href) {
       context.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         path: ["href"],
         message: "draft blog entries must not advertise an unbuilt route"
       });

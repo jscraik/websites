@@ -1,21 +1,134 @@
-@font-face{font-family:"Montserrat";font-weight:500;font-display:swap;src:url(assets/montserrat-latin-500-normal.woff2) format("woff2")}@font-face{font-family:"Roboto Slab";font-weight:700;font-display:swap;src:url(assets/roboto-slab-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Newsreader";font-weight:400 650;font-display:swap;src:url(assets/newsreader-core.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00B7,U+00D7,U+2013-2014,U+2018-2019,U+201C-201D,U+2026,U+203A,U+2155,U+2191-2193,U+2212,U+2248,U+25CB,U+25CF}
+@font-face{font-family:"Newsreader";font-weight:400 650;font-display:swap;src:url(assets/newsreader-extended.woff2) format("woff2");unicode-range:U+00A1-00B6,U+00B8-00D6,U+00D8-017F,U+0300-036F,U+1EB7,U+1ECB,U+1ECD,U+2022,U+20AC}
+@font-face{font-family:"Geist";font-weight:400 700;font-display:swap;src:url(assets/geist-core.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00B7,U+00D7,U+2013-2014,U+2018-2019,U+201C-201D,U+2026,U+203A,U+2155,U+2191-2193,U+2212,U+2248,U+25CB,U+25CF}
+@font-face{font-family:"Geist";font-weight:400 700;font-display:swap;src:url(assets/geist-extended.woff2) format("woff2");unicode-range:U+00A1-00B6,U+00B8-00D6,U+00D8-017F,U+0300-036F,U+1EB7,U+1ECB,U+1ECD,U+2022,U+20AC}
+@font-face{font-family:"Geist Mono";font-weight:400 700;font-display:swap;src:url(assets/geist-mono-core.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00B7,U+00D7,U+2013-2014,U+2018-2019,U+201C-201D,U+2026,U+203A,U+2155,U+2191-2193,U+2212,U+2248,U+25CB,U+25CF}
+@font-face{font-family:"Geist Mono";font-weight:400 700;font-display:swap;src:url(assets/geist-mono-extended.woff2) format("woff2");unicode-range:U+00A1-00B6,U+00B8-00D6,U+00D8-017F,U+0300-036F,U+1EB7,U+1ECB,U+1ECD,U+2022,U+20AC}
+/* Stand-ins while the fonts load: local fonts resized to match. Widths measured in Chrome on this guide’s own text; measure again if a font file changes. */
+@font-face{font-family:"Newsreader fallback";font-weight:400 599;src:local("Georgia");size-adjust:94.64%;ascent-override:77.67%;descent-override:28.01%;line-gap-override:0%}
+@font-face{font-family:"Newsreader fallback";font-weight:600 700;src:local("Georgia Bold"),local("Georgia-Bold");size-adjust:86.76%;ascent-override:84.72%;descent-override:30.55%;line-gap-override:0%}
+@font-face{font-family:"Geist fallback";font-weight:100 599;src:local("Arial"),local("ArialMT");size-adjust:102.59%;ascent-override:97.95%;descent-override:28.75%;line-gap-override:0%}
+@font-face{font-family:"Geist fallback";font-weight:600 900;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:102.01%;ascent-override:98.52%;descent-override:28.92%;line-gap-override:0%}
+@font-face{font-family:"Geist Mono fallback";src:local("Courier New"),local("CourierNewPSMT");size-adjust:99.98%;ascent-override:100.52%;descent-override:29.5%;line-gap-override:0%}
+/* from DESIGN.md: edit it there, then run npm run brand:theme */
 :root {
-  --bw-ink:#292929;
-  --bw-paper:#f5f5f5;
+  --bw-ink:#141414;
+  --bw-paper:#fafaf8;
   --bw-ai-orange:#fd7b33;
-  --bw-teal:#56b4be;
+  --bw-blue:#2da8ff;
   --bw-deep:#0f0f0f;
   --bw-slate:#424242;
-  --bw-heading:"Roboto Slab",Georgia,serif;
-  --bw-sans:Montserrat,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-  --bw-mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  --bw-white:#fff;
+  --bw-artwork-black:#000;
+  --bw-charcoal-1:#1c1c1c;
+  --bw-charcoal-2:#242424;
+  --bw-ink-12:rgb(20 20 20 / .12);
+  --bw-white-12:rgb(255 255 255 / .12);
+  --bw-ink-55:rgb(20 20 20 / .55);
+  --bw-white-55:rgb(255 255 255 / .55);
+  --bw-gray-100:var(--bw-deep);
+  --bw-gray-200:var(--bw-ink);
+  --bw-gray-300:oklch(0.235 0 0);
+  --bw-gray-400:#292929;
+  --bw-gray-500:oklch(0.33 0 0);
+  --bw-gray-600:var(--bw-slate);
+  --bw-gray-700:#4a4a4a;
+  --bw-gray-800:oklch(0.54 0 0);
+  --bw-gray-900:#d6d6d6;
+  --bw-gray-1000:#f0f0ed;
+  --bw-gray-1100:#f5f5f5;
+  --bw-gray-1200:var(--bw-paper);
+  --bw-orange-100:oklch(0.18 0.025 46.2);
+  --bw-orange-200:oklch(0.215 0.039 46.2);
+  --bw-orange-300:oklch(0.265 0.064 46.2);
+  --bw-orange-400:oklch(0.31 0.084 46.2);
+  --bw-orange-500:oklch(0.36 0.1 46.2);
+  --bw-orange-600:oklch(0.42 0.117 46.2);
+  --bw-orange-700:#9a4208;
+  --bw-orange-800:oklch(0.6 0.153 46.2);
+  --bw-orange-900:var(--bw-ai-orange);
+  --bw-orange-1000:oklch(0.78 0.138 46.2);
+  --bw-orange-1100:oklch(0.86 0.081 46.2);
+  --bw-orange-1200:oklch(0.94 0.032 46.2);
+  --bw-blue-100:oklch(0.18 0.026 245.4);
+  --bw-blue-200:oklch(0.215 0.039 245.4);
+  --bw-blue-300:oklch(0.265 0.062 245.4);
+  --bw-blue-400:oklch(0.31 0.079 245.4);
+  --bw-blue-500:oklch(0.36 0.091 245.4);
+  --bw-blue-600:oklch(0.42 0.106 245.4);
+  --bw-blue-700:#005f99;
+  --bw-blue-800:oklch(0.6 0.151 245.4);
+  --bw-blue-900:var(--bw-blue);
+  --bw-blue-1000:oklch(0.78 0.119 245.4);
+  --bw-blue-1100:oklch(0.86 0.073 245.4);
+  --bw-blue-1200:oklch(0.94 0.030 245.4);
+  --bw-green-100:oklch(0.180 0.027 155.0);
+  --bw-green-200:oklch(0.225 0.041 155.0);
+  --bw-green-300:oklch(0.270 0.065 155.0);
+  --bw-green-400:oklch(0.315 0.078 155.0);
+  --bw-green-500:oklch(0.360 0.089 155.0);
+  --bw-green-600:oklch(0.405 0.100 155.0);
+  --bw-green-700:#0d6638;
+  --bw-green-800:oklch(0.605 0.140 155.0);
+  --bw-green-900:#35d07f;
+  --bw-green-1000:oklch(0.827 0.129 155.0);
+  --bw-green-1100:oklch(0.893 0.086 155.0);
+  --bw-green-1200:oklch(0.960 0.038 155.0);
+  --bw-red-100:oklch(0.180 0.030 23.6);
+  --bw-red-200:oklch(0.231 0.045 23.6);
+  --bw-red-300:oklch(0.282 0.071 23.6);
+  --bw-red-400:oklch(0.333 0.093 23.6);
+  --bw-red-500:oklch(0.384 0.115 23.6);
+  --bw-red-600:oklch(0.435 0.138 23.6);
+  --bw-red-700:#aa2727;
+  --bw-red-800:oklch(0.578 0.177 23.6);
+  --bw-red-900:#f25b5b;
+  --bw-red-1000:oklch(0.766 0.138 23.6);
+  --bw-red-1100:oklch(0.863 0.073 23.6);
+  --bw-red-1200:oklch(0.960 0.019 23.6);
+  --bw-yellow-100:oklch(0.180 0.023 87.0);
+  --bw-yellow-200:oklch(0.226 0.035 87.0);
+  --bw-yellow-300:oklch(0.272 0.055 87.0);
+  --bw-yellow-400:oklch(0.318 0.065 87.0);
+  --bw-yellow-500:oklch(0.365 0.075 87.0);
+  --bw-yellow-600:oklch(0.411 0.084 87.0);
+  --bw-yellow-700:#6f5200;
+  --bw-yellow-800:oklch(0.655 0.120 87.0);
+  --bw-yellow-900:#f8c84e;
+  --bw-yellow-1000:oklch(0.889 0.110 87.0);
+  --bw-yellow-1100:oklch(0.925 0.073 87.0);
+  --bw-yellow-1200:oklch(0.960 0.032 87.0);
+  --bw-shadow-raised:0 0 0 1px rgb(0 0 0 / .05),0 2px 4px rgb(0 0 0 / .06),0 12px 24px -8px rgb(0 0 0 / .14);
+  --bw-shadow-floating:0 0 0 1px rgb(0 0 0 / .05),0 4px 8px rgb(0 0 0 / .06),0 24px 48px -12px rgb(0 0 0 / .2);
+  --bw-outline:rgb(0 0 0 / .1);
+  --bw-ease-out:cubic-bezier(.22,.61,.36,1);
+  --bw-radius-control:8px;
+  --bw-radius-card:16px;
+  --bw-heading:Newsreader,"Newsreader fallback",Georgia,serif;
+  --bw-sans:Geist,"Geist fallback",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --bw-mono:"Geist Mono","Geist Mono fallback",ui-monospace,SFMono-Regular,Consolas,monospace;
+  --bw-text-display:clamp(2.5rem, 7vw, 5.5rem);
+  --bw-text-h1:clamp(2.5rem, 5vw, 3.5rem);
+  --bw-text-h2:clamp(1.75rem, 3vw, 2.25rem);
+  --bw-text-h3:clamp(1.25rem, 2vw, 1.5rem);
+  --bw-text-body:1rem;
+  --bw-text-label:.875rem;
+  --bw-heading-weight:400;
 }
-.bw-reading {background:var(--bw-paper);color:var(--bw-ink);font:500 1rem/1.55 var(--bw-sans)}
+[data-site="technical"] {--bw-heading-weight:650;}
+/* On dark surfaces shadows cannot be seen, so a thin light ring replaces them. */
+.bw-dark,[data-theme="dark"] {
+  --bw-shadow-raised:0 0 0 1px rgb(255 255 255 / .09);
+  --bw-shadow-floating:0 0 0 1px rgb(255 255 255 / .12);
+  --bw-outline:rgb(255 255 255 / .1);
+}
+/* end DESIGN.md */
+.bw-reading {background:var(--bw-paper);color:var(--bw-ink);font:400 1rem/1.55 var(--bw-sans)}
 .bw-reading a {color:var(--bw-ink);text-decoration:underline}
 .bw-dark {background:var(--bw-ink);color:var(--bw-paper)}
-.bw-dark a {color:var(--bw-teal)}
+.bw-dark a {color:var(--bw-blue)}
 .bw-dark .bw-ai {color:var(--bw-ai-orange)}
 .bw-action {background:var(--bw-ai-orange);color:var(--bw-ink);border:2px solid currentColor;padding:.6em 1em;font-weight:500}
 .bw-dark .bw-action {color:var(--bw-ink)}
 
-.bw-reading :is(h1,h2,h3) {font-family:var(--bw-heading);font-weight:700}
+.bw-reading :is(h1,h2,h3) {font-family:var(--bw-heading);font-weight:var(--bw-heading-weight)}

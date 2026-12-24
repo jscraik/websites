@@ -33,6 +33,9 @@ The former manual Make targets and generator scripts are retired too; no support
 command advertises a dependency that the project no longer installs.
 The codestyle wrapper follows this repository's npm contract as well.
 
+`make test` runs `npm run test:ci`. `make clean` removes build output and only the
+ignored files under `artifacts/`; tracked evidence stays in place.
+
 ## Harness fallback
 
 The repository may use the public `@brainwav/coding-harness` package through

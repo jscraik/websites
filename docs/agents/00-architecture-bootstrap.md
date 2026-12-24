@@ -6,6 +6,8 @@ This repository is an Astro portfolio site. Canonical implementation lives in `s
 
 ## Workspace boundary
 
+The root dev dependencies include `@shadcn/lint` and Oxlint for the private guide. `npm run brand:check` runs the React rules and the repository checks for Astro, CSS and shared controls. `npm run test:brand` includes both checks in the CircleCI brand job.
+
 The repository root owns the portfolio and the single npm lockfile. The private Astro preview in `apps/brand` consumes `@brainwav/brand-kit` from `packages/brand-kit`. Run `npm run test:brand` for its built output. Only root `dist/` belongs to the portfolio release.
 
 ## Read Before Changing Shared Workflow
@@ -179,7 +181,7 @@ their existing art. `tests/a11y/polish.spec.ts` covers the SkillsBar fixture and
 the neighboring Skills SDK fallback.
 
 Browser motion belongs to shared, testable helpers such as
-`src/scripts/flip-motion.ts`. Production output and committed dependency
+`src/scripts/flip.ts`. Production output and committed dependency
 metadata must not require private development tooling or unauthenticated
 registries.
 The removed Lapse inspector has no remaining CI credential setup; operator
@@ -187,6 +189,9 @@ contracts reject its private token wiring. Portfolio artwork is keyed by work
 entry identity with a fallback for new entries, independently of link overrides.
 `BaseLayout.astro` normalises the route key consumed by editorial CSS so both
 slashless and trailing-slash article requests select the same artwork.
+
+The browser routes below are operator tools. Agents follow the browser rules in
+`AGENTS.md` and record a check that needs local launch or CDP as blocked.
 
 Accessibility and visual suites share `tests/helpers/test.ts`. Without
 `CHROME_CDP_URL` they launch installed stable Chrome with `chromiumSandbox: true`; the approved
@@ -197,21 +202,13 @@ The test fixture tears down its contexts and lets worker exit disconnect CDP;
 it must not call `browser.close()` on the runtime owner's external Chrome.
 The About contribution chart permits clipped descendants only inside its named,
 keyboard-focusable horizontal scroll region while that region stays within the viewport.
-Run `CHROME_CDP_URL=<approved-endpoint> node --test scripts/test-render-flow-scroll.mjs`
+The runtime owner can run `CHROME_CDP_URL=<approved-endpoint> node --test scripts/test-render-flow-scroll.mjs`
 after building to verify contained scrolling passes and unclipped or displaced content fails.
 
 The render-flow validator uses the same CDP connection option, creates its own
 context, and closes only that context before disconnecting. Never supply an
 authenticated browser profile. Visual baselines must be regenerated and checked
 again after intentional theme changes; source validation alone cannot prove them.
-
-Social-profile generation also accepts `CHROME_CDP_URL` for the approved disposable
-browser, started by its runtime owner with `--force-color-profile=srgb` so exported
-pixels retain the exact canvas tokens. `npm run generate:social-assets` creates and closes only its own contexts
-in that mode, leaves external Chrome running, and records source and output hashes
-in its generation receipt. The receipt does not record the browser build or renderer
-mode. Regenerate the receipt when brand-token
-sources change; do not manually substitute hashes for a completed generation.
 
 Route-specific editorial rhythm belongs in `src/styles/route-rhythm.css` rather
 than the shared shell. Keep its selectors limited to the owning route and run

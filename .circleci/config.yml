@@ -65,7 +65,7 @@ jobs:
           name: Scan and verify locked dependencies
           command: |
             set -euo pipefail
-            runner_sha=0ebbfcd053124211cf42b124dcc5bdf9eee4083f
+            runner_sha=7936ae0d6e5ff4f1475f093f0895c3a6a21020e7
             runner_dir="$(mktemp -d)"
             trap 'rm -rf -- "$runner_dir"' EXIT
             git -C "$runner_dir" init --quiet
@@ -575,6 +575,26 @@ workflows:
           check_name: test
           command: npm run test:ci
           filters:
+            tags:
+              ignore: /.*/
+      # The private guide reports on its own, so it cannot hold up the portfolio.
+      - run-governance-check:
+          name: brand-guide
+          check_name: brand-guide
+          command: npm run test:brand
+          filters:
+            branches:
+              ignore: main
+            tags:
+              ignore: /.*/
+      # Checks the delivery tooling. It reports on its own and does not gate the portfolio.
+      - run-governance-check:
+          name: operator-tests
+          check_name: operator-tests
+          command: npm run test:operators
+          filters:
+            branches:
+              ignore: main
             tags:
               ignore: /.*/
       - run-governance-check:

@@ -1,0 +1,163 @@
+---
+import { getImage } from "astro:assets";
+import neuronFile from "@brainwav/brand-kit/assets/brainwav-screen.webp";
+import neuron from "@brainwav/brand-kit/assets/brainwav-screen.avif?url";
+import ArtworkHead from "../components/ArtworkHead.astro";
+import icon from "@brainwav/brand-kit/assets/brainwav-icon.svg?url";
+import iconSmall from "@brainwav/brand-kit/assets/brainwav-icon-small.svg?url";
+import ring from "@brainwav/brand-kit/assets/tab-icon.svg?url";
+import { ArrowRight } from "lucide-react";
+import { chapter, pages } from "../guide";
+import FitCheck from "../components/FitCheck";
+import IconConstruction from "../components/IconConstruction";
+import IconPlatforms from "../components/IconPlatforms";
+import Page from "../components/Page.astro";
+import "../components/chapter.css";
+
+const { name, title, next, body } = chapter("Artwork");
+// The screen copy is saved almost without loss: ordinary compression breaks the dark glow into squares.
+const small = (width: number) => getImage({ src: neuronFile, width: width * 2, format: "webp", quality: 100 });
+const sizes = [
+  { size: 320, src: neuron, says: "All the main branches" },
+  { size: 160, src: neuron, says: "Smallest on any screen" },
+  { size: 96, src: (await small(96)).src, says: "Smallest on a sharp screen" },
+  { size: 64, src: (await small(64)).src, says: "Branches fade" },
+  { size: 48, src: (await small(48)).src, says: "Only a blue glow" },
+];
+
+// All read from the chapter itself, so this page cannot say something different.
+const avoid = body.match(/<strong>Avoid<\/strong> (.*?)\. These size/s)?.[1].split(/,\s*|\s+or\s+/);
+const covers = body.match(/<img [^>]*alt="Cover:[^>]*>/g);
+const coverRules = body.match(/<p>(Covers are one series.*?)<\/p>/s)?.[1];
+if (avoid?.length !== 6 || covers?.length !== 4 || !coverRules) throw new Error("The Artwork chapter has changed shape; update this page");
+const wrong = ["stretched", "cropped", "shadow", "outlined", "recoloured", "badge"].map((kind, index) => ({ kind, says: avoid[index][0].toUpperCase() + avoid[index].slice(1) }));
+const choices = [["160 px and wider", "The neuron", "paper"], ["96 to 159 px", "The neuron or name", "blue"], ["Smaller still", "The icon", "orange"]];
+---
+<Page title="Artwork | brAInwav brand guide" here={pages[name]}>
+  <ArtworkHead slot="head" />
+  <main id="top" class="ch">
+    <section class="ch-open" aria-labelledby="chapter-title">
+      <div class="ch-lead even paint black">
+        <div>
+          <p>{name}</p>
+          <h1 id="chapter-title">{title}</h1>
+        </div>
+        <img class="ch-picture" src={neuron} width="1024" height="1024" alt="brAInwav in white with an orange AI, over a glowing blue neuron" />
+      </div>
+      <ul class="ch-bands ch-fonts ch-lines">
+        {choices.map(([when, use, look]) => <li class={`paint ${look}`}><span>{when}</span><strong>{use}</strong></li>)}
+      </ul>
+    </section>
+
+    <section class="ch-part" aria-labelledby="fit-title">
+      <div>
+        <h2 id="fit-title">Which one fits?</h2>
+        <p>Drag the slider to change the space. The mark changes when the last one stops being clear.</p>
+      </div>
+      <FitCheck client:seen neuron={neuron} icon={iconSmall} ring={ring} />
+    </section>
+
+    <section class="ch-part stacked" aria-labelledby="small-title">
+      <div>
+        <h2 id="small-title">How small can the neuron go?</h2>
+        <p>Every picture here is at its real size. A sharp screen, like most phones, keeps the branches clear for longer.</p>
+      </div>
+      <ul class="ch-small">
+        {sizes.map(({ size, src, says }) => <li class={size < 96 ? "faded" : undefined}><img src={src} width={size} height={size} loading="lazy" alt="" /><strong>{size} px</strong><span>{says}</span></li>)}
+      </ul>
+    </section>
+
+    <section class="ch-part" aria-labelledby="room-title">
+      <div>
+        <h2 id="room-title">Leave room around it</h2>
+        <p>Keep one sixteenth of the picture’s width clear on every side. At 320 px, that is 20 px.</p>
+      </div>
+      <div class="ch-room">
+        <div><img src={neuron} width="1024" height="1024" loading="lazy" alt="The artwork inside a dashed blue frame, with an even gap on all four sides" /><span aria-hidden="true">1/16</span></div>
+      </div>
+    </section>
+
+    <section class="ch-part stacked" aria-labelledby="text-title">
+      <div>
+        <h2 id="text-title">When it has to be text</h2>
+        <p>Geist SemiBold, 18 px or larger. The AI is always orange. The other letters are Paper on Ink, or Ink on Paper.</p>
+      </div>
+      <div class="ch-names">
+        <div><b>br<span>AI</span>nwav</b><small>On Ink</small></div>
+        <div><b>br<span>AI</span>nwav</b><small>On Paper</small></div>
+      </div>
+    </section>
+
+    <section class="ch-part stacked" id="app-icon-construction" aria-labelledby="construction-title">
+      <div>
+        <h2 id="construction-title">App icon construction</h2>
+        <p>Follow the orange centre as the icon shrinks. At what size do the branches disappear?</p>
+      </div>
+      <IconConstruction client:seen icon={icon} small={iconSmall} ring={ring} />
+      <details>
+        <summary>Preparing an Apple app icon</summary>
+        <div class="grid gap-4 pt-4">
+          <p><strong>Start with Apple’s template.</strong> The examples above use the web icons. For iOS, iPadOS and macOS, use a 1024 × 1024 px square and leave the corners to the system mask.</p>
+          <p><strong>Separate the artwork.</strong> Try the branches, ring and centre as three foreground groups. Export flat shapes as SVG, convert text to outlines and use transparent PNGs for raster layers.</p>
+          <p><strong>Set the material in Icon Composer.</strong> Choose the background and adjust highlights, shadows, refraction and translucency. Reduce the glass effect if it obscures the branches.</p>
+          <p><strong>Check the small sizes.</strong> Compare Default, Dark and Mono. Try a white centre in Mono and check the clear and tinted previews against light and dark backgrounds.</p>
+          <p><strong>Test in Xcode.</strong> Add the saved <code>.icon</code> file to the project, select it as the app icon and run the build. Can you pick it out in the Dock and Finder?</p>
+          <div class="flex flex-wrap gap-x-6">
+            <a class="inline-flex min-h-11 items-center underline" href="https://developer.apple.com/design/human-interface-guidelines/app-icons/">Apple’s app icon guidelines</a>
+            <a class="inline-flex min-h-11 items-center underline" href="https://developer.apple.com/icon-composer/">Icon Composer</a>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="ch-part stacked" id="icon-platforms" aria-labelledby="platform-title">
+      <div>
+        <h2 id="platform-title">One icon, three platforms</h2>
+        <p>Can you still find the ring when the colour, grid or mask changes? These browser studies use the brAInwav web artwork. Check native builds separately.</p>
+      </div>
+      <IconPlatforms client:seen icon={icon} small={iconSmall} ring={ring} />
+    </section>
+
+    <section class="ch-part" aria-labelledby="ring-title">
+      <div>
+        <h2 id="ring-title">At icon size, the ring and neuron</h2>
+        <p>The neuron sits faintly behind the ring. Below 32 px its branches blur, so the ring stands alone. A product needs its own symbol, or its name in text.</p>
+      </div>
+      <ul class="ch-icons">
+        {[192, 96, 48, 32, 24].map((size) => <li><img src={size > 95 ? icon : size > 31 ? iconSmall : ring} width={size} height={size} loading="lazy" alt="" /><small>{size} px</small></li>)}
+      </ul>
+    </section>
+
+    <section class="ch-part stacked" aria-labelledby="avoid-title">
+      <div>
+        <h2 id="avoid-title">Please don’t</h2>
+        <p>Each of these is wrong on purpose.</p>
+      </div>
+      <ul class="ch-wrong">
+        {wrong.map(({ kind, says }) => (
+          <li>
+            <div class={kind} aria-hidden="true">
+              {kind === "outlined" ? <b>brAInwav</b> : kind === "badge" ? <i>AI</i> : <img src={neuron} width="1024" height="1024" loading="lazy" alt="" />}
+            </div>
+            <span>✕ {says}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="ch-part stacked" aria-labelledby="covers-title">
+      <div>
+        <h2 id="covers-title">Covers are one series</h2>
+        <p>One large shape, one touch of orange, and the title at the bottom left.</p>
+      </div>
+      <div class="ch-covers" set:html={covers.join("")} />
+    </section>
+
+    <details class="ch-details">
+      <summary>Show the details: exact sizes, the icon file and the cover rules</summary>
+      <div class="bw-reading" set:html={body} />
+    </details>
+
+    <a class="ch-next paint orange" href={next.href}><span>Next chapter</span><strong>{next.name}<ArrowRight aria-hidden="true" size={40} /></strong></a>
+  </main>
+</Page>

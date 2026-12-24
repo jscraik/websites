@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 64 64">
+  <!-- Blue and AI orange on Ink. The ring's glow fades into the square; the centre stays solid. -->
+  <radialGradient id="glow">
+    <stop offset=".55" stop-color="#2da8ff" stop-opacity="0"/>
+    <stop offset=".76" stop-color="#2da8ff" stop-opacity=".9"/>
+    <stop offset="1" stop-color="#2da8ff" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="64" height="64" rx="14" fill="#141414"/>
+  <circle cx="32" cy="32" r="31" fill="url(#glow)"/>
+  <circle cx="32" cy="32" r="20" fill="none" stroke="#2da8ff" stroke-width="6"/>
+  <circle cx="32" cy="32" r="10" fill="#fd7b33"/>
+</svg>

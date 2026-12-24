@@ -1,0 +1,414 @@
+---
+version: beta
+name: brAInwav
+description: One set of design decisions for jscraik.com (editorial) and brainwav.io (technical).
+# The only place design values are written. After a change, run: npm run brand:theme
+# "{name}" points at another colour in this file.
+colors:
+  ink: "#141414"
+  paper: "#fafaf8"
+  ai-orange: "#fd7b33"
+  blue: "#2da8ff"
+  deep: "#0f0f0f"
+  slate: "#424242"
+  white: "#fff"
+  # Only behind the supplied artwork, which is painted on pure black. Not a brand colour.
+  artwork-black: "#000"
+  charcoal-1: "#1c1c1c"
+  charcoal-2: "#242424"
+  ink-12: "rgb(20 20 20 / .12)"
+  white-12: "rgb(255 255 255 / .12)"
+  ink-55: "rgb(20 20 20 / .55)"
+  white-55: "rgb(255 255 255 / .55)"
+# The six brand colours, as the guide shows them.
+brand:
+  - { name: Orange, token: ai-orange, on: ink, use: "AI detail, action fill" }
+  - { name: Blue, token: blue, on: ink, use: "Links on Ink, diagrams" }
+  - { name: Ink, token: ink, on: paper, use: "Text and dark field" }
+  - { name: Deep, token: deep, on: paper, use: "Supporting dark canvas" }
+  - { name: Slate, token: slate, on: paper, use: "Supporting panel with Paper text" }
+  - { name: Paper, token: paper, on: ink, use: "Reading surface" }
+# Variants, dark to light. 700 is the text partner on light pages; 900 is the chosen colour.
+scales:
+  gray:
+    100: "{deep}"
+    200: "{ink}"
+    300: "oklch(0.235 0 0)"
+    400: "#292929"
+    500: "oklch(0.33 0 0)"
+    600: "{slate}"
+    700: "#4a4a4a"
+    800: "oklch(0.54 0 0)"
+    900: "#d6d6d6"
+    1000: "#f0f0ed"
+    1100: "#f5f5f5"
+    1200: "{paper}"
+  orange:
+    100: "oklch(0.18 0.025 46.2)"
+    200: "oklch(0.215 0.039 46.2)"
+    300: "oklch(0.265 0.064 46.2)"
+    400: "oklch(0.31 0.084 46.2)"
+    500: "oklch(0.36 0.1 46.2)"
+    600: "oklch(0.42 0.117 46.2)"
+    700: "#9a4208"
+    800: "oklch(0.6 0.153 46.2)"
+    900: "{ai-orange}"
+    1000: "oklch(0.78 0.138 46.2)"
+    1100: "oklch(0.86 0.081 46.2)"
+    1200: "oklch(0.94 0.032 46.2)"
+  blue:
+    100: "oklch(0.18 0.026 245.4)"
+    200: "oklch(0.215 0.039 245.4)"
+    300: "oklch(0.265 0.062 245.4)"
+    400: "oklch(0.31 0.079 245.4)"
+    500: "oklch(0.36 0.091 245.4)"
+    600: "oklch(0.42 0.106 245.4)"
+    700: "#005f99"
+    800: "oklch(0.6 0.151 245.4)"
+    900: "{blue}"
+    1000: "oklch(0.78 0.119 245.4)"
+    1100: "oklch(0.86 0.073 245.4)"
+    1200: "oklch(0.94 0.030 245.4)"
+  green:
+    100: "oklch(0.180 0.027 155.0)"
+    200: "oklch(0.225 0.041 155.0)"
+    300: "oklch(0.270 0.065 155.0)"
+    400: "oklch(0.315 0.078 155.0)"
+    500: "oklch(0.360 0.089 155.0)"
+    600: "oklch(0.405 0.100 155.0)"
+    700: "#0d6638"
+    800: "oklch(0.605 0.140 155.0)"
+    900: "#35d07f"
+    1000: "oklch(0.827 0.129 155.0)"
+    1100: "oklch(0.893 0.086 155.0)"
+    1200: "oklch(0.960 0.038 155.0)"
+  red:
+    100: "oklch(0.180 0.030 23.6)"
+    200: "oklch(0.231 0.045 23.6)"
+    300: "oklch(0.282 0.071 23.6)"
+    400: "oklch(0.333 0.093 23.6)"
+    500: "oklch(0.384 0.115 23.6)"
+    600: "oklch(0.435 0.138 23.6)"
+    700: "#aa2727"
+    800: "oklch(0.578 0.177 23.6)"
+    900: "#f25b5b"
+    1000: "oklch(0.766 0.138 23.6)"
+    1100: "oklch(0.863 0.073 23.6)"
+    1200: "oklch(0.960 0.019 23.6)"
+  yellow:
+    100: "oklch(0.180 0.023 87.0)"
+    200: "oklch(0.226 0.035 87.0)"
+    300: "oklch(0.272 0.055 87.0)"
+    400: "oklch(0.318 0.065 87.0)"
+    500: "oklch(0.365 0.075 87.0)"
+    600: "oklch(0.411 0.084 87.0)"
+    700: "#6f5200"
+    800: "oklch(0.655 0.120 87.0)"
+    900: "#f8c84e"
+    1000: "oklch(0.889 0.110 87.0)"
+    1100: "oklch(0.925 0.073 87.0)"
+    1200: "oklch(0.960 0.032 87.0)"
+# Working greys that are not brand colours, so the chart leaves their codes off.
+unlabelled-steps: [gray-400, gray-700, gray-900, gray-1000, gray-1100]
+# What components use. Each role names a job and has a value in both themes.
+roles:
+  bg: { light: "{paper}", dark: "{gray-400}" }
+  surface: { light: "{white}", dark: "{gray-500}" }
+  surface-2: { light: "{gray-1000}", dark: "{gray-300}" }
+  fg: { light: "{ink}", dark: "{paper}" }
+  muted: { light: "{gray-700}", dark: "{gray-900}", light-contrast: "{ink}", dark-contrast: "{paper}" }
+  line: { light: "{ink-12}", dark: "{white-12}", light-contrast: "{ink-55}", dark-contrast: "{white-55}" }
+  focus: { light: "{blue-700}", dark: "{blue}" }
+  action: { light: "{ai-orange}", dark: "{ai-orange}" }
+  on-action: { light: "{ink}", dark: "{ink}" }
+  accent-text: { light: "{orange-700}", dark: "{ai-orange}" }
+  ok: { light: "{green-700}", dark: "{green-900}" }
+  bad: { light: "{red-700}", dark: "{red-1000}" }
+  warn: { light: "{yellow-700}", dark: "{yellow-900}" }
+shadows:
+  raised: { light: "0 0 0 1px rgb(0 0 0 / .05),0 2px 4px rgb(0 0 0 / .06),0 12px 24px -8px rgb(0 0 0 / .14)", dark: "0 0 0 1px rgb(255 255 255 / .09)" }
+  floating: { light: "0 0 0 1px rgb(0 0 0 / .05),0 4px 8px rgb(0 0 0 / .06),0 24px 48px -12px rgb(0 0 0 / .2)", dark: "0 0 0 1px rgb(255 255 255 / .12)" }
+outline: { light: "rgb(0 0 0 / .1)", dark: "rgb(255 255 255 / .1)" }
+motion:
+  ease-out: "cubic-bezier(.22,.61,.36,1)"
+radius:
+  control: 8px
+  card: 16px
+type:
+  families:
+    # The “fallback” faces are Georgia, Arial and Courier New resized in tokens.css, so nothing moves when the real font arrives.
+    heading: 'Newsreader,"Newsreader fallback",Georgia,serif'
+    sans: 'Geist,"Geist fallback",system-ui,-apple-system,"Segoe UI",Arial,sans-serif'
+    mono: '"Geist Mono","Geist Mono fallback",ui-monospace,SFMono-Regular,Consolas,monospace'
+  # Fluid between a phone and a wide screen.
+  sizes:
+    display: clamp(2.5rem, 7vw, 5.5rem)
+    h1: clamp(2.5rem, 5vw, 3.5rem)
+    h2: clamp(1.75rem, 3vw, 2.25rem)
+    h3: clamp(1.25rem, 2vw, 1.5rem)
+    body: 1rem
+    label: .875rem
+  weights: { heading-editorial: 400, heading-technical: 650, body: 400 }
+  line-heights: { heading: 1.1, body: 1.55 }
+  # The type table in BRAND-GUIDE.md and the type list on the guide are made from these.
+  levels:
+    - { name: Opening, size: display, family: heading, use: "The first heading on a page, once" }
+    - { name: H1, size: h1, family: heading, use: One outcome }
+    - { name: H2, size: h2, family: heading, use: A new task }
+    - { name: H3, size: h3, family: heading, use: A step or a subtitle }
+    - { name: Body, size: body, family: sans, use: Explanation }
+    - { name: Label, size: label, family: sans, use: "Labels, captions and tags" }
+---
+
+# brAInwav design decisions
+
+**Status: draft for Jamie to approve.** Read this before building any page or component.
+
+## Look at this first
+
+Open [style-at-a-glance.png](taste/style-at-a-glance.png) before you design anything, and look at it. It shows Jamie’s taste in one picture: every page of the current brand guide, then the colours and rules.
+
+If you cannot view pictures, this is what it shows: a calm page of square blocks on a ruled grid, in flat orange, blue, near-black, dark grey and off-white. Neighbouring blocks never share a colour. Large Newsreader headings sit beside one detailed object: a ripple of keyboard characters, a puzzle cube carrying Jamie’s portrait, a glossy parcel, an orange “AI” made of characters, letters made of dots, or printed cards. Pages that teach a tool are quieter: one band of colour across the top, then plain controls on off-white.
+
+- The picture gives the feeling. This file gives the exact values and wins if they differ.
+- Use the style, not copies of these objects. Each new page needs its own subject.
+- Check [what Jamie chose and turned down](taste/DECISIONS.md) before suggesting a direction. [DIRECTION.md](taste/DIRECTION.md) explains the thinking.
+
+## How to use this file
+
+- Build from the decisions under **Decided**.
+- **Proposed** lines are drafts. Use them, and say in your report that you did.
+- If this file does not cover a choice, ask Jamie. Do not invent a brand decision.
+- If nobody can answer, take the plainest option, keep going and list it in your report. Never guess a fact or an ownership claim: leave it out.
+- Proposed: where another file in this repository disagrees, this file wins for new pages. The live portfolio does not change until Jamie asks.
+
+## Decided
+
+### Two sites
+
+| | jscraik.com | brainwav.io |
+|---|---|---|
+| Theme | Editorial, light | Technical |
+| Job | Portfolio and career story | Technical studio and business |
+| Feel | Restrained, human | Vibrant, quirky, interactive |
+
+### Type
+
+- Newsreader for headings and personal statements. Regular on editorial pages, 650 on technical ones. The kit’s file holds weights 400 to 700 and Western European letters only.
+- Geist for body text, controls, navigation and dense lists.
+- Geist Mono for code, commands, versions and status.
+- Font files and licences are in [`assets/`](assets/). Do not load fonts from another service.
+
+### Names and words
+
+- Write **brAInwav** with that capitalisation. Owned products: "{product} by brAInwav" at first mention.
+- Plain British English. Say what was checked and what was not.
+
+### Libraries
+
+Chosen by Jamie on 22 December 2026. The brand kit and guide already use shared shadcn/ui copies with React and Tailwind. Motion and Electron are not installed, and the portfolio uses none of these copies.
+
+| For | Use |
+|---|---|
+| Components, websites and desktop apps | [shadcn/ui](https://ui.shadcn.com/docs) |
+| Toasts | [Sonner](https://sonner.emilkowal.ski), through `ui/toaster.tsx` |
+| Motion, websites and desktop apps | [Motion](https://motion.dev/docs/quick-start) (`motion` package), only where CSS is not enough |
+| Desktop apps | [Electron](https://www.electronjs.org/docs/latest/) |
+
+- `tw-animate-css` is allowed, for the open and close movement of shadcn/ui components only.
+- Use a toast only for something that finished away from where the reader is looking. Form errors stay beside their field, and anything important stays on the page.
+- Toasts stay 4 seconds, or 6 with an Undo. Reuse an `id` so a repeated action updates one message.
+- In Electron, use the same React components, tokens and motion rules as the websites.
+- A link that looks like a button is `ButtonLink`, from `ui/button.tsx`. In an `.astro` file, `asChild` loses the look, so `npm run brand:check` stops it.
+- In Astro it needs React and Tailwind. Put parts that share state in one React island, with a `client:` directive if it is interactive.
+- Adding these to the live portfolio is a separate job that needs Jamie's approval.
+
+### Surface, corners, icons and size
+
+Chosen by Jamie on 22 December 2026.
+
+- Editorial pages are ink on paper.
+- Blocks and grids are square. Controls have an 8 px radius.
+- Depth: only things that sit on top (a card object, menu or dialog) get a shadow: `--bw-shadow-raised`, or `--bw-shadow-floating` for menus and dialogs. Layout tiles stay flat, and dividers stay lines. Form fields keep a visible border.
+- On dark surfaces (`.bw-dark`) the shadow tokens become a thin light ring.
+- Images get a 1 px outline with `--bw-outline`.
+- The brand website has a Dark mode switch. It follows the device until the reader picks, then remembers the choice. Its dark page is Grey 400, chosen by Jamie in place of Ink. Raised and sunken shades are proposed, not yet judged.
+- A rounded shape inside another, with their corners close: outer radius = inner radius + the gap between them. A control inside a card keeps 8 px, so the card takes the larger radius.
+- Icons are [Lucide](https://lucide.dev), with a text label.
+- One opening heading per page may run up to 88 px. Other headings follow the `type.sizes` above.
+
+### Rejected
+
+- The branching-line node diagram Jamie turned down on 22 December.
+- Roboto Slab and Montserrat, replaced by the fonts above.
+
+## Proposed
+
+### Colour
+
+Components use roles, never palette names or raw values. Each role is a CSS variable, `--bw-<role>`, and changes with the theme.
+
+| Role | Use | Avoid |
+|---|---|---|
+| bg | Page background | |
+| surface | A card, field or menu raised above the page | |
+| surface-2 | A quiet or sunken block, and hover fills | |
+| fg | Headings and main text | |
+| muted | Labels, hints and secondary text | |
+| line | Dividers and grid rules | The only edge of a control: it is too faint. Use `muted`. |
+| focus | Focus outlines, and links that must differ from the text | |
+| action | The fill behind one main action per view | Text on a light page: it is too faint. Use `accent-text`. |
+| on-action | Text and icons on `action` | |
+| accent-text | One word or short label that needs emphasis | |
+| ok, bad, warn | Passed, failed and warning messages | Colour alone. Add an icon and words. |
+
+- Tailwind class names from shadcn/ui differ in one place: `bg-accent` is the quiet hover fill (`surface-2`). The orange action fill is `bg-primary`.
+- brainwav.io uses the dark values. The brand website’s Editorial and Technology switch shows both: `data-site="technical"` on the root sets the heading weight, and picking a site also picks its theme.
+- The technical theme is dark. Jamie has seen it in the prototype but has not approved it on its own.
+
+### Layout
+
+- Visible 1 px rules and square blocks for indexes and chapter pages.
+- One strong visual moment per page, then calm.
+- Show real material, not punctuation marks or line icons standing in for it.
+- Show real work with its real name. Test with the longest real title.
+- Long text wraps and its box grows. Never cut off a button label, a status message or an error. Only the second line of context in a list may be shortened, after two lines.
+- Say what is missing when a list is empty. The page writes that line, not the component.
+- Spacing steps in px: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128.
+- Page gutter: `clamp(24px, 5vw, 64px)`.
+
+### Icons
+
+- Lucide, 2 px line on a 24 px grid. 16 px in buttons, 18 px in links, 24 px on a row of its own.
+
+### Motion rules
+
+Jamie supplied these rules on 22 December 2026. They replace the earlier 400 ms entrance and single easing curve.
+
+**Easing: ask in this order.**
+
+| The change | Easing |
+|---|---|
+| Entering or leaving the screen | `--bw-ease-out` |
+| Moving or morphing on screen | `ease-in-out` |
+| Hover | `ease` |
+| Constant motion, such as a spinner | `linear` |
+| Anything else | `--bw-ease-out` |
+
+**Duration.**
+
+| Element | Duration |
+|---|---|
+| Micro-interactions | 100-150 ms |
+| Tooltips, dropdowns, other standard UI | 150-250 ms |
+| Modals and drawers | 200-300 ms |
+
+- UI animation lasts up to and including 300 ms. A demonstration that exists to show a curve may run longer.
+- Larger elements and longer distances take longer. Exits are about 20% faster than entrances.
+
+**Practical fixes.**
+
+| Problem | Fix |
+|---|---|
+| A button feels unresponsive | `scale(0.97)` on `:active` |
+| Something appears from nowhere | Start at `scale(0.95)`, never `scale(0)` |
+| Movement shakes | `will-change: transform`, only once you see it |
+| Hover flickers | Move a child, not the hovered element |
+| A popover grows from the wrong place | Set `transform-origin` to its trigger |
+| Tooltips flash up as the mouse passes | Wait 500 ms for the first. Open at once for the keyboard |
+| Tooltips in a row feel slow | No delay or animation after the first, until 300 ms after the last closes |
+| A spinner blinks on a quick reply | Show it after 150 ms, then keep it for at least 300 ms |
+| A small button is hard to tap | 44 px hit area, with a pseudo-element if needed |
+| It still feels off | A blur under 20 px to mask the change |
+
+- Keep titles still on hover. Move the content inside the frame.
+- With reduced motion, remove movement. Everything must work without hover.
+
+### Component rules
+
+- Use a shared shadcn/ui component from [`ui/`](ui/README.md) first. [`components.yaml`](ui/components.yaml) says which one to choose and when not to use it. For anything interactive they do not cover, add the shadcn/ui component there. Use a plain `a` for a link. In an `.astro` file the shared components work without a `client:` directive; find them from a script by a `data-` attribute.
+- Only draw your own `button` when the shared one cannot do the job, such as a menu row or a grid cell. Say why in `data-plain="…"`, or the check stops it.
+- On a screen, classes on a shared component only place it: margin, width, flex or grid. To change how one looks, use a variant, or change the component in `ui/` so every screen gets it.
+- `npm run brand:check` enforces these rules, the colour roles and the shared text sizes. It says what to use instead.
+- Do not add another UI or animation library, or build a custom control, without Jamie's approval.
+- Every control works by keyboard, with a visible focus outline and a 44 px touch target.
+
+### Text details
+
+Jamie supplied these on 22 December 2026.
+
+- Body text is 65 characters wide at most.
+- Prices and other number columns use `tabular-nums`.
+- Truncate with `text-overflow: ellipsis`, not typed dots.
+- Uppercase labels get looser letter spacing.
+- Headings of 40 px and up tighten by about 0.02em; body text is not tracked.
+- Large surfaces such as tiles shrink to 99% on press, not 97%.
+- Follow the device's light or dark setting until the reader picks one.
+- When the device asks for more contrast, strengthen lines and muted text.
+- Give each font a fallback with a similar x-height and weight, so loading does not shift the layout. The current fallbacks have not been measured.
+- Hold the exact space for anything that arrives late: `skeleton` for words, a width and height for pictures. Never cover content that is already there.
+- Underline links only. Emphasise other text with weight or colour.
+- Use bold for emphasis in the interface. Keep italic for citations and stress in prose.
+
+### Lines, focus and width
+
+- Dividers and grid rules: 1 px and faint, `line`. Jamie chose ink at 12% for editorial pages on 22 December 2026. The dark value is proposed. A border that is the only sign of a control still needs 3:1.
+- Focus outline: 2 px solid `focus`, offset 4 px.
+- Page width: 1280 px at most. Reading text: 65 characters at most. Two columns from 900 px.
+
+### Small text and the opening heading
+
+- Opening heading: the `display` size, one per page.
+- Subtitle: Newsreader at the `h3` size. Labels, captions and tags: the `label` size, never smaller.
+
+### Length
+
+Count the words a reader sees when the page opens. Closed details do not count.
+
+| Page | Words, at most |
+|---|---|
+| Product page | 400 |
+| Case study | 500 |
+
+- Give each section one idea, in one to three short sentences.
+- Put the rest in an accordion on the same page. Keep the full text there, as supplied.
+- Never hide a limit, a warning or a fact that changes what the page claims.
+
+### Header, footer and detail
+
+- Every page of both sites uses `SiteHeader` and `SiteFooter` from `ui/site-frame.tsx`. Jamie chose this look, called Blocks, on 23 December 2026.
+- Header: the name, then one square block for each main page, four at most. The page you are on is filled: Orange on jscraik.com, Blue on brainwav.io. On a phone the blocks sit in a row below the name, so there is no menu button.
+- Footer: Deep, with the name in printed dots, the main pages again, then the places outside the site.
+- Links on jscraik.com: Work, About, Blog and Contact. Elsewhere: GitHub, LinkedIn and X.
+- Links on brainwav.io, confirmed by Jamie on 23 December 2026: Skills SDK, SkillsProof and Jamie’s work. Elsewhere: GitHub. Do not add others without asking.
+- The live jscraik.com still has its pill menu. Changing it is a separate job that needs Jamie’s approval.
+- Show more detail about an item in place, with an accordion. Several may be open.
+- For a project, the panel is a short summary of about 100 words: what it is, what Jamie did, one piece of evidence and one limit. Use only supplied facts.
+- End the panel with a "Read the full case study" link. Never put the whole case study in the panel. Until the brainwav.io page exists, link to the current jscraik.com case study.
+
+### Products and images
+
+- Owned products confirmed by Jamie: **Skills SDK** and **SkillsProof**. Do not add "by brAInwav" to any other name without asking.
+- If a screenshot is missing, show text. Never draw a stand-in that could pass for the product's interface. Ask for the image.
+- Keep supplied project text as written, and report spelling that is not British.
+
+## Suggested workflow for a screen
+
+1. **Decide.** Name the reader, the task and one thing to leave out. If the direction is unclear, compare three layouts with the same content. Ask Jamie to choose when the decision affects the brand.
+2. **Build.** Use one or two relevant skills at a time. Start with the shared component for the main task. Inspect the result before changing type, spacing or motion.
+3. **Compare.** Change one variable. Record the task, alternatives, observation and reason to keep, reject or retry the change. Label the recommendation as proposed until Jamie decides.
+4. **Review.** Test the screen with a keyboard, long names, empty data, errors and slow responses. Then check the whole flow in both themes, with reduced motion and on a phone. Record any checks still outstanding.
+5. **Present.** Compare three stills before recording. Pick the one that shows what the reader can do. Open with that benefit, show the result and credit the work accurately. Label sample data.
+
+### Checking the private guide
+
+Run `npm run test:brand` from the repository root. It fails when a generated file no longer matches this one.
+
+To change a colour, size, radius, shadow, font or type level, edit the settings at the top of this file and run `npm run brand:theme`. That updates `tokens.css`, `ui/theme.css` and the colour and type tables of `BRAND-GUIDE.md`. Never edit the parts of those files marked "from DESIGN.md".
+
+## Before you hand over
+
+1. No colour, font or library that is not in this file.
+2. Every control works by keyboard and touch.
+3. The page works at 375 px wide with no sideways scrolling.
+4. List every Proposed line you relied on and every question you had to ask.

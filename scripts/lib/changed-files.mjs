@@ -17,8 +17,9 @@ function runGit(repoRoot, args, { allowFailure = false } = {}) {
 	}
 }
 
+// Paths come NUL-separated (-z): without it Git quotes names such as "café.ts" and the checks skip them.
 function splitGitPaths(output) {
-	return output.split(/\r?\n/).filter(Boolean);
+	return output.split("\0").filter(Boolean);
 }
 
 function resolveBranchDiffBase(repoRoot) {
@@ -57,16 +58,16 @@ export function collectChangedPaths({
 	modeStaged = false,
 }) {
 	if (modeAll) {
-		return splitGitPaths(runGit(repoRoot, ["ls-files", "--cached", "--others", "--exclude-standard"]));
+		return splitGitPaths(runGit(repoRoot, ["ls-files", "-z", "--cached", "--others", "--exclude-standard"]));
 	}
 
 	const paths = new Set();
 	const diffModes = modeStaged
-		? [["diff", "--cached", "--name-only", "--diff-filter=ACMR"]]
+		? [["diff", "--cached", "--name-only", "-z", "--diff-filter=ACMR"]]
 		: [
-				["diff", "--cached", "--name-only", "--diff-filter=ACMR"],
-				["diff", "--name-only", "--diff-filter=ACMR"],
-				["ls-files", "--others", "--exclude-standard"],
+				["diff", "--cached", "--name-only", "-z", "--diff-filter=ACMR"],
+				["diff", "--name-only", "-z", "--diff-filter=ACMR"],
+				["ls-files", "-z", "--others", "--exclude-standard"],
 			];
 
 	for (const gitArgs of diffModes) {
@@ -82,6 +83,7 @@ export function collectChangedPaths({
 				runGit(repoRoot, [
 					"diff",
 					"--name-only",
+					"-z",
 					"--diff-filter=ACMR",
 					`${base}...HEAD`,
 				]),
@@ -89,7 +91,7 @@ export function collectChangedPaths({
 				paths.add(path);
 			}
 		} else {
-			for (const path of splitGitPaths(runGit(repoRoot, ["ls-files"]))) {
+			for (const path of splitGitPaths(runGit(repoRoot, ["ls-files", "-z"]))) {
 				paths.add(path);
 			}
 		}

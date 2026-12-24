@@ -16,6 +16,7 @@ paths = [
   "(^|/)[^.]+\\.(test|spec)\\.[^.]+$",
   "^\\.diagram/",
   "^AI/context/diagram-context\\.md$",
+  # Deleted in December 2026, but the scan reads old commits too. Its picture fingerprints look like keys.
   "^public/brand/social/social-profile-assets\\.receipt\\.json$",
 ]
 regexes = [

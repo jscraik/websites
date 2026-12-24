@@ -1,0 +1,77 @@
+---
+import picture from "@brainwav/brand-kit/assets/opening-print.webp";
+import art from "@brainwav/brand-kit/assets/brainwav-screen.avif?url";
+import original from "@brainwav/brand-kit/assets/brainwav-screen.webp?url";
+import ArtworkHead from "../components/ArtworkHead.astro";
+import { ArrowRight } from "lucide-react";
+import { chapter, pages } from "../guide";
+import PrintSheets from "../components/PrintSheets";
+import PrintWidth from "../components/PrintWidth";
+import Page from "../components/Page.astro";
+import "../components/chapter.css";
+
+const { name, title, next, body } = chapter("Print and presentations");
+// The claim and what to show with it, read from the chapter itself.
+const claim = body.match(/<blockquote>\s*<p><strong>(.*?)<\/strong>\s*<br\s*\/?>\s*(.*?)<\/p>/s);
+const proof = body.match(/<strong>Before printing<\/strong>\s*Proof (.*?) at actual size/s)?.[1].replace(/^the /, "").split(/,\s*|\s+and\s+/);
+if (!claim || proof?.length !== 3) throw new Error("The Print chapter has changed shape; update this page");
+const pieces = [["Business card", "85 × 55 mm", "paper"], ["Letterhead", "A4", "blue"], ["Slides", "16:9", "orange"]];
+const checks = [["orange", "Does it still look like our orange on this paper?"], ["ink", "Can you see every one without a magnifier?"], ["paper", "Can you read it at arm’s length?"]];
+---
+<Page title="Print and presentations | brAInwav brand guide" here={pages[name]}>
+  <link slot="head" rel="preload" href={picture.src} as="image" type="image/webp" />
+  <ArtworkHead slot="head" early={false} />
+  <main id="top" class="ch" style={`--art:image-set(url(${art}) type("image/avif"), url(${original}) type("image/webp"))`}>
+    <section class="ch-open" aria-labelledby="chapter-title">
+      <div class="ch-lead even paint slate">
+        <div>
+          <p>{name}</p>
+          <h1 id="chapter-title">{title}</h1>
+        </div>
+        <img class="ch-picture" src={picture.src} width={picture.width} height={picture.height} alt="A brAInwav letterhead, business cards and a cover slide laid out on a dark table" />
+      </div>
+      <ul class="ch-bands ch-fonts ch-lines">
+        {pieces.map(([piece, size, look]) => <li class={`paint ${look}`}><span>{piece}</span><strong>{size}</strong></li>)}
+      </ul>
+    </section>
+
+    <section class="ch-part stacked" aria-labelledby="sheets-title">
+      <div>
+        <h2 id="sheets-title">Set it out like this</h2>
+        <p>Each piece is drawn to scale. The dashed line is the space to keep clear.</p>
+      </div>
+      <PrintSheets client:seen art={art} />
+    </section>
+
+    <section class="ch-core paint ink" aria-labelledby="claim-title">
+      <h2 id="claim-title">One claim, then the evidence</h2>
+      <p set:html={claim[1]} />
+      <small set:html={claim[2]} />
+    </section>
+
+    <section class="ch-part" aria-labelledby="width-title">
+      <div>
+        <h2 id="width-title">How wide can the artwork print?</h2>
+        <p>Paper shows more detail than a screen, so the same picture runs out of sharpness sooner.</p>
+      </div>
+      <PrintWidth client:seen art={art} />
+    </section>
+
+    <section class="ch-part stacked" aria-labelledby="proof-title">
+      <div>
+        <h2 id="proof-title">Print one first</h2>
+        <p>Print a test at the real size, and look at these three things.</p>
+      </div>
+      <ul class="ch-bands ch-fonts ch-proof">
+        {proof.map((thing, index) => <li class={`paint ${checks[index][0]}`}><strong>{thing[0].toUpperCase() + thing.slice(1)}</strong><span>{checks[index][1]}</span></li>)}
+      </ul>
+    </section>
+
+    <details class="ch-details">
+      <summary>Show the details: every size, order and sample</summary>
+      <div class="bw-reading" set:html={body} />
+    </details>
+
+    <a class="ch-next paint orange" href={next.href}><span>Next chapter</span><strong>{next.name}<ArrowRight aria-hidden="true" size={40} /></strong></a>
+  </main>
+</Page>

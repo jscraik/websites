@@ -1,0 +1,15 @@
+---
+// The artwork is an AVIF, about a tenth of the size of the original. A browser that cannot open one gets the original.
+// `media` keeps the early fetch to screens that show it at once.
+import small from "@brainwav/brand-kit/assets/brainwav-screen.avif?url";
+import original from "@brainwav/brand-kit/assets/brainwav-screen.webp?url";
+
+const { media, early = true } = Astro.props as { media?: string; early?: boolean };
+---
+{early && <link rel="preload" href={small} as="image" type="image/avif" media={media} />}
+<script is:inline define:vars={{ small, original }}>
+  document.addEventListener("error", ({ target }) => {
+    const name = target.localName === "image" ? "href" : "src";
+    if (target.getAttribute?.(name) === small) target.setAttribute(name, original);
+  }, true);
+</script>
