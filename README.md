@@ -114,7 +114,6 @@ Routes are generated from Astro pages under src/pages/ and portfolio content col
 | AGENTS.md                            | Agent operating guidance for this repo.                                                             |
 | BRAND_GUIDELINES.md                  | Brand, visual direction, and public-proof copy boundaries.                                          |
 | src/styles/brand-tokens.json         | Versioned machine-readable positioning, identity, visual, cover, provenance, and evidence contract. |
-| src/brand/social-profile-assets.json | Deterministic X and LinkedIn avatar/banner dimensions, copy, split, and overlap fixtures.           |
 
 ## Proof Boundaries
 
@@ -127,7 +126,6 @@ This repo separates local build proof, visual-reference proof, and public readin
 - npm run validate:page-surfaces proves specific shared CSS regressions are absent.
 - npm run validate:jose-claim-boundary proves the docs and scripts still preserve the "capture is not parity" claim boundary.
 - npm run validate:design-system proves the required versioned contract fields, guide/README snippets, and token/CSS invariants are present; it does not prove rendered quality or product implementation.
-- npm run validate:social-assets proves the generated social PNGs match the declared dimensions and keep avatar/banner responsibilities separate; it does not prove live platform cropping.
 - npm run capture:jose-reference refreshes stored Jose reference artifacts, but capture output is not proof that Jamie's site matches Jose.
 - npm run test:jose-parity is the visual parity guardrail. A visual-match claim needs this command against a current local candidate URL, or an explicit blocked result with the browser/runtime blocker.
 
@@ -162,8 +160,6 @@ If Playwright or Chromium cannot launch in the current sandbox, report the exact
 | npm run test:visual                      | Run Playwright visual tests.                              |
 | npm run test:a11y                        | Run Playwright accessibility smoke tests.                 |
 | npm run test:jose-parity                 | Run the Jose/Jamie screenshot parity guardrail.           |
-| npm run generate:social-assets           | Render Jamie's X and LinkedIn upload assets and previews. |
-| npm run validate:social-assets           | Validate social asset dimensions and source boundaries.   |
 | npm run lhci                             | Run Lighthouse CI using lighthouserc.json.                |
 
 Playwright commands use .playwright-tmp/, .playwright-cache/, test-results/, and playwright-report/; these are runtime artifacts, not source.

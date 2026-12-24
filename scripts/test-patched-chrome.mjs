@@ -77,7 +77,7 @@ for (const endpoint of ["not-a-url-secret", "http://example.com:9223", "http://1
 }
 
 test("all local script launch sites and the test fixture use the guarded boundary", () => {
-  for (const name of ["capture-jose-reference", "validate-render-flow", "jose-parity-runner", "evaluate-fieldcraft-scenes", "generate-social-profile-assets"]) {
+  for (const name of ["capture-jose-reference", "validate-render-flow", "jose-parity-runner", "evaluate-fieldcraft-scenes"]) {
     const source = readFileSync(new URL(`./${name}.mjs`, import.meta.url), "utf8");
     assert.match(source, /launchPatchedChrome\(chromium\)/, name);
     assert.doesNotMatch(source, /chromium\.launch\s*\(/, name);

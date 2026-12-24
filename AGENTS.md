@@ -11,7 +11,9 @@ schema_version: 2
 
 Use root npm workspaces for the private guide in `apps/brand` and draft assets in `packages/brand-kit`. Keep the published portfolio at the root. Check the preview with `npm run test:brand` and keep its output out of the portfolio release.
 
-Read `packages/brand-kit/DESIGN.md` before building brand or studio pages. The
+Before any brand or studio design work, open
+`packages/brand-kit/taste/style-at-a-glance.png` and look at it, then read
+`packages/brand-kit/DESIGN.md`. The
 guide uses React and Tailwind for the shared shadcn/ui copies in
 `packages/brand-kit/ui`; the published portfolio does not consume them. After
 editing a brand or studio screen, run `npm run brand:check` and follow each message.
@@ -57,13 +59,10 @@ GitHub override: CONTRIBUTING.md | Defines portfolio branch naming, Harness chec
 - package.json is the source of truth for npm scripts. Re-read it before choosing validation commands.
 - Browser security remediation uses `scripts/lib/patched-chrome.mjs` for installed
   Chrome selection, sandboxed local launches and the security-version floor. Run
-  `npm run test:social-profile-assets-contract` for its synthetic rejection checks;
+  `npm run test:patched-chrome` for its synthetic rejection checks;
   the runtime owner must still verify any external CDP executable and fresh profile.
   Use the guarded fixture for Playwright specs and retain its headed option for
   local debugging. CDP callers close only contexts they created.
-- Social-profile generation supports the approved disposable `CHROME_CDP_URL`
-  route; keep its source-bound receipt current after brand-token changes and
-  preserve the runtime owner's browser by closing only generated contexts.
 - Read `docs/agents/00-architecture-bootstrap.md` when changing schemas, route
   coverage, motion infrastructure, development tooling, dependencies, or tracked
   diagrams. Stored diagrams are historical references; automatic generation is retired.

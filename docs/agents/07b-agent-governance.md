@@ -169,11 +169,6 @@ external executable, profile or sandbox flags: the approved CDP runtime owner
 retains those checks. Staged browser-remediation PRs are intermediate changes,
 not completion or adoption evidence until the full integration is validated.
 
-The runtime owner may attach social-profile generation to the approved disposable
-`CHROME_CDP_URL` browser. It closes only its generated contexts and preserves the runtime owner's
-browser. Brand-token edits require actual asset regeneration and a validated
-source-bound receipt; a manual hash substitution does not prove generation.
-
 The governance executor checks Node's LTS status and version before linking
 the installed runtime into mise. Verify that both paths resolve to the same
 executable when troubleshooting setup failures.
