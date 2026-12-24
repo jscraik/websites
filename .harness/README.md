@@ -52,7 +52,7 @@ move with the repository. Local run state should stay local.
 | `.harness/knowledge/**.md` | `secondary-context` | Track |
 | `.harness/quality/**` | `policy` | Track |
 | `.harness/review-log.md` | `secondary-context` | Track |
-| `.harness/ci-required-checks.json` | `policy` | Track |
+| `.harness/ci-required-checks.json` | `policy` | Track if created; not present in this repository |
 | `.harness/ci-provider-transition-status.json` | `policy` | Track |
 | `.harness/artifact-provenance.json` | `policy` | Track |
 | `.harness/*-manifest.json` | `policy` | Track with care when validators consume it |

@@ -3,6 +3,7 @@ import assert from "node:assert/strict"
 import { existsSync, readFileSync, readdirSync } from "node:fs"
 import { test } from "node:test"
 import fc from "fast-check"
+import { checkVoice } from "../src/components/voice-check.ts"
 import { emailError } from "../../../packages/brand-kit/ui/use-form.ts"
 
 test("2c5286e: the email check takes ordinary addresses, refuses broken ones and never slows down", () => {
@@ -35,4 +36,10 @@ test("8bb18a1: every link inside the guide reaches a real page and a real part o
     }
   }
   assert.ok(checked > 400)
+})
+
+test("the voice check finds any avoided word, even one with symbols in it", () => {
+  fc.assert(fc.property(fc.stringMatching(/^[!-~]{1,12}$/), (word) => {
+    assert.deepEqual(checkVoice(`Say ${word} here`, [word]).found, [word])
+  }))
 })

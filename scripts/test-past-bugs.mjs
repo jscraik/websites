@@ -98,3 +98,21 @@ test("9b3094d, 0a4a268: artwork follows the project, whatever its link or detail
     assert.equal(featuredWorkCards([entry])[0].illustration, workIllustrations[id]);
   }));
 });
+
+test("changed files with accents, spaces or quotes in their names still reach the checks", async () => {
+  const { collectChangedPaths } = await import("./lib/changed-files.mjs");
+  const { mkdtempSync, rmSync, writeFileSync } = await import("node:fs");
+  const { execFileSync } = await import("node:child_process");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const repoRoot = mkdtempSync(join(tmpdir(), "changed-files-"));
+  const names = ["caf\u00e9.ts", 'a "quoted" name.ts', "plain.ts"];
+  try {
+    execFileSync("git", ["init", "-q"], { cwd: repoRoot });
+    for (const name of names) writeFileSync(join(repoRoot, name), "");
+    const found = collectChangedPaths({ repoRoot, modeAll: true }).map((name) => name.normalize("NFC"));
+    assert.deepEqual(found.sort(), [...names].sort());
+  } finally {
+    rmSync(repoRoot, { recursive: true, force: true });
+  }
+});

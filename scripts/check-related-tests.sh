@@ -150,7 +150,7 @@ collect_candidate_tests() {
 		import_path="${import_path#*/}"
 	done
 
-	for import_term in "${import_terms[@]}"; do
+	for import_term in ${import_terms[@]+"${import_terms[@]}"}; do
 		set +e
 		matches="$(rg -l --fixed-strings "$import_term" src "${rg_globs[@]}" 2>&1)"
 		rg_status=$?

@@ -38,7 +38,8 @@ const luminance = (value) => channels(value).map((v) => v / 255).map((v) => (v <
 
 export function contrast(a, b) {
   const [high, low] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return ((high + 0.05) / (low + 0.05)).toFixed(2);
+  // Rounded down, so 4.496 can never read as a passing 4.50.
+  return (Math.floor(((high + 0.05) / (low + 0.05)) * 100) / 100).toFixed(2);
 }
 
 function cmyk(value) {

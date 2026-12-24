@@ -90,6 +90,7 @@ These routes describe the current implementation, not the accepted target archit
 | /work/ai-native-devrel/             | Case study for the AI-native DevRel proof surface.                             |
 | /work/brainwav-io/                  | Case study for this site as a proof-led portfolio.                             |
 | /work/cli-proof-series/             | CLI proof-series case-study route.                                             |
+| /demos/skillsbar/                   | Interactive SkillsProof demo with labelled example data.                       |
 
 Routes are generated from Astro pages under src/pages/ and portfolio content collections under src/content/.
 
@@ -181,5 +182,7 @@ Playwright commands use .playwright-tmp/, .playwright-cache/, test-results/, and
 CircleCI runs native risk and companion-document checks on pull requests. The native docs gate also runs on main and must succeed before production publication. The pull-request `brand-guide` job tests the private guide with `npm run test:brand`; it does not gate the portfolio release.
 
 The native docs job also checks policy-document frontmatter, governed lifecycle records, and policy consistency. The pull-request release rehearsal waits for both docs jobs to pass and checks the production dependency graph without publishing.
+
+The pull-request `operator-tests` job runs `npm run test:operators`, which checks the delivery scripts. It does not gate the portfolio release.
 
 The advisory OSV job scans the npm lockfile and publishes its report as a CircleCI artifact.

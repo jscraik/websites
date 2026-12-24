@@ -68,8 +68,8 @@
     "test:branch-transition-preflight": "node scripts/test-branch-transition-preflight.mjs",
     "test:diagram-freshness-opt-in": "node scripts/test-diagram-freshness-opt-in.mjs",
     "test:harness-cli-public-fallback": "node scripts/test-harness-cli-public-fallback.mjs",
-    "validate:release-boundary": "node scripts/validate-release-source-boundary.mjs",
-    "validate:release": "npm run validate:source && npm run validate:release-boundary",
+    "validate:release": "npm run validate:source",
+    "test:operators": "npm run validate:operator-contract && npm run validate:jose-claim-boundary && npm run test:git-worktree-authority && npm run test:codex-preflight-receipt && npm run test:branch-transition-preflight && npm run test:diagram-freshness-opt-in && npm run test:harness-cli-public-fallback && npm run test:portfolio-helpers && npm run test:setup-git-hooks-syntax && npm run test:operator-workflow-contract && npm run test:pr-readiness",
     "audit": "npm audit --omit=dev",
     "audit:tooling": "npm audit --include=dev",
     "audit:strict": "npm audit --audit-level=high --omit=dev",
@@ -108,7 +108,6 @@
     "test:social-profile-assets-contract": "node scripts/test-social-profile-assets-contract.mjs"
   },
   "dependencies": {
-    "@hugeicons/core-free-icons": "^4.2.2",
     "astro": "^7.5.0"
   },
   "devDependencies": {

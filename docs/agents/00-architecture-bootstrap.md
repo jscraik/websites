@@ -181,7 +181,7 @@ their existing art. `tests/a11y/polish.spec.ts` covers the SkillsBar fixture and
 the neighboring Skills SDK fallback.
 
 Browser motion belongs to shared, testable helpers such as
-`src/scripts/flip-motion.ts`. Production output and committed dependency
+`src/scripts/flip.ts`. Production output and committed dependency
 metadata must not require private development tooling or unauthenticated
 registries.
 The removed Lapse inspector has no remaining CI credential setup; operator

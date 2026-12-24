@@ -41,7 +41,7 @@ npm run test:smoke
 ```
 
 Use focused validators for content, page surfaces, Jose claim wording,
-worktree authority, release boundaries, and social assets. Browser-rendered
+worktree authority, and social assets. Browser-rendered
 proof remains a separate lane: a build or smoke pass does not prove visual
 parity, accessibility, hosted CI, review completion, or merge readiness.
 

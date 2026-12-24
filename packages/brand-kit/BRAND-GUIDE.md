@@ -93,7 +93,7 @@ See [every text colour on every surface](#colour-lab), measured in both themes.
 ### Pair by contrast
 <!-- from DESIGN.md: contrast -->
 
-Ink gives **17.63:1** against Paper, **7.16:1** against Blue and **7.07:1** against Orange. On Paper, underline links in Ink. Blue (2.46:1) and Orange (2.49:1) need an Ink outline for meaningful shapes on Paper. Never pair the accents for text.
+Ink gives **17.62:1** against Paper, **7.15:1** against Blue and **7.06:1** against Orange. On Paper, underline links in Ink. Blue (2.46:1) and Orange (2.49:1) need an Ink outline for meaningful shapes on Paper. Never pair the accents for text.
 
 <!-- end contrast -->
 

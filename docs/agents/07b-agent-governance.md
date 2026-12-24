@@ -136,10 +136,8 @@ the design authority. Current-live comparisons remain advisory evidence, and
 agents must not silently refresh the bundle, weaken mismatch budgets, or turn
 identity-specific copy and imagery into the structural comparison oracle.
 
-Dependency remediation must preserve the existing audit thresholds. Vite's
-`8.1.6` override addresses GHSA-698v-4r3x-3vcv without a framework upgrade;
-remove that compatibility pin only when the dependency chain resolves a
-patched version and the normal production audit passes.
+Dependency remediation must preserve the existing audit thresholds. The earlier
+Vite `8.1.6` override was removed once Astro resolved a patched Vite release.
 Astro `7.4.7` is the minimum release that clears both advisories reported by
 the production audit. Keep the manifest and lockfile on a patched release.
 Keep dependency notes in the architecture bootstrap aligned with the manifest

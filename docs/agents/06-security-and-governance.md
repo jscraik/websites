@@ -28,6 +28,9 @@ Do not use reset, force-push, broad staging, or generated-output deletion to
 make an evidence report appear clean. A blocked local path collision is an
 ownership decision, not a cleanup command.
 
+The unused npm release workflow was removed in December 2026. This repository
+publishes no npm package, and a version tag must not start a release.
+
 ## Issue intake
 
 Linear is the portfolio issue tracker. A branch or pull request can be created

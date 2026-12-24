@@ -587,6 +587,16 @@ workflows:
               ignore: main
             tags:
               ignore: /.*/
+      # Checks the delivery tooling. It reports on its own and does not gate the portfolio.
+      - run-governance-check:
+          name: operator-tests
+          check_name: operator-tests
+          command: npm run test:operators
+          filters:
+            branches:
+              ignore: main
+            tags:
+              ignore: /.*/
       - run-governance-check:
           name: audit
           check_name: audit
