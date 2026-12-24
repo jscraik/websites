@@ -132,8 +132,37 @@ label.spacing-row { cursor: pointer; }
 .try-gaps[data-guides="true"] div { background: repeating-linear-gradient(135deg, var(--bw-surface) 0 3px, var(--bw-focus) 3px 4px); }
 .try-gaps[data-guides="true"] :is(dt, dd) { background: var(--bw-surface); }
 .try-slider { display: grid; max-width: 480px; }
-.try-frame { width: min(100%,480px); background: var(--bw-surface-2); }
-.try-frame div { padding-block: 32px; overflow-wrap: anywhere; background: var(--bw-surface); font: var(--bw-heading-weight) var(--bw-text-h2)/1.1 var(--bw-heading); }
+.try-frame {
+  width: min(100%, 480px);
+  outline: 1px solid var(--bw-line);
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--bw-focus) 35%, transparent) 0 1px, transparent 1px 6px) var(--bw-surface-2);
+}
+.try-column {
+  padding-block: 16px 24px;
+  background: var(--bw-surface);
+  outline: 1px solid var(--bw-focus);
+  overflow-wrap: anywhere;
+}
+.try-column output, .try-equation {
+  font: var(--bw-text-label)/1.5 var(--bw-mono);
+  color: var(--bw-muted);
+}
+.try-column output {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  color: var(--bw-focus);
+}
+.try-column output::before, .try-column output::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid;
+}
+.try-column div {
+  font: var(--bw-heading-weight) var(--bw-text-h2)/1.1 var(--bw-heading);
+  min-height: 2lh;
+}
 .try-inspector { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 16px; width: min(100%, 352px); }
 .try-inspector p { grid-column: 1 / -1; }
 .try-inspector[data-wrap="false"] span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

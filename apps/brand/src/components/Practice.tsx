@@ -128,19 +128,24 @@ function Spacing() {
 function Gutter() {
   const [step, change] = useState(1)
   const frame = useRef<HTMLDivElement>(null)
-  const [width, measure] = useState<number>()
+  const [frameWidth, measure] = useState<number>()
   useEffect(() => {
-    const observer = new ResizeObserver(([entry]) => measure(Math.round(entry.contentRect.width)))
+    const observer = new ResizeObserver(([entry]) => measure(Math.round(entry.target.getBoundingClientRect().width)))
     observer.observe(frame.current!)
     return () => observer.disconnect()
   }, [])
   const size = [8, 24, 32, 48, 64][step]
-  return <Study level="h3" title="How much room is left for the title?" hint="The frame fits your screen up to 480 px. Start with the proposed 24 px gutter and watch where the last word wraps.">
+  return <Study level="h3" title="How much room is left for the title?" hint="The striped gutters take space from both sides. Move the slider from 24 to 64 px and watch where the title wraps.">
     <label className="try-slider">Gutter · {size} px per side
       <Slider min={0} max={4} value={[step]} onValueChange={([next]) => change(next)} aria-label="Gutter" aria-valuetext={size + " pixels"} />
     </label>
-    <output>Title width · {width ?? "…"} px</output>
-    <div ref={frame} className="try-frame" style={{ paddingInline: size }}><div>Check the installed version</div></div>
+    <div ref={frame} className="try-frame" style={{ paddingInline: size }}>
+      <div className="try-column">
+        <output aria-label="Title width">{frameWidth ? frameWidth - 2 * size : "…"} px</output>
+        <div>Check the installed version first</div>
+      </div>
+    </div>
+    <p className="try-equation">Frame {frameWidth ?? "…"} px − 2 × {size} px = {frameWidth ? frameWidth - 2 * size : "…"} px</p>
   </Study>
 }
 

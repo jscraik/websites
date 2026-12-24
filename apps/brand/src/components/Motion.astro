@@ -45,9 +45,21 @@ const wave = Array.from({ length: 15 }, (_, row) =>
   <div class="mt-cells">
     <div class="mt-cell wide">
       <h3 id="compare-easing">Which easing?</h3>
-      <p>Same distance, same time. Only the curve differs.</p>
+      <p>Each marker travels the same distance in 800 ms. A steeper curve means faster movement. The blue bars show the distance covered after 400 ms.</p>
       <div class="mt-tracks">
-        {curves.map(([name, curve, use]) => <div class="mt-track"><span><b>{name}</b> {use}</span><div><i data-curve={curve}></i></div></div>)}
+        {curves.map(([name, curve, use]) => <div class="mt-track">
+          <div class="mt-curve-key">
+            <svg viewBox="0 0 48 40" aria-hidden="true">
+              <path d="M2 2V38H46" fill="none" stroke="var(--line)" />
+              <polyline fill="none" stroke="var(--bw-focus)" stroke-width="2" />
+            </svg>
+            <span><b>{name}</b> {use}</span>
+          </div>
+          <div class="mt-scale" data-curve={curve}>
+            <div aria-hidden="true"><i></i></div>
+            <strong></strong>
+          </div>
+        </div>)}
       </div>
       <Button type="button" variant="outline" className="self-start" data-race>Play all four</Button>
     </div>
@@ -109,17 +121,26 @@ const wave = Array.from({ length: 15 }, (_, row) =>
     </div>
 
     <div class="mt-cell wide">
-      <h3>A little blur hides the seam</h3>
-      <p>When two states overlap, blur joins them. Turn on slow motion to see it.</p>
-      <div class="mt-pair">
-        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-swap mt-blur"><span>Saving</span><span>Saved ✓</span></div></div><small class="mt-note">crossfade + 2px blur</small></figure>
-        <figure><figcaption class="mt-dont">Without</figcaption><div class="mt-stage"><div class="mt-swap"><span>Saving</span><span>Saved ✓</span></div></div><small class="mt-note">crossfade, two words at once</small></figure>
+      <h3 id="compare-blur">When “Saving” becomes “Saved”</h3>
+      <p>Both labels fade over 200 ms. Pause halfway to see how a little blur softens the overlapping letters.</p>
+      <div class="mt-pair mt-fades">
+        {["With blur", "Without blur"].map((label, index) => <figure>
+          <figcaption><b>{label}</b></figcaption>
+          <div class="mt-stage">
+            <div class:list={["mt-swap", { "mt-blur": index === 0 }]} aria-hidden="true"><span>Saving</span><span>Saved ✓</span></div>
+          </div>
+          <small class="mt-note">{index === 0 ? "2 px blur at the midpoint" : "Crossfade only"}</small>
+        </figure>)}
       </div>
-      <Toggle variant="filled" className="self-start" pressed={false} data-toggle>Change state</Toggle>
+      <div class="mt-actions">
+        <Button type="button" variant="outline" data-fade>Play transition</Button>
+        <Toggle variant="outline" pressed={false} data-freeze>Pause halfway</Toggle>
+        <output class="mt-note" data-save>Saving</output>
+      </div>
     </div>
     <div class="mt-cell wide">
-      <h3 id="motion-groups">Several things at once</h3>
-      <p>Move as little as you can, and at the same time. Press play and compare.</p>
+      <h3 id="motion-groups">Timing a sequence</h3>
+      <p>The next four examples show how to coordinate a page entrance, a list removal, a menu opening and a change of view. Start with the SkillsProof title below. Watch how soon the rest of the page catches up.</p>
     </div>
 
     <div class="mt-cell">
@@ -201,15 +222,66 @@ const wave = Array.from({ length: 15 }, (_, row) =>
     replay();
   });
 
-  section.querySelector("[data-race]")!.addEventListener("click", () => {
-    if (still()) return;
-    section.querySelectorAll<HTMLElement>("[data-curve]").forEach((box) => {
-      box.getAnimations().forEach((a) => a.cancel());
-      const curve = box.dataset.curve!.startsWith("var") ? getComputedStyle(box).getPropertyValue("--bw-ease-out") : box.dataset.curve!;
-      // Longer than interface motion on purpose, so the curves can be compared.
-      box.animate([{ translate: "0" }, { translate: `${box.parentElement!.clientWidth - box.offsetWidth}px` }], { duration: 800 * pace(), easing: curve.trim(), fill: "forwards" });
+  // Use the browser's easing calculation for both the static reading and playback.
+  const tracks = Array.from(section.querySelectorAll<HTMLElement>("[data-curve]"), track => {
+    const curve = track.dataset.curve!;
+    const easing = curve.startsWith("var") ? getComputedStyle(track).getPropertyValue("--bw-ease-out").trim() : curve;
+    const effect = new KeyframeEffect(null, [], { duration: 800, easing, fill: "both" });
+    const sample = new Animation(effect);
+    const position = (fraction: number) => {
+      sample.currentTime = fraction * 800;
+      return effect.getComputedTiming().progress!;
+    };
+    const points = Array.from({ length: 41 }, (_, i) => {
+      const t = i / 40;
+      return `${2 + t * 44},${38 - position(t) * 36}`;
     });
+    track.closest(".mt-track")!.querySelector("polyline")!.setAttribute("points", points.join(" "));
+    const progress = position(0.5) * 100;
+    track.style.setProperty("--half", progress + "%");
+    track.querySelector("strong")!.textContent = Math.round(progress) + "%";
+    return { marker: track.querySelector("i")!, easing };
   });
+  const race = section.querySelector<HTMLButtonElement>("[data-race]")!;
+  race.addEventListener("click", () => {
+    if (still()) return;
+    for (const { marker, easing } of tracks) {
+      marker.getAnimations().forEach(animation => animation.cancel());
+      marker.animate([{ left: "0%" }, { left: "100%" }], { duration: 800 * pace(), easing, fill: "forwards" });
+    }
+  });
+  matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", () => {
+    tracks.forEach(({ marker }) => marker.getAnimations().forEach(animation => animation.cancel()));
+  });
+
+  const freeze = section.querySelector<HTMLElement>("[data-freeze]")!;
+  const status = section.querySelector<HTMLElement>("[data-save]")!;
+  function showFade(halfway: boolean) {
+    setOn(freeze, halfway);
+    status.textContent = halfway ? "Halfway · 100 ms" : "Saving";
+    section.querySelectorAll<HTMLElement>(".mt-swap").forEach((pair, side) => {
+      const peak = pair.classList.contains("mt-blur") ? "blur(2px)" : "none";
+      Array.from(pair.children).forEach((word, index) => {
+        word.getAnimations().forEach(animation => animation.cancel());
+        const transition = word.animate([
+          { opacity: 1 - index, filter: "none" },
+          { opacity: 0.5, filter: peak },
+          { opacity: index, filter: "none" },
+        ], { duration: 200 * pace(), easing: "ease-in-out", fill: "both" });
+        if (halfway) {
+          transition.pause();
+          transition.currentTime = 100 * pace();
+        } else {
+          if (!side && index === 1) transition.onfinish = () => {
+            if (transition.playState === "finished") status.textContent = "Saved";
+          };
+          if (still()) transition.finish();
+        }
+      });
+    });
+  }
+  freeze.addEventListener("click", () => showFade(freeze.getAttribute("aria-pressed") !== "true"));
+  section.querySelector("[data-fade]")!.addEventListener("click", () => showFade(false));
 
   section.querySelectorAll<HTMLButtonElement>("[data-toggle]").forEach((button) => button.addEventListener("click", () => setOn(button, button.closest(".mt-cell")!.classList.toggle("on"))));
 
@@ -272,7 +344,7 @@ const wave = Array.from({ length: 15 }, (_, row) =>
     const skip = row.hasAttribute("data-skip");
     let timer = 0, cool = 0, warm = false;
     const hide = () => {
-      clearTimeout(timer);
+      clearTimeout(timer); clearTimeout(cool);
       row.querySelectorAll("button").forEach((b) => b.classList.remove("open"));
       cool = window.setTimeout(() => { warm = false; row.classList.remove("instant"); }, 300);
     };

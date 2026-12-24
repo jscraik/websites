@@ -56,10 +56,10 @@
 .mt .on :is(.mt-near, .mt-zero, .mt-menu) { opacity: 1; visibility: visible; scale: 1; }
 .mt-from-button { transform-origin: top right; }
 .mt-from-middle { transform-origin: center; }
-.mt-swap { display: grid; font: var(--bw-heading-weight) var(--bw-text-h3) var(--bw-heading); text-align: center; }
+.mt-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.mt-swap { display: grid; font: var(--bw-heading-weight) var(--bw-text-h2)/1.2 var(--bw-heading); text-align: center; }
 .mt-swap span { grid-area: 1 / 1; }
-.mt-swap span + span, .mt .on .mt-swap span:first-child { opacity: 0; }
-.mt .on .mt-swap span + span { opacity: 1; }
+.mt-swap span + span { opacity: 0; }
 
 .mt-page { display: grid; justify-items: start; gap: 6px; text-align: left; }
 .mt-page b { font: var(--bw-heading-weight) var(--bw-text-h3) var(--bw-heading); }
@@ -82,12 +82,19 @@
 .mt-doc { display: grid; justify-items: center; gap: 44px; padding: 16px 8px 12px; border-radius: var(--bw-radius-card); background: var(--tile); box-shadow: var(--bw-shadow-raised); }
 .mt-views > span + span { opacity: 0; }
 
-.mt-tracks { display: grid; gap: 12px; }
-.mt-track { display: grid; grid-template-columns: 24rem minmax(0, 1fr); align-items: center; gap: 16px; font-size: var(--bw-text-label); }
-.mt-track span { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); color: var(--body); }
-.mt-track b { color: var(--fg); font: var(--bw-text-label) var(--bw-mono); }
-.mt-track div { overflow: hidden; background: var(--bg); }
-.mt-track i { display: block; width: 32px; height: 32px; background: var(--fg); }
+.mt-tracks { display: grid; }
+.mt-track { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: 24px; padding-block: 16px; border-top: 1px solid var(--line); font-size: var(--bw-text-label); }
+.mt-track span { display: grid; gap: 4px; color: var(--body); }
+.mt-curve-key { display: flex; gap: 16px; align-items: center; }
+.mt-curve-key svg { flex: none; width: 48px; }
+.mt-fades .mt-note { align-self: start; min-height: 2lh; }
+.mt-actions .mt-note { flex-basis: 16ch; }
+.mt-track b, .mt-scale strong { color: var(--fg); font: 600 var(--bw-text-label) var(--bw-mono); }
+.mt-scale { display: grid; grid-template-columns: 1fr 4ch; align-items: center; gap: 16px; text-align: right; }
+/* The script fills these in, so they keep their line until it does. */
+.mt-scale strong { min-height: 1lh; }
+.mt-scale div { position: relative; margin-inline: 8px; height: 4px; background: linear-gradient(to right, var(--bw-focus) var(--half), var(--line) var(--half)); }
+.mt-scale i { position: absolute; left: var(--half); top: 50%; translate: -50% -50%; width: 16px; height: 16px; border-radius: 50%; background: var(--fg); outline: 2px solid var(--tile); }
 
 .mt-tools { display: flex; gap: 4px; }
 /* The hover areas touch, so crossing the gap never counts as leaving. */
@@ -116,12 +123,8 @@
   .mt-label { transition: opacity calc(150ms * var(--pace)) var(--bw-ease-out), scale calc(150ms * var(--pace)) var(--bw-ease-out); }
   .mt .instant .mt-label { transition: none; }
 }
-@media (prefers-reduced-motion: no-preference), (prefers-reduced-motion: reduce) {
-  .mt-swap span { transition: opacity calc(200ms * var(--pace)) ease-in-out, filter calc(200ms * var(--pace)) ease-in-out; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .mt-blur span + span, .mt .on .mt-blur span:first-child { filter: blur(2px); }
-  .mt .on .mt-blur span + span { filter: none; }
+@media (prefers-reduced-motion: reduce) {
+  .mt [data-race] { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .mt-calm { display: block; }
