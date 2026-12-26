@@ -1,6 +1,6 @@
 ---
 /* A repeatable print. Only the labelled circles carry information. */
-import { evidence as words, paths } from "./release-evidence";
+import { evidence as words, links } from "./release-evidence";
 const dots: { x: number; y: number; r: number }[] = words.map(({x,y,r}) => ({x,y,r}));
 let seed = 42;
 const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -39,34 +39,47 @@ const notes = [
 ---
 <svg viewBox="0 0 720 720" role="img" aria-labelledby="print-title print-desc" class="release-print">
   <title id="print-title">The brAInwav ring made of release notes</title>
-  <desc id="print-desc">Blue circles on the left show local checks passed. Outlined circles on the right show the installed build is untested. An orange question sits between them.</desc>
-  <g class="plain-dots">{dots.slice(words.length).map(({x,y,r}, i) =>
+  <desc id="print-desc">Filled circles on the left show the local checks passed on v1.2.0. Outlined circles on the right show the installed build is untested. Compare versions.</desc>
+  <g class="plain-dots" aria-hidden="true">{dots.slice(words.length).map(({x,y,r}, i) =>
     <circle cx={x} cy={y} r={r} class={x < 360 ? "local" : "installed"} fill-opacity={[.4,.7,1][i%3]} />)}
   </g>
-  <g class="thread-print" aria-hidden="true">
-    {clusters.map((threads,index) => <g class="evidence-cloud" data-owner={words[index].id}>
-      <path d={threads.join("")} stroke="var(--bw-muted)" stroke-opacity=".24" stroke-width=".8" fill="none" />
+  <g class="thread-print">
+    {clusters.map((threads,index) => <g class="evidence-cloud" aria-hidden="true">
+      <path d={threads.join("")} stroke="var(--bw-muted)" stroke-opacity=".16" stroke-width=".8" fill="none" />
       {field.slice(words.length).filter(d => d.owner===index).map(({x,y,r},i) =>
         <circle cx={x} cy={y} r={r} class={x < 360 ? "local" : "installed"} fill-opacity={[.55,.85,1][i%3]} stroke="var(--bw-bg)" />)}
     </g>)}
     <g fill="none" stroke-width="5">
-      {paths.map((route,side) => route.slice(1).map((to,i) => {
-        const start = words[route[i]], end = words[to];
-        return <path data-owner={end.id} d={`M${start.x} ${start.y}L${end.x} ${end.y}`} stroke={side ? "var(--bw-fg)" : "var(--bw-focus)"} stroke-dasharray={side ? "10 6" : undefined} />;
-      }))}
+      {links.map(({start, end, label, dashed}) =>
+        <path data-edge={start.id + "-" + end.id} data-owner={end.id}
+          d={`M${start.x} ${start.y}L${end.x} ${end.y}`}
+          stroke={dashed ? "var(--bw-fg)" : "var(--bw-focus)"} stroke-dasharray={dashed ? "10 6" : undefined}>
+          <title>{start.label.replace("|", " ")} · {label} · {end.label.replace("|", " ")}</title>
+        </path>)}
     </g>
     {notes.map(([x,y,label],i) =>
       <text x={x} y={y} class:list={["thread-note",{"thread-caption":i>3}]} text-anchor="middle">{label}</text>)}
   </g>
   {words.map(({x,y,r,label,id}) =>
     <g data-owner={id} data-side={x === 362 ? "both" : x > 360 ? "Installed" : "Local"} transform={`translate(${x} ${y})`}>
+      <circle r={r+11} class="trace-halo" fill="none" stroke="var(--bw-fg)" stroke-width="5" />
       <circle r={r} class={x>400 || id==="decision" ? "open-proof" : "local"} />
-      <text text-anchor="middle" fill={x>400 || id==="decision" ? "var(--bw-fg)" : "var(--bw-bg)"} font-size={r > 80 ? 31 : 21}>
+      <text text-anchor="middle" fill={x>400 || id==="decision" ? "var(--bw-fg)" : "var(--bw-bg)"} font-size={r > 80 ? 31 : 23}>
         {label.split("|").map((line,n) => <tspan x="0" y={label.includes("|") ? (n-.5)*1.1+.33+"em" : ".33em"}>{line}</tspan>)}
       </text>
+      {id === "passed" && <path class="compact-result" d="M-21 0l14 14 29-30" fill="none" stroke="var(--bw-bg)" stroke-width="6" />}
+      {id === "untested" && <path class="compact-result" d="M-20 0h40" stroke="var(--bw-fg)" stroke-width="6" />}
     </g>)}
-  <circle cx="360" cy="360" r="98" fill="var(--bw-action)" />
-  <text x="360" y="360" dy=".34em" text-anchor="middle" font-size="144" fill="var(--bw-on-action)" font-family="var(--bw-heading)">?</text>
+  <g class="print-centre" aria-hidden="true">
+    <circle cx="360" cy="360" r="93" fill="var(--bw-action)" />
+    <text class="print-question" text-anchor="middle" font-size="46" fill="var(--bw-on-action)" font-family="var(--bw-heading)">
+      <tspan x="360" y="351">Which</tspan><tspan x="360" y="396">copy?</tspan>
+    </text>
+    {words.map(({ id, label }) =>
+      <text data-caption={id} text-anchor="middle" font-size="38" fill="var(--bw-on-action)" font-family="var(--bw-heading)">
+        {label.split("|").map((line,n) => <tspan x="360" y={label.includes("|") ? 351 + 40 * n : 372}>{line}</tspan>)}
+      </text>)}
+  </g>
 </svg>
 <style>
   .release-print { display: block; width: 100%; font-family: var(--bw-sans); }
