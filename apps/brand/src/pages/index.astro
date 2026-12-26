@@ -76,7 +76,7 @@ const tiles = [
         <h1>Build with AI.<br />Know what worked.</h1>
         <p>Explore the type, colour and voice that connect Jamie’s portfolio and the brAInwav studio.</p>
       </div>
-      <div class="art" aria-hidden="true"><img src={neuron} width="1024" height="1024" loading="lazy" alt="" /></div>
+      <div class="art" aria-hidden="true"><div class="pending-name"><span>br<span class="bw-ai">AI</span>nwav</span></div><img fetchpriority="high" src={neuron} width="1024" height="1024" loading="lazy" alt="" /></div>
       {tiles.map(({ href, name, kind }) => {
         const link = <a class={kind} href={href}>
           <span class="t">{name}</span>
@@ -86,7 +86,7 @@ const tiles = [
             {name === "Colour" && ["ai-orange", "blue", "paper", "ink"].map((name) => <i style={`background:var(--bw-${name})`} class={name === "ink" ? "dark" : ""}>{design.colors[name].toUpperCase()}</i>)}
             {name === "Type and imagery" && <><img src={openType} width="1120" height="740" alt="" /><small>Newsreader<br />Geist</small></>}
             {name === "Artwork" && <img src={icon} width="64" height="64" alt="" />}
-            {name === "Positioning" && <img src={parcel.src} width={parcel.width} height={parcel.height} alt="" />}
+            {name === "Positioning" && <img src={parcel.src} width={parcel.width} height={parcel.height} fetchpriority="low" loading="lazy" alt="" />}
             {name === "Messaging" && <img src={openMessaging} width="1152" height="864" alt="" />}
             {name === "Digital" && <DigitalTile />}
             {name === "Print and presentations" && <><div class="back">Build with AI.<br />Know what worked.</div><div class="front"><b>br<em>AI</em>nwav</b>Jamie Scott Craik</div></>}

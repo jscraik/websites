@@ -19,13 +19,17 @@ body { padding-left: 3.5rem; }
 .mosaic { --row: clamp(180px, 18vw, 290px); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: var(--row); gap: 1px; background: var(--line); border-bottom: 1px solid var(--line); }
 .lead { grid-column: 1 / span 3; grid-row: 1 / span 2; container-type: inline-size; display: flex; flex-direction: column; justify-content: center; gap: 1.25rem; padding: 0 4vw; background: var(--bg); }
 .lead h1 { margin: 0; font: var(--bw-heading-weight) clamp(var(--bw-text-h1), 11.4cqw, var(--bw-text-display)) / 1.02 var(--bw-heading); letter-spacing: -.025em; text-wrap: balance; }
-.lead p { margin: 0; max-width: 36ch; text-wrap: pretty; color: var(--body); }
+.lead p { position: relative; isolation: isolate; margin: 0; max-width: 36ch; text-wrap: pretty; color: var(--body); }
+/* Feather the print around the actual text bounds, including wrapped lines. */
+.lead p::before { content: ""; position: absolute; inset: -12px; z-index: -1; background: var(--bg); filter: blur(6px); pointer-events: none; }
 /* The ripple spreads from one orange point, like the tab icon. It belongs to the opening only: used everywhere, it would become wallpaper.
    It fades in the same oval as its rings, so it is faint by the time it reaches the words and nothing cuts into it. */
 .lead { --right: 3.4rem; --up: 3.75rem; --reach: 68cqw; position: relative; isolation: isolate; }
 .lead::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ripple) right -9rem bottom -4.5rem / 62rem auto no-repeat; mask: radial-gradient(var(--reach) calc(var(--reach) / 2) at calc(100% - var(--right)) calc(100% - var(--up)), var(--bw-ink) 38%, color-mix(in srgb, var(--bw-ink) 20%, transparent) 66%, transparent); pointer-events: none; }
 @media (max-width: 48rem) { .lead { --up: 1.85rem; --reach: 60cqw; } .lead::before { background-position: right -5rem bottom -3.75rem; background-size: 42rem auto; } }
 .art { grid-column: 4 / span 3; grid-row: 1 / span 2; position: relative; background: var(--bw-artwork-black); color: var(--bw-paper); }
+.art .pending-name { position: absolute; inset: 0; display: grid; place-content: center; font: 600 var(--bw-text-h1)/1 var(--bw-sans); }
+.art img[data-waiting] { visibility: hidden; }
 .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 /* Continue the same print across the seam, fading before the wordmark. */
 @media (min-width: 64.01rem) {
@@ -52,7 +56,7 @@ body { padding-left: 3.5rem; }
 .colour .sp { flex-direction: row; align-items: stretch; justify-content: flex-start; }
 .colour i { flex: 1; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12px; font: normal var(--bw-text-label) var(--bw-mono); color: var(--bw-ink); }
 .colour i.dark { color: var(--bw-paper); }
-@container (max-width: 260px) { .colour i { writing-mode: vertical-rl; justify-content: flex-start; padding: 0 0 8px; } }
+@container (max-width: 260px) { .colour i { writing-mode: vertical-rl; align-items: center; justify-content: center; padding: 0; } }
 small { font-size: var(--bw-text-label); }
 /* These tiles show the picture that opens their chapter. */
 .sp > img { display: block; flex: 0 1 auto; width: 100%; min-width: 0; min-height: 0; height: auto; object-fit: contain; }

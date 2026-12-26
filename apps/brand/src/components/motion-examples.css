@@ -96,6 +96,11 @@
 .mt-scale div { position: relative; margin-inline: 8px; height: 4px; background: linear-gradient(to right, var(--bw-focus) var(--half), var(--line) var(--half)); }
 .mt-scale i { position: absolute; left: var(--half); top: 50%; translate: -50% -50%; width: 16px; height: 16px; border-radius: 50%; background: var(--fg); outline: 2px solid var(--tile); }
 
+/* Keep the three buttons in reading order, with room for their labels above. */
+.mt-cell:has(.mt-tools) { container-type: inline-size; }
+@container (max-width: 34rem) {
+  .mt-pair:has(.mt-tools) { grid-template-columns: minmax(0, 1fr); }
+}
 .mt-tools { display: flex; gap: 4px; }
 /* The hover areas touch, so crossing the gap never counts as leaving. */
 .mt-tools button::before { content: ""; position: absolute; inset: -2px; }
@@ -134,7 +139,5 @@
 @media (max-width: 48rem) {
   .mt-cell { padding: 24px 4vw; }
   .mt-track { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .mt-tools { flex-direction: column; }
-  .mt-label { left: auto; right: calc(100% + 4px); bottom: 10px; translate: 0 0; }
   .mt-stage { padding: 8px; }
 }

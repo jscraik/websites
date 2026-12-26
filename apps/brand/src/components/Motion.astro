@@ -104,7 +104,7 @@ const wave = Array.from({ length: 15 }, (_, row) =>
 
     <div class="mt-cell">
       <h3>Tooltips in a row</h3>
-      <p>The first one waits. Its neighbours answer at once.</p>
+      <p>Hover over Copy, then move to Save. Tap or use Tab for an immediate preview.</p>
       <div class="mt-pair">
         <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-doc"><b>Release notes</b><div class="mt-tools" data-skip>{tools.map((t) => <Button type="button" variant="outline" className="relative">{t}<span class="mt-label" aria-hidden="true">{t} this</span></Button>)}</div></div></div><small class="mt-note">wait 500ms once, then none</small></figure>
         <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="mt-doc"><b>Release notes</b><div class="mt-tools">{tools.map((t) => <Button type="button" variant="outline" className="relative">{t}<span class="mt-label" aria-hidden="true">{t} this</span></Button>)}</div></div></div><small class="mt-note">wait 500ms every time</small></figure>
@@ -342,25 +342,33 @@ const wave = Array.from({ length: 15 }, (_, row) =>
 
   section.querySelectorAll<HTMLElement>(".mt-tools").forEach((row) => {
     const skip = row.hasAttribute("data-skip");
-    let timer = 0, cool = 0, warm = false;
-    const hide = () => {
-      clearTimeout(timer); clearTimeout(cool);
-      row.querySelectorAll("button").forEach((b) => b.classList.remove("open"));
-      cool = window.setTimeout(() => { warm = false; row.classList.remove("instant"); }, 300);
+    const buttons = row.querySelectorAll("button");
+    // A row is either waiting to open a label or cooling down after one closes.
+    let timer = 0, warm = false;
+    const reset = () => {
+      clearTimeout(timer);
+      buttons.forEach((button) => button.classList.remove("open"));
     };
-    row.querySelectorAll("button").forEach((button) => {
+    const hide = () => {
+      reset();
+      timer = window.setTimeout(() => { warm = false; row.classList.remove("instant"); }, 300);
+    };
+    buttons.forEach((button) => {
       const show = (wait: number) => {
-        clearTimeout(timer); clearTimeout(cool);
-        row.querySelectorAll("button").forEach((b) => b.classList.remove("open"));
-        row.classList.toggle("instant", (skip && warm) || !wait);
-        timer = window.setTimeout(() => { button.classList.add("open"); warm = true; }, skip && warm ? 0 : wait);
+        reset();
+        const delay = skip && warm ? 0 : wait;
+        row.classList.toggle("instant", delay === 0);
+        timer = window.setTimeout(() => { button.classList.add("open"); warm = true; }, delay);
       };
-      // Only a mouse can hover, and a click focuses too: labels open for a resting mouse or the keyboard.
+      // Mouse hover demonstrates the delay. Keyboard focus and taps preview immediately.
       button.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") show(500); });
       button.addEventListener("focus", () => { if (button.matches(":focus-visible")) show(0); });
       button.addEventListener("pointerdown", hide);
+      button.addEventListener("click", (event) => {
+        if (event instanceof PointerEvent && event.pointerType === "touch") show(0);
+      });
       button.addEventListener("keydown", (event) => { if (event.key === "Escape") hide(); });
-      button.addEventListener("pointerleave", hide);
+      button.addEventListener("pointerleave", (event) => { if (event.pointerType === "mouse") hide(); });
       button.addEventListener("blur", hide);
     });
   });

@@ -217,13 +217,13 @@
 .ch-handoff dl > div { padding-top: 1.25rem; border-top: 1px solid var(--bw-ink-55); }
 .ch-handoff dt { font-size: var(--bw-text-label); }
 .ch-handoff dd { margin: .25rem 0 0; font: var(--bw-heading-weight) var(--bw-text-h3) / 1.25 var(--bw-heading); }
-.ch-five { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.ch-five { container-type: inline-size; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .ch-five li { display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; grid-column: span 2; min-height: 16rem; padding: 1.5rem; }
 .ch-five li:nth-child(-n + 2) { grid-column: span 3; }
 .ch-five strong { font: var(--bw-heading-weight) var(--bw-text-h1) / 1.05 var(--bw-heading); letter-spacing: -.02em; }
 .ch-five span { max-width: 34ch; }
 :root[data-theme="light"] .ch-five li:nth-child(3) { box-shadow: inset 0 0 0 1px var(--line); }
-@media (max-width: 64rem) { .ch-five strong { font-size: var(--bw-text-h2); } }
+@container (max-width: 67rem) { .ch-five strong { font-size: var(--bw-text-h2); } }
 @media (max-width: 48rem) {
   .ch-handoff { grid-template-columns: minmax(0, 1fr); }
   .ch-handoff .vague p { margin: 1rem 0; }
