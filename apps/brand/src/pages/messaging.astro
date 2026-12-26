@@ -1,0 +1,72 @@
+---
+import { getImage } from "astro:assets";
+import picture from "@brainwav/brand-kit/assets/opening-messaging.png?url";
+import coverFile from "@brainwav/brand-kit/assets/covers/cover-ring-paper.webp";
+import { ArrowRight } from "lucide-react";
+import { chapter, pages, promise } from "../guide";
+import Page from "../components/Page.astro";
+import "../components/chapter.css";
+
+const { name, title, next, body } = chapter("Messaging");
+const cover = await getImage({ src: coverFile, width: 1200, format: "webp" });
+
+// All read from the chapter itself, so this page cannot say something different.
+const fields = [["paper", "ink"], ["blue", "ink"], ["ai-orange", "ink"]];
+const lines = [...body.matchAll(/<tr>\s*<td>(.*?)<\/td>\s*<td>(.*?)<\/td>\s*<td>(.*?)<\/td>\s*<\/tr>/gs)].map(([, promise, evidence, copy], index) => ({ promise, evidence, copy, field: fields[index][0], on: fields[index][1] }));
+const core = promise(body);
+const products = [...body.matchAll(/<p><strong>([^<]+?) by brAInwav<\/strong><br\s*\/?>\s*(.*?)<\/p>/gs)].map(([, product, copy]) => ({ product, copy }));
+if (lines.length !== 3 || !products.length) throw new Error("The Messaging chapter has changed shape; update this page");
+---
+<Page title="Messaging | brAInwav brand guide" here={pages[name]}>
+  <link slot="head" rel="preload" href={picture} as="image" type="image/png" />
+  <main id="top" class="ch">
+    <section class="ch-open" aria-labelledby="chapter-title">
+      <div class="ch-lead even paint ink">
+        <div>
+          <p>{name}</p>
+          <h1 id="chapter-title">{title}</h1>
+        </div>
+        <img class="ch-picture" src={picture} width="1152" height="864" alt="The letters AI in orange, drawn with keyboard characters" />
+      </div>
+      <ul class="ch-bands ch-fonts ch-lines">
+        {lines.map(({ promise, evidence, copy, field, on }) => (
+          <li style={`background:var(--bw-${field});color:var(--bw-${on})`}>
+            <span>{promise}</span>
+            <strong set:html={copy} />
+            <small>Show: <Fragment set:html={evidence} /></small>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="ch-core paint slate" aria-labelledby="core-title">
+      <h2 id="core-title">What we promise</h2>
+      <p set:html={core.replace("AI-assisted", "<span>AI-assisted</span>")} />
+    </section>
+
+    <section class="ch-part" aria-labelledby="once-title">
+      <div>
+        <h2 id="once-title">Say the tagline once</h2>
+        <p>It belongs on a cover or the homepage. It is a working line, so it may still change.</p>
+      </div>
+      <div class="ch-cover"><img src={cover.src} width={cover.attributes.width} height={cover.attributes.height} loading="lazy" alt="Sample cover with the tagline Build with AI. Know what worked. and a large ribbed ring" /></div>
+    </section>
+
+    <section class="ch-part" aria-labelledby="task-title">
+      <div>
+        <h2 id="task-title">Then lead with the task</h2>
+        <p>In a product listing, start with what someone can do. Check each claim against the version you describe.</p>
+      </div>
+      <ul class="ch-listings">
+        {products.map(({ product, copy }) => <li><strong>{product}</strong><span>by brAInwav</span><p set:html={copy} /></li>)}
+      </ul>
+    </section>
+
+    <details class="ch-details">
+      <summary>Show the details: evidence, product copy and when to use the byline</summary>
+      <div class="bw-reading" set:html={body} />
+    </details>
+
+    <a class="ch-next paint blue" href={next.href}><span>Next chapter</span><strong>{next.name}<ArrowRight aria-hidden="true" size={40} /></strong></a>
+  </main>
+</Page>

@@ -1,0 +1,353 @@
+# What each shared component is for, when not to use it, and one correct example.
+# `npm run test:brand` fails when a component has no entry here, or an entry is incomplete.
+# Limits are numbers, so they can be checked. `replaces` lists the plain HTML it stands in for.
+# Jamie confirmed these notes on 22 December 2026.
+
+accordion:
+  use: A short answer that opens in place, below its question.
+  not:
+    - when: The reader must not miss the content
+      why: Closed answers are easy to skip.
+      instead: Plain text on the page
+    - when: Switching between views of the same thing
+      why: An accordion adds content below; it does not swap one view for another.
+      instead: toggle-group
+  example: |
+    <Accordion type="multiple">
+      <AccordionItem value="fonts">
+        <AccordionTrigger>Which fonts do both sites use?</AccordionTrigger>
+        <AccordionContent>Newsreader for headings and Geist for text.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+
+alert:
+  use: A result that stays on the page, said with a colour, an icon and words.
+  not:
+    - when: One form field is wrong
+      why: The message has to sit beside the field it is about.
+      instead: field, with its `error`
+    - when: Something finished while the reader was looking elsewhere
+      why: They may not have this part of the page on screen.
+      instead: toaster
+    - when: The message is already there when the page loads
+      why: The default role interrupts a screen reader.
+      instead: The same alert with role="note"
+  example: |
+    <Alert variant="success"><CheckIcon /><AlertTitle>Passed: local checks</AlertTitle></Alert>
+
+button:
+  replaces: [button]
+  use: Something that happens when you press it. Use `default` for the main action, `outline` or `secondary` for the rest, and `destructive` for deleting.
+  limits:
+    default-variant-per-view: 1
+    minimum-height-px: 44
+  not:
+    - when: Going to another page or section
+      why: A link can open in a new tab, and says where it goes.
+      instead: An `a` element. If it must look like a button, use `ButtonLink` from the same file
+    - when: Something stays on or off after the press
+      why: A button does not say which state it is in.
+      instead: toggle, or checkbox inside a form
+    - when: Drawing a row in a menu, a cell in a grid or a task you drag
+      why: The shared button is a centred action with its own edge.
+      instead: A plain button in an `.astro` file, with the reason in `data-plain`
+    - when: Copying text
+      why: The reader needs to know whether the copy worked.
+      instead: copy-button
+    - when: You want a smaller button
+      why: Anything under 44 px is hard to press on a phone.
+      instead: The `ghost` or `link` variant, which looks quieter at the same size
+  example: |
+    <Button variant="outline">Change email</Button>
+
+carousel:
+  use: A row of similar things people can browse in any order.
+  not:
+    - when: The reader needs every item, or needs to compare them
+      why: Items off the edge are easy to miss.
+      instead: A grid, or item for a list
+    - when: There are only two or three items
+      why: They fit on the page without scrolling.
+      instead: A grid
+  example: |
+    <Carousel aria-label="Guide chapters">
+      <CarouselContent>
+        <CarouselItem className="basis-56">Purpose</CarouselItem>
+        <CarouselItem className="basis-56">Positioning</CarouselItem>
+      </CarouselContent>
+      <CarouselPrevious />
+      <CarouselNext />
+    </Carousel>
+
+checkbox:
+  replaces: ["input:checkbox"]
+  use: A yes or no answer that is sent with a form. Put it and its words in one label.
+  not:
+    - when: Choosing one of several
+      why: Checkboxes let people pick more than one.
+      instead: toggle-group with type="single"
+    - when: The change happens at once, with no send button
+      why: A checkbox suggests there is something left to send.
+      instead: toggle
+  example: |
+    <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
+      <Checkbox name="copy" />
+      Send me a copy
+    </label>
+
+copy-button:
+  use: Copying a short piece of text, such as a command or a quote.
+  not:
+    - when: The reader cannot see what will be copied
+      why: They need to check it before they paste it.
+      instead: Show the text beside the button
+  example: |
+    <CopyButton text="Build with AI. Know what worked." />
+
+email-field:
+  use: Asking for an email address and nothing else.
+  not:
+    - when: Asking for more than an address
+      why: It is a whole form, and forms cannot sit inside each other.
+      instead: enquiry-form, or field with use-form
+    - when: The address has to be sent but `onSubmit` is missing
+      why: Without it, the field only checks the address and sends nothing.
+      instead: Pass an `onSubmit` that throws when sending fails
+  example: |
+    <EmailField button="Subscribe" done="Thanks. You are on the list." onSubmit={send} />
+
+enquiry-form:
+  use: Asking about work, on brainwav.io or the portfolio.
+  not:
+    - when: You need different questions
+      why: Its questions are fixed.
+      instead: field with use-form
+  example: |
+    <EnquiryForm onSubmit={send} />
+
+field:
+  use: One input with its label, and a hint or error directly below.
+  not:
+    - when: The control is a checkbox
+      why: Its words belong beside it, so both can be pressed.
+      instead: checkbox inside a label
+  example: |
+    <Field label="Project name" hint="You can change this later.">
+      {(control) => <Input {...control} name="project" />}
+    </Field>
+
+input:
+  replaces: [input, "input:text", "input:email", "input:password", "input:search", "input:tel", "input:url", "input:number"]
+  use: A single line of text. Usually inside field.
+  not:
+    - when: The answer can run past one line
+      why: The start scrolls out of sight while they type.
+      instead: textarea
+    - when: There is no visible label
+      why: Placeholder text disappears once you type.
+      instead: field, which adds the label
+  example: |
+    <>
+      <Label htmlFor="project">Project name</Label>
+      <Input id="project" name="project" />
+    </>
+
+item:
+  use: A short list where each row has a title and one line about it. Use `size="flush"` when the rows should line up with the text around them.
+  limits:
+    description-lines: 2
+  not:
+    - when: Showing figures to compare
+      why: Numbers need columns that line up.
+      instead: A table
+    - when: The row is one of several big choices
+      why: Rows are quiet, so none of them stands out.
+      instead: button for the main one
+  example: |
+    <ItemGroup>
+      <div role="listitem">
+        <Item asChild>
+          <a href="#04--colour">
+            <ItemContent><ItemTitle>Pick a colour</ItemTitle><ItemDescription>Scales and pairs</ItemDescription></ItemContent>
+            <ItemActions><ArrowRightIcon className="size-4" /></ItemActions>
+          </a>
+        </Item>
+      </div>
+    </ItemGroup>
+
+label:
+  replaces: [label]
+  use: The words that name an input, joined to it by `htmlFor`.
+  not:
+    - when: Building a normal form field
+      why: field already joins the label, input and error together.
+      instead: field
+    - when: The words do not name a control
+      why: A screen reader would look for the control.
+      instead: A paragraph or heading
+  example: |
+    <Label htmlFor="project">Project name</Label>
+
+separator:
+  use: A thin line between two groups on the same surface.
+  not:
+    - when: Space alone already shows the groups
+      why: Extra lines make a page busy.
+      instead: A bigger gap
+    - when: One thing should look raised above another
+      why: A line divides; it does not lift.
+      instead: The `raised` shadow in DESIGN.md
+  example: |
+    <Separator />
+
+site-frame:
+  use: The header and footer of a whole site, `SiteHeader` and `SiteFooter`. The page someone is on is filled, in Orange on jscraik.com and Blue on brainwav.io.
+  limits:
+    header-links: 4
+    minimum-height-px: 44
+  not:
+    - when: Moving between chapters or steps inside one page
+      why: The header is for the main pages of the site, and fills only one of them.
+      instead: Plain links beside the content
+    - when: Switching between views of the same thing
+      why: A link goes somewhere else.
+      instead: toggle-group
+    - when: There are more than four main pages
+      why: On a phone, five blocks are too narrow to read or press.
+      instead: The same header with the extra pages in the footer only
+  example: |
+    <SiteHeader site="jscraik" current="/proof/" links={[{ href: "/proof/", label: "Work" }, { href: "/now/", label: "About" }]} />
+
+textarea:
+  replaces: [textarea]
+  use: An answer longer than one line. Usually inside field.
+  not:
+    - when: The answer is a few words
+      why: A big box asks for more than you need.
+      instead: input
+  example: |
+    <Field label="What do you need?">
+      {(control) => <Textarea {...control} name="message" rows={4} />}
+    </Field>
+
+toaster:
+  use: Saying something finished elsewhere. Mount it once, then call `toast()` from sonner. Give each toast an `id`, so pressing twice does not stack two.
+  limits:
+    mounted-per-site: 1
+  not:
+    - when: A form field is wrong
+      why: The message leaves before they have fixed it.
+      instead: field, with its `error`
+    - when: The reader has to act on it
+      why: It closes by itself.
+      instead: alert
+  example: |
+    <>
+      <Button variant="outline" onClick={() => toast.success("Settings saved", { id: "save" })}>Save settings</Button>
+      <Toaster />
+    </>
+
+toggle:
+  use: One setting that is on or off, and changes at once.
+  limits:
+    minimum-height-px: 44
+  not:
+    - when: The answer is sent with a form
+      why: A toggle takes effect straight away.
+      instead: checkbox
+    - when: Choosing between two or more views
+      why: Separate toggles do not say that only one can be on.
+      instead: toggle-group
+  example: |
+    <Toggle variant="outline">Show failed only</Toggle>
+
+toggle-group:
+  use: Switching between views of the same thing, in place. The group’s `variant` overrides an item’s own.
+  not:
+    - when: Each choice is a different page
+      why: Pages need their own address.
+      instead: Links in a `nav`
+    - when: Nothing on the page changes when you choose
+      why: It suggests a different view is about to appear.
+      instead: radio-group for one of several, checkbox for any number, or toggle for one setting
+  example: |
+    <ToggleGroup type="single" defaultValue="work" aria-label="Section">
+      <ToggleGroupItem value="work">Work</ToggleGroupItem>
+      <ToggleGroupItem value="about">About</ToggleGroupItem>
+    </ToggleGroup>
+
+use-form:
+  use: Running a form you build yourself. Errors show on leaving or sending, then clear as you type. After sending, the answers clear; set `keep` for settings, where the saved answers must stay.
+  not:
+    - when: The form only asks for an address, or asks about work
+      why: Those forms already exist.
+      instead: email-field or enquiry-form
+  example: |
+    const form = useForm({ initial: { name: "Jamie" }, validate: () => ({}), onSubmit: save, keep: true })
+
+# Added 23 December 2026. Drafts until Jamie confirms them.
+radio-group:
+  replaces: ['input:radio']
+  use: One choice from a few, where all of them stay in view. Wrap each in `Choice`.
+  not:
+    - when: Any number of the choices can be on at once
+      why: Picking a radio clears the others.
+      instead: checkbox
+    - when: Switching between views of the same thing
+      why: A radio reads as an answer to a question, not as a change of view.
+      instead: toggle-group
+  example: |
+    <RadioGroup aria-label="How often" defaultValue="daily">
+      <Choice control={<RadioGroupItem value="daily" />}>Daily</Choice>
+      <Choice control={<RadioGroupItem value="weekly" />}>Weekly</Choice>
+    </RadioGroup>
+
+slider:
+  replaces: ['input:range']
+  use: A number picked by feel, where seeing the result change matters more than the exact figure.
+  not:
+    - when: The reader needs one exact number
+      why: A slider is hard to land on a value, especially on a phone.
+      instead: input with type="number"
+    - when: There are only a few choices with names
+      why: The names are hidden until the thumb reaches them.
+      instead: radio-group
+  example: |
+    <Slider aria-label="Printed width" aria-valuetext={width + " mm"} min={20} max={400}
+      value={[width]} onValueChange={([next]) => setWidth(next)} />
+
+choice:
+  use: A checkbox or radio with its words, and an optional hint, in one row that all presses.
+  not:
+    - when: The control is a text field, menu or slider
+      why: Pressing the words would not choose anything.
+      instead: field
+  example: |
+    <Choice control={<Checkbox />} hint="A check you asked for did not pass.">Failed checks</Choice>
+
+form-status:
+  use: The result of sending a form, said with an icon and words beside its button.
+  not:
+    - when: One field is wrong
+      why: The message has to sit beside the field it is about.
+      instead: field, with its `error`
+    - when: Something finished away from where the reader is looking
+      why: They may not have this part of the page on screen.
+      instead: toaster
+  example: |
+    <FormStatus status={form.status} sent="Saved." failed="That didn’t save. Try again." />
+
+skeleton:
+  use: Words that arrive after the page does. It holds their exact space, so nothing moves when they appear.
+  not:
+    - when: The content is already in the page's HTML
+      why: Covering finished content makes a fast page feel slow.
+      instead: the content itself
+    - when: The wait has ended with nothing to show, or an error
+      why: A skeleton promises that something is still coming.
+      instead: form-status, or a sentence that says what to do next
+    - when: A picture is still loading
+      why: The page already marks waiting pictures with rings of dots.
+      instead: an img with its width and height
+  example: |
+    <code>{value || <Skeleton>0000000</Skeleton>}</code>

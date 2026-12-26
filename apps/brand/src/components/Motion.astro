@@ -1,0 +1,372 @@
+---
+import "./motion-examples.css";
+import { Button } from "@brainwav/brand-kit/ui/button";
+import { Toggle } from "@brainwav/brand-kit/ui/toggle";
+// Jamie's motion rules from DESIGN.md, each one shown right and wrong.
+const curves = [
+  ["ease-out", "var(--bw-ease-out)", "Entering or leaving the screen"],
+  ["ease-in-out", "ease-in-out", "Moving or changing shape on screen"],
+  ["ease", "ease", "Hover"],
+  ["linear", "linear", "Constant motion, such as a spinner"],
+];
+const tools = ["Copy", "Save", "Share"];
+// Keep the complete waveform visible even with scripts or movement disabled.
+const wave = Array.from({ length: 15 }, (_, row) =>
+  Array.from({ length: 144 }, (_, column) => {
+    const x = column / 143;
+    const envelope = Math.sin(Math.PI * x) ** 2;
+    const centre = 7 - (1 + 4 * envelope) * Math.sin(6 * Math.PI * x);
+    const density = 1 - Math.abs(row - centre) / (1.25 + 2.5 * envelope);
+    return density > 0 ? ".:+*#%@"[Math.floor(density * 6)] : "\u00a0";
+  }).join("")
+);
+---
+<section id="motion" class="mt" aria-labelledby="motion-title">
+  <div class="show-intro">
+    <svg class="mt-wave" viewBox="0 0 1152 180" aria-hidden="true" focusable="false">
+      <g id="ascii-wave">
+        {wave.map((line, i) => <text x="0" y={11 + i * 12} textLength="1152" lengthAdjust="spacingAndGlyphs">{line}</text>)}
+      </g>
+      <use href="#ascii-wave" data-pulse />
+    </svg>
+    <h2 id="motion-title">Motion</h2>
+    <p><strong>Feel the difference.</strong> Compare how movement, timing and easing change the way an interface responds.</p>
+    <div class="mt-controls" role="group" aria-label="Motion playback" hidden>
+      <Button type="button" data-replay>Replay</Button>
+      <Toggle variant="filled" pressed={false} data-slow>Slow motion</Toggle>
+      <output class="mt-speed">Normal speed · 900 ms</output>
+    </div>
+    <nav class="study-links" aria-label="Motion examples">
+      <a href="#compare-easing">Easing</a><a href="#menu-origin">Menus</a>
+      <a href="#press-feedback">Button presses</a><a href="#tap-area">Tap targets</a><a href="#motion-groups">Sequences</a>
+    </nav>
+  </div>
+  <p class="mt-calm">Reduced motion is on for this device, so things fade instead of moving.</p>
+  <div class="mt-cells">
+    <div class="mt-cell wide">
+      <h3 id="compare-easing">Which easing?</h3>
+      <p>Each marker travels the same distance in 800 ms. A steeper curve means faster movement. The blue bars show the distance covered after 400 ms.</p>
+      <div class="mt-tracks">
+        {curves.map(([name, curve, use]) => <div class="mt-track">
+          <div class="mt-curve-key">
+            <svg viewBox="0 0 48 40" aria-hidden="true">
+              <path d="M2 2V38H46" fill="none" stroke="var(--line)" />
+              <polyline fill="none" stroke="var(--bw-focus)" stroke-width="2" />
+            </svg>
+            <span><b>{name}</b> {use}</span>
+          </div>
+          <div class="mt-scale" data-curve={curve}>
+            <div aria-hidden="true"><i></i></div>
+            <strong></strong>
+          </div>
+        </div>)}
+      </div>
+      <Button type="button" variant="outline" className="self-start" data-race>Play all four</Button>
+    </div>
+
+    <div class="mt-cell on">
+      <h3>Appearing and leaving</h3>
+      <p>Start at 95%, never at nothing. Leaving is quicker than arriving.</p>
+      <div class="mt-pair">
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-ghost" aria-hidden="true"><i></i><i></i><i></i></div><div class="mt-dialog mt-near"><b>Delete project?</b><span><em>Cancel</em><em class="go">Delete</em></span></div></div><small class="mt-note">scale .95 → 1 · 200ms in, 150ms out</small></figure>
+        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="mt-ghost" aria-hidden="true"><i></i><i></i><i></i></div><div class="mt-dialog mt-zero"><b>Delete project?</b><span><em>Cancel</em><em class="go">Delete</em></span></div></div><small class="mt-note">scale 0 → 1 · grows from nothing</small></figure>
+      </div>
+      <Toggle variant="filled" className="self-start" pressed={true} data-toggle>Show and hide</Toggle>
+    </div>
+
+    <div class="mt-cell">
+      <h3 id="menu-origin">Menus grow from their button</h3>
+      <p>Set the starting point to the thing you pressed.</p>
+      <div class="mt-pair">
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage top"><div class="mt-row"><b>Skills SDK</b><span class="mt-chip">Options</span></div><ul class="mt-menu mt-from-button mt-under"><li>Rename</li><li>Copy link</li></ul></div><small class="mt-note">origin: top right, at the button</small></figure>
+        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage top"><div class="mt-row"><b>Skills SDK</b><span class="mt-chip">Options</span></div><ul class="mt-menu mt-from-middle mt-under"><li>Rename</li><li>Copy link</li></ul></div><small class="mt-note">origin: centre of the menu</small></figure>
+      </div>
+      <Toggle variant="filled" className="self-start" pressed={false} data-toggle>Open and close</Toggle>
+    </div>
+
+    <div class="mt-cell">
+      <h3 id="press-feedback">Buttons answer a press</h3>
+      <p>Shrink to 97%. You feel it more than you see it.</p>
+      <div class="mt-pair">
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-ask"><b>Release notes</b><span>Ready to share with the team.</span><Button type="button" variant="outline">Publish</Button></div></div><small class="mt-note">scale .97 · 150ms</small></figure>
+        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="mt-ask mt-dead"><b>Release notes</b><span>Ready to share with the team.</span><Button type="button" variant="outline">Publish</Button></div></div><small class="mt-note">no answer to the press</small></figure>
+      </div>
+    </div>
+
+    <div class="mt-cell">
+      <h3>Hover without flicker</h3>
+      <p>Move what is inside, not the thing your pointer is on. Try the bottom edge.</p>
+      <div class="mt-pair">
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-hover-child"><div class="mt-card mt-link"><b>Skills SDK</b><span>Read the case study →</span></div></div></div><small class="mt-note">only the inside moves</small></figure>
+        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="mt-card mt-link mt-hover-self"><b>Skills SDK</b><span>Read the case study →</span></div></div><small class="mt-note">the hover target moves away</small></figure>
+      </div>
+    </div>
+
+    <div class="mt-cell">
+      <h3>Tooltips in a row</h3>
+      <p>The first one waits. Its neighbours answer at once.</p>
+      <div class="mt-pair">
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-doc"><b>Release notes</b><div class="mt-tools" data-skip>{tools.map((t) => <Button type="button" variant="outline" className="relative">{t}<span class="mt-label" aria-hidden="true">{t} this</span></Button>)}</div></div></div><small class="mt-note">wait 500ms once, then none</small></figure>
+        <figure><figcaption class="mt-dont">Don’t</figcaption><div class="mt-stage"><div class="mt-doc"><b>Release notes</b><div class="mt-tools">{tools.map((t) => <Button type="button" variant="outline" className="relative">{t}<span class="mt-label" aria-hidden="true">{t} this</span></Button>)}</div></div></div><small class="mt-note">wait 500ms every time</small></figure>
+      </div>
+    </div>
+
+    <div class="mt-cell">
+      <h3 id="tap-area">Room to tap</h3>
+      <p>The dashed line is what your finger can hit. Count your hits.</p>
+      <div class="mt-pair">
+        <figure><figcaption class="mt-do">Do: 44 px</figcaption><div class="mt-stage"><button type="button" data-plain="shows a target that is too small" class="mt-tiny big" aria-label="Add, large target">+</button><output>0 hits</output></div><small class="mt-note">44 × 44 px to hit</small></figure>
+        <figure><figcaption class="mt-dont">Don’t: 24 px</figcaption><div class="mt-stage"><button type="button" data-plain="shows a target that is too small" class="mt-tiny" aria-label="Add, small target">+</button><output>0 hits</output></div><small class="mt-note">24 × 24 px to hit</small></figure>
+      </div>
+    </div>
+
+    <div class="mt-cell wide">
+      <h3 id="compare-blur">When “Saving” becomes “Saved”</h3>
+      <p>Both labels fade over 200 ms. Pause halfway to see how a little blur softens the overlapping letters.</p>
+      <div class="mt-pair mt-fades">
+        {["With blur", "Without blur"].map((label, index) => <figure>
+          <figcaption><b>{label}</b></figcaption>
+          <div class="mt-stage">
+            <div class:list={["mt-swap", { "mt-blur": index === 0 }]} aria-hidden="true"><span>Saving</span><span>Saved ✓</span></div>
+          </div>
+          <small class="mt-note">{index === 0 ? "2 px blur at the midpoint" : "Crossfade only"}</small>
+        </figure>)}
+      </div>
+      <div class="mt-actions">
+        <Button type="button" variant="outline" data-fade>Play transition</Button>
+        <Toggle variant="outline" pressed={false} data-freeze>Pause halfway</Toggle>
+        <output class="mt-note" data-save>Saving</output>
+      </div>
+    </div>
+    <div class="mt-cell wide">
+      <h3 id="motion-groups">Timing a sequence</h3>
+      <p>The next four examples show how to coordinate a page entrance, a list removal, a menu opening and a change of view. Start with the SkillsProof title below. Watch how soon the rest of the page catches up.</p>
+    </div>
+
+    <div class="mt-cell">
+      <h3>Order by importance</h3>
+      <p>The title moves first and furthest. The gaps shrink. All done in under 300 ms.</p>
+      <div class="mt-pair">
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage" data-good><div class="mt-page"><b data-part>SkillsProof</b><span data-part>Which checks passed.</span><em data-part>Read more</em><small data-part>New</small></div></div><small class="mt-note">250 → 150ms · gaps shrink</small></figure>
+        <figure><figcaption class="mt-dont">Don’t: even</figcaption><div class="mt-stage"><div class="mt-page"><b data-part>SkillsProof</b><span data-part>Which checks passed.</span><em data-part>Read more</em><small data-part>New</small></div></div><small class="mt-note">300ms each · 150ms apart</small></figure>
+      </div>
+      <Button type="button" variant="outline" className="self-start" data-play="lead">Play</Button>
+    </div>
+
+    <div class="mt-cell">
+      <h3>Gaps close as things leave</h3>
+      <p>The others move up while the item fades, not after.</p>
+      <div class="mt-pair">
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage" data-good><ul class="mt-list"><li>Draft</li><li>Review</li><li>Publish</li></ul></div><small class="mt-note">fade and move together</small></figure>
+        <figure><figcaption class="mt-dont">Don’t: jump</figcaption><div class="mt-stage"><ul class="mt-list"><li>Draft</li><li>Review</li><li>Publish</li></ul></div><small class="mt-note">fade, then jump</small></figure>
+      </div>
+      <Button type="button" variant="outline" className="self-start" data-play="leave">Remove and put back</Button>
+    </div>
+
+    <div class="mt-cell">
+      <h3>One entrance per box</h3>
+      <p>The panel arrives with its words already inside.</p>
+      <div class="mt-pair">
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage" data-good><div class="mt-panel"><span>Profile</span><span>Billing</span><span>Sign out</span></div></div><small class="mt-note">one move · 200ms</small></figure>
+        <figure><figcaption class="mt-dont">Don’t: twice</figcaption><div class="mt-stage"><div class="mt-panel"><span>Profile</span><span>Billing</span><span>Sign out</span></div></div><small class="mt-note">the box, then every row</small></figure>
+      </div>
+      <Button type="button" variant="outline" className="self-start" data-play="panel">Play</Button>
+    </div>
+
+    <div class="mt-cell">
+      <h3>Swap views together</h3>
+      <p>The old view leaves while the new one arrives.</p>
+      <div class="mt-pair">
+        <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage" data-good><div class="mt-views"><span class="mt-pill">Checking 3 files…</span><span class="mt-result"><b>All passed ✓</b><i>README.md</i><i>SKILL.md</i><i>package.json</i></span></div></div><small class="mt-note">the two overlap</small></figure>
+        <figure><figcaption class="mt-dont">Don’t: queue</figcaption><div class="mt-stage"><div class="mt-views"><span class="mt-pill">Checking 3 files…</span><span class="mt-result"><b>All passed ✓</b><i>README.md</i><i>SKILL.md</i><i>package.json</i></span></div></div><small class="mt-note">the new one waits 250ms</small></figure>
+      </div>
+      <Button type="button" variant="outline" className="self-start" data-play="swap">Play</Button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const section = document.getElementById("motion")!;
+  const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const pace = () => (section.classList.contains("slow") ? 5 : 1);
+
+  // The shared toggle reads data-state for its look and aria-pressed for screen readers.
+  const setOn = (toggle: HTMLElement, on: boolean) => { toggle.setAttribute("aria-pressed", String(on)); toggle.dataset.state = on ? "on" : "off"; };
+
+  const pulse = section.querySelector<SVGUseElement>("[data-pulse]")!;
+  const controls = section.querySelector<HTMLElement>(".mt-controls")!;
+  function replay() {
+    pulse.getAnimations().forEach(animation => animation.cancel());
+    if (still()) return;
+    pulse.animate([
+      { clipPath: "inset(0 89% 0 0)" },
+      { clipPath: "inset(0 0 0 89%)" },
+    ], { duration: 900 * pace(), easing: "ease-in-out" });
+  }
+
+  const entrance = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    entrance.disconnect();
+    replay();
+  }, { threshold: 0.5 });
+  entrance.observe(pulse.ownerSVGElement!);
+  controls.hidden = still();
+  matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", ({ matches }) => {
+    controls.hidden = matches;
+    if (matches) pulse.getAnimations().forEach(animation => animation.cancel());
+  });
+  controls.querySelector("[data-replay]")!.addEventListener("click", replay);
+  controls.querySelector("[data-slow]")!.addEventListener("click", (event) => {
+    setOn(event.currentTarget as HTMLElement, section.classList.toggle("slow"));
+    controls.querySelector("output")!.textContent = pace() === 5 ? "Wave at ⅕ speed · 4.5 s" : "Normal speed · 900 ms";
+    replay();
+  });
+
+  // Use the browser's easing calculation for both the static reading and playback.
+  const tracks = Array.from(section.querySelectorAll<HTMLElement>("[data-curve]"), track => {
+    const curve = track.dataset.curve!;
+    const easing = curve.startsWith("var") ? getComputedStyle(track).getPropertyValue("--bw-ease-out").trim() : curve;
+    const effect = new KeyframeEffect(null, [], { duration: 800, easing, fill: "both" });
+    const sample = new Animation(effect);
+    const position = (fraction: number) => {
+      sample.currentTime = fraction * 800;
+      return effect.getComputedTiming().progress!;
+    };
+    const points = Array.from({ length: 41 }, (_, i) => {
+      const t = i / 40;
+      return `${2 + t * 44},${38 - position(t) * 36}`;
+    });
+    track.closest(".mt-track")!.querySelector("polyline")!.setAttribute("points", points.join(" "));
+    const progress = position(0.5) * 100;
+    track.style.setProperty("--half", progress + "%");
+    track.querySelector("strong")!.textContent = Math.round(progress) + "%";
+    return { marker: track.querySelector("i")!, easing };
+  });
+  const race = section.querySelector<HTMLButtonElement>("[data-race]")!;
+  race.addEventListener("click", () => {
+    if (still()) return;
+    for (const { marker, easing } of tracks) {
+      marker.getAnimations().forEach(animation => animation.cancel());
+      marker.animate([{ left: "0%" }, { left: "100%" }], { duration: 800 * pace(), easing, fill: "forwards" });
+    }
+  });
+  matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", () => {
+    tracks.forEach(({ marker }) => marker.getAnimations().forEach(animation => animation.cancel()));
+  });
+
+  const freeze = section.querySelector<HTMLElement>("[data-freeze]")!;
+  const status = section.querySelector<HTMLElement>("[data-save]")!;
+  function showFade(halfway: boolean) {
+    setOn(freeze, halfway);
+    status.textContent = halfway ? "Halfway · 100 ms" : "Saving";
+    section.querySelectorAll<HTMLElement>(".mt-swap").forEach((pair, side) => {
+      const peak = pair.classList.contains("mt-blur") ? "blur(2px)" : "none";
+      Array.from(pair.children).forEach((word, index) => {
+        word.getAnimations().forEach(animation => animation.cancel());
+        const transition = word.animate([
+          { opacity: 1 - index, filter: "none" },
+          { opacity: 0.5, filter: peak },
+          { opacity: index, filter: "none" },
+        ], { duration: 200 * pace(), easing: "ease-in-out", fill: "both" });
+        if (halfway) {
+          transition.pause();
+          transition.currentTime = 100 * pace();
+        } else {
+          if (!side && index === 1) transition.onfinish = () => {
+            if (transition.playState === "finished") status.textContent = "Saved";
+          };
+          if (still()) transition.finish();
+        }
+      });
+    });
+  }
+  freeze.addEventListener("click", () => showFade(freeze.getAttribute("aria-pressed") !== "true"));
+  section.querySelector("[data-fade]")!.addEventListener("click", () => showFade(false));
+
+  section.querySelectorAll<HTMLButtonElement>("[data-toggle]").forEach((button) => button.addEventListener("click", () => setOn(button, button.closest(".mt-cell")!.classList.toggle("on"))));
+
+  // Several things at once. Every run cancels the last, so pressing twice never stacks.
+  section.querySelectorAll<HTMLButtonElement>("[data-play]").forEach((button) => button.addEventListener("click", () => {
+    const kind = button.dataset.play, ms = (value: number) => value * pace();
+    const out = getComputedStyle(section).getPropertyValue("--bw-ease-out").trim();
+    button.closest(".mt-cell")!.querySelectorAll<HTMLElement>(".mt-stage").forEach((stage) => {
+      const good = stage.hasAttribute("data-good"), calm = still();
+      // Where the list is right now, so a second press turns it round instead of starting again.
+      const rows = [...stage.querySelectorAll<HTMLElement>("li")];
+      const before = rows.map((el) => ({ top: el.getBoundingClientRect().top, seen: getComputedStyle(el).visibility === "hidden" ? 0 : Number(getComputedStyle(el).opacity) }));
+      stage.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+      // Reduced motion: everything fades in together, with no movement or delay.
+      const enter = (el: Element, from: string, duration: number, delay = 0) =>
+        el.animate([{ opacity: 0, translate: calm ? "0" : from }, { opacity: 1, translate: "0" }], { duration: ms(calm ? 150 : duration), delay: calm ? 0 : ms(delay), easing: out, fill: "backwards" });
+      const leave = (el: Element, duration: number) =>
+        el.animate([{ opacity: 1, visibility: "visible" }, { opacity: 0, visibility: "visible" }], { duration: ms(duration), easing: out });
+
+      if (kind === "lead") {
+        // [delay, duration, rise]: title, text, link, then the tag, which only fades.
+        const plan = good ? [[0, 250, 12], [60, 200, 8], [100, 180, 6], [0, 150, 0]] : [[0, 300, 12], [150, 300, 12], [300, 300, 12], [450, 300, 12]];
+        stage.querySelectorAll("[data-part]").forEach((el, i) => enter(el, `0 ${plan[i][2]}px`, plan[i][1], plan[i][0]));
+      }
+      if (kind === "panel") {
+        enter(stage.querySelector(".mt-panel")!, "24px 0", 200);
+        if (!good) stage.querySelectorAll(".mt-panel span").forEach((el, i) => enter(el, "0 8px", 200, 200 + i * 100));
+      }
+      if (kind === "swap") {
+        const [from, to] = stage.querySelectorAll<HTMLElement>(".mt-views > span");
+        leave(from, good ? 150 : 250);
+        // Each press replays from the first view and rests on the second.
+        from.style.opacity = "0";
+        to.style.opacity = "1";
+        enter(to, "0", 200, good ? 0 : 250);
+      }
+      if (kind === "leave") {
+        const [first, ...rest] = stage.querySelectorAll<HTMLElement>("li");
+        const going = !first.classList.contains("gone") && !first.dataset.leaving;
+        const move = () => calm || rest.forEach((el, i) => el.animate([{ translate: `0 ${before[i + 1].top - el.getBoundingClientRect().top}px` }, { translate: "0" }], { duration: ms(200), easing: out }));
+        const fade = (to: number, duration: number) => first.animate([{ opacity: before[0].seen, visibility: "visible" }, { opacity: to, visibility: "visible" }], { duration: ms(duration), easing: out });
+        delete first.dataset.leaving;
+        if (!going) {
+          first.classList.remove("gone");
+          fade(1, 200);
+          if (good) move();
+        } else if (good) {
+          first.classList.add("gone");
+          fade(0, 150);
+          move();
+        } else {
+          first.dataset.leaving = "yes";
+          leave(first, 250).finished.then(() => { delete first.dataset.leaving; first.classList.add("gone"); }, () => {});
+        }
+      }
+    });
+  }));
+
+  section.querySelectorAll<HTMLElement>(".mt-tools").forEach((row) => {
+    const skip = row.hasAttribute("data-skip");
+    let timer = 0, cool = 0, warm = false;
+    const hide = () => {
+      clearTimeout(timer); clearTimeout(cool);
+      row.querySelectorAll("button").forEach((b) => b.classList.remove("open"));
+      cool = window.setTimeout(() => { warm = false; row.classList.remove("instant"); }, 300);
+    };
+    row.querySelectorAll("button").forEach((button) => {
+      const show = (wait: number) => {
+        clearTimeout(timer); clearTimeout(cool);
+        row.querySelectorAll("button").forEach((b) => b.classList.remove("open"));
+        row.classList.toggle("instant", (skip && warm) || !wait);
+        timer = window.setTimeout(() => { button.classList.add("open"); warm = true; }, skip && warm ? 0 : wait);
+      };
+      // Only a mouse can hover, and a click focuses too: labels open for a resting mouse or the keyboard.
+      button.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") show(500); });
+      button.addEventListener("focus", () => { if (button.matches(":focus-visible")) show(0); });
+      button.addEventListener("pointerdown", hide);
+      button.addEventListener("keydown", (event) => { if (event.key === "Escape") hide(); });
+      button.addEventListener("pointerleave", hide);
+      button.addEventListener("blur", hide);
+    });
+  });
+
+  section.querySelectorAll<HTMLButtonElement>(".mt-tiny").forEach((button) => {
+    let hits = 0;
+    button.addEventListener("click", () => { button.parentElement!.querySelector("output")!.textContent = `${++hits} ${hits === 1 ? "hit" : "hits"}`; });
+  });
+</script>

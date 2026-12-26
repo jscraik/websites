@@ -1,3 +1,4 @@
+import fc from "fast-check";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { initCarouselControls } from "./carousel-controls";
 
@@ -89,6 +90,25 @@ describe("initCarouselControls", () => {
     carousel.row.fire("scroll");
     expect(carousel.previous.disabled).toBe(true);
     expect(doc.activeElement).toBe(carousel.next);
+  });
+  it("38e2310: at any scroll position, only an end's own button is off and focus is never left on it", () => {
+    vi.stubGlobal("window", { matchMedia: () => ({ matches: true }), addEventListener: vi.fn() });
+    fc.assert(fc.property(fc.integer({ min: 430, max: 6000 }), fc.double({ min: 0, max: 1, noNaN: true }), fc.boolean(), (width, along, onNext) => {
+      const carousel = makeCarousel(width);
+      const root = new FakeElement();
+      root.collections.set("[data-work-carousel]", [carousel.controls]);
+      initCarouselControls(root as unknown as ParentNode);
+      const start = onNext ? carousel.next : carousel.previous;
+      const doc = { activeElement: start as FakeElement | null };
+      for (const element of [carousel.controls, carousel.next, carousel.previous]) element.ownerDocument = doc;
+      const end = width - carousel.row.clientWidth;
+      carousel.row.scrollLeft = along * end;
+      carousel.row.fire("scroll");
+      expect(carousel.previous.disabled).toBe(carousel.row.scrollLeft <= 4);
+      expect(carousel.next.disabled).toBe(carousel.row.scrollLeft >= end - 4);
+      for (const button of [carousel.previous, carousel.next]) expect(button.getAttribute("aria-disabled")).toBe(String(button.disabled));
+      expect(doc.activeElement?.disabled).toBe(false);
+    }));
   });
   it("keeps each carousel's buttons and progress bound to its own row", () => {
     vi.stubGlobal("window", { matchMedia: () => ({ matches: false }), addEventListener: vi.fn() });

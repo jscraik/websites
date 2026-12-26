@@ -1,0 +1,25 @@
+---
+interface Props {
+  values: [string, string][];
+}
+const { values } = Astro.props;
+---
+<dl class="measurements" data-count={values.length}>
+  {values.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+</dl>
+<style>
+  .measurements {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 12px 8px;
+    margin: 0;
+    font-size: var(--bw-text-label);
+  }
+  .measurements div { padding-inline-start: 8px; border-inline-start: 1px solid color-mix(in srgb, currentColor 24%, transparent); overflow-wrap: anywhere; }
+  @media (max-width: 30rem) {
+    .measurements[data-count="4"] { grid-template-rows: auto auto; grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  dt { font-weight: 500; }
+  dd { margin: 4px 0 0; font-family: var(--bw-mono); font-variant-numeric: tabular-nums; }
+</style>

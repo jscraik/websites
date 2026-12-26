@@ -102,36 +102,6 @@
       "detail": "checkFile has complexity 15; max is 10"
     },
     {
-      "id": "high_complexity_function:scripts/generate-social-profile-assets.mjs:assertContract",
-      "category": "high_complexity_function",
-      "path": "scripts/generate-social-profile-assets.mjs",
-      "line": 66,
-      "symbol": "assertContract",
-      "actual": 15,
-      "max": 10,
-      "detail": "assertContract has complexity 15; max is 10"
-    },
-    {
-      "id": "high_complexity_function:scripts/generate-social-profile-assets.mjs:bannerDocument",
-      "category": "high_complexity_function",
-      "path": "scripts/generate-social-profile-assets.mjs",
-      "line": 209,
-      "symbol": "bannerDocument",
-      "actual": 14,
-      "max": 10,
-      "detail": "bannerDocument has complexity 14; max is 10"
-    },
-    {
-      "id": "high_complexity_function:scripts/generate-social-profile-assets.mjs:socialProfileProjectionMatches",
-      "category": "high_complexity_function",
-      "path": "scripts/generate-social-profile-assets.mjs",
-      "line": 85,
-      "symbol": "socialProfileProjectionMatches",
-      "actual": 12,
-      "max": 10,
-      "detail": "socialProfileProjectionMatches has complexity 12; max is 10"
-    },
-    {
       "id": "high_complexity_function:scripts/jose-parity-cdp.mjs:<anonymous>",
       "category": "high_complexity_function",
       "path": "scripts/jose-parity-cdp.mjs",
@@ -302,16 +272,6 @@
       "detail": "validateRoute has complexity 16; max is 10"
     },
     {
-      "id": "high_complexity_function:scripts/validate-social-profile-assets.mjs:socialProfileProjectionMatches",
-      "category": "high_complexity_function",
-      "path": "scripts/validate-social-profile-assets.mjs",
-      "line": 254,
-      "symbol": "socialProfileProjectionMatches",
-      "actual": 12,
-      "max": 10,
-      "detail": "socialProfileProjectionMatches has complexity 12; max is 10"
-    },
-    {
       "id": "high_complexity_function:src/pages/demos/skillsbar.astro:selectScenario",
       "category": "high_complexity_function",
       "path": "src/pages/demos/skillsbar.astro",
@@ -338,15 +298,6 @@
       "actual": 608,
       "max": 400,
       "detail": "file has 608 lines; max is 400"
-    },
-    {
-      "id": "oversized_file:scripts/generate-social-profile-assets.mjs",
-      "category": "oversized_file",
-      "path": "scripts/generate-social-profile-assets.mjs",
-      "line": 1,
-      "actual": 521,
-      "max": 400,
-      "detail": "file has 521 lines; max is 400"
     },
     {
       "id": "oversized_file:scripts/jose-parity-cdp.mjs",
@@ -422,16 +373,6 @@
       "actual": 102,
       "max": 80,
       "detail": "typeEscapeDebt has 102 lines; max is 80"
-    },
-    {
-      "id": "oversized_function:scripts/generate-social-profile-assets.mjs:bannerDocument",
-      "category": "oversized_function",
-      "path": "scripts/generate-social-profile-assets.mjs",
-      "line": 209,
-      "symbol": "bannerDocument",
-      "actual": 102,
-      "max": 80,
-      "detail": "bannerDocument has 102 lines; max is 80"
     },
     {
       "id": "oversized_function:scripts/jose-parity-cdp.mjs:<anonymous>",

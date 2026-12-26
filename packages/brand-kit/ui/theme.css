@@ -1,0 +1,178 @@
+/* shadcn/ui wired to the brand colours. Import once per site.
+   Tailwind's preflight is left out so it does not restyle existing pages. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "tw-animate-css";
+@import "../tokens.css";
+@source "./";
+@custom-variant dark (&:is([data-theme="dark"] *, .bw-dark *));
+
+/* Light by default; dark on data-theme="dark" or .bw-dark. */
+/* from DESIGN.md: edit it there, then run npm run brand:theme */
+:root {
+  --bw-bg: var(--bw-paper);
+  --bw-surface: var(--bw-white);
+  --bw-surface-2: var(--bw-gray-1000);
+  --bw-fg: var(--bw-ink);
+  --bw-muted: var(--bw-gray-700);
+  --bw-line: var(--bw-ink-12);
+  --bw-focus: var(--bw-blue-700);
+  --bw-action: var(--bw-ai-orange);
+  --bw-on-action: var(--bw-ink);
+  --bw-accent-text: var(--bw-orange-700);
+  --bw-ok: var(--bw-green-700);
+  --bw-bad: var(--bw-red-700);
+  --bw-warn: var(--bw-yellow-700);
+}
+:root[data-theme="dark"], .bw-dark {
+  --bw-bg: var(--bw-gray-400);
+  --bw-surface: var(--bw-gray-500);
+  --bw-surface-2: var(--bw-gray-300);
+  --bw-fg: var(--bw-paper);
+  --bw-muted: var(--bw-gray-900);
+  --bw-line: var(--bw-white-12);
+  --bw-focus: var(--bw-blue);
+  --bw-action: var(--bw-ai-orange);
+  --bw-on-action: var(--bw-ink);
+  --bw-accent-text: var(--bw-ai-orange);
+  --bw-ok: var(--bw-green-900);
+  --bw-bad: var(--bw-red-1000);
+  --bw-warn: var(--bw-yellow-900);
+}
+@media (prefers-contrast: more) {
+  :root {
+    --bw-muted: var(--bw-ink);
+    --bw-line: var(--bw-ink-55);
+  }
+  :root[data-theme="dark"], .bw-dark {
+    --bw-muted: var(--bw-paper);
+    --bw-line: var(--bw-white-55);
+  }
+}
+/* end DESIGN.md */
+
+/* Sonner toasts. The extra attribute outranks Sonner's own styles without !important. */
+.bw-toaster [data-sonner-toast][data-styled="true"] { background: var(--bw-surface); color: var(--bw-fg); border-color: var(--bw-line); border-radius: var(--bw-radius-card); box-shadow: var(--bw-shadow-floating); font-family: var(--bw-sans); font-size: var(--bw-text-label); }
+.bw-toaster [data-sonner-toast][data-styled="true"] [data-description] { color: var(--bw-muted); }
+.bw-toaster [data-sonner-toast][data-styled="true"] [data-button] { height: auto; min-height: 44px; padding-inline: 12px; border-radius: var(--bw-radius-control); background: var(--bw-fg); color: var(--bw-bg); }
+.bw-toaster [data-sonner-toast][data-styled="true"] [data-close-button] { background: var(--bw-surface); color: var(--bw-fg); border-color: var(--bw-line); }
+.bw-toaster [data-sonner-toast][data-styled="true"] [data-close-button]::after { content: ""; position: absolute; inset: -12px; }
+
+/* The names shadcn/ui reads. */
+:root, .bw-dark {
+  --background: var(--bw-bg); --foreground: var(--bw-fg);
+  --card: var(--bw-surface); --card-foreground: var(--bw-fg);
+  --primary: var(--bw-action); --primary-foreground: var(--bw-on-action);
+  --secondary: var(--bw-surface-2); --secondary-foreground: var(--bw-fg);
+  --muted: var(--bw-surface-2); --muted-foreground: var(--bw-muted);
+  --accent: var(--bw-surface-2); --accent-foreground: var(--bw-fg);
+  --destructive: var(--bw-bad); --success: var(--bw-ok); --warning: var(--bw-warn);
+  --border: var(--bw-line); --input: var(--bw-muted); --ring: var(--bw-focus);
+}
+
+@theme inline {
+  --color-background: var(--background); --color-foreground: var(--foreground);
+  --color-card: var(--card); --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary); --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted); --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent); --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive); --color-success: var(--success); --color-warning: var(--warning);
+  --color-border: var(--border); --color-input: var(--input); --color-ring: var(--ring);
+  --radius-sm: var(--bw-radius-control); --radius-md: var(--bw-radius-control); --radius-lg: var(--bw-radius-control);
+  --text-display: var(--bw-text-display); --text-h1: var(--bw-text-h1); --text-h2: var(--bw-text-h2); --text-h3: var(--bw-text-h3); --text-label: var(--bw-text-label);
+  --font-sans: var(--bw-sans); --font-mono: var(--bw-mono);
+}
+
+/* The small part of a reset that shadcn/ui needs, limited to its own elements. */
+@layer base {
+  [data-slot], [data-slot] * { box-sizing: border-box; border: 0 solid var(--border); }
+  button[data-slot], input[data-slot], textarea[data-slot] { margin: 0; padding: 0; background: transparent; color: inherit; font: inherit; }
+  [data-slot="accordion-item"] h3 { margin: 0; }
+}
+
+/* Jamie's motion and text rules (DESIGN.md). */
+[data-slot="accordion-panel"] { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 160ms var(--bw-ease-out), visibility 160ms; }
+[data-state="open"] > [data-slot="accordion-panel"] { grid-template-rows: 1fr; visibility: visible; transition-duration: 200ms; }
+[data-slot="accordion-panel"] > div { min-height: 0; overflow: hidden; }
+[data-slot="item"] { transition-timing-function: ease; }
+/* In the order each component lists them: colour, background and shadow ease; the press uses ease-out. */
+[data-slot="button"], [data-slot="toggle"], [data-slot="toggle-group-item"] { transition-timing-function: ease, ease, ease, var(--bw-ease-out); }
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="button"], [data-slot="toggle"], [data-slot="toggle-group-item"] { -webkit-tap-highlight-color: transparent; }
+}
+/* A form's answer arrives after a wait, so it fades in. Nothing moves. */
+[data-slot="form-note"] { transition: opacity 150ms var(--bw-ease-out); }
+@starting-style { [data-slot="form-note"] { opacity: 0; } }
+/* Skeletons wait 300 ms before they show, so a quick load never flashes. Then they breathe slowly. */
+[data-slot="skeleton"] { background: color-mix(in oklch, currentColor 55%, transparent); -webkit-text-fill-color: transparent; }
+[data-slot="skeleton"] { opacity: .32; animation: bw-wait-in 200ms 300ms var(--bw-ease-out) backwards; }
+/* A picture still on its way is rings of dots, in the colour of the words around it. Page.astro marks it and clears the mark.
+   Only large ones, marked "ripple", spread outwards: a page of small ones all moving would be too busy. */
+@property --bw-ring { syntax: "<length>"; inherits: false; initial-value: 48px; }
+img[data-waiting], astro-island[data-waiting] img {
+  opacity: .55;
+  background: radial-gradient(circle, currentColor 2.2px, transparent 2.7px) center / 9px 9px;
+  mask-image: repeating-radial-gradient(circle, rgb(0 0 0 / 1) calc(var(--bw-ring) - 48px), rgb(0 0 0 / .2) calc(var(--bw-ring) - 24px), rgb(0 0 0 / 1) var(--bw-ring));
+  animation: bw-wait-in 200ms 300ms var(--bw-ease-out) backwards;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="skeleton"] { animation: bw-wait-in 200ms 300ms var(--bw-ease-out) backwards, bw-wait 1600ms 500ms ease-in-out infinite; }
+  img[data-waiting="ripple"], astro-island[data-waiting="ripple"] img { animation: bw-wait-in 200ms 300ms var(--bw-ease-out) backwards, bw-ripple 1800ms linear infinite; }
+}
+@keyframes bw-wait-in { from { opacity: 0; } }
+@keyframes bw-wait { 50% { opacity: .16; } }
+@keyframes bw-ripple { to { --bw-ring: 96px; } }
+/* !important because a `font` shorthand would otherwise reset it. */
+code, output, td, time { font-variant-numeric: tabular-nums !important; }
+.bw-reading :where(p, li) { max-width: 65ch; }
+
+/* Movement stops for people who ask for less of it. Fades and colour changes stay. */
+@media (prefers-reduced-motion: reduce) {
+  [data-slot], [data-slot] * { animation-duration: 1ms !important; transition-property: color, background-color, border-color, box-shadow, opacity, visibility !important; }
+}
+
+/* A page often gives every link one colour. A link that looks like a button keeps the button's own. */
+a[data-slot="button"][data-variant] { color: var(--bw-fg); }
+a[data-slot="button"][data-variant="default"] { color: var(--bw-on-action); }
+a[data-slot="button"][data-variant="destructive"] { color: var(--bw-white); }
+
+/* The header and footer of a site, in ui/site-frame.tsx. They follow the width they are given, not the screen. */
+[data-slot="site-header"], [data-slot="site-footer"] { container-type: inline-size; font: 400 var(--bw-text-body) / 1.4 var(--bw-sans); }
+[data-slot="site-header"] ul, [data-slot="site-footer"] ul { display: flex; margin: 0; padding: 0; list-style: none; }
+[data-slot="site-header"] { background: var(--bw-bg); color: var(--bw-fg); border-bottom: 1px solid var(--bw-line); }
+[data-slot="site-header"] > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); }
+[data-slot="site-header"] li { flex: 1 1 0; min-width: 0; border-left: 1px solid var(--bw-line); }
+[data-slot="site-header"] [data-slot="site-link"] { display: flex; align-items: center; height: 100%; min-height: 80px; padding: 8px 24px; color: inherit; text-decoration: none; overflow-wrap: anywhere; transition: background-color 150ms ease; }
+[data-slot="site-header"] [data-slot="site-link"]:focus-visible { outline: 2px solid var(--bw-focus); outline-offset: -6px; }
+[data-slot="site-header"] [data-home] { padding-left: clamp(24px, 5cqi, 64px); font-size: var(--bw-text-h3); font-weight: 600; }
+[data-slot="site-header"][data-for="jscraik"] [data-home] { font-family: var(--bw-heading); font-weight: 500; }
+[data-slot="site-header"] [data-home] b { color: var(--bw-ai-orange); font-weight: inherit; }
+[data-slot="site-header"] li [aria-current="page"] { background: var(--bw-ai-orange); color: var(--bw-ink); font-weight: 500; }
+[data-slot="site-header"][data-for="brainwav"] li [aria-current="page"] { background: var(--bw-blue); }
+[data-slot="site-header"] li [aria-current="page"]:focus-visible { outline-color: var(--bw-ink); }
+@media (hover: hover) and (pointer: fine) {
+  [data-slot="site-header"] [data-slot="site-link"]:not([aria-current]):hover { background: var(--bw-surface-2); }
+  [data-slot="site-footer"] [data-slot="site-link"]:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+[data-slot="site-header"] li [data-slot="site-link"]:not([aria-current]):active { background: var(--bw-surface-2); }
+[data-slot="site-footer"] { background: var(--bw-deep); color: var(--bw-paper); }
+[data-slot="site-footer"] > div { padding: 56px clamp(24px, 5cqi, 64px) max(24px, env(safe-area-inset-bottom)); }
+[data-slot="site-footer"] img { display: block; width: 100%; height: auto; margin-bottom: 40px; }
+[data-slot="site-footer"] img[data-size="narrow"] { display: none; }
+[data-slot="site-footer"] nav { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 32px; }
+[data-slot="site-footer"] ul { flex-wrap: wrap; column-gap: 32px; }
+[data-slot="site-footer"] [data-slot="site-link"] { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; color: inherit; text-decoration: none; }
+[data-slot="site-footer"] [data-slot="site-link"]:focus-visible { outline: 2px solid var(--bw-blue); outline-offset: 4px; }
+@container (max-width: 44rem) {
+  [data-slot="site-header"] > div { grid-template-columns: minmax(0, 1fr); }
+  [data-slot="site-header"] [data-home] { min-height: 64px; border-bottom: 1px solid var(--bw-line); }
+  [data-slot="site-header"] li:first-child { border-left: 0; }
+  [data-slot="site-header"] li [data-slot="site-link"] { justify-content: center; min-height: 52px; padding: 8px 4px; font-size: var(--bw-text-label); text-align: center; }
+  [data-slot="site-footer"] img[data-size="wide"] { display: none; }
+  [data-slot="site-footer"] img[data-size="narrow"] { display: block; }
+  [data-slot="site-footer"] ul { column-gap: 20px; }
+}
+/* Windows high contrast removes the fill, so the page you are on gets a line instead. */
+@media (forced-colors: active) { [data-slot="site-header"] li [aria-current="page"] { text-decoration: underline; } }

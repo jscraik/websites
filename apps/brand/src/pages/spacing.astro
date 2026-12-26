@@ -1,0 +1,17 @@
+---
+import Page from "../components/Page.astro";
+import "../components/foundation-examples.css";
+import { SpacingStudies } from "../components/Practice";
+---
+<Page title="Spacing | brAInwav brand guide" here="/spacing/">
+  <main id="top">
+<section class="fd" id="spacing-lab" aria-labelledby="spacing-title">
+  <div class="show-intro paint orange">
+    <h2 id="spacing-title">Spacing</h2>
+    <p>Choose a gap and see how it changes a status line. Then try grouping labels and moving the page edges.</p>
+  </div>
+  <SpacingStudies client:seen />
+  <div class="fd-cell"><p>Allow 24 to 64 px on each side. Keep pages within 1280 px and reading lines around 65 characters.</p></div>
+</section>
+  </main>
+</Page>

@@ -1,0 +1,144 @@
+---
+import { frontmatter as design } from "@brainwav/brand-kit/design";
+import { ArrowRight, Copy } from "lucide-react";
+import { chapter, pages, take } from "../guide";
+import Page from "../components/Page.astro";
+import DotRing from "../components/DotRing.astro";
+import ColourTable from "../components/System";
+import ColourModes from "../components/ColourModes.astro";
+import { ColourRelationships, ColourStudies } from "../components/Practice";
+import "../components/chapter.css";
+
+const { name, title, next, body } = chapter("Colour");
+
+// Pictures move up the page; what is left is the detail underneath.
+const shades = take(body, "scales");
+const caption = shades.rest.slice(shades.rest.lastIndexOf("<p>"));
+const details = take(shades.rest.replace(caption, ""), "brand").rest.replace(/<div class="swatches">[\s\S]*?<\/div>/, "");
+
+const jobs = Object.fromEntries([...body.matchAll(/<tr>\s*<td>(\w+)<\/td>[\s\S]*?<td>([^<]+)<\/td>\s*<\/tr>/g)].map(([, colour, job]) => [colour, job]));
+const colours = [["Paper", "paper", "ink"], ["Ink", "ink", "paper"], ["Blue", "blue", "ink"], ["Orange", "ai-orange", "ink"]];
+
+const light = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+const pairs = [["Ink on Paper", "ink", "paper"], ["Ink on Blue", "ink", "blue"], ["Ink on Orange", "ink", "ai-orange"], ["Blue on Paper", "blue", "paper"], ["Orange on Paper", "ai-orange", "paper"], ["Orange on Blue", "ai-orange", "blue"]].map(([label, text, field]) => {
+  const [high, low] = [light(design.colors[text]), light(design.colors[field])].sort((a, b) => b - a);
+  const ratio = (high + 0.05) / (low + 0.05);
+  return { label, text, field, ratio: (Math.floor(ratio * 100) / 100).toFixed(2), reads: ratio >= 4.5 };
+});
+const relationships = pairs.filter(({ field }) => field === "blue" || field === "ai-orange")
+  .sort((a, b) => Number(a.reads) - Number(b.reads))
+  .map(pair => ({
+    ...pair,
+    textLight: light(design.colors[pair.text]),
+    fieldLight: light(design.colors[pair.field]),
+  }));
+---
+<Page title="Colour | brAInwav brand guide" here={pages.Colour}>
+  <main id="top" class="ch">
+    <section class="ch-open" aria-labelledby="chapter-title">
+      <div class="ch-lead paint paper">
+        <div>
+          <p>{name}</p>
+          <h1 id="chapter-title">{title}</h1>
+        </div>
+        <DotRing />
+      </div>
+      <ul class="ch-bands ch-palette">
+        {colours.map(([label, token, on]) => (
+          <li style={`background:var(--bw-${token});color:var(--bw-${on})`}>
+            <strong>{label}</strong>
+            <span>{jobs[label]}</span>
+            <button type="button" data-plain="sits on a colour, so it takes that colour" data-copy={design.colors[token]}><span>{design.colors[token]}</span><Copy aria-hidden="true" size={16} /></button>
+          </li>
+        ))}
+      </ul>
+      <p class="sr-only" role="status" id="copied"></p>
+    </section>
+
+    <section class="ch-part" id="colour-relationships" aria-labelledby="relationships-title">
+      <div>
+        <h2 id="relationships-title">Colour relationships</h2>
+        <p>Orange and Blue catch the eye together. They’re almost equally bright, so the words nearly disappear when you switch to greyscale.</p>
+        <p>Try Ink on either colour. Can you still read the words in greyscale?</p>
+        <details class="colour-notes">
+          <summary>How the comparison works</summary>
+          <p>Each grey matches the relative luminance of the original colour. The ratio compares the text with its background. We use 4.5:1 as the minimum for body text.</p>
+          <a href="https://www.adobe.com/uk/creativecloud/design/discover/color-theory.html">Adobe’s guide to colour theory</a>
+          <a href="https://www.figma.com/resource-library/what-is-color-theory/">Figma’s guide to colour theory</a>
+        </details>
+      </div>
+      <ColourRelationships pairs={relationships} client:seen />
+    </section>
+
+    <section class="ch-part" aria-labelledby="pairs-title">
+      <div>
+        <h2 id="pairs-title">Read it at a glance</h2>
+        <p>Ink reads well on all three. Blue and Orange are too faint for words on Paper, or on each other.</p>
+      </div>
+      <ul class="ch-pairs">
+        {pairs.map(({ label, text, field, ratio, reads }) => (
+          <li>
+            <b aria-hidden="true" style={`background:var(--bw-${field});color:var(--bw-${text})`}>Aa</b>
+            <span>{label}<small>{ratio}:1 {reads ? "✓ easy to read" : "✕ too faint"}</small></span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="ch-part" aria-labelledby="darks-title">
+      <div>
+        <h2 id="darks-title">Two darks in support</h2>
+        <p>Both carry Paper text.</p>
+      </div>
+      <ul class="ch-darks">
+        {[["Deep", "deep"], ["Slate", "slate"]].map(([label, token]) => <li style={`background:var(--bw-${token});color:var(--bw-paper)`}><strong>{label}</strong><span>{jobs[label]}</span><code>{design.colors[token]}</code></li>)}
+      </ul>
+    </section>
+
+    <ColourModes />
+    <ColourStudies client:seen />
+
+    <section class="ch-part stacked" aria-labelledby="shades-title">
+      <div>
+        <h2 id="shades-title">Dark to light</h2>
+        <Fragment set:html={caption} />
+      </div>
+      <Fragment set:html={shades.part} />
+    </section>
+
+    <section class="ch-part stacked" id="colour-lab" aria-labelledby="lab-title">
+      <div>
+        <h2 id="lab-title">Every text colour, measured</h2>
+        <p>Switch light and dark at the top. The numbers change with it.</p>
+      </div>
+      <ColourTable client:seen />
+    </section>
+
+    <details class="ch-details">
+      <summary>Show the details: every value, contrast rules and print</summary>
+      <div class="bw-reading" set:html={details} />
+    </details>
+
+    <a class="ch-next paint orange" href={next.href}><span>Next chapter</span><strong>{next.name}<ArrowRight aria-hidden="true" size={40} /></strong></a>
+  </main>
+</Page>
+
+<script>
+  const said = document.getElementById("copied")!;
+  // One message area, so one timer: a second copy must not be cut short by the first.
+  let quiet = 0;
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
+    const label = button.querySelector("span")!, code = button.dataset.copy!;
+    let timer = 0;
+    button.addEventListener("click", async () => {
+      let done = true;
+      try { await navigator.clipboard.writeText(code); } catch { done = false; }
+      label.textContent = done ? "Copied" : `${code} (copy it by hand)`;
+      said.textContent = done ? `${code} copied` : `Could not copy. The code is ${code}`;
+      clearTimeout(timer);
+      clearTimeout(quiet);
+      timer = window.setTimeout(() => { label.textContent = code; }, done ? 2000 : 6000);
+      quiet = window.setTimeout(() => { said.textContent = ""; }, 2000);
+    });
+  });
+</script>

@@ -777,22 +777,17 @@ write_run_header() {
 				local: [
 					{
 						name: "secrets:staged",
-						command: "pnpm run secrets:staged",
+						command: "npm run secrets:staged",
 						status: "available_not_run_by_verify_work",
 						scope: "staged_content"
 					},
 					{
 						name: "semgrep:changed",
-						command: "pnpm run semgrep:changed",
+						command: "npm run semgrep:changed",
 						status: "available_not_run_by_verify_work",
 						scope: "changed_src_files"
 					}
 				],
-				aggregate: {
-					name: "safety:local",
-					command: "pnpm run safety:local",
-					status: "available_not_run_by_verify_work"
-				},
 				ciOwned: [
 					{
 						name: "security-scan",
@@ -805,7 +800,6 @@ write_run_header() {
 					{
 						name: "CodeQL",
 						provider: "github-code-scanning",
-						workflow: ".github/workflows/codeql.yml",
 						status: "code_scanning_required"
 					}
 				]

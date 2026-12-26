@@ -20,13 +20,13 @@ featured:
   eyebrow: "From the site build"
   quote: "A public proof surface should make the claim, receipt, and boundary visible."
   cta: "Read case study"
-  previewTitle: "Prototype proof surface"
+  previewTitle: "Published proof surface"
   previewMeta: "Personal site / portfolio / public notes"
   visual: "site"
 proof:
-  claim: "The site can act as Jamie's public proof surface."
-  evidence: "Astro repo, prototype pages, local build output, and content-source guardrails."
-  caveat: "Needs deployed URL and current visual QA before public promotion."
+  claim: "The published site connects Jamie's projects with their evidence and limits."
+  evidence: "The public jscraik.com site, its Astro source repository, and content-source guardrails."
+  caveat: "Publication does not establish external adoption or independent verification of every project claim."
 frames:
   - ["Challenge", "Identity", "Make the AI-native practice legible"]
   - ["Approach", "Portfolio", "Editorial story plus proof surfaces"]

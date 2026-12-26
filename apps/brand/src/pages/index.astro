@@ -1,35 +1,128 @@
 ---
-import { Content, getHeadings } from "@brainwav/brand-kit/guide";
-import "@brainwav/brand-kit/tokens.css";
-import "../guide.css";
+import { getImage } from "astro:assets";
+import { frontmatter as design } from "@brainwav/brand-kit/design";
+import { chapters, home, moved } from "../guide";
+import Page from "../components/Page.astro";
+import neuron from "@brainwav/brand-kit/assets/brainwav-screen.avif?url";
+import ArtworkHead from "../components/ArtworkHead.astro";
+import ripple from "@brainwav/brand-kit/assets/ripple.png?url";
+import openMessaging from "@brainwav/brand-kit/assets/opening-messaging.png?url";
+import openType from "@brainwav/brand-kit/assets/opening-type.svg?url";
+import openVoice from "@brainwav/brand-kit/assets/opening-voice.webp?url";
+import voiceFile from "@brainwav/brand-kit/assets/opening-voice.webp";
+import voiceSheet from "@brainwav/brand-kit/assets/portrait-styles-small.webp?url";
+import voiceSheetLarge from "@brainwav/brand-kit/assets/portrait-styles.webp?url";
+import voiceTiles from "@brainwav/brand-kit/assets/portrait-tiles.png?url";
+import PortraitCube from "../components/PortraitCube";
+import ReleasePreview from "../components/ReleasePreview.astro";
+import DotRing from "../components/DotRing.astro";
+import DotScreen from "../components/DotScreen.astro";
+import parcel from "@brainwav/brand-kit/assets/opening-positioning.webp";
+import WordBlocks from "../components/WordBlocks.astro";
+import PurposeExample from "../components/PurposeExample.astro";
+import DigitalTile from "../components/DigitalTile.astro";
+import { ArrowRight } from "lucide-react";
+import icon from "@brainwav/brand-kit/assets/brainwav-icon.svg?url";
+import openPrint from "@brainwav/brand-kit/assets/opening-print.webp";
+import openHandover from "@brainwav/brand-kit/assets/opening-handover.png?url";
 
-const chapters = getHeadings().filter(({ depth }) => depth === 2);
-const symbols = ["?", "↗", "AI", "●", "Aa", "“”", "!", "@", "#", "✓"];
+// The tile is about 200px wide, so it gets a small copy of the portrait.
+const tileVoice = (await getImage({ src: voiceFile, width: 480, format: "webp", quality: 90 })).src;
+
+// Each chapter is introduced in the colour its page opens with.
+const bands: Record<string, string> = { Purpose: "deep", Positioning: "blue", Artwork: "black", Colour: "paper", "Type and imagery": "orange", Voice: "slate", Messaging: "ink", Digital: "blue", "Print and presentations": "slate", Handover: "orange", "Art Direction": "paper" };
+
+
+// Tile order is reading order; each entry is one chapter's specimen and place in the grid.
+const tiles = [
+  ["Purpose", "f"],
+  ["Colour", "bleed colour"],
+  ["Type and imagery", "type"],
+  ["Voice", "white voice-tile"],
+  ["Artwork", "logo-tile"],
+  ["Positioning", "sign-tile"],
+  ["Messaging", "soft msg-tile"],
+  ["Digital", "w web-tile"],
+  ["Print and presentations", "w print-tile"],
+  ["Handover", "w white log-tile"],
+  ["Art Direction", "direction-tile"],
+].map(([name, kind]) => {
+  const chapter = chapters.find((c) => c.name === name);
+  if (!chapter) throw new Error(`The guide has no chapter called ${name}`);
+  return { ...chapter, kind };
+});
 ---
-<!doctype html>
-<html lang="en-GB">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex,nofollow" />
-    <title>brAInwav | Brand guide</title>
-  </head>
-  <body>
-    <header class="bw-dark">
-      <a href="#contents">br<span class="bw-ai">AI</span>nwav</a>
-      <span>Brand guide · Working edition</span>
-      <a href="#contents">Contents ↑</a>
-    </header>
-    <main>
-      <nav id="contents" aria-label="Guide chapters">
-        {chapters.map(({ slug, text }, i) => (
-          <a href={`#${slug}`}>
-            {text}
-            <span aria-hidden="true">{symbols[i]}</span>
-          </a>
+<Page title="brAInwav | Brand guide">
+  <Fragment slot="head">
+    {/* The dots are the biggest thing on the first screen, but only the stylesheet knows about them. */}
+    <link rel="preload" href={ripple} as="image" type="image/png" fetchpriority="high" />
+    {/* Small screens never show the neuron, so they must not fetch it. */}
+    <ArtworkHead media="(min-width: 64.01rem)" />
+    {/* This part of the page moved, so an old link to it follows. */}
+    <script is:inline define:vars={{ moved }}>
+      const follow = () => {
+        const hash = location.hash;
+        const target = moved[hash] || (/^#(taste-|design-file|foundations-|icon-size)/.test(hash) && "/foundations/" + hash)
+          || (hash.startsWith("#component-") && "/components/" + hash);
+        if (target) location.replace(target);
+      };
+      follow();
+      addEventListener("hashchange", follow);
+    </script>
+  </Fragment>
+  <main id="top">
+    <nav class="mosaic" aria-label="Guide chapters" style={`--ripple:url(${ripple})`}>
+      <div class="lead">
+        <h1>Build with AI.<br />Know what worked.</h1>
+        <p>Explore the type, colour and voice that connect Jamie’s portfolio and the brAInwav studio.</p>
+      </div>
+      <div class="art" aria-hidden="true"><img src={neuron} width="1024" height="1024" loading="lazy" alt="" /></div>
+      {tiles.map(({ href, name, kind }) => {
+        const link = <a class={kind} href={href}>
+          <span class="t">{name}</span>
+          <div class="sp" aria-hidden="true">
+            {name === "Art Direction" && <ReleasePreview tile />}
+            {name === "Purpose" && <WordBlocks />}
+            {name === "Colour" && ["ai-orange", "blue", "paper", "ink"].map((name) => <i style={`background:var(--bw-${name})`} class={name === "ink" ? "dark" : ""}>{design.colors[name].toUpperCase()}</i>)}
+            {name === "Type and imagery" && <><img src={openType} width="1120" height="740" alt="" /><small>Newsreader<br />Geist</small></>}
+            {name === "Artwork" && <img src={icon} width="64" height="64" alt="" />}
+            {name === "Positioning" && <img src={parcel.src} width={parcel.width} height={parcel.height} alt="" />}
+            {name === "Messaging" && <img src={openMessaging} width="1152" height="864" alt="" />}
+            {name === "Digital" && <DigitalTile />}
+            {name === "Print and presentations" && <><div class="back">Build with AI.<br />Know what worked.</div><div class="front"><b>br<em>AI</em>nwav</b>Jamie Scott Craik</div></>}
+            {name === "Handover" && <><div><span><b>✓</b>Local checks passed</span><span><b>○</b>Installed build untested</span><span><b>→</b>Compare versions</span></div><img src={openHandover} width="1152" height="864" alt="" /></>}
+          </div>
+        </a>;
+        // The cube lies over its link, beside it in the page, because a button cannot go inside a link.
+        return name === "Voice" ? <div class="voice-cell">{link}<PortraitCube client:seen tile still={tileVoice} tiles={voiceTiles} sheet={voiceSheet} alt="" /></div> : link;
+      })}
+    </nav>
+    <article class="bw-reading">
+      {home.map(({ before, html, name, href, about }) => (
+          <>
+            <Fragment set:html={before} />
+            <section class={`band paint ${bands[name]}`}>
+              <div>
+                <Fragment set:html={html} />
+                <p>{about}</p>
+                <a href={href}>Open {name}<ArrowRight aria-hidden="true" size={24} /></a>
+              </div>
+              <div class="picture" aria-hidden={["Voice", "Purpose", "Art Direction"].includes(name) ? undefined : "true"}>
+                {name === "Art Direction" && <ReleasePreview />}
+                {name === "Purpose" && <PurposeExample />}
+                {name === "Positioning" && <img src={parcel.src} width={parcel.width} height={parcel.height} style={`--shape:${parcel.width / parcel.height}`} loading="lazy" alt="" />}
+                {name === "Artwork" && <img src={neuron} width="1024" height="1024" style={`--shape:${1024 / 1024}`} loading="lazy" alt="" />}
+                {name === "Colour" && <DotRing />}
+                {name === "Type and imagery" && <img src={openType} width="1120" height="740" style={`--shape:${1120 / 740}`} loading="lazy" alt="" />}
+                {name === "Voice" && <PortraitCube client:seen tile still={openVoice} tiles={voiceTiles} sheet={voiceSheetLarge} alt="" />}
+                {name === "Messaging" && <img src={openMessaging} width="1152" height="864" style={`--shape:${1152 / 864}`} loading="lazy" alt="" />}
+                {name === "Digital" && <DotScreen />}
+                {name === "Handover" && <img src={openHandover} width="1152" height="864" style={`--shape:${1152 / 864}`} loading="lazy" alt="" />}
+                {name === "Print and presentations" && <img src={openPrint.src} width={openPrint.width} height={openPrint.height} style={`--shape:${openPrint.width / openPrint.height}`} loading="lazy" alt="" />}
+              </div>
+            </section>
+          </>
         ))}
-      </nav>
-      <article class="bw-reading"><Content /></article>
-    </main>
-  </body>
-</html>
+    </article>
+  </main>
+</Page>

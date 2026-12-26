@@ -1,0 +1,19 @@
+{
+  "categories": {
+    "correctness": "off"
+  },
+  "jsPlugins": [
+    "@shadcn/lint"
+  ],
+  "settings": {
+    "shadcn": {
+      "ui": "@brainwav/brand-kit/ui"
+    }
+  },
+  "rules": {
+    "shadcn/no-restyle": ["error", { "allow": ["layout"] }],
+    "shadcn/no-raw-colors": "error",
+    "shadcn/no-arbitrary-values": "error",
+    "shadcn/require-static-classes": "error"
+  }
+}

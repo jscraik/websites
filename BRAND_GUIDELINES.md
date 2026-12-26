@@ -257,7 +257,7 @@ Product marks use no more than two brand colours, retain a recognisable monochro
 
 ### Navigation
 
-The nav should remain a centred pill with a small home icon and compact text links.
+The live site has a centred pill with a small home icon and compact text links. On 23 December 2026 Jamie chose a new header and footer, called Blocks, for both sites. Until the live site is rebuilt with it, keep the pill as it is. The rules for Blocks are in [`packages/brand-kit/DESIGN.md`](packages/brand-kit/DESIGN.md).
 
 Current navigation language:
 
@@ -463,11 +463,9 @@ Classify failures as `template_defect`, `invalid_input`, `unsupported`, or `inte
 
 ## Social Profile Assets
 
-Jamie's X and LinkedIn profiles reuse the product-cover and case-study grammar: a 12-column grid split into five warm editorial columns and seven dark technical columns. Jamie's identity stays in the editorial zone; `Making AI-assisted developer work inspectable.` stays in the technical zone with one blue neuron/wave, one orange inspection point, and a small brAInwav endorsement.
+The X and LinkedIn profile photos are listed in [Jamie's social profile photos](docs/brand/social-profile-assets.md).
 
-The platform supplies the profile avatar. Never bake Jamie's portrait into a banner export, and keep the lower-left overlap guard free of essential promise or endorsement copy. Preview composites are conservative inspection fixtures, not platform captures or guarantees of one fixed responsive overlap.
-
-Required native uploads are `jamie-avatar-x-400x400.png`, `jamie-x-header-1500x500.png`, `jamie-avatar-linkedin-400x400.png`, and `jamie-linkedin-background-1584x396.png`. The deterministic source, 2x masters, preview fixtures, typography limitation, upload mapping, and regeneration commands are documented in [Jamie Social Profile Assets](docs/brand/social-profile-assets.md).
+The platform supplies the profile photo. Never put Jamie's portrait in a banner, and keep the lower-left corner free of important words.
 
 ## Future Page Checklist
 

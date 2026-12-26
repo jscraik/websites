@@ -1,0 +1,31 @@
+---
+const { example = false } = Astro.props;
+// Each row pairs a line from Purpose with a concrete detail from the same example.
+const rows = [
+  ["blue", "ink", 650, "Start with the job.", "Check the plugin."],
+  ["paper", "ink", 730, "Which version passed?", "0.4.2 passed locally."],
+  ["slate", "paper", 980, "Did anyone try the installed plugin?", "The installed copy is untested."],
+  ["blue", "ink", 610, "Where do you start?", "Install 0.4.2."],
+  ["paper", "ink", 1000, "Pick one result the reader can check.", "Open one skill and check it loads."],
+] as const;
+const blocks = rows.map(([field, on, width, quote, answer]) => ({
+  field, on, width, line: example ? answer : `“${quote}”`,
+}));
+const label = example ? "Sample handover" : "From the Purpose chapter";
+---
+<svg class="ch-picture" viewBox="0 0 1000 870" role="img"
+  aria-label={`${label}. ${blocks.map(block => block.line).join(" ")} Start here.`}>
+  <g aria-hidden="true">
+    {blocks.map(({ field, on, width, line }, index) => (
+      <g transform={`translate(0 ${index * 128})`}>
+        <rect width={width} height="122" fill={`var(--bw-${field})`} />
+        <text x="20" y="76" fill={`var(--bw-${on})`} font-size="40"
+          style="font-family:var(--bw-mono);font-weight:600">{line}</text>
+      </g>
+    ))}
+    <rect y="640" width="1000" height="230" fill="var(--bw-ai-orange)" />
+    <text x="500" y="826" text-anchor="middle" textLength="910" lengthAdjust="spacingAndGlyphs"
+      fill="var(--bw-ink)" font-size="204"
+      style="font-family:var(--bw-heading);font-weight:var(--bw-heading-weight);letter-spacing:-.03em">Start here</text>
+  </g>
+</svg>

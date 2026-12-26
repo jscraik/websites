@@ -885,28 +885,11 @@
         ]
       },
       {
-        "path": "docs/agents/04-validation.md",
-        "surfaceType": "governance_doc",
-        "owner": "contract",
-        "requiredFor": [
-          "ci_workflow",
-          "workflow_authority"
-        ]
-      },
-      {
         "path": "docs/agents/07b-agent-governance.md",
         "surfaceType": "governance_doc",
         "owner": "contract",
         "requiredFor": [
           "agent_governance"
-        ]
-      },
-      {
-        "path": "docs/agents/01-instruction-map.md",
-        "surfaceType": "workflow_doc",
-        "owner": "workflow",
-        "requiredFor": [
-          "workflow_authority"
         ]
       },
       {
@@ -963,62 +946,6 @@
         "owner": "workflow",
         "requiredFor": [
           "tooling_runtime"
-        ]
-      },
-      {
-        "path": "docs/agents/12-ai-review-governance.md",
-        "surfaceType": "governance_doc",
-        "owner": "contract",
-        "requiredFor": [
-          "agent_governance"
-        ]
-      },
-      {
-        "path": "docs/agents/13-linear-production-workflow.md",
-        "surfaceType": "workflow_doc",
-        "owner": "workflow",
-        "requiredFor": [
-          "workflow_authority"
-        ]
-      },
-      {
-        "path": "docs/agents/08-release-and-change-control.md",
-        "surfaceType": "workflow_doc",
-        "owner": "workflow",
-        "requiredFor": [
-          "workflow_authority"
-        ]
-      },
-      {
-        "path": "docs/agents/10-agent-testing-gates.md",
-        "surfaceType": "workflow_doc",
-        "owner": "workflow",
-        "requiredFor": [
-          "workflow_authority"
-        ]
-      },
-      {
-        "path": "docs/agents/14-docs-gate-rollout.md",
-        "surfaceType": "workflow_doc",
-        "owner": "workflow",
-        "requiredFor": [
-          "workflow_authority"
-        ]
-      },
-      {
-        "path": "docs/agents/15-context-integrity-compact.md",
-        "surfaceType": "workflow_doc",
-        "owner": "workflow",
-        "requiredFor": [
-          "workflow_authority"
-        ]
-      },
-      {
-        "path": "docs/agents/16-linear-production-compact.md",
-        "surfaceType": "workflow_doc",
-        "owner": "workflow",
-        "requiredFor": [
-          "workflow_authority"
         ]
       }
     ],

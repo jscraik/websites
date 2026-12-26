@@ -1,0 +1,85 @@
+---
+import "./foundation-examples.css";
+import IconSizes from "./IconSizes";
+// The decided basics, shown, followed by the files they come from.
+import { sources } from "../sources";
+import { frontmatter as design } from "@brainwav/brand-kit/design";
+import IconLibrary from "./IconLibrary";
+import TokenStudy from "./TokenStudy";
+import { Composition, Simplicity } from "./Decisions";
+import Measurements from "./Measurements.astro";
+import { Toggle } from "@brainwav/brand-kit/ui/toggle";
+import { ArrowLeft, ArrowRight, Check, ChevronDown, CircleAlert, CircleCheck, Copy, LoaderCircle, Moon, Sun, TriangleAlert, X } from "lucide-react";
+
+const icons = [
+  [ArrowRight, "Next"], [ArrowLeft, "Back"], [ChevronDown, "Open"], [X, "Close"],
+  [Copy, "Copy"], [Check, "Done"], [LoaderCircle, "Working"], [Sun, "Light mode"],
+  [Moon, "Dark mode"], [CircleCheck, "Passed"], [CircleAlert, "Error"], [TriangleAlert, "Warning"],
+] as const;
+---
+<section id="foundations" class="fd" aria-labelledby="foundations-title">
+  <div class="show-intro">
+    <h2 id="foundations-title">Foundations</h2>
+    <p>How much room does an icon need? What makes a panel look like it sits above the page?</p>
+    <nav class="study-links" aria-label="Foundations examples">
+      <a href="#icon-sizes">Icon sizes</a><a href="#icon-library">Icon library</a>
+      <a href="#token-study">Colour tokens</a><a href="#surface-depth">Shape and depth</a>
+      <a href="#proportion">Proportion</a><a href="#simplicity">Simplicity</a><a href="#guide-sources">Source files</a>
+    </nav>
+  </div>
+  <div class="fd-grid">
+    <div class="fd-cell paint ink">
+      <h3 id="icon-sizes">Icon sizes</h3>
+      <p>Switch sizes and watch the labels stay put. Each Lucide icon starts on the same grid.</p>
+      <IconSizes client:seen />
+      <Measurements values={[["Icon size", "24 px"], ["Grid", "24 px"], ["Stroke", "2 px"]]} />
+    </div>
+    <ul class="icons paint ink" aria-label="Lucide icons with labels">
+      {icons.map(([Icon, label]) => <li><Icon aria-hidden="true" size={24} /><span>{label}</span></li>)}
+    </ul>
+  </div>
+  <IconLibrary client:seen />
+  <TokenStudy client:seen roles={design.roles} />
+  <div class="fd-grid">
+    <div class="fd-cell">
+      <h3 id="surface-depth">Shape and depth</h3>
+      <p>Turn off depth and watch the check results blend into the card. Switch it back on to see the edges again.</p>
+      <Toggle client:seen variant="filled" className="self-start" defaultPressed data-depth>Show depth</Toggle>
+      <p>Keep the page flat. Use a soft shadow for a card and a deeper one for a floating panel. In dark mode a light ring marks the edge.</p>
+      <Measurements values={[["Control radius", "8 px"], ["Min. target", "44 px"]]} />
+    </div>
+    <div class="depth">
+      <div class="release">
+        <span>Sample release</span>
+        <strong>Skills SDK <code>v1.2.0</code></strong>
+        <details open>
+          <summary>Check results <ChevronDown aria-hidden="true" size={16} absoluteStrokeWidth /></summary>
+          <div class="results">
+            <span><CircleCheck size={24} aria-hidden="true" /> Local checks passed</span>
+            <span><TriangleAlert size={24} aria-hidden="true" /> Installed build untested</span>
+          </div>
+        </details>
+        <p>Next step</p>
+        <span>Compare the installed version with the one you tested.</span>
+      </div>
+    </div>
+  </div>
+  <Composition client:seen />
+  <Simplicity client:seen />
+  <div class="source" id="guide-sources">
+    <h3>Source files</h3>
+    {sources.map(({ id, label, html }) => <details><summary>{label}<ChevronDown size={18} aria-hidden="true" /></summary><div class="bw-reading" id={id} set:html={html} /></details>)}
+  </div>
+</section>
+<script>
+  // A link into a closed file opens it first. Some browsers do this themselves; this covers the rest.
+  const reveal = () => {
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const file = target?.closest<HTMLDetailsElement>(".source details");
+    if (!file || file.open) return;
+    file.open = true;
+    target!.scrollIntoView();
+  };
+  reveal();
+  addEventListener("hashchange", reveal);
+</script>

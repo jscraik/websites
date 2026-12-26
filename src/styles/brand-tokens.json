@@ -564,15 +564,7 @@
     ]
   },
   "social_profile": {
-    "contract": "jamie-social-profile-assets/v1",
-    "source_manifest": "src/brand/social-profile-assets.json",
     "avatar_source": "src/brand/source/jamie-profile.png",
-    "promise": "Making AI-assisted developer work inspectable.",
-    "composition": {
-      "grid_columns": 12,
-      "editorial_columns": 5,
-      "technical_columns": 7
-    },
     "banner_rule": "The profile avatar is supplied by the platform and must never be baked into a banner export.",
     "platforms": {
       "x": {

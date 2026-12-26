@@ -1,0 +1,80 @@
+---
+import { ArrowRight } from "lucide-react";
+import { chapter, pages } from "../guide";
+import Page from "../components/Page.astro";
+import WordBlocks from "../components/WordBlocks.astro";
+import "../components/chapter.css";
+
+const { name, title, next, body } = chapter("Purpose");
+
+// All read from the chapter itself, so this page cannot say something different.
+const under = (heading: string) => {
+  const found = body.match(new RegExp(`${heading}</h3>\\s*<p>(.*?)</p>`, "s"));
+  if (!found) throw new Error(`Purpose has no ${heading}`);
+  return found[1];
+};
+const jobs = under("Mission").match(/(recover the thread), (direct the work) and (check what changed)/);
+const questions = [...body.match(/<p>(.*?)<\/p>/s)![1].matchAll(/[^.?]+\?/g)].map(([question]) => question.trim());
+const looks = [["blue", "ink"], ["ai-orange", "ink"], ["paper", "ink"], ["ink", "paper"], ["blue", "ink"]];
+const principles = [...body.matchAll(/<li><strong>(.*?)\.<\/strong>\s*(.*?)<\/li>/gs)].map(([, principle, means], index) => ({ principle, means, look: looks[index] }));
+const personality = body.match(/<strong>Personality<\/strong>\s*(.*?)\.<\/p>/s)?.[1].split(/,\s*/);
+if (!jobs || questions.length !== 3 || principles.length !== 5 || !personality) throw new Error("The Purpose chapter has changed shape; update this page");
+const actions = [["Resume", jobs[1], "paper", "ink"], ["Direct", jobs[2], "blue", "ink"], ["Verify", jobs[3], "slate", "paper"]];
+const answers = ["0.4.2 passed on this branch.", "Not yet. Only the local copy was run.", "Install 0.4.2, then open one skill."];
+---
+<Page title="Purpose | brAInwav brand guide" here={pages[name]}>
+  <main id="top" class="ch">
+    <section class="ch-open" aria-labelledby="chapter-title">
+      <div class="ch-lead even paint deep">
+        <div>
+          <p>{name}</p>
+          <h1 id="chapter-title">{title}</h1>
+        </div>
+        <WordBlocks />
+      </div>
+      <ul class="ch-bands ch-fonts ch-lines">
+        {actions.map(([action, job, field, on]) => <li style={`background:var(--bw-${field});color:var(--bw-${on})`}><span>{action}</span><strong>{job[0].toUpperCase() + job.slice(1)}</strong></li>)}
+      </ul>
+    </section>
+
+    <section class="ch-part" aria-labelledby="answer-title">
+      <div>
+        <h2 id="answer-title">Answer three questions</h2>
+        <p>“Done” leaves the next person guessing. A good message tells them what passed, what didn’t and where to start.</p>
+      </div>
+      <div class="ch-handoff">
+        <figure class="vague"><figcaption>Hard to pick up</figcaption><p>Done.</p></figure>
+        <figure><figcaption>Easy to pick up (sample)</figcaption>
+          <dl>{questions.map((question, index) => <div><dt>{question}</dt><dd>{answers[index]}</dd></div>)}</dl>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ch-core paint blue" aria-labelledby="vision-title">
+      <h2 id="vision-title">Where we want to get to</h2>
+      <p set:html={under("Vision")} />
+    </section>
+
+    <section class="ch-part stacked" aria-labelledby="principles-title">
+      <h2 id="principles-title">Five principles</h2>
+      <ul class="ch-five">
+        {principles.map(({ principle, means, look: [field, on] }) => <li style={`background:var(--bw-${field});color:var(--bw-${on})`}><strong>{principle}</strong><span set:html={means} /></li>)}
+      </ul>
+    </section>
+
+    <section class="ch-part" aria-labelledby="personality-title">
+      <div>
+        <h2 id="personality-title">How we come across</h2>
+        <p>Five words to check your work against.</p>
+      </div>
+      <div class="ch-words big"><ul>{personality.map((word) => <li>{word}</li>)}</ul></div>
+    </section>
+
+    <details class="ch-details">
+      <summary>Show the details: the mission, vision and principles in full</summary>
+      <div class="bw-reading" set:html={body} />
+    </details>
+
+    <a class="ch-next paint slate" href={next.href}><span>Next chapter</span><strong>{next.name}<ArrowRight aria-hidden="true" size={40} /></strong></a>
+  </main>
+</Page>

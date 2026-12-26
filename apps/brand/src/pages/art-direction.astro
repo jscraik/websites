@@ -1,0 +1,73 @@
+---
+import { chapter } from "../guide";
+import Page from "../components/Page.astro";
+import ArtStudy from "../components/ArtStudy";
+import ReleasePrint from "../components/ReleasePrint.astro";
+import { evidence } from "../components/release-evidence";
+import { ArrowRight } from "lucide-react";
+import "../components/chapter.css";
+const { title, body } = chapter("Art Direction");
+---
+<Page title="Art Direction | brAInwav brand guide" here="/art-direction/">
+  <main id="top" class="art-page">
+    <header>
+      <div><strong>11 / Art Direction</strong><h1>{title}</h1></div>
+      <Fragment set:html={body} />
+    </header>
+    <ArtStudy client:seen><ReleasePrint /></ArtStudy>
+    <style is:inline set:html={evidence.map(({id}) => `
+      .art-print[data-stop="${id}"] [data-owner="${id}"] { opacity: 1; }
+      .art-print[data-stop="${id}"] [data-owner="${id}"] > circle,
+      .art-print[data-stop="${id}"] path[data-owner="${id}"] { stroke: var(--bw-action); }
+      .art-print[data-stop="${id}"] [data-side][data-owner="${id}"] > circle { stroke-width: 9; }
+    `).join("")} />
+    <section class="art-rules" aria-label="Proposed art direction">
+      <div><h2>Start with a silhouette</h2><p>Step back until the words disappear. Can you still recognise the subject by its outline and the space inside it?</p></div>
+      <div><h2>Give the detail a job</h2><p>Use the words from the work itself. Here, “passed” and “untested” belong to different copies. Keep each result beside the thing it describes.</p></div>
+      <div><h2>Test the crop</h2><p>Show the whole ring on a cover. For a small space, crop to one group and put both results in the caption so the limit survives.</p></div>
+    </section>
+    <a class="ch-next" href="/foundations/"><span>Interactive examples</span><strong>Foundations <ArrowRight aria-hidden="true" size={32} /></strong></a>
+  </main>
+</Page>
+<style is:global>
+  .art-page { color: var(--bw-fg); background: var(--bw-bg); overflow-wrap: anywhere; }
+  .art-page :is(header,.art-study,.art-rules) { display: grid; border-bottom: 1px solid var(--bw-line); }
+  .art-page header, .art-controls, .art-rules > div { padding: clamp(24px,4vw,64px); }
+  .art-page header { gap: 16px; align-items: end; }
+  .art-page h1 { margin: 16px 0 0; font: var(--bw-heading-weight) var(--bw-text-h1)/1 var(--bw-heading); letter-spacing: -.02em; }
+  .art-page h2 { margin: 0 0 12px; font: var(--bw-heading-weight) var(--bw-text-h2)/1.1 var(--bw-heading); }
+  .art-page p { margin: 0; max-width: 45ch; line-height: 1.55; }
+  .art-print { overflow: hidden; display: grid; place-items: center; padding: 16px; }
+  .art-print svg { max-width: 640px; }
+  .art-print[data-view="Local"] svg { transform: translateX(25%) scale(1.48); }
+  .art-print[data-view="Installed"] svg { transform: translateX(-25%) scale(1.48); }
+  .art-print:not([data-view="Whole"]) [data-side="both"] text,
+  .art-print[data-view="Local"] [data-side="Installed"] text,
+  .art-print[data-view="Installed"] [data-side="Local"] text { opacity: 0; }
+  .art-controls { display: grid; align-content: center; gap: 24px; background: var(--bw-surface-2); }
+  .art-page .art-reading { margin-top: 16px; }
+  .art-trace { display: flex; gap: 8px; flex-wrap: wrap; }
+  .art-print[data-stop] .evidence-cloud { opacity: .18; }
+  .art-print[data-network="true"] .plain-dots,
+  .art-print[data-network="false"] .thread-print { display: none; }
+  .art-print[data-network="true"] [data-side] circle { scale: .84; }
+  .art-print[data-network="true"] [data-side] text { scale: .89; }
+  .art-print:not([data-view="Whole"]) .thread-caption { visibility: hidden; }
+  .art-print[data-view="Local"] .thread-note[x="586"],
+  .art-print[data-view="Local"] .thread-note[x="580"],
+  .art-print[data-view="Installed"] .thread-note[x="134"],
+  .art-print[data-view="Installed"] .thread-note[x="140"] { visibility: hidden; }
+  .art-controls .lab-choice { display: grid; justify-items: start; gap: 12px; }
+  .art-controls .lab-choice > div { max-width: 100%; }
+  .art-note { color: var(--bw-muted); font: var(--bw-text-label)/1.5 var(--bw-mono); }
+  .art-page .ch-next { color: inherit; }
+  @media (min-width: 900px) {
+    .art-page :is(header,.art-study) { grid-template-columns: minmax(0,3fr) minmax(0,2fr); }
+    .art-rules { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .art-rules > div + div { border-left: 1px solid var(--bw-line); }
+    .art-controls [role="status"] { min-height: 15rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .art-print svg { transition: transform 240ms ease-in-out; }
+  }
+</style>

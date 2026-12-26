@@ -1,0 +1,137 @@
+---
+import "@brainwav/brand-kit/tokens.css";
+import mono from "@brainwav/brand-kit/assets/geist-mono-variable.woff2?url";
+import sans from "@brainwav/brand-kit/assets/geist-variable.woff2?url";
+import serif from "@brainwav/brand-kit/assets/newsreader-variable.woff2?url";
+
+const fonts = [["GM", mono], ["GS", sans], ["NR", serif]].map(([name, url]) => `@font-face{font-family:${name};src:url(${url}) format("woff2");font-weight:100 900}`).join("");
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Cover lab | brAInwav</title>
+    <style set:html={fonts}></style>
+  </head>
+  <body>
+    <main>
+      <div class="stage">
+        <button type="button" id="new" aria-label="New variation"><canvas id="cover"></canvas></button>
+        <p>Click the cover for a new one. <span id="seed"></span> <span id="note" role="status"></span></p>
+        <h2>Saved</h2>
+        <ul id="rail"></ul>
+      </div>
+      <form id="panel" onsubmit="return false">
+        <h1>Cover lab</h1>
+        <div class="row" role="group" aria-label="Style"><button type="button" data-mode="ring">Ring</button><button type="button" data-mode="wave">Wave</button></div>
+        <div class="row" role="group" aria-label="Background"><button type="button" data-ground="ink">Ink</button><button type="button" data-ground="paper">Paper</button></div>
+        <label>Title<textarea id="title" rows="2"></textarea></label>
+        <label>Label<input id="tag" /></label>
+        <div id="knobs"></div>
+        <div class="row"><button type="button" id="save">Save</button><button type="button" id="png">Download PNG</button></div>
+      </form>
+    </main>
+    <script>
+      import { render } from "./render.js";
+
+      // [name, shown as, lowest, highest, step]. Every end of every slider still draws a cover.
+      const knobs = {
+        ring: [["size", "Size", .2, .5, .01], ["tube", "Thickness", .08, .4, .01], ["cx", "Across", .5, .95, .01], ["cy", "Down", .2, .8, .01],
+          ["tiltX", "Tip", 0, 1.4, .01], ["tiltZ", "Turn", -1.2, 1.2, .01], ["rib", "Rib depth", 0, .4, .01], ["ribs", "Rib count", 0, 40, 1],
+          ["core", "Orange centre", 0, .5, .01], ["cell", "Character size", 12, 28, 1], ["gamma", "Weight", .6, 1.5, .01]],
+        wave: [["size", "Height", .06, .24, .01], ["lines", "Traces", 1, 4, 1], ["top", "Start", .2, .4, .01], ["gap", "Spacing", .1, .2, .005],
+          ["freq", "Waves", 1.5, 6, .1], ["spread", "Swell width", .1, .4, .01], ["ox", "Swell across", .5, .9, .01],
+          ["core", "Orange dot", .02, .09, .002], ["cell", "Character size", 12, 28, 1], ["gamma", "Weight", .6, 1.5, .01]],
+      };
+      const start = {
+        ring: { mode: "ring", ground: "ink", seed: 7, cell: 17, cx: .73, cy: .47, size: .34, tube: .3, tiltX: .72, tiltZ: -.35, rib: 0, ribs: 0, core: .34, gamma: .95, title: "Come back to work\nyou can follow.", tag: "Purpose" },
+        wave: { mode: "wave", ground: "ink", seed: 21, cell: 17, size: .16, lines: 3, top: .3, gap: .17, freq: 3.4, spread: .22, ox: .72, core: .052, gamma: .9, title: "Check a skill\nbefore you run it.", tag: "Skills SDK" },
+      };
+
+      const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+      const canvas = $<HTMLCanvasElement>("cover");
+      const token = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      const colours = { ink: token("--bw-ink"), paper: token("--bw-paper"), blue: token("--bw-blue"), orange: token("--bw-ai-orange") };
+      // Each style remembers its own settings while you switch between them.
+      const kept: Record<string, any> = structuredClone(start);
+      let config = kept.ring;
+
+      let queued = 0;
+      const draw = () => { cancelAnimationFrame(queued); queued = requestAnimationFrame(() => { render(canvas, config, colours); $("seed").textContent = `Seed ${config.seed}.`; }); };
+
+      function panel() {
+        for (const button of document.querySelectorAll<HTMLElement>("[data-mode], [data-ground]"))
+          button.setAttribute("aria-pressed", String((button.dataset.mode ?? button.dataset.ground) === (button.dataset.mode ? config.mode : config.ground)));
+        $<HTMLTextAreaElement>("title").value = config.title;
+        $<HTMLInputElement>("tag").value = config.tag;
+        $("knobs").replaceChildren(...knobs[config.mode as "ring" | "wave"].map(([name, shown, min, max, step]) => {
+          const label = document.createElement("label"), value = document.createElement("output"), input = document.createElement("input");
+          Object.assign(input, { type: "range", min, max, step, value: config[name] });
+          value.textContent = String(config[name]);
+          input.oninput = () => { config[name] = Number(input.value); value.textContent = input.value; draw(); };
+          label.append(String(shown), value, input);
+          return label;
+        }));
+        draw();
+      }
+
+      function rail(all: any[]) {
+        $("rail").replaceChildren(...all.map((saved, i) => {
+          const item = document.createElement("li"), button = document.createElement("button");
+          button.type = "button";
+          button.textContent = `${i + 1}. ${saved.tag} · ${saved.mode} · ${saved.seed}`;
+          button.onclick = () => { config = kept[saved.mode] = { ...saved }; panel(); };
+          item.append(button);
+          return item;
+        }));
+      }
+
+      $("new").onclick = () => { config.seed = crypto.getRandomValues(new Uint32Array(1))[0]; draw(); };
+      for (const button of document.querySelectorAll<HTMLElement>("[data-mode]")) button.onclick = () => { config = kept[button.dataset.mode!]; panel(); };
+      for (const button of document.querySelectorAll<HTMLElement>("[data-ground]")) button.onclick = () => { config.ground = button.dataset.ground; panel(); };
+      $<HTMLTextAreaElement>("title").oninput = (e) => { config.title = (e.target as HTMLTextAreaElement).value; draw(); };
+      $<HTMLInputElement>("tag").oninput = (e) => { config.tag = (e.target as HTMLInputElement).value; draw(); };
+
+      $("save").onclick = async () => {
+        const json = JSON.stringify(config, null, 2);
+        const response = await fetch("/lab-saved-covers", { method: "POST", headers: { "content-type": "application/json" }, body: json }).catch(() => null);
+        if (!response?.ok) return void ($("note").textContent = "Not saved. Is the preview still running?");
+        rail(await response.json());
+        const copied = await navigator.clipboard.writeText(json).then(() => " and copied", () => "");
+        $("note").textContent = `Saved to apps/brand/lab/saved-covers.json${copied}.`;
+      };
+      $("png").onclick = () => {
+        const link = document.createElement("a");
+        link.download = `brainwav-cover-${config.mode}-${config.seed}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      };
+
+      await Promise.all(["GM", "GS", "NR"].map((name) => document.fonts.load(`600 40px ${name}`)));
+      panel();
+      rail(await fetch("/lab-saved-covers").then((r) => r.json()));
+    </script>
+  </body>
+</html>
+<style is:global>
+  body { margin: 0; background: var(--bw-paper); color: var(--bw-ink); font: 16px/1.5 GS, system-ui, sans-serif; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 24px; padding: 24px; align-items: start; }
+  h1, h2 { margin: 0; font: 400 24px/1.2 NR, Georgia, serif; }
+  h2 { margin-top: 24px; }
+  p { margin: 12px 0 0; }
+  #new { display: block; width: 100%; padding: 0; border: 1px solid var(--bw-ink); background: none; cursor: pointer; }
+  canvas { display: block; width: 100%; height: auto; }
+  form, #knobs { display: grid; gap: 12px; }
+  label { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; font-size: 14px; }
+  label > :is(input, textarea) { grid-column: 1 / -1; }
+  input:not([type="range"]), textarea { font: 16px/1.4 GS, system-ui, sans-serif; padding: 8px 12px; border: 1px solid var(--bw-ink); border-radius: 8px; background: none; color: inherit; }
+  input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--bw-ink); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  form button, #rail button { min-height: 44px; padding: 0 16px; border: 1px solid var(--bw-ink); border-radius: 8px; background: none; color: inherit; font: 500 14px GS, system-ui, sans-serif; cursor: pointer; }
+  form button[aria-pressed="true"], #save { background: var(--bw-ink); color: var(--bw-paper); }
+  #rail { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+  @media (min-width: 60rem) { .stage { position: sticky; top: 24px; } }
+  @media (max-width: 60rem) { main { grid-template-columns: minmax(0, 1fr); } }
+</style>

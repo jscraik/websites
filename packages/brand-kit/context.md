@@ -17,6 +17,6 @@ Record the owner, date, audience, placement, exact name, identifiers to preserve
 
 ## Version 0.5
 
-The PNG replaces the smaller JPEG for new placements. The four colours are Jamie’s. Type sizes, spacing, print estimates and messaging are proposals. No new marks, ownership transfers or publication approvals are implied. Keep the CSS, guide and YAML aligned when revising.
+The PNG replaces the smaller JPEG for new placements. Orange and blue are Jamie’s; the editorial paper and ink were chosen on 22 December 2026. Type sizes, spacing, print estimates and messaging are proposals. No new marks, ownership transfers or publication approvals are implied. Keep the CSS, guide and YAML aligned when revising.
 
 The plugin example illustrates a user problem. Do not present it as Jamie’s founding experience. The five principles adapt the reference brand for software work.

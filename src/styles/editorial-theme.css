@@ -70,9 +70,6 @@ html.editorial-theme body:not(.skillsbar-demo) .home-hero__body {
   font-size: max(1rem, var(--jp-fluid-rem));
   line-height: 1.6;
 }
-html.editorial-theme body:not(.skillsbar-demo) .home-hero__position {
-  color: var(--editorial-body);
-}
 html.editorial-theme body .latest-article p:not(.eyebrow, .article-date),
 html.editorial-theme body .blog-list-item > span,
 html.editorial-theme body .blog-about-card .text-lg p {

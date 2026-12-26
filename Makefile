@@ -92,7 +92,7 @@ typecheck: ## Run TypeScript type checking
 	npm run typecheck
 
 test: ## Run tests
-	npm run test
+	npm run test:ci
 
 check: ## Run all required quality gates
 	npm run check
@@ -110,7 +110,8 @@ security: audit secrets ## Run all security checks
 # === Maintenance ===
 
 clean: ## Clean build artifacts and caches
-	rm -rf dist coverage artifacts .test-traces* .traces
+	rm -rf dist coverage .test-traces* .traces
+	git clean -fdXq artifacts # ignored output only, never tracked files
 	rm -rf node_modules/.cache
 
 reset: clean ## Full reset: clean and reinstall

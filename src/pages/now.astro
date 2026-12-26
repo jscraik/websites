@@ -25,12 +25,6 @@ const otherInterests = [
     meta: "RYA Competent Crew · 2009",
   },
   {
-    kicker: "Coaching",
-    title: "Cycling",
-    detail: "I’m a qualified British Cycling Level 2 coach.",
-    meta: "Level 2 coaching qualification",
-  },
-  {
     kicker: "Before software",
     title: "Army chef",
     detail: "I started my Army career as a chef and won a bronze medal at the Combined Services Culinair competition.",
@@ -149,6 +143,7 @@ const webLinks = [
           <p>I’m interested in software development and forward deployed engineering or AI solutions roles where I can combine technical work with explaining systems and helping people use them.</p>
           <p>I’m also open to thoughtful collaborations on software and developer tools.</p>
           <a class="about-contact-link" href={publicProfile.links.email}>Contact me about a role or collaboration <span aria-hidden="true">↗</span></a>
+          <p><a class="about-contact-link" href="/contact/">See my email and public profiles <span aria-hidden="true">→</span></a></p>
         </div>
       </div>
       <div class="about-hero-spacer" aria-hidden="true"></div>
@@ -193,7 +188,7 @@ const webLinks = [
       ))}
     </div>
     <div class="about-card-grid about-interest-notes">
-      {otherInterests.filter((fact) => fact.title !== "Cycling").map((fact) => (
+      {otherInterests.map((fact) => (
         <article class="about-fact-card">
           <p class="about-fact-label">{fact.kicker}</p>
           <h3>{fact.title}</h3>

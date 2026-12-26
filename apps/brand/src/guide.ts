@@ -1,0 +1,82 @@
+// The guide's chapters, read from BRAND-GUIDE.md, so no page keeps its own copy of the words.
+import { compiledContent, getHeadings } from "@brainwav/brand-kit/guide";
+
+// The page each chapter has.
+export const pages: Record<string, string> = { Purpose: "/purpose/", Positioning: "/positioning/", Artwork: "/artwork/", Colour: "/colour/", "Type and imagery": "/type/", Voice: "/voice/", Messaging: "/messaging/", Digital: "/digital/", "Print and presentations": "/print/", Handover: "/handover/", "Art Direction": "/art-direction/" };
+
+// Every link to a chapter uses this href, so the tiles, Contents and the carousel all arrive at the same place.
+export const chapters = getHeadings().filter(({ depth }) => depth === 2).map(({ slug, text }) => {
+  const name = text.replace(/^\d+ \/ /, "");
+  if (!pages[name]) throw new Error(`${name} needs a page in src/pages, and a line in this list`);
+  return { slug, name, href: pages[name] };
+});
+
+// What the home page says about each chapter.
+const about: Record<string, string> = {
+  Purpose: "What brAInwav is for, and the five principles behind it.",
+  Positioning: "Which products belong, and how to sign each one.",
+  Artwork: "The neuron, the name and the ring, and how much room each one needs.",
+  Colour: "Six colours, which pairs are easy to read, and every exact value.",
+  "Type and imagery": "Three fonts, six sizes, and how to choose a picture.",
+  Voice: "What to say, what to leave out, and a box to test your own sentence.",
+  Messaging: "The tagline, the promise behind it, and how to describe a product.",
+  Digital: "Websites, social posts and email, and the words to use when you ask for a change.",
+  "Print and presentations": "Cards, letters and slides to scale, and how large the artwork can print.",
+  "Art Direction": "Compare two pictures of the same release. Follow the checks and see which copy passed.",
+  Handover: "How to finish a piece of work: what changed, what passed and what comes next.",
+};
+
+// Old links to a part that moved with its chapter.
+const movedExamples = Object.entries({
+  "foundations": "foundations icon-sizes icon-library icon-filter token-study surface-depth proportion simplicity guide-sources",
+  "spacing": "spacing-lab spacing-title scale-title",
+  "motion": "motion compare-easing menu-origin press-feedback tap-area motion-groups",
+  "small-details": "details reach quick-flick steady-numbers keyboard-speed change-direction phone-height",
+  "components": "components families result-study release-states input-examples button-states sample-version sample-result",
+  "accessibility": "accessibility access-title",
+}).flatMap(([path, ids]) => ids.split(" ").map(id => ["#" + id, "/" + path + "/#" + id]));
+export const moved = { ...Object.fromEntries(movedExamples), "#colour-lab": "/colour/#colour-lab", "#typography": "/type/#typography" };
+
+const html = await compiledContent();
+
+// Where a link to one of the guide's headings goes: the page of the chapter that holds it.
+export function guideHref(heading?: string) {
+  if (!heading) return "/";
+  const at = html.indexOf(`id="${heading}"`);
+  if (at < 0) throw new Error(`The guide has no heading called ${heading}`);
+  const owner = chapters.filter(({ slug }) => html.indexOf(`<h2 id="${slug}"`) <= at).at(-1);
+  return owner ? `${owner.href}#${heading}` : `#${heading}`;
+}
+
+// The finished text around and inside one chapter: before it, its title, what it says, and after it.
+export function chapter(name: string) {
+  const at = chapters.findIndex((c) => c.name === name);
+  if (at < 0) throw new Error(`The guide has no chapter called ${name}`);
+  const start = html.indexOf(`<h2 id="${chapters[at].slug}"`);
+  const next = chapters[at + 1];
+  const end = next ? html.indexOf(`<h2 id="${next.slug}"`) : html.length;
+  const titleEnd = html.indexOf("</h1>", start) + "</h1>".length;
+  if (start < 0 || end < titleEnd) throw new Error(`Cannot find the start and end of ${name}`);
+  const opening = html.slice(start, titleEnd);
+  return { ...chapters[at], next, before: html.slice(0, start), opening, title: opening.match(/<h1[^>]*>(.*)<\/h1>/s)![1], body: html.slice(titleEnd, end), after: html.slice(end) };
+}
+
+// The core message. The home page shows it for Messaging, because the tagline is already at the top of that page.
+export function promise(body: string) {
+  const found = body.match(/Core message<\/h3>\s*<p>(.*?)<\/p>/s);
+  if (!found) throw new Error("Messaging has no core message");
+  return found[1];
+}
+
+// The home page: the opening of each chapter, and a link to its page.
+export const home = chapters.map(({ name }, index) => {
+  const { before, opening, body } = chapter(name);
+  return { before: index === 0 ? before : "", html: (name === "Messaging" ? opening.replace(/(<h1[^>]*>).*(<\/h1>)/s, (_, open, close) => `${open}<span>${promise(body).replace("AI-assisted", "<span>AI-assisted</span>")}</span>${close}`) : opening), name, href: pages[name], about: about[name] };
+});
+
+// Cuts out a part that DESIGN.md generates, by the comments around it.
+export function take(body: string, part: string) {
+  const found = body.match(new RegExp(`<!-- from DESIGN\\.md: ${part} -->([\\s\\S]*?)<!-- end ${part} -->`));
+  if (!found) throw new Error(`The guide has no ${part} part`);
+  return { part: found[1], rest: body.replace(found[0], "") };
+}

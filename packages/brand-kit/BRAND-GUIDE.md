@@ -1,11 +1,5 @@
 # Build with AI. Know what worked.
 
-Brand field guide   /   0.5   /   Working edition
-
-![brAInwav](assets/brainwav.png)
-
-Jamie Scott Craik
-
 ## 01 / Purpose
 # Come back to work you can follow.
 
@@ -54,32 +48,54 @@ It should help someone resume, direct or verify software work. Write the sentenc
 ### Large placements
 Use the supplied 1024 × 1024 PNG intact on a cover, About page or launch graphic. Keep the dark field. Allow one sixteenth of its width outside every edge. At 320 px, that means 20 px clear.
 
+On screen, use it at 160 px wide or more. On a sharp screen, such as most phones, it can go down to 96 px. In tests, the main branches stayed clear at those sizes and faded below them. In print, keep it at 50 mm or wider until a smaller proof has been checked.
+
 ### Narrow placements
-Below 320 px wide or 50 mm in print, set **brAInwav** as live text. Use Montserrat Medium at 18 px or larger on screen with half an em clear. On Ink, colour only AI orange. On Paper, use solid Ink.
+Below those sizes, or where a dark square does not fit, set **brAInwav** as live text. Use Geist SemiBold at 18 px or larger on screen with half an em clear. **AI** in the wordmark is always AI orange. The other letters are Paper on Ink, or Ink on Paper. Never set the wordmark on orange. In a sentence, the name takes the colour of the words around it.
 
 ### At icon size
-Use a distinct product symbol. Inspect it at 24 and 48 px. If none exists, label the product in text. No separate stacked, reversed or icon artwork has been approved.
+![brAInwav icon: a blue ring around an orange centre, with a faint neuron behind it](assets/brainwav-icon.svg)
+
+For brAInwav itself, use a blue ring around an AI orange centre on Ink, with the neuron faint behind it. Use **assets/brainwav-icon.svg** from 96 px up, and **assets/brainwav-icon-small.svg** from 32 to 95 px. Below 32 px the branches blur, so **assets/tab-icon.svg** shows the ring alone. Browser tabs use it too. A product needs its own distinct symbol; if it has none, label it in text. Inspect any icon at 24, 32 and 48 px. No stacked or reversed artwork has been approved.
 
 **Avoid** stretching, cropping branches, adding shadows, outlining letters, recolouring the image or extracting AI as a badge. These size and spacing limits are proposed starting points. Proof the smallest use.
+
+### Cover images
+![Cover: come back to work you can follow, with a lit blue ring and an orange centre on Ink](assets/covers/cover-ring-ink.webp)
+![Cover: check a skill before you run it, with three blue traces and one orange dot on Ink](assets/covers/cover-wave-ink.webp)
+![Cover: build with AI, know what worked, with a large ribbed ring on Paper](assets/covers/cover-ring-paper.webp)
+![Cover: see what still needs a check, with a thin ribbed ring on Ink](assets/covers/cover-ribbed-ink.webp)
+
+Covers are one series, drawn with characters in Geist Mono. Keep the label top left, the Newsreader title bottom left, one large shape to the right and one touch of orange. Use an Ink or Paper background. Shade with characters only, never a gradient or glow. Any readable words must be real. These four are samples to choose from.
 
 ## 04 / Colour
 # Orange carries the emphasis.
 
-<div class="swatches"><b>Paper</b><b>Teal</b><b>Orange</b><b>Ink</b></div>
+<div class="swatches"><b>Paper</b><b>Blue</b><b>Orange</b><b>Ink</b></div>
+
+<!-- from DESIGN.md: table -->
 
 | Role | Hex | RGB | CMYK estimate | Use |
 |---|---|---|---|---|
-| Paper | #f5f5f5 | 245 245 245 | 0 0 0 4 | Reading surface |
-| Teal | #56b4be | 86 180 190 | 55 5 0 25 | Links on Ink, diagrams |
 | Orange | #fd7b33 | 253 123 51 | 0 51 80 1 | AI detail, action fill |
-| Ink | #292929 | 41 41 41 | 0 0 0 84 | Text and dark field |
+| Blue | #2da8ff | 45 168 255 | 82 34 0 0 | Links on Ink, diagrams |
+| Ink | #141414 | 20 20 20 | 0 0 0 92 | Text and dark field |
 | Deep | #0f0f0f | 15 15 15 | 0 0 0 94 | Supporting dark canvas |
 | Slate | #424242 | 66 66 66 | 0 0 0 74 | Supporting panel with Paper text |
+| Paper | #fafaf8 | 250 250 248 | 0 0 1 2 | Reading surface |
+
+<!-- end table -->
 
 Keep the four core colours first. Reserve the 2023 orange (#f5793b) for archived layouts. Use #fd7b33 for new work.
 
+See [every text colour on every surface](#colour-lab), measured in both themes.
+
 ### Pair by contrast
-Ink gives **13.34:1** against Paper, **6.00:1** against Teal and **5.58:1** against Orange. On Paper, underline links in Ink. Teal (2.22:1) and Orange (2.39:1) need an Ink outline for meaningful shapes on Paper. Never pair the accents for text.
+<!-- from DESIGN.md: contrast -->
+
+Ink gives **17.62:1** against Paper, **7.15:1** against Blue and **7.06:1** against Orange. On Paper, underline links in Ink. Blue (2.46:1) and Orange (2.49:1) need an Ink outline for meaningful shapes on Paper. Never pair the accents for text.
+
+<!-- end contrast -->
 
 Use 4.5:1 for normal text and 3:1 for large text and control boundaries as minimum targets. Label states in words. Check focus and hover in context.
 
@@ -87,24 +103,62 @@ Use 4.5:1 for normal text and 3:1 for large text and control boundaries as minim
 
 **Print**   CMYK numbers are rough conversions. Ask the printer to proof against the stock and profile. No Pantone matches are specified.
 
+### The six colours
+
+These are the brand’s colours. Use them as they are, without mixing new shades for blocks of colour.
+
+<!-- from DESIGN.md: brand -->
+
+<div class="six"><b style="background:var(--bw-ai-orange);color:var(--bw-ink)">Orange<span>#fd7b33</span></b><b style="background:var(--bw-blue);color:var(--bw-ink)">Blue<span>#2da8ff</span></b><b style="background:var(--bw-ink);color:var(--bw-paper)">Ink<span>#141414</span></b><b style="background:var(--bw-deep);color:var(--bw-paper)">Deep<span>#0f0f0f</span></b><b style="background:var(--bw-slate);color:var(--bw-paper)">Slate<span>#424242</span></b><b style="background:var(--bw-paper);color:var(--bw-ink)">Paper<span>#fafaf8</span></b></div>
+
+<!-- end brand -->
+
+<!-- from DESIGN.md: messages -->
+
+Green, yellow and red carry messages. Always pair them with an icon and words. On light pages, message text uses the darker partner: green #0d6638, yellow #6f5200, red #aa2727.
+
+<!-- end messages -->
+
+<!-- from DESIGN.md: scales -->
+
+<div class="ramps" role="img" aria-label="Grey, orange, blue, green, red and yellow variants from dark, step 100, to light, step 1200">
+<div class="ramp head"><span></span><i>100</i><i>200</i><i>300</i><i>400</i><i>500</i><i>600</i><i>700</i><i>800</i><i>900</i><i>1000</i><i>1100</i><i>1200</i></div>
+<div class="ramp"><span>Grey</span><i style="background:var(--bw-gray-100);color:var(--bw-paper)">#0f0f0f</i><i style="background:var(--bw-gray-200);color:var(--bw-paper)">#141414</i><i style="background:var(--bw-gray-300)"></i><i style="background:var(--bw-gray-400)"></i><i style="background:var(--bw-gray-500)"></i><i style="background:var(--bw-gray-600);color:var(--bw-paper)">#424242</i><i style="background:var(--bw-gray-700)"></i><i style="background:var(--bw-gray-800)"></i><i style="background:var(--bw-gray-900)"></i><i style="background:var(--bw-gray-1000)"></i><i style="background:var(--bw-gray-1100)"></i><i style="background:var(--bw-gray-1200);color:var(--bw-ink)">#fafaf8</i></div>
+<div class="ramp"><span>Orange</span><i style="background:var(--bw-orange-100)"></i><i style="background:var(--bw-orange-200)"></i><i style="background:var(--bw-orange-300)"></i><i style="background:var(--bw-orange-400)"></i><i style="background:var(--bw-orange-500)"></i><i style="background:var(--bw-orange-600)"></i><i style="background:var(--bw-orange-700);color:var(--bw-paper)">#9a4208</i><i style="background:var(--bw-orange-800)"></i><i style="background:var(--bw-orange-900);color:var(--bw-ink)">#fd7b33</i><i style="background:var(--bw-orange-1000)"></i><i style="background:var(--bw-orange-1100)"></i><i style="background:var(--bw-orange-1200)"></i></div>
+<div class="ramp"><span>Blue</span><i style="background:var(--bw-blue-100)"></i><i style="background:var(--bw-blue-200)"></i><i style="background:var(--bw-blue-300)"></i><i style="background:var(--bw-blue-400)"></i><i style="background:var(--bw-blue-500)"></i><i style="background:var(--bw-blue-600)"></i><i style="background:var(--bw-blue-700);color:var(--bw-paper)">#005f99</i><i style="background:var(--bw-blue-800)"></i><i style="background:var(--bw-blue-900);color:var(--bw-ink)">#2da8ff</i><i style="background:var(--bw-blue-1000)"></i><i style="background:var(--bw-blue-1100)"></i><i style="background:var(--bw-blue-1200)"></i></div>
+<div class="ramp"><span>Green</span><i style="background:var(--bw-green-100)"></i><i style="background:var(--bw-green-200)"></i><i style="background:var(--bw-green-300)"></i><i style="background:var(--bw-green-400)"></i><i style="background:var(--bw-green-500)"></i><i style="background:var(--bw-green-600)"></i><i style="background:var(--bw-green-700);color:var(--bw-paper)">#0d6638</i><i style="background:var(--bw-green-800)"></i><i style="background:var(--bw-green-900);color:var(--bw-ink)">#35d07f</i><i style="background:var(--bw-green-1000)"></i><i style="background:var(--bw-green-1100)"></i><i style="background:var(--bw-green-1200)"></i></div>
+<div class="ramp"><span>Red</span><i style="background:var(--bw-red-100)"></i><i style="background:var(--bw-red-200)"></i><i style="background:var(--bw-red-300)"></i><i style="background:var(--bw-red-400)"></i><i style="background:var(--bw-red-500)"></i><i style="background:var(--bw-red-600)"></i><i style="background:var(--bw-red-700);color:var(--bw-paper)">#aa2727</i><i style="background:var(--bw-red-800)"></i><i style="background:var(--bw-red-900);color:var(--bw-ink)">#f25b5b</i><i style="background:var(--bw-red-1000)"></i><i style="background:var(--bw-red-1100)"></i><i style="background:var(--bw-red-1200)"></i></div>
+<div class="ramp"><span>Yellow</span><i style="background:var(--bw-yellow-100)"></i><i style="background:var(--bw-yellow-200)"></i><i style="background:var(--bw-yellow-300)"></i><i style="background:var(--bw-yellow-400)"></i><i style="background:var(--bw-yellow-500)"></i><i style="background:var(--bw-yellow-600)"></i><i style="background:var(--bw-yellow-700);color:var(--bw-paper)">#6f5200</i><i style="background:var(--bw-yellow-800)"></i><i style="background:var(--bw-yellow-900);color:var(--bw-ink)">#f8c84e</i><i style="background:var(--bw-yellow-1000)"></i><i style="background:var(--bw-yellow-1100)"></i><i style="background:var(--bw-yellow-1200)"></i></div>
+</div>
+
+<!-- end scales -->
+
+A hex code marks one of the brand’s colours. The other steps are variants of it. Green means passed, yellow means review and red means blocked.
+
 ## 05 / Type and imagery
 # Let the result lead.
 
+<!-- from DESIGN.md: type -->
+
 | Level | Family and weight | Screen size | Line height | Job |
 |---|---|---|---|---|
-| H1 | Roboto Slab 700 | 40–56 px | 1.1 | One outcome |
-| H2 | Roboto Slab 700 | 28–36 px | 1.2 | A new task |
-| H3 | Roboto Slab 700 | 20–24 px | 1.3 | A step |
-| Body | Montserrat 500 | 16–18 px | 1.55 | Explanation |
-| Caption | Montserrat 500 | 14–16 px | 1.45 | Scope and source |
-| Label | Montserrat 500 | 14–16 px | 1.3 | Action or state |
+| Opening | Newsreader 400 or 650 | 40–88 px | 1.1 | The first heading on a page, once |
+| H1 | Newsreader 400 or 650 | 40–56 px | 1.1 | One outcome |
+| H2 | Newsreader 400 or 650 | 28–36 px | 1.1 | A new task |
+| H3 | Newsreader 400 or 650 | 20–24 px | 1.1 | A step or a subtitle |
+| Body | Geist 400 | 16 px | 1.55 | Explanation |
+| Label | Geist 400 | 14 px | 1.55 | Labels, captions and tags |
 
-Set titles and headings in Roboto Slab Bold, with Georgia or serif as fallback. Set subtitles and paragraphs in Montserrat Medium. Fall back to system-ui, -apple-system, Segoe UI, Arial or sans-serif. Keep normal tracking, with up to −0.02em on large titles. Aim for 60–75 characters per line. Let headings wrap at narrow widths.
+<!-- end type -->
 
-Use ui-monospace, SFMono-Regular, Consolas or monospace at 400 or 600 for commands, paths and versions. Keep code copyable.
+Set titles and headings in Newsreader, with Georgia or serif as fallback. Use Regular on editorial pages and weight 650 on technical ones. Set subtitles in Newsreader at the H3 size, and paragraphs in Geist Regular. Fall back to system-ui, -apple-system, Segoe UI, Arial or sans-serif. Keep normal tracking, with up to −0.02em on large titles. Keep reading text to 65 characters per line at most. Let headings wrap at narrow widths.
+
+Use Geist Mono, with ui-monospace, SFMono-Regular, Consolas or monospace as fallbacks, at 400 or 600 for commands, paths and versions. Keep code copyable.
+
+Try the choices in [the type examples](#typography).
 
 ### Show the work
-Choose one readable screenshot with sample data or a naturally lit photo of a real workspace. Crop distractions and remove private details. On Ink, use teal branching lines to explain a relationship, with a word at each endpoint. Draw icons on a 24 px grid with a 2 px stroke and a text label. Skip robot faces, stock handshakes and decorative code.
+Choose one readable screenshot with sample data or a naturally lit photo of a real workspace. Crop distractions and remove private details. Use [Lucide](https://lucide.dev) icons, with a text label. Skip robot faces, stock handshakes and decorative code. Draw with characters in three places only: the covers, the ripple behind the opening words, and the openings of Messaging, Motion and Handover. Where colour itself matters, use solid dots instead; characters make a colour look darker.
 
 ## 06 / Voice
 # Write for someone picking this up tomorrow.
@@ -160,7 +214,7 @@ Use the bylines only for confirmed owned products. Verify each capability agains
 
 <div class="demo"><strong>br<span>AI</span>nwav</strong>　 /　 Skills SDK<h2>Check a skill before you run it.</h2><p>Validate the package structure locally. The files stay unchanged.</p><b>Read the quick start</b></div>
 
-**Website.** Keep the live name in the header. Put one action beside the benefit. Use Ink on Orange, underline secondary links and keep keyboard focus visible. On mobile, stack the action below the copy.
+**Website.** Use the same header and footer on every page. The name comes first, then one block for each main page, with the current page filled. The footer ends the page with the name in dots. Put one action beside the benefit. Use Ink on Orange, underline secondary links and keep keyboard focus visible. On mobile, stack the action below the copy.
 
 **Social.** Use a product symbol for a product account. For a parent account, preview the full square under the platform mask and use a text profile name if it clips. Pair one cropped example with a short caption and useful alt text.
 
@@ -168,22 +222,71 @@ Use the bylines only for confirmed owned products. Verify each capability agains
 
 **Email.** Start with the outcome in a plain text header. Give one next action and sign “Jamie Scott Craik · brAInwav”. Use a link to the relevant guide in place of an image footer.
 
+### Design words
+
+Use these when asking an agent for a change. Each names one part of a page.
+
+| Word | What it means | Say this |
+|---|---|---|
+| Hierarchy | Which elements read as most important | "The heading should stand out more than everything else." |
+| Type scale | The fixed set of font sizes | "Use a size from the scale for this title." |
+| Leading | The space between lines of text | "Add more leading to this paragraph." |
+| Negative space | The empty area around elements | "Give the heading more negative space." |
+| Tag | A standalone label that categorises content; a badge is attached to another element | "These are only labels, so don't make them look clickable." |
+| Accordion | Stacked sections that open and close | "Show the detail in an accordion." |
+| Grid | Columns that organise the layout | "Line these blocks up on the grid." |
+| Contrast ratio | How far text stands out from its background; body text needs 4.5:1 | "Check this orange text reaches 4.5:1." |
+
+### Engineering words
+
+Use these when a page does something odd.
+
+| Word | What it means |
+|---|---|
+| Static site generation (SSG) | Pages are pre-built once at deploy time and served as ready-made HTML. |
+| Hydration | JavaScript connects to HTML the server already made, so buttons and forms start working. |
+| Progressive enhancement | The page works without JavaScript; scripts layer the richer experience on top. |
+| Semantic HTML | Using elements for what they mean (button, nav, h1) so browsers and assistive tech understand the page. |
+| Focus management | Moving keyboard focus on purpose: into a dialog when it opens, and back to its button when it closes. |
+| Layout shift | Content jumps as images, fonts or data load, and moves what you were about to click. |
+| Hit area | The region that responds to a tap or click, often padded larger than the visible element. |
+| Breakpoint | A viewport width at which the layout changes. |
+
+### Animation words
+
+Use these when asking for movement, or for less of it.
+
+| Word | What it means |
+|---|---|
+| `ease-out` | Starts fast and slows to a gentle stop, so it feels quick. Use it for things entering or leaving the screen. |
+| Accordion / Collapse | A section animates its height open and closed to show or hide content. |
+| Stagger | Each item starts a little after the one before. Vary the gap by importance so it does not feel mechanical. |
+| Crossfade | One view fades out while the next fades in, with a short overlap. A small shift or blur can help. It feels lighter than a slide. |
+| Press / Tap feedback | A control shrinks slightly (`scale(0.97)`) when pressed, so it feels pushed. You feel it more than see it. |
+| Reduced motion | When someone turns on `prefers-reduced-motion`, keep fades and colour changes but remove movement. Do not remove all feedback. |
+
 ## 09 / Print and presentations
 # Make the evidence readable.
 
 ### Business card
-Use an 85 × 55 mm landscape card. Leave 5 mm inside the trim. Set the name in 14 pt Roboto Slab Bold, then Jamie Scott Craik and one verified contact route in 10 pt. Keep the reverse for the working line. Use a live wordmark on the front.
+Use an 85 × 55 mm landscape card. Leave 5 mm inside the trim. Set the name in 14 pt Newsreader SemiBold, then Jamie Scott Craik and one verified contact route in 10 pt. Keep the reverse for the working line. Use a live wordmark on the front.
+
+<div class="prints"><div class="print-card print-front" role="img" aria-label="Sample business card front: brAInwav, Jamie Scott Craik, jscraik.com"><b>br<em>AI</em>nwav</b><span>Jamie Scott Craik<br>jscraik.com</span></div><div class="print-card print-back" role="img" aria-label="Sample business card back: Build with AI. Know what worked."><strong>Build with AI.<br>Know what worked.</strong></div></div>
 
 ### Letterhead
 On A4, leave 20 mm margins. Put brAInwav at top left and the date at top right. Set the subject above 11–12 pt body copy. Put contact details and page number in the footer. Keep the same order in a selectable-text PDF.
 
+<div class="prints"><div class="print-letter" role="img" aria-label="Sample letterhead: wordmark top left, date top right, subject, body, then contact details and page number"><p><b>br<em>AI</em>nwav</b><span>23 December 2026</span></p><strong>What changed, and what still needs a check</strong><span>I changed the package description. The local check passed against the edited files.<br><br>The installed plugin still shows the old wording. Next, compare its version with the package I tested.</span><p><span>Jamie Scott Craik, jscraik.com</span><span>1</span></p></div></div>
+
 ### Presentations
 Use 16:9. Give the cover a square artwork area and a separate title. Set titles at 36–48 pt, body at 24–30 pt and captions at 18 pt or larger. Move detailed logs to a linked appendix. Use one claim and one piece of evidence per slide.
+
+<div class="prints"><div class="print-slide print-cover" role="img" aria-label="Sample cover slide: square artwork on the left, title on the right"><i></i><strong>Check a skill before you run it.</strong></div><div class="print-slide print-proof" role="img" aria-label="Sample evidence slide: one claim above one check result"><strong>The local check passed.</strong><span>✓ Local checks passed<br>○ Installed build untested</span></div></div>
 
 > **Local checks passed. The installed build is still untested.**\
 > Show the version and the check output. End with who will test the installed build.
 
-**Before printing**   Proof the orange, thin teal lines and smallest text at actual size. Keep the raster artwork within its available resolution. At 300 ppi, the supplied PNG spans about 87 mm.
+**Before printing**   Proof the orange, thin blue lines and smallest text at actual size. Keep the raster artwork within its available resolution. At 300 ppi, the supplied PNG spans about 87 mm.
 
 ## 10 / Handover
 # Leave a useful last line.
@@ -202,4 +305,9 @@ Use 16:9. Give the cover a square artwork area and a separate title. Set titles 
 ### Files and decisions
 Jamie Scott Craik owns brand decisions. Send questions to Jamie through the existing project review channel with the placement, draft and decision needed.
 
-Start with **brand.yaml** for settings and **tokens.css** for web styles. Use **assets/brainwav.png** for new layouts. The original JPEG remains in **assets/brainwav-original.jpg**. Record changes with the owner, date and a proof. This edition proposes working defaults.
+Colours, type and sizes are set in **DESIGN.md**; **tokens.css** is made from it. **brand.yaml** holds names, artwork and voice settings. Use **assets/brainwav.png** for new layouts. The original JPEG remains in **assets/brainwav-original.jpg**. Record changes with the owner, date and a proof. This edition proposes working defaults.
+
+## 11 / Art Direction
+# One ring, two answers.
+
+Which copy passed? Switch between print and network at the same scale. See whether the connections help you find the answer.

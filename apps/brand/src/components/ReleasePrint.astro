@@ -1,0 +1,77 @@
+---
+/* A repeatable print. Only the labelled circles carry information. */
+import { evidence as words, paths } from "./release-evidence";
+const dots: { x: number; y: number; r: number }[] = words.map(({x,y,r}) => ({x,y,r}));
+let seed = 42;
+const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+for (let i = 0; i < 14000; i++) {
+  const x = Math.round(720 * random()), y = Math.round(720 * random());
+  const distance = Math.hypot(x-360,y-360);
+  const r = Math.min(30, Math.floor(2 + 29 * Math.exp(-i/1400)));
+  if (distance + r > 345 || distance - r < 130) continue;
+  if (dots.some(d => (x-d.x)**2 + (y-d.y)**2 < (r+d.r+2)**2)) continue;
+  dots.push({x,y,r});
+}
+// Pack a second, finer texture around the same eight anchors. Each new point
+// joins nearby points only, so there is no outline drawing the ring for us.
+const field = dots.slice(0,words.length).map((d,owner) => ({...d,r:d.r*.84,owner}));
+const clusters = words.map(() => [] as string[]);
+for (let i=0; i<3600; i++) {
+  const x = Math.round(random()*720), y = Math.round(random()*720);
+  const r = Math.round(1 + 12 * random() ** 5);
+  const distance = Math.hypot(x-360,y-360);
+  if (distance + r > 344 || distance - r < 122) continue;
+  if (field.some(d => (x-d.x)**2 + (y-d.y)**2 < (r+d.r+2)**2)) continue;
+  const gap = (d: typeof field[number]) => Math.hypot(x-d.x,y-d.y)-d.r;
+  const owner = field.slice(0,words.length).reduce((a,b) => gap(a)<gap(b) ? a : b).owner;
+  const peers = field.filter(d => d.owner===owner);
+  const nearest = peers.reduce((a,b) => gap(a)<gap(b) ? a : b);
+  for (const d of peers) {
+    if (d===nearest || gap(d)<42) clusters[owner].push(`M${x} ${y}L${d.x} ${d.y}`);
+  }
+  field.push({x,y,r,owner});
+}
+const notes = [
+  [134,250,"Run locally"], [586,250,"Check copy"],
+  [140,468,"Result"], [580,468,"Still open"],
+  [360,44,"Sample release"], [360,689,"Compare versions"],
+] as const;
+---
+<svg viewBox="0 0 720 720" role="img" aria-labelledby="print-title print-desc" class="release-print">
+  <title id="print-title">The brAInwav ring made of release notes</title>
+  <desc id="print-desc">Blue circles on the left show local checks passed. Outlined circles on the right show the installed build is untested. An orange question sits between them.</desc>
+  <g class="plain-dots">{dots.slice(words.length).map(({x,y,r}, i) =>
+    <circle cx={x} cy={y} r={r} class={x < 360 ? "local" : "installed"} fill-opacity={[.4,.7,1][i%3]} />)}
+  </g>
+  <g class="thread-print" aria-hidden="true">
+    {clusters.map((threads,index) => <g class="evidence-cloud" data-owner={words[index].id}>
+      <path d={threads.join("")} stroke="var(--bw-muted)" stroke-opacity=".24" stroke-width=".8" fill="none" />
+      {field.slice(words.length).filter(d => d.owner===index).map(({x,y,r},i) =>
+        <circle cx={x} cy={y} r={r} class={x < 360 ? "local" : "installed"} fill-opacity={[.55,.85,1][i%3]} stroke="var(--bw-bg)" />)}
+    </g>)}
+    <g fill="none" stroke-width="5">
+      {paths.map((route,side) => route.slice(1).map((to,i) => {
+        const start = words[route[i]], end = words[to];
+        return <path data-owner={end.id} d={`M${start.x} ${start.y}L${end.x} ${end.y}`} stroke={side ? "var(--bw-fg)" : "var(--bw-focus)"} stroke-dasharray={side ? "10 6" : undefined} />;
+      }))}
+    </g>
+    {notes.map(([x,y,label],i) =>
+      <text x={x} y={y} class:list={["thread-note",{"thread-caption":i>3}]} text-anchor="middle">{label}</text>)}
+  </g>
+  {words.map(({x,y,r,label,id}) =>
+    <g data-owner={id} data-side={x === 362 ? "both" : x > 360 ? "Installed" : "Local"} transform={`translate(${x} ${y})`}>
+      <circle r={r} class={x>400 || id==="decision" ? "open-proof" : "local"} />
+      <text text-anchor="middle" fill={x>400 || id==="decision" ? "var(--bw-fg)" : "var(--bw-bg)"} font-size={r > 80 ? 31 : 21}>
+        {label.split("|").map((line,n) => <tspan x="0" y={label.includes("|") ? (n-.5)*1.1+.33+"em" : ".33em"}>{line}</tspan>)}
+      </text>
+    </g>)}
+  <circle cx="360" cy="360" r="98" fill="var(--bw-action)" />
+  <text x="360" y="360" dy=".34em" text-anchor="middle" font-size="144" fill="var(--bw-on-action)" font-family="var(--bw-heading)">?</text>
+</svg>
+<style>
+  .release-print { display: block; width: 100%; font-family: var(--bw-sans); }
+  .local { fill: var(--bw-focus); }
+  .installed { fill: var(--bw-muted); }
+  .thread-note { font: 600 var(--bw-text-body) var(--bw-sans); fill: var(--bw-fg); stroke: var(--bw-bg); stroke-width: 7; stroke-linejoin: round; paint-order: stroke; }
+  .open-proof { fill: var(--bw-bg); stroke: var(--bw-fg); stroke-width: 3; }
+</style>
