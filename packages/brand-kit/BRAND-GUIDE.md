@@ -20,7 +20,20 @@ A developer can return after a week away and make the next decision without repl
 - **Quality.** Name the version, environment and check.
 - **Accessibility.** Use readable type and give every meaningful colour a label.
 
-**Personality**   Curious, precise, candid, patient, practical.
+### Personality
+Curious, precise, candid, patient, practical.
+
+Show competence by naming what you checked. Show sincerity by keeping the open question beside the result. Let the picture surprise the reader.
+
+| Trait | Show it | Avoid | Why |
+|---|---|---|---|
+| Curious | Follow the solid line back to the source. | Explore the network. | Naming the line helps the reader find the copy we tested. |
+| Precise | Local source v1.2.0. Installed version unknown. | Both copies are v1.2.0. | We only have a version number for the local source. |
+| Candid | Local checks passed. Installed build untested. | All checks passed. | Both results must survive a crop or a switch to greyscale. |
+| Patient | Couldn’t copy. Your settings are still here. Try again. | Something went wrong. Start again. | Keep the crop, settings and keyboard focus so a retry takes one step. |
+| Practical | Compare versions. If they match, test the installed build. If they differ, record both versions before repeating the check. | Done. | Even a matching version leaves a test to run. |
+
+Read [Ignyte on brand personality](https://www.ignytebrands.com/the-psychology-of-brand-personality/) for the link between how a brand looks and how it behaves.
 
 ## 02 / Positioning
 # A job worth putting our name to
@@ -89,6 +102,12 @@ Covers are one series, drawn with characters in Geist Mono. Keep the label top l
 Keep the four core colours first. Reserve the 2023 orange (#f5793b) for archived layouts. Use #fd7b33 for new work.
 
 See [every text colour on every surface](#colour-lab), measured in both themes.
+
+### What the colour asks you to do
+
+On a release screen, give Orange one job. Try it on the action, then the picture, then all three elements including the title. Keep the words, sizes and positions still. Ask which copy passed and what the reader would do next. Repeat in greyscale. Pair every status with words and a distinct shape. An untested build has no result yet.
+
+An orange serif wordmark can feel quite different from orange stencil lettering. Ask how the combination reads to this audience. Shade, neighbouring colours and culture all matter. See [Ignyte on colour in branding](https://www.ignytebrands.com/the-psychology-of-color-in-branding/).
 
 ### Pair by contrast
 <!-- from DESIGN.md: contrast -->
@@ -310,4 +329,4 @@ Colours, type and sizes are set in **DESIGN.md**; **tokens.css** is made from it
 ## 11 / Art Direction
 # One ring, two answers.
 
-Which copy passed? Switch between print and network at the same scale. See whether the connections help you find the answer.
+Which copy passed? Compare the same release with and without its connections. Trace each result back to the copy it describes.

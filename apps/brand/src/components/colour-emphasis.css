@@ -1,0 +1,28 @@
+#colour-emphasis > div:first-child p + p { margin-top: 16px; }
+.emphasis { min-width: 0; container-type: inline-size; }
+.emphasis-controls, .emphasis-controls .lab-choice { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.emphasis-controls { justify-content: space-between; margin-bottom: 16px; }
+.emphasis-controls .lab-choice > div { max-width: 100%; }
+.emphasis-release { display: grid; grid-template-columns: minmax(0,1fr); border: 1px solid var(--bw-line); background: var(--bw-surface); }
+.emphasis-release[data-grey="true"] { filter: grayscale(1); }
+.emphasis-picture { display: grid; place-items: center; background: var(--print-ground); }
+.emphasis-picture svg { display: block; width: min(100%,22rem); max-height: 14rem; }
+.emphasis-copy { display: grid; align-content: center; gap: 12px; padding: clamp(16px,4cqi,32px); }
+.emphasis-copy > span { font: var(--bw-text-label)/1.4 var(--bw-mono); color: var(--bw-muted); }
+.emphasis-copy h3 { font: var(--bw-heading-weight) var(--bw-text-h2)/1.1 var(--bw-heading); margin: 0 0 4px; }
+.emphasis-copy p { display: grid; gap: 8px; grid-template-columns: auto minmax(0,1fr); }
+.emphasis-copy p svg { width: 1.2em; height: 1.2em; margin-top: .15em; }
+.emphasis-release p { color: var(--bw-fg); line-height: 1.5; }
+#compare-versions { grid-column: 1 / -1; border-top: 1px solid var(--bw-line); padding: 20px clamp(16px,4cqi,32px); }
+#compare-versions p { max-width: 65ch; }
+#compare-versions p + p { margin-top: 8px; }
+#compare-versions[data-open="false"], #compare-versions strong { display: none; }
+@media (scripting: none) {
+  .emphasis-try, .emphasis-controls, .emphasis-copy button, .emphasis [data-slot="accordion"] { display: none; }
+  #compare-versions[data-open="false"], #compare-versions strong { display: block; }
+  #compare-versions strong { color: var(--bw-accent-text); margin-bottom: 8px; }
+}
+@container (min-width: 32rem) {
+  .emphasis-release { grid-template-columns: minmax(0,4fr) minmax(0,5fr); }
+  .emphasis-picture svg { max-height: none; }
+}

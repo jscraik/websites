@@ -1,0 +1,18 @@
+---
+// Project the same round section along a tilted ring, then print from back to front.
+// The inks change with the specimen. The shape and the camera stay put.
+const cosine = .68, sine = Math.sqrt(1 - cosine ** 2);
+const section = (angle: number) => {
+  const x = Math.cos(angle), y = Math.sin(angle) * cosine;
+  const matrix = [x, y, 0, sine, 102 * x, 102 * y].map(n => +n.toFixed(3));
+  return { depth: y, transform: `matrix(${matrix.join(" ")})` };
+};
+const count = 112;
+const rings = Array.from({ length: count }, (_, i) => section((i + .5) * 2 * Math.PI / count));
+rings.sort((a,b) => a.depth - b.depth);
+---
+<svg viewBox="0 0 320 280" aria-hidden="true" fill="var(--print-ground)" stroke="currentColor" stroke-width="2.6">
+  <g transform="translate(160 140) rotate(-32)">
+    {rings.map(ring => <circle r="43" transform={ring.transform} />)}
+  </g>
+</svg>
