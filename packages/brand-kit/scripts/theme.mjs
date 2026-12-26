@@ -5,6 +5,9 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { parse } from "yaml";
+import { channels, contrast } from "../lib/contrast.ts";
+
+export { contrast };
 
 const kit = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, kit), "utf8");
@@ -30,16 +33,6 @@ function hex(design, name) {
   if (!value) throw new Error(`DESIGN.md has no colour called ${name}`);
   const pointer = value.match(/^\{([\w-]+)\}$/);
   return pointer ? hex(design, pointer[1]) : value;
-}
-
-const channels = (value) => [1, 3, 5].map((i) => parseInt(value.slice(i, i + 2), 16));
-const luminance = (value) => channels(value).map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
-  .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
-
-export function contrast(a, b) {
-  const [high, low] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  // Rounded down, so 4.496 can never read as a passing 4.50.
-  return (Math.floor(((high + 0.05) / (low + 0.05)) * 100) / 100).toFixed(2);
 }
 
 function cmyk(value) {

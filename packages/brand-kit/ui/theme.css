@@ -93,9 +93,19 @@
 }
 
 /* Jamie's motion and text rules (DESIGN.md). */
-[data-slot="accordion-panel"] { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 160ms var(--bw-ease-out), visibility 160ms; }
-[data-state="open"] > [data-slot="accordion-panel"] { grid-template-rows: 1fr; visibility: visible; transition-duration: 200ms; }
+[data-slot="accordion-panel"] { display: grid; grid-template-rows: 0fr; visibility: hidden; }
+[data-state="open"] > [data-slot="accordion-panel"] { grid-template-rows: 1fr; visibility: visible; }
 [data-slot="accordion-panel"] > div { min-height: 0; overflow: hidden; }
+[data-slot="accordion-panel"] > div:focus-within { overflow: visible; }
+/* Keyboard users can Tab into the first action in the same frame as opening. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="accordion-item"]:not(:has(:focus-visible)) [data-slot="accordion-panel"] {
+    transition: grid-template-rows 160ms var(--bw-ease-out), visibility 0s 160ms;
+  }
+  [data-slot="accordion-item"]:not(:has(:focus-visible)) [data-state="open"] > [data-slot="accordion-panel"] {
+    transition: grid-template-rows 200ms var(--bw-ease-out);
+  }
+}
 [data-slot="item"] { transition-timing-function: ease; }
 /* In the order each component lists them: colour, background and shadow ease; the press uses ease-out. */
 [data-slot="button"], [data-slot="toggle"], [data-slot="toggle-group-item"] { transition-timing-function: ease, ease, ease, var(--bw-ease-out); }
@@ -128,9 +138,9 @@ img[data-waiting], astro-island[data-waiting] img {
 code, output, td, time { font-variant-numeric: tabular-nums !important; }
 .bw-reading :where(p, li) { max-width: 65ch; }
 
-/* Movement stops for people who ask for less of it. Fades and colour changes stay. */
+/* Fades and colour changes can stay. Inherited visibility must change immediately for Tab. */
 @media (prefers-reduced-motion: reduce) {
-  [data-slot], [data-slot] * { animation-duration: 1ms !important; transition-property: color, background-color, border-color, box-shadow, opacity, visibility !important; }
+  [data-slot], [data-slot] * { animation-duration: 1ms !important; transition-property: color, background-color, border-color, box-shadow, opacity !important; }
 }
 
 /* A page often gives every link one colour. A link that looks like a button keeps the button's own. */
