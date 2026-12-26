@@ -1,14 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join, normalize } from "node:path";
 import ts from "typescript";
-import {
-	MAX_FILE_LINES,
-	controlDepth,
-	functionComplexity,
-	functionSpan,
-	isFunctionLike,
-	physicalLines,
-} from "./lib/code-structure.mjs";
+import { structureFindings } from "./lib/code-structure.mjs";
 
 const entrypoint = "scripts/validate-content-source-boundary.mjs";
 const policy = "scripts/lib/content-source-policy.mjs";
@@ -24,7 +17,6 @@ const files = [
 	"scripts/lib/design-system-expectations.mjs",
 	"scripts/lib/design-system-surface-checks.mjs",
 ];
-const caps = { fileLines: MAX_FILE_LINES, functionLines: 15, nesting: 3, complexity: 10 };
 const allowedCliImports = new Set(["node:fs", "node:os", "node:path", policySpecifier]);
 const hostBindings = new Set(["process", "console", "require", "globalThis", "fetch", "eval", "Function"]);
 
@@ -97,42 +89,10 @@ function dependencyFinding(node, source) {
 	return undefined;
 }
 
-function checkFunction(node, source) {
-	const { line, lines } = functionSpan(node, source);
-	const measures = [
-		["function lines", lines, caps.functionLines],
-		["control-flow nesting", controlDepth(node), caps.nesting],
-		["complexity", functionComplexity(node), caps.complexity],
-	];
-	return measures
-		.filter(([, actual, max]) => actual > max)
-		.map(([label, actual, max]) => line + ": " + label + " " + actual + " exceeds " + max);
-}
-
-function checkNodes(source) {
-	const findings = [];
-	function visit(node) {
-		if (isFunctionLike(node) && node.body) findings.push(...checkFunction(node, source));
-		const dependency = dependencyFinding(node, source);
-		if (dependency) {
-			const line = source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1;
-			findings.push(line + ": " + dependency);
-		}
-		ts.forEachChild(node, visit);
-	}
-	ts.forEachChild(source, visit);
-	return findings;
-}
-
 function checkSource(source) {
-	const syntax = source.parseDiagnostics.map(
-		(diagnostic) => "TypeScript parser: " + ts.flattenDiagnosticMessageText(diagnostic.messageText, " "),
-	);
-	if (syntax.length > 0) return syntax;
-	const findings = [...moduleFindings(source), ...checkNodes(source)];
-	const lines = physicalLines(source.text);
-	if (lines > caps.fileLines) findings.push("file lines " + lines + " exceeds " + caps.fileLines);
-	return findings;
+	const findings = structureFindings(source, dependencyFinding);
+	if (source.parseDiagnostics.length) return findings;
+	return [...moduleFindings(source), ...findings];
 }
 
 function dependencySpecifier(node) {
