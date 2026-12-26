@@ -2,17 +2,23 @@
 import { chapter } from "../guide";
 import Page from "../components/Page.astro";
 import ArtStudy from "../components/ArtStudy";
+import PortraitLab from "../components/PortraitLab";
+import portrait from "../../../../public/jamie-profile-640.webp";
 import ReleasePrint from "../components/ReleasePrint.astro";
 import { evidence } from "../components/release-evidence";
-import { ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import "../components/chapter.css";
+import "../components/portrait-lab.css";
 const { title, body } = chapter("Art Direction");
 ---
 <Page title="Art Direction | brAInwav brand guide" here="/art-direction/">
   <main id="top" class="art-page">
     <header>
       <div><strong>11 / Art Direction</strong><h1>{title}</h1></div>
-      <Fragment set:html={body} />
+      <div>
+        <Fragment set:html={body} />
+        <a class="portrait-jump" href="#portrait-lab">Try the portrait laboratory <ArrowDown size={18} aria-hidden="true" /></a>
+      </div>
     </header>
     <ArtStudy client:seen><ReleasePrint /></ArtStudy>
     <style is:inline set:html={evidence.map(({id}) => `
@@ -26,6 +32,7 @@ const { title, body } = chapter("Art Direction");
       <div><h2>Give the detail a job</h2><p>Use the words from the work itself. Here, “passed” and “untested” belong to different copies. Keep each result beside the thing it describes.</p></div>
       <div><h2>Test the crop</h2><p>Show the whole ring on a cover. For a small space, crop to one group and put both results in the caption so the limit survives.</p></div>
     </section>
+    <PortraitLab client:seen src={portrait.src} />
     <a class="ch-next" href="/foundations/"><span>Interactive examples</span><strong>Foundations <ArrowRight aria-hidden="true" size={32} /></strong></a>
   </main>
 </Page>

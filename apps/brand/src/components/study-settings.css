@@ -1,0 +1,8 @@
+.study-copy { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 16px; }
+.study-values { display: grid; margin: 0; font-size: var(--bw-text-label); container: readout / inline-size; }
+.study-values > div { display: grid; grid-template-columns: minmax(0,2fr) minmax(0,3fr); gap: 12px; padding-block: 8px; border-top: 1px solid var(--bw-line); }
+.study-values dt { font-weight: 600; color: var(--bw-fg); }
+.study-values dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+@container readout (max-width: 17rem) {
+  .study-values > div { grid-template-columns: minmax(0,1fr); gap: 4px; }
+}
