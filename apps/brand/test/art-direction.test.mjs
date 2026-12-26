@@ -37,6 +37,8 @@ test("the texture cannot be selected as evidence, and the diagram has a plain te
   assert.ok(strokes.every(match => match[2] === match[1].split("-")[1]))
   assert.doesNotMatch(svg, /<g class="evidence-cloud"[^>]*data-owner|>\?<\/text>/)
   for (const link of links) assert.ok(svg.includes(link.label), link.label)
-  const key = html.match(/<figcaption class="art-key">([\s\S]*?)<\/figcaption>/)[1].replace(/<[^>]*>/g, "")
-  for (const label of [release.local, release.version, release.installed, "Version unknown"]) assert.ok(key.includes(label))
+  const key = html.match(/<figcaption class="art-key">([\s\S]*?)<\/figcaption>/)[1]
+  // React separates adjacent text nodes in its server output.
+  const results = Array.from(key.matchAll(/<p>(.*?)<\/p>/g), ([, text]) => text.replaceAll("<!-- -->", ""))
+  assert.deepEqual(results, [release.local + " on " + release.version + ".", release.installed + ". Version unknown."])
 })

@@ -50,11 +50,13 @@ test("every orange placement keeps both outcomes and exports only the settings t
 
 test("the handover and the two paths agree on the evidence and the next action", () => {
   const examples = purpose.match(/<dl class="traits">([\s\S]+?)<\/dl>/)[1]
-  const words = examples.replace(/<[^>]+>/g, "")
-  const names = [...examples.matchAll(/<dt>([^<]+)<\/dt>/g)].map(([, name]) => name)
-  assert.deepEqual(names, ["Curious", "Precise", "Candid", "Patient", "Practical"])
+  const traits = [...examples.matchAll(/<dt>([^<]+)<\/dt><dd><strong>([^<]+)<\/strong>/g)]
+  assert.deepEqual(traits.map(([, name]) => name), ["Curious", "Precise", "Candid", "Patient", "Practical"])
+  const wording = Object.fromEntries(traits.map(([, name, text]) => [name, text]))
+  assert.ok(wording.Precise.includes(release.version))
+  assert.equal(wording.Candid, release.local + ". " + release.installed + ".")
+  assert.equal(wording.Practical, release.action + ". " + release.instruction)
   for (const phrase of [release.local, release.version, release.installed, release.action, release.instruction]) {
-    assert.ok(words.includes(phrase), phrase)
     assert.ok(colour.includes(phrase), phrase)
   }
   assert.ok(purpose.includes('href="/colour/#colour-emphasis"') && colour.includes('id="colour-emphasis"'))
