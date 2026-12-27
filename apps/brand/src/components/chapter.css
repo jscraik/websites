@@ -176,18 +176,32 @@
 }
 /* Digital */
 /* A whole small site: the shared header and footer around a sample page. */
-.ch-site { display: grid; gap: 1.5rem; }
-.ch-site .choose { display: flex; flex-wrap: wrap; gap: 1rem 2rem; }
-.ch-site .site-stage { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; padding: clamp(1rem, 4vw, 3.5rem); background: var(--bw-ai-orange); }
-.ch-site .site-stage[data-for="jscraik"] { background: var(--bw-blue); }
-.ch-site .site-page { container-type: inline-size; width: 100%; background: var(--bg); box-shadow: var(--bw-shadow-floating); }
+.ch-site { container-type: inline-size; display: grid; gap: 1rem; }
+.ch-site .choose { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem 1.5rem; }
+.ch-part .ch-site .said { max-width: none; overflow-wrap: anywhere; font-size: var(--bw-text-label); }
+.ch-site .site-stage { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; background: var(--tile-2); }
+.ch-site .site-page { container-type: inline-size; width: 100%; background: var(--bg); border: 1px solid var(--line); }
 .ch-site .site-page[data-size="phone"] { width: min(100%, 24.375rem); }
 .ch-site [data-site="editorial"] { --bw-heading-weight: 400; }
-.ch-site .middle { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: end; gap: 1.5rem 2rem; min-height: 24rem; padding: 3rem clamp(24px, 5cqi, 64px); }
-.ch-site .middle strong { grid-column: 1 / -1; max-width: 12ch; font: var(--bw-heading-weight) clamp(var(--bw-text-h2), 7cqi, var(--bw-text-display)) / 1.04 var(--bw-heading); letter-spacing: -.02em; text-wrap: balance; }
-.ch-part .ch-site .said { color: var(--fg); }
-/* On a phone, the button moves below the words. */
-@container (max-width: 44rem) { .ch-site .middle { grid-template-columns: minmax(0, 1fr); justify-items: start; min-height: 21rem; } }
+.ch-site .middle { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.ch-site .site-copy { display: grid; justify-items: start; align-content: center; gap: 1.25rem; padding: clamp(1.5rem, 5cqi, 4rem); }
+.ch-site .middle strong { max-width: 14ch; font: var(--bw-heading-weight) clamp(var(--bw-text-h2), 6cqi, var(--bw-text-h1)) / 1.04 var(--bw-heading); letter-spacing: -.02em; text-wrap: balance; }
+.ch-site .site-art { display: grid; place-items: center; background: var(--bw-blue); }
+.ch-site [data-for="jscraik"] .site-art { background: var(--bw-ai-orange); }
+.ch-site .site-art img { display: block; width: 100%; height: clamp(10rem, 36cqi, 24rem); object-fit: contain; }
+@container (max-width: 38rem) {
+  .ch-site .middle { grid-template-columns: minmax(0, 1fr); }
+  .ch-site .site-copy { gap: 1rem; }
+}
+.ch-site .fit-label { display: none; }
+@container (max-width: 45rem) {
+  .ch-site .wide-label { display: none; }
+  .ch-site .fit-label { display: inline; }
+}
+@container (max-width: 28rem) {
+  .ch-site .sizes { display: none; }
+  .ch-site .site-page[data-size="phone"] { width: 100%; }
+}
 .ch-post { background: var(--tile); box-shadow: var(--bw-shadow-raised); }
 .ch-post .ch-making { position: relative; }
 .ch-making > div { position: absolute; inset: 0; }
@@ -209,7 +223,6 @@
 .ch .dg { margin: 0; }
 .ch-part .dg :is(.big, .name) { color: var(--fg); }
 /* A computer cannot be shown at its real shape on a phone, so there is no size to choose. */
-@media (max-width: 48rem) { .ch-site .sizes { display: none; } }
 /* Purpose */
 .ch-handoff { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); background: var(--bw-ai-orange); gap: 1.5rem; padding: clamp(1.25rem, 4vw, 3rem); }
 .ch-handoff figure { display: flex; flex-direction: column; gap: 1.5rem; margin: 0; padding: 1.5rem; border-radius: var(--bw-radius-card); background: var(--bw-paper); color: var(--bw-ink); box-shadow: var(--bw-shadow-raised); }

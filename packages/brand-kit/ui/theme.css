@@ -180,9 +180,11 @@ a[data-slot="button"][data-variant="destructive"] { color: var(--bw-white); }
   [data-slot="site-header"] [data-home] { min-height: 64px; border-bottom: 1px solid var(--bw-line); }
   [data-slot="site-header"] li:first-child { border-left: 0; }
   [data-slot="site-header"] li [data-slot="site-link"] { justify-content: center; min-height: 52px; padding: 8px 4px; font-size: var(--bw-text-label); text-align: center; }
+  [data-slot="site-footer"] ul { column-gap: 20px; }
+}
+@container (max-width: 30rem) {
   [data-slot="site-footer"] img[data-size="wide"] { display: none; }
   [data-slot="site-footer"] img[data-size="narrow"] { display: block; }
-  [data-slot="site-footer"] ul { column-gap: 20px; }
 }
 /* Windows high contrast removes the fill, so the page you are on gets a line instead. */
 @media (forced-colors: active) { [data-slot="site-header"] li [aria-current="page"] { text-decoration: underline; } }

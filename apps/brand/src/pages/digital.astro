@@ -22,7 +22,7 @@ if (!demo || !caption) throw new Error("The Digital chapter has changed shape; u
 const [whole, headline, text, action] = demo;
 const words = {
   brainwav: { headline, text, action },
-  jscraik: { headline: "When evidence goes stale.", text: "A changed Skill candidate should not inherit proof that no longer belongs to it.", action: "Read the case study" },
+  jscraik: { headline: "Which checks still count?", text: "I built SkillsProof to show which checks belong to this version and what still needs a test.", action: "Read the case study" },
 };
 const places = [["Website", "One action", "Put it beside the benefit.", "paper", "ink"], ["Social", "One picture", "Add a short caption and alt text.", "ink", "paper"], ["Email", "One next step", "Start with the outcome.", "ai-orange", "ink"]];
 ---
@@ -43,8 +43,8 @@ const places = [["Website", "One action", "Put it beside the benefit.", "paper",
 
     <section class="ch-part stacked" aria-labelledby="web-title">
       <div>
-        <h2 id="web-title">On a website</h2>
-        <p>Try the shared header and footer. The brainwav.io example is a proposal. Its pages, navigation and layout are still open.</p>
+        <h2 id="web-title">Try the site navigation</h2>
+        <p>Choose a site, then follow a link in the header or footer. Watch the current page change colour. The brainwav.io example is a proposal.</p>
       </div>
       <SiteDemo client:seen words={words} />
     </section>
