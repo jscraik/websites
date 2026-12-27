@@ -1,4 +1,4 @@
-/* Short lists that share the page's two columns: background, more work and writing. */
+/* Short lists that share the page's two columns: background and more work. */
 html.light-theme #main-content .home-index {
   display: grid;
   grid-template-columns: var(--home-columns);

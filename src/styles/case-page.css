@@ -61,7 +61,8 @@ html.light-theme #main-content .case-results {
   gap: 32px var(--home-column-gap);
   margin-top: 16px;
 
-  & figure { display: grid; grid-template-rows: auto 1fr; gap: 12px; min-width: 0; margin: 0; }
+  /* Both captions share a row, so the two panels start level even when one caption is longer. */
+  & figure { display: grid; grid-row: span 2; grid-template-rows: subgrid; gap: 12px; min-width: 0; margin: 0; }
   & figcaption { color: inherit; font: 400 1.125rem / 1.5 var(--bds-font-sans); text-wrap: pretty; }
   & strong { display: block; font-weight: 500; }
 }

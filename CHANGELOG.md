@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Match keyboard focus outlines on the light pages to the brand blue, and give selected text and the skip link clearer colours.
 - Make every link on the light pages respond when pressed, with a gentler version for people who ask for less motion.
 - Keep the home page cube stopped until someone presses its button, even if their motion setting changes.
+- Line up the before and after panels in the case studies.
 - Keep the light pages’ text clear of the notch when a phone is turned sideways.
 - Keep the light pages inside a phone screen when someone doubles their text size.
 - Shrink the SkillsProof picture without changing a pixel, and let browsers keep fonts and style files for a year.
