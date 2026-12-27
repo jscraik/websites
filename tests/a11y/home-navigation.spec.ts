@@ -69,3 +69,14 @@ test("homepage leads with Jamie and the block header reaches every main page", a
     await expect(page).toHaveURL(/\/$/);
   }
 });
+
+test("keyboard focus on the dark footer uses the light outline", async ({ page }) => {
+  await page.goto("/");
+  const link = page.locator(".block-footer a").first();
+  await link.focus();
+  await page.keyboard.press("Tab");
+  const focused = page.locator(".block-footer a:focus-visible");
+  await expect(focused).toHaveCSS("outline-color", "rgb(250, 250, 248)");
+  await expect(focused).toHaveCSS("outline-style", "solid");
+  await expect(focused).toHaveCSS("outline-width", "2px");
+});

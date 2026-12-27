@@ -117,7 +117,7 @@ html.editorial-theme.light-theme {
   text-decoration: none;
 }
 
-.block-footer a:focus-visible { outline: 2px solid var(--light-paper); outline-offset: 4px; }
+html.light-theme body .block-footer a:focus-visible { outline: 2px solid var(--light-paper); outline-offset: 4px; }
 
 @media (hover: hover) and (pointer: fine) {
   .block-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
