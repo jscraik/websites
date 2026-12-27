@@ -90,6 +90,10 @@ test("6b2c465: only web addresses are ever captured", () => {
   }));
 });
 
+// During a push from a linked worktree, Git sets GIT_DIR for every program it starts. The test below
+// makes its own repository, so without this it would change the real one's settings instead.
+for (const name of Object.keys(process.env)) if (name.startsWith("GIT_")) delete process.env[name];
+
 test("changed files with accents, spaces or quotes in their names still reach the checks", async () => {
   const { collectChangedPaths } = await import("./lib/changed-files.mjs");
   const { mkdtempSync, rmSync, writeFileSync } = await import("node:fs");
