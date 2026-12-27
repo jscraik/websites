@@ -201,8 +201,22 @@ module CircleCIDocs
     release = jobs.fetch('release-portfolio')
     assert(publish['filters'] == BRANCH_ONLY && release['filters'] == BRANCH_ONLY, 'Production requires main and excludes tags')
     assert(publish['requires'] == PUBLISH_REQUIRES, 'Production publisher must keep all success-only prerequisites')
-    assert(release['requires'] == ['publish-pages'], 'Release must depend on a successful publish')
+    verify_browser_gate(jobs)
     jobs
+  end
+
+  def self.verify_browser_gate(jobs)
+    approval = jobs.fetch('verify-live-pages')
+    assert(approval == { 'type' => 'approval', 'requires' => ['publish-pages'], 'filters' => BRANCH_ONLY },
+           'Browser sign-off must follow a successful main publish without production credentials')
+    required = jobs.fetch('release-portfolio').fetch('requires')
+    assert(required == %w[publish-pages verify-live-pages], 'Release requires publish and browser sign-off')
+    published = { 'publish-pages' => 'success' }
+    assert(!ready?(required, published), 'Release allows missing browser sign-off')
+    %w[on_hold canceled failed unauthorized].each do |status|
+      assert(!ready?(required, published.merge('verify-live-pages' => status)), "Release allows #{status} sign-off")
+    end
+    assert(ready?(required, published.merge('verify-live-pages' => 'success')), 'Release rejects browser sign-off')
   end
 
   def self.rehearse(config)

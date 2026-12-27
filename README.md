@@ -172,6 +172,10 @@ Playwright commands use .playwright-tmp/, .playwright-cache/, test-results/, and
 - Read AGENTS.md before agent-driven changes; it records repo-specific validation and evidence boundaries.
 - CircleCI is the hosted validation authority; its main-only Cloudflare Pages Direct Upload job publishes only after the required checks pass.
 
+After a production upload, CircleCI waits for [browser sign-off](./docs/decisions/2026-08-02-circleci-cloudflare-pages-direct-upload.md#browser-sign-off).
+Check the public homepage, Work and About against the workflow commit before
+approving `verify-live-pages`. The 15-minute uptime check starts after approval.
+
 ## CircleCI governance pilot
 
 CircleCI runs native risk and companion-document checks on pull requests. The native docs gate also runs on main and must succeed before production publication. The pull-request `brand-guide` job tests the private guide with `npm run test:brand`; it does not gate the portfolio release.

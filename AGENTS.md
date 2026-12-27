@@ -80,7 +80,7 @@ GitHub override: CONTRIBUTING.md | Defines portfolio branch naming, Harness chec
   `package.json`. Keep route-specific editorial spacing in
   `src/styles/route-rhythm.css`; no diagram generator is required.
 - `.circleci/config.yml` owns pull-request validation and the main-only
-  `pages-production` publication workflow; pair that contract with
+  `publish-pages` job in `pr-pipeline`. Pair that contract with
   `docs/decisions/2026-08-02-circleci-cloudflare-pages-direct-upload.md` and
   keep CircleCI context, Cloudflare custom-domain, and local artifact claims
   separate.
@@ -234,6 +234,12 @@ CircleCI runs `native-risk-policy-gate` on pull requests and `native-docs-gate`
 on pull requests and main. Production publication depends on successful native
 docs validation. The PR-only release rehearsal verifies this dependency without
 a production context.
+
+Keep Bot Fight Mode enabled. The publisher verifies the canonical Pages deployment.
+Before anyone approves `verify-live-pages`, check all three public routes in a
+fresh browser against the workflow SHA. Follow the
+[browser sign-off procedure](./docs/decisions/2026-08-02-circleci-cloudflare-pages-direct-upload.md#browser-sign-off).
+Keep browser evidence separate from the 15-minute uptime check.
 
 The separate advisory OSV job uses the root lockfile inventory in .osv-audit.json. The required typecheck status and production release prerequisites remain independent of that job.
 

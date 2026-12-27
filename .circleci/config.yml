@@ -368,18 +368,23 @@ jobs:
             node scripts/release-smoke.mjs stamp "$commit_hash"
             pages_domain="$(node scripts/release-smoke.mjs check-project)"
             export NO_COLOR=1
+            deployment_url() {
+              local url host id
+              url="$(sed -n 's/.*Deployment complete! Take a peek over at //p')"
+              host="${url#https://}"
+              id="${host%%.*}"
+              if [[ ! "$id" =~ ^[a-f0-9]{8}$ || "$url" != "https://$id.$pages_domain" || "$url" == "${2:-}" ]]; then
+                echo "Wrangler did not return the immutable $1 URL for this Pages project." >&2
+                return 1
+              fi
+              printf '%s\n' "$url"
+            }
             preview_output="$(npx --yes wrangler@4.69.0 pages deploy dist \
               --project-name="$CLOUDFLARE_PAGES_PROJECT" \
               --branch="release-preview-$commit_hash" \
               --commit-hash="$commit_hash" \
               --commit-message="CircleCI release preview $commit_hash")"
-            preview_url="$(printf '%s\n' "$preview_output" | sed -n 's/.*Deployment complete! Take a peek over at //p')"
-            preview_host="${preview_url#https://}"
-            preview_id="${preview_host%%.*}"
-            if [[ ! "$preview_id" =~ ^[a-f0-9]{8}$ || "$preview_url" != "https://$preview_id.$pages_domain" ]]; then
-              echo "Wrangler did not return the immutable preview URL for this Pages project." >&2
-              exit 1
-            fi
+            preview_url="$(printf '%s\n' "$preview_output" | deployment_url preview)"
             node scripts/release-smoke.mjs verify "$commit_hash" "$preview_url" 5
             circleci run release plan portfolio-production \
               --environment-name=production \
@@ -397,14 +402,15 @@ jobs:
               exit "$result"
             }
             trap report_release_failure ERR
-            npx --yes wrangler@4.69.0 pages deploy dist \
+            production_output="$(npx --yes wrangler@4.69.0 pages deploy dist \
               --project-name="$CLOUDFLARE_PAGES_PROJECT" \
               --branch=main \
               --commit-hash="$commit_hash" \
-              --commit-message="CircleCI main publish $commit_hash"
+              --commit-message="CircleCI main publish $commit_hash")"
             release_uploaded=1
             circleci run release update portfolio-production --status=running
-            node scripts/release-smoke.mjs verify "$commit_hash" https://jscraik.com 5
+            production_url="$(printf '%s\n' "$production_output" | deployment_url production "$preview_url")"
+            node scripts/release-smoke.mjs verify-production "$commit_hash" "$production_url" 5
             trap - ERR
 
   release-portfolio:
@@ -698,9 +704,19 @@ workflows:
               only: main
             tags:
               ignore: /.*/
+      - verify-live-pages:
+          type: approval
+          requires:
+            - publish-pages
+          filters:
+            branches:
+              only: main
+            tags:
+              ignore: /.*/
       - release-portfolio:
           requires:
             - publish-pages
+            - verify-live-pages
           filters:
             branches:
               only: main
