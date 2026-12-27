@@ -10,7 +10,7 @@ test.describe("portfolio interface contracts", () => {
     await expect(page.getByRole("link", { name: "Read the SkillsProof case study" })).toHaveAttribute("href", "/work/skillsbar/");
     // The brand guide is unpublished, so nothing may link to it.
     await expect(page.locator(".home-project--brand-guide a")).toHaveCount(0);
-    await expect(page.locator(".home-index h2")).toHaveText(["Before software", "More work"]);
+    await expect(page.locator(".home-index h2")).toHaveText(["More work"]);
     await expect(page.locator(".home-index").last().getByRole("link", { name: "CLI Tools" })).toBeVisible();
     await expect(page.locator("[data-entry]")).toHaveCount(0);
   });

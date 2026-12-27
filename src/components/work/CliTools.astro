@@ -59,8 +59,8 @@ const results = [
     </CaseSection>
 
     <CaseSection id="fault">
-      <h2 slot="heading" id="fault-title">A fault, and proof it’s fixed</h2>
-      <p>rSearch got this wrong. If you tried a download with a paper ID that wasn’t valid, it knew the download would fail but still reported success.</p>
+      <h2 slot="heading" id="fault-title">It called a failure a success</h2>
+      <p>If you tried a download in rSearch with a paper ID that wasn’t valid, it knew the download would fail but still reported success.</p>
       <p>Here is the same trial, run before and after the fix. An exit code is the number a tool gives other programs when it finishes. Zero means all is well.</p>
       <CaseResults slot="wide" results={results} />
     </CaseSection>

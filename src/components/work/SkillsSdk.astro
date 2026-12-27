@@ -54,7 +54,7 @@ const results = [
     </CaseSection>
 
     <CaseSection id="fault">
-      <h2 slot="heading" id="fault-title">A fault, and proof it’s fixed</h2>
+      <h2 slot="heading" id="fault-title">It passed a name that was too long</h2>
       <p>The rules for skills allow a name of up to 64 characters. In December 2026, Skills SDK didn’t check that. It passed skills that other tools could refuse.</p>
       <p>Here is the same skill, with a 65-character name, checked before and after the fix.</p>
       <CaseResults slot="wide" results={results} />

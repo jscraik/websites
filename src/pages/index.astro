@@ -4,7 +4,7 @@ import HomeIndex from "../components/HomeIndex.astro";
 import HomeOpening from "../components/HomeOpening.astro";
 import HomeProjects from "../components/HomeProjects.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { careerPath, homeProjects } from "../lib/home-opening";
+import { homeProjects } from "../lib/home-opening";
 import { smallerProjects, visibleProjects } from "../lib/work-list";
 import { publicProfile } from "../lib/public-profile";
 
@@ -17,7 +17,6 @@ const moreWork = smallerProjects(entries, projects.map(({ href }) => href));
   <div class="home-page">
     <HomeOpening />
     <HomeProjects projects={projects} />
-    <HomeIndex title="Before software" items={careerPath} more={{ href: "/now/", label: "Read my background" }} isOrdered />
     <HomeIndex title="More work" items={moreWork} more={{ href: "/proof/", label: "See all work" }} />
   </div>
 </BaseLayout>
