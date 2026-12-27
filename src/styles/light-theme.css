@@ -85,7 +85,8 @@ html.light-theme body .block-header li a[aria-current="page"]:focus-visible { ou
   font: 500 clamp(1.25rem, 2vw, 1.5rem) / 1.4 var(--bds-font-display);
 }
 
-.block-header li a[aria-current="page"] { background: var(--light-orange); font-weight: 500; }
+/* The weight stays the same, or the menu would shift from page to page. */
+.block-header li a[aria-current="page"] { background: var(--light-orange); }
 .block-header li a:not([aria-current]):active { background: var(--light-hover); }
 
 @media (hover: hover) and (pointer: fine) {

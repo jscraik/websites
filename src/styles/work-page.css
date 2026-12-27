@@ -35,6 +35,8 @@ html.light-theme #main-content .work-result {
     background: var(--light-ink);
     color: var(--light-paper);
     overflow-x: auto;
+    scrollbar-color: rgb(255 255 255 / 0.3) transparent;
+    scrollbar-width: thin;
   }
   & pre:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
   & code { padding: 0; background: none; color: inherit; font: 400 clamp(0.8125rem, 1.25vw, 1rem) / 1.65 var(--bds-font-mono); font-variant-ligatures: none; }
