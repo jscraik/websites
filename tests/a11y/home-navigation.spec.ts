@@ -29,8 +29,12 @@ test("the shared header reaches each destination and marks the current route", a
 test("the keyboard opens and returns focus to its trigger", async ({ page }) => {
   await preparePage(page, "/");
   const key = page.locator("#keyboard-switch");
+  const panel = page.locator("#instrument");
   await key.press("Enter");
   await expect(key).toHaveAttribute("aria-expanded", "true");
+  await expect(panel).toBeVisible();
   await page.keyboard.press("Escape");
+  await expect(key).toHaveAttribute("aria-expanded", "false");
+  await expect(panel).toBeHidden();
   await expect(key).toBeFocused();
 });
