@@ -51,10 +51,10 @@ test.describe("portfolio interface contracts", () => {
       "summary_large_image"
     );
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
-      "content", "https://jscraik.com/jamie-profile-640.webp"
+      "content", "https://jscraik.com/social/jamie-scott-craik.jpg"
     );
     await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute(
-      "content", "Portrait of Jamie Scott Craik"
+      "content", "Jamie Scott Craik. I find why developer tools fail and prove it."
     );
     await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute(
       "content",

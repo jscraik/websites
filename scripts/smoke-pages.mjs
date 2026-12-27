@@ -5,7 +5,7 @@ const pages = [
   {
     route: "/",
     file: "index.html",
-    includes: ["Jamie Scott Craik", "Career-switching into professional software development", "SkillsProof", "Skills SDK", "/work/skillsbar/", "/work/skills-sdk/", "/personal/jamie-developer.webp", "Read the SkillsProof case study", "Brand guide"]
+    includes: ["Jamie Scott Craik", "I find why developer tools fail and prove it, then check", "SkillsProof", "Skills SDK", "/work/skillsbar/", "/work/skills-sdk/", "/personal/jamie-developer.webp", "Read the SkillsProof case study", "Brand guide"]
   },
   {
     route: "/404",

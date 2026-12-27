@@ -1,6 +1,6 @@
 export const publicProfile = {
   summary:
-    "Career-switching into professional software development through independent, source-backed products and developer tools.",
+    "I find why developer tools fail and prove it, then check that the fix really worked. Moving into software development after 22 years in the Army.",
   background: {
     service: "22 years in the British Army"
   },
