@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { usesClass } from "./lib/astro-classes.mjs";
+import { classSelector, usesClass } from "./lib/astro-classes.mjs";
 
 const packageJson = JSON.parse(readFileSync("package.json", "utf8"));
 const cssPath = "src/styles/global.css";
@@ -72,6 +72,10 @@ for (const markup of [
   assert.ok(usesClass(markup, "work-carousel"), `the class check must reject ${markup}`);
 }
 assert.equal(usesClass('<div class="work-carousels" data-kind="work-carousel">', "work-carousel"), false, "the class check must read whole class names only");
+for (const rule of [".work-carousel {}", ".work-carousel__track {}", ".work-carousel--wide:hover {}"]) {
+  assert.match(rule, classSelector("work-carousel"), `the selector check must reject ${rule}`);
+}
+assert.doesNotMatch(".work-carousels {} .work-carousel-old {}", classSelector("work-carousel"), "the selector check must read whole class names only");
 
 for (const className of [
   "blog-preview__image",
@@ -108,7 +112,7 @@ for (const className of [
   "carousel-controls",
   "case-hero-art",
 ]) {
-  const selector = new RegExp(`\\.${className}\\b`);
+  const selector = classSelector(className);
   assert.doesNotMatch(css, selector, `${className} must stay removed from the global stylesheet`);
   for (const { path, text } of astroFiles) {
     assert.doesNotMatch(text, selector, `${className} must not be styled in src/${path}`);

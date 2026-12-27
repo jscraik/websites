@@ -32,3 +32,8 @@ export function usesClass(source, className) {
   return [...astroClassNames(source)].some((name) =>
     name === className || name.startsWith(`${className}__`) || name.startsWith(`${className}--`));
 }
+
+/** Matches the class in a stylesheet, with its __part and --variant names. */
+export function classSelector(className) {
+  return new RegExp(`\\.${className}(?:__|--|(?![\\w-]))`);
+}
