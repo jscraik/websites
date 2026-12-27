@@ -54,19 +54,31 @@ function poster(dark: boolean) {
   </main>
 </Page>
 <style is:global>
-  .art-page { color: var(--bw-fg); background: var(--bw-bg); overflow-wrap: anywhere; container: artwork / inline-size; }
+  .art-page {
+    --study-columns: minmax(0, 3fr) minmax(23rem, 2fr);
+    --study-pad: clamp(1.5rem, 2.5vw, 3rem);
+    --study-view: calc(100svh - var(--guide-header-edge));
+    color: var(--bw-fg);
+    background: var(--bw-bg);
+    overflow-wrap: anywhere;
+    container: artwork / inline-size;
+  }
+  /* Leave the whole keyboard focus ring below the sticky header. */
+  .art-page :where(button, [role="slider"]) { scroll-margin-block: .5rem; }
   .art-page :is(header,.art-study,.art-rules) { display: grid; border-bottom: 1px solid var(--bw-line); }
-  .art-page header, .art-rules > div { padding: clamp(24px,4vw,64px); }
+  .art-page header, .art-rules > div { padding: var(--study-pad); }
+  .art-page h1, .art-page h2 { text-wrap: balance; }
+  .art-rules > div + div { border-block-start: 1px solid var(--bw-line); }
   .art-page header { gap: 16px; align-items: end; }
-  .art-links { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
+  .art-links { display: flex; flex-wrap: wrap; column-gap: 1.5rem; margin-block-start: .5rem; }
   .art-page h1 { margin: 16px 0 0; font: var(--bw-heading-weight) var(--bw-text-h1)/1 var(--bw-heading); letter-spacing: -.02em; }
   .art-page h2 { margin: 0 0 12px; font: var(--bw-heading-weight) var(--bw-text-h2)/1.1 var(--bw-heading); }
   .art-page p { margin: 0; max-width: 45ch; line-height: 1.55; }
   .art-figure { margin: 0; min-width: 0; align-self: start; }
   .art-print { overflow: hidden; display: grid; place-items: center; padding: 16px; container-type: inline-size; }
-  .art-key { padding: 12px clamp(16px,3vw,48px); border-top: 1px solid var(--bw-line); }
-  .art-key > div { margin-top: 8px; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap: 8px 24px; }
-  .art-key p { display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: baseline; }
+  .art-key { padding: 12px var(--study-pad); border-top: 1px solid var(--bw-line); }
+  .art-key > div { margin-top: 8px; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,11rem),1fr)); gap: 8px 16px; }
+  .art-key p { display: grid; grid-template-columns: 24px 1fr; gap: 8px; align-items: baseline; text-wrap: pretty; }
   .art-key p::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--bw-focus); }
   .art-key p + p::before { background: transparent; border: 2px solid var(--bw-fg); }
   .art-key [data-linked="true"] p::before { width: 100%; height: 0; background: none; border: none; border-top: 3px solid var(--bw-focus); border-radius: 0; transform: translateY(-.25em); }
@@ -77,11 +89,18 @@ function poster(dark: boolean) {
   .art-print:not([data-view="Whole"]) [data-side="both"] text,
   .art-print[data-view="Local"] [data-side="Installed"] text,
   .art-print[data-view="Installed"] [data-side="Local"] text { opacity: 0; }
-  .art-tools, .art-controls { display: grid; min-width: 0; align-content: start; gap: 12px; padding: 16px 4vw; background: var(--bw-surface-2); }
-  .art-tools { grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr)); }
+  .art-tools, .art-controls {
+    display: grid;
+    min-width: 0;
+    align-content: start;
+    gap: 16px;
+    padding: 16px var(--study-pad);
+    background: var(--bw-bg);
+  }
+  .art-tools { grid-template-columns: repeat(auto-fit,minmax(min(100%,19rem),1fr)); }
   .art-mode, .art-trace > div { display: flex; align-items: end; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
-  .art-trace { display: grid; grid-template-columns: minmax(0,1fr); }
-  .art-reading { border-top: 1px solid var(--bw-line); padding-top: 12px; }
+  .art-trace { display: grid; width: min(100%, 22rem); grid-template-columns: minmax(0,1fr); }
+  .art-reading { border-top: 1px solid var(--bw-line); padding-top: 16px; }
   .art-reading .art-note { margin-bottom: 12px; }
   .art-reading p + p { margin-top: 12px; }
   .art-print .trace-halo, .art-print [data-caption], .art-print[data-stop] .print-question { visibility: hidden; }
@@ -107,23 +126,58 @@ function poster(dark: boolean) {
   @container (max-width: 540px) {
     .art-print .thread-note { display: none; }
   }
-  @container (max-width: 440px) {
+  @container (max-width: 390px) {
     .art-print[data-view="Whole"] :is([data-owner="passed"],[data-owner="untested"]) text { display: none; }
     .art-print[data-view="Whole"] .compact-result { display: block; }
     .art-print[data-view="Whole"] [data-side] text { scale: 1; }
     .art-print[data-view="Whole"] [data-side]:not(:is([data-owner="checks"],[data-owner="build"])) text { scale: 1.12; }
   }
-  @container artwork (min-width: 52rem) {
-    .art-page :is(header,.art-study) { grid-template-columns: minmax(0,3fr) minmax(0,2fr); }
+  @container artwork (min-width: 44rem) {
+    .art-page :is(header,.art-study) { grid-template-columns: var(--study-columns); }
+    .art-page header { gap: 0; padding: 0; align-items: center; }
+    .art-page header > div { padding: var(--study-pad); }
+    .art-page header > div:first-child { padding-inline-start: clamp(24px, 4vw, 64px); }
+    .art-page h1 { max-inline-size: 13ch; }
     .art-study { grid-template-rows: auto 1fr; }
-    .art-figure { grid-area: 1 / 1 / 3 / 2; }
-    .art-tools, .art-controls { grid-template-columns: minmax(0,1fr); padding: clamp(24px,4vw,64px) clamp(24px,3vw,64px); gap: 20px; }
-    .art-tools { padding-bottom: 20px; }
+    .art-figure { grid-area: 1 / 1 / 3 / 2; align-self: stretch; display: grid; grid-template-rows: auto 1fr; border-inline-end: 1px solid var(--bw-line); }
+    .art-tools, .art-controls { grid-template-columns: minmax(0,1fr); padding: var(--study-pad); }
+    .art-tools { padding-bottom: 16px; }
     .art-controls { padding-top: 0; }
-    .art-reading { min-height: 13rem; padding-top: 20px; }
-    .art-key { padding-block: 16px 24px; }
+    .art-reading { min-block-size: 12rem; }
+    .art-key { grid-row: 2; padding-block: 16px; }
     .art-rules { grid-template-columns: repeat(3,minmax(0,1fr)); }
-    .art-rules > div + div { border-left: 1px solid var(--bw-line); }
+    .art-rules > div + div { border-block-start: 0; border-inline-start: 1px solid var(--bw-line); }
+  }
+  @container artwork (width < 44rem) {
+    /* Keep the picture next to the step button. Leave room for the step below. */
+    .art-figure { display: grid; grid-template-columns: minmax(0,1fr); border-block: 1px solid var(--bw-line); }
+    .art-key { border-top: none; border-bottom: 1px solid var(--bw-line); }
+    .art-key p { font-size: var(--bw-text-label); }
+    .art-print {
+      --diameter: max(min(16rem, var(--study-view) - 6rem), var(--study-view) * .44);
+      scroll-margin-block-end: max(0px, var(--study-view) - var(--diameter) - 2rem);
+    }
+    .art-print svg { max-inline-size: min(100%, var(--diameter)); }
+    .art-controls { padding-block: .5rem var(--study-pad); gap: .5rem; }
+    .art-reading { padding-block-start: .5rem; }
+    .art-reading .art-note, .art-reading h2 { margin-bottom: .5rem; }
+    .art-trace { width: 100%; }
+  }
+  @media (max-height: 32rem) {
+    @container artwork (min-width: 34rem) {
+      /* On a short screen, keep the next action level with the drawing. */
+      .art-page .art-study { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; --study-pad: 1rem; }
+      .art-tools { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid var(--bw-line); }
+      .art-figure { grid-area: 2 / 1; border-block: none; border-inline-end: 1px solid var(--bw-line); }
+      .art-key { grid-row: 2; border-block-start: 1px solid var(--bw-line); border-block-end: none; }
+      .art-print { padding: 8px; scroll-margin-block-end: 0; }
+      .art-print svg { max-inline-size: min(100%, var(--study-view) - 1rem); }
+      .art-controls { padding-block-start: .5rem; gap: .5rem; }
+      .art-reading { padding-block-start: .25rem; min-block-size: 0; }
+      .art-reading .art-note, .art-reading h2 { margin-bottom: .25rem; }
+      .art-reading .art-note span { display: none; }
+      .art-reading p { line-height: 1.4; }
+    }
   }
   @media (prefers-reduced-motion: no-preference) {
     .art-print svg { transition: transform 240ms ease-in-out; }
