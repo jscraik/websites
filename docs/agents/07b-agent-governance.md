@@ -206,8 +206,8 @@ The native docs pilot checks companion documents, metadata, lifecycle and policy
 
 ## Brand workspace dependencies
 
-The brand guide workspace adds React, Tailwind CSS and shadcn/ui support. The
-portfolio build does not consume them. After changing these packages or the
+The guide and portfolio share React, Tailwind CSS and shadcn/ui controls.
+Keep guide pages and lab captures out of the portfolio release. After changing these packages or the
 SVGO override pins, run `npm run test:brand`, `npm run build` and both
 dependency audits. When the lockfile changes, also run `npm run build:all`,
 as described in "Local brand preview".

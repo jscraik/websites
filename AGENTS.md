@@ -13,9 +13,10 @@ Use root npm workspaces for the private guide in `apps/brand` and draft assets i
 
 Before any brand or studio design work, open
 `packages/brand-kit/taste/style-at-a-glance.png` and look at it, then read
-`packages/brand-kit/DESIGN.md`. The
-guide uses React and Tailwind for the shared shadcn/ui copies in
-`packages/brand-kit/ui`; the published portfolio does not consume them. After
+`packages/brand-kit/DESIGN.md`. The guide and public portfolio share the React
+and Tailwind shadcn/ui components in `packages/brand-kit/ui`. The portfolio
+renderer may bundle these components, theme styles and selected artwork.
+Keep guide routes, lab captures and private design notes out of root `dist/`. After
 editing a brand or studio screen, run `npm run brand:check` and follow each message.
 Claude Code runs it after every edit through `.claude/settings.json`. Never add to
 `packages/brand-kit/scripts/styles-baseline.json` to make a new problem pass.

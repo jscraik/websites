@@ -10,6 +10,8 @@ The root dev dependencies include `@shadcn/lint` and Oxlint for the private guid
 
 The repository root owns the portfolio and the single npm lockfile. The private Astro preview in `apps/brand` consumes `@brainwav/brand-kit` from `packages/brand-kit`. Run `npm run test:brand` for its built output. Only root `dist/` belongs to the portfolio release.
 
+The public renderer in `scripts/portfolio/site/build.mjs` compiles the shared theme and uses `scripts/portfolio/site/kit-server.tsx` for the static header, footer and buttons. `scripts/portfolio/site/kit-live.tsx` mounts interactive controls from the same `packages/brand-kit/ui` components. Share those inputs without copying the private guide build, lab captures or taste library into the release. Check the rendered shell through its `site-header` and `site-footer` data slots.
+
 ## Read Before Changing Shared Workflow
 
 1. Read `AGENTS.md`, `package.json`, and the specific script you intend to change.

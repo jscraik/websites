@@ -16,10 +16,10 @@ test.describe("navigation without JavaScript", () => {
 
   test("About, browser Back, and the primary project remain reachable", async ({ page }) => {
     await page.goto("/");
-    const start = page.getByRole("link", { name: "Read the SkillsProof case study" });
+    const start = page.getByRole("link", { name: "SkillsProof case study" });
     await expect(start).toHaveAttribute("href", "/work/skillsbar/");
 
-    await page.locator('.block-header a[href="/now/"]').click();
+    await page.locator('header[data-slot="site-header"] a[href="/now/"]').click();
     await expect(page).toHaveURL(/\/now\/$/);
     await expect(page.locator("main h1")).toBeVisible();
 
