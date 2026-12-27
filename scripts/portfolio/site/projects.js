@@ -45,3 +45,13 @@ function bindDemo(panel,project){
  };
 }
 export { cover, projectCard, demoPage, bindDemo };
+
+export function bindComparison(reading){
+ const pair=reading.querySelector('.case-results');
+ reading.querySelector('.compare-head').addEventListener('click',e=>{
+   const key=e.target.closest('button[data-compare]');
+   if(!key)return;
+   pair.dataset.display=key.dataset.compare;
+   Array.from(pair.children).forEach((item,i)=>item.hidden=key.dataset.compare!=='0'&&(+key.dataset.compare)!==(i+1));
+ });
+}

@@ -4,12 +4,12 @@ import {angle,byKey,quarter,destination,pick,sequence,settle,slice} from './turn
 import {makePlayer} from './puzzle-player.js';
 import {home} from '../../../packages/brand-kit/cube.ts';
 
-function project(x,y,z){
+function project(x,y,z,fit=1){
  const a=x*Math.cos(home.yaw)+z*Math.sin(home.yaw);
  const b=-x*Math.sin(home.yaw)+z*Math.cos(home.yaw);
  const h=y*Math.cos(home.pitch)-b*Math.sin(home.pitch);
  const w=12.26-y*Math.sin(home.pitch)-b*Math.cos(home.pitch);
- return [(1.01+a*5.378/w)/2,(.9-h*5.378*1480/1400/w)/2];
+ return [(1.01+a*5.378*fit/w)/2,(1-.1*fit-h*5.378*fit*1480/1400/w)/2];
 }
 test('Each of the 27 visible squares turns the row and column under the finger',()=>{
  for(const x of [-1,0,1])for(const y of [-1,0,1]){
@@ -24,6 +24,19 @@ test('Each of the 27 visible squares turns the row and column under the finger',
   assert.deepEqual(slice(top,true),[0,x,1]);
  }
  assert.equal(pick(home,0,.99),null);
+});
+test('A press during a fitted turn uses the camera from the last visible frame',()=>{
+ let fit=.82;
+ const player=makePlayer({draw:()=>fit},home,()=>false,()=>{},()=>{});
+ player.visible=true;
+ player.draw();
+ const pos=project(.53,.53,1.5,fit);
+ fit=1;
+ const hit=pick(home,...pos,player.fit);
+ assert.deepEqual(slice(hit,true),[0,1,1]);
+ assert.deepEqual(slice(hit,false),[1,1,1]);
+ player.draw();
+ assert.equal(player.fit,1);
 });
 test('A slow nudge springs back. A deliberate drag or short flick locks onto a quarter turn',()=>{
  assert.equal(angle(36,100),1);

@@ -5,7 +5,7 @@ import {previewCube} from './cube-preview.js';
 import {bindPuzzle} from './puzzle.js';
 import {projectMarkup} from './classic.js';
 import {work,contact,socials} from './projects-data.js';
-import {demoPage,bindDemo,activate} from './projects.js';
+import {demoPage,bindDemo,activate,bindComparison} from './projects.js';
 import {studyMarkup,bindStudy} from './guide.js';
 let createDevice;
 import {mountControls,mountInspector,setPick} from './kit-live.tsx';
@@ -40,13 +40,7 @@ if(inline){
  mountControls(reading);
  const controller=new AbortController();
  activate(inline,work[Number(inline.dataset.inline)],controller.signal);
- const pair=reading.querySelector('.case-results');
- reading.querySelector('.compare-head').addEventListener('click',e=>{
-   const key=e.target.closest('button[data-compare]');
-   if(!key)return;
-   pair.dataset.display=key.dataset.compare;
-   Array.from(pair.children).forEach((item,i)=>item.hidden=key.dataset.compare!=='0'&&(+key.dataset.compare)!==(i+1));
- });
+ bindComparison(reading);
 }
 if(get('action-title'))mountInspector(document.querySelector('.full-demo'));
 document.body.classList.add('enhanced');

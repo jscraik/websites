@@ -26,7 +26,7 @@ class PuzzleInput {
   if(e.button!==0||!e.isPrimary||this.hand)return;
   this.suppress=false;
   const r=this.canvas.getBoundingClientRect();
-  const hit=pick(this.view,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);
+  const hit=pick(this.view,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height,this.game.fit);
   if(!hit)return;
   if(e.isTrusted)this.button.setPointerCapture(e.pointerId);
   this.hand={hit,id:e.pointerId,x:e.clientX,y:e.clientY,width:r.width,t:e.timeStamp,dist:0,velocity:0};

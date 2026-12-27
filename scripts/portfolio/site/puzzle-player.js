@@ -25,7 +25,7 @@ class TurnPlayer {
  }
 
  draw(){
-  if(this.visible)this.cube.draw(this.view,this.turn||undefined);
+  if(this.visible)this.fit=this.cube.draw(this.view,this.turn||undefined);
  }
 
  get state(){

@@ -14,9 +14,11 @@ function world([x,y,z],{yaw,pitch}){
 }
 // Invert the brand-kit cube.ts camera to pick the visible tile, not a screen third.
 // The view is fixed while picking. Only the front, top and right can face the reader.
-export function pick(view,u,v){
+export function pick(view,u,v,fit=1){
  const eye=world([0,0,12.26],view);
- const ray=world([(2*u-1.01)/5.378,(.9-2*v)/(5.378*1480/1400),-1],view);
+ // The shader scales the lens and vertical offset together. Its horizontal offset stays fixed.
+ const lens=5.378*fit;
+ const ray=world([(2*u-1.01)/lens,(1-.1*fit-2*v)/(lens*1480/1400),-1],view);
  const hits=eye.map((p,i)=>(1.5-p)/ray[i]);
  const t=Math.max(...hits);
  const point=eye.map((p,i)=>p+t*ray[i]);
