@@ -19,7 +19,7 @@ html.light-theme #main-content .home-page {
     text-wrap: balance;
     overflow-wrap: break-word;
   }
-  & h2 { font-size: clamp(2rem, 3.6vw, 2.75rem); line-height: 1.08; }
+  & h2 { font-size: clamp(2rem, 3.6vw, 2.75rem); line-height: 1.1; }
   & p { max-width: 32em; text-wrap: pretty; }
   & :where(img) { display: block; max-width: 100%; height: auto; border: 0; border-radius: 0; box-shadow: none; }
   & img[data-cutout] { outline: 0; }
@@ -34,7 +34,7 @@ html.light-theme #main-content .home-opening {
   column-gap: var(--home-column-gap);
   align-items: end;
 
-  & h1 { max-width: none; font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 1.04; hyphens: auto; hyphenate-limit-chars: 14 5 5; }
+  & h1 { max-width: none; font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 1.1; hyphens: auto; hyphenate-limit-chars: 14 5 5; }
 }
 
 html.light-theme #main-content .home-opening__words {

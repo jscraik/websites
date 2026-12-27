@@ -56,12 +56,12 @@
   --bds-color-error-on-dark: var(--bds-color-error);
   --bds-color-error-on-light: var(--bds-color-error-ink);
 
-  --bds-font-display: Newsreader, Georgia, serif;
+  --bds-font-display: Newsreader, "Newsreader fallback", Georgia, serif;
   /* Compatibility-only alias for legacy Jose-derived surfaces. */
   --bds-font-display-compat: Newsreader, "Iowan Old Style", Georgia, serif;
-  --bds-font-sans: Geist, Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --bds-font-sans: Geist, "Geist fallback", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --bds-font-body: var(--bds-font-sans);
-  --bds-font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --bds-font-mono: "Geist Mono", "Geist Mono fallback", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --bds-type-display-xl-size: clamp(4.5rem, 8vw, 5.5rem);
   --bds-type-display-xl-line-height: 0.95;

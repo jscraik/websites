@@ -93,9 +93,8 @@ test.describe("portfolio interface contracts", () => {
       expect(contract.copyFound, `${route.path}: editorial copy selector`).toBe(true);
       expect(contract.textWrap, `${route.path}: editorial copy wrapping`).toBe("pretty");
       expect(contract.preloads, `${route.path}: critical font preloads`).toEqual([
-        "/brand/fonts/geist-variable.woff2",
-        "/brand/fonts/geist-mono-variable.woff2",
-        "/brand/fonts/newsreader-variable.woff2"
+        "/brand/fonts/geist-core.woff2",
+        "/brand/fonts/newsreader-core.woff2"
       ]);
     }
   });

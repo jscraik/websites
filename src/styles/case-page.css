@@ -11,7 +11,7 @@ html.light-theme #main-content .case-opening {
   align-items: center;
   gap: 40px var(--home-column-gap);
 
-  & h1 { font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 1.04; }
+  & h1 { font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 1.1; }
   & dl { display: grid; gap: 16px; margin-top: 8px; }
 }
 
@@ -63,7 +63,7 @@ html.light-theme #main-content .case-results {
   margin-top: 16px;
 
   & figure { display: grid; grid-template-rows: auto 1fr; gap: 12px; min-width: 0; margin: 0; }
-  & figcaption { color: inherit; font: 400 1.125rem / 1.5 var(--bds-font-sans); }
+  & figcaption { color: inherit; font: 400 1.125rem / 1.5 var(--bds-font-sans); text-wrap: pretty; }
   & strong { display: block; font-weight: 500; }
 }
 

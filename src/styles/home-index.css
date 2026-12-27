@@ -10,7 +10,7 @@ html.light-theme #main-content .home-index {
   & li p { margin-top: 4px; }
   & li span { color: var(--editorial-muted); font-size: 1rem; }
   /* The padding makes a 44px target without moving the text. */
-  & h3 a { display: inline-block; margin-block: -7px; padding-block: 7px; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--light-line); text-underline-offset: 0.2em; }
+  & h3 a { display: inline-block; margin-block: -7px; padding-block: 7px; color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-decoration-color: color-mix(in oklch, currentColor 45%, transparent); text-underline-offset: 0.2em; }
 }
 
 html.light-theme #main-content .home-index__intro {

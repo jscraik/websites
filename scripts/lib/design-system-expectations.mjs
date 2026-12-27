@@ -75,8 +75,8 @@ export const legacyColorAliases = [
 
 export const expectedFontFamilies = {
   display: 'Newsreader, "Iowan Old Style", Georgia, serif',
-  sans: 'Geist, Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-  mono: '"Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace'
+  sans: 'Geist, "Geist fallback", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+  mono: '"Geist Mono", "Geist Mono fallback", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace'
 };
 
 export const expectedSpacing = {
