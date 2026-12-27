@@ -1,0 +1,130 @@
+/* The light brand theme from packages/brand-kit/DESIGN.md, plus its Blocks header.
+   Pages opt in with <BaseLayout theme="light">; the rest keep the charcoal theme. */
+html.editorial-theme.light-theme {
+  --light-paper: #fafaf8;
+  --light-ink: #141414;
+  --light-orange: #fd7b33;
+  --light-blue: #2da8ff;
+  --light-hover: #f0f0ed;
+  --light-line: rgb(20 20 20 / 0.12);
+
+  color-scheme: light;
+  --editorial-canvas: var(--light-paper);
+  --editorial-surface: #fff;
+  --editorial-title: var(--light-ink);
+  --editorial-body: var(--light-ink);
+  --editorial-muted: #4a4a4a;
+  --editorial-blue: #005f99;
+  --editorial-clay: #9a4208;
+  --editorial-feature: var(--light-orange);
+  --bds-color-portfolio-border: var(--light-line);
+  --bds-type-display-xl-weight: 400;
+  --bds-type-display-lg-weight: 400;
+}
+
+/* Header: the name starts on the page's left column and the menu on its right one.
+   The page you are on keeps the solid orange block. */
+.block-header {
+  background: var(--light-paper);
+  color: var(--light-ink);
+  font: 400 1rem / 1.4 var(--bds-font-sans);
+}
+
+.block-header__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(32px, 6vw, 88px);
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 16px clamp(24px, 5vw, 64px);
+}
+
+.block-header ul {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 -14px;
+  padding: 0;
+  list-style: none;
+}
+
+.block-header li { margin: 0; }
+
+.block-header a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 8px 14px;
+  color: inherit;
+  text-decoration: none;
+  touch-action: manipulation;
+  transition: background-color 150ms ease;
+}
+
+.block-header a:focus-visible { outline: 2px solid var(--light-ink); outline-offset: -2px; }
+
+.block-header a.block-header__home {
+  justify-self: start;
+  padding-inline: 0;
+  font: 500 clamp(1.25rem, 2vw, 1.5rem) / 1.4 var(--bds-font-display);
+}
+
+.block-header li a[aria-current="page"] { background: var(--light-orange); font-weight: 500; }
+.block-header li a:not([aria-current]):active { background: var(--light-hover); }
+
+@media (hover: hover) and (pointer: fine) {
+  .block-header li a:not([aria-current]):hover { background: var(--light-hover); }
+}
+
+@media (max-width: 719px) {
+  .block-header__inner { grid-template-columns: minmax(0, 1fr); padding-block: 8px; }
+}
+
+/* High contrast mode removes the fill, so the current page gets a line instead. */
+@media (forced-colors: active) {
+  .block-header [aria-current="page"] { text-decoration: underline; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block-header a { transition: none; }
+}
+
+/* Blocks footer */
+.block-footer {
+  background: #0f0f0f;
+  color: var(--light-paper);
+  font: 400 1rem / 1.4 var(--bds-font-sans);
+}
+
+.block-footer__inner {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 56px clamp(24px, 5vw, 64px) max(24px, env(safe-area-inset-bottom));
+}
+
+.block-footer img { width: 100%; height: auto; margin-bottom: 40px; border-radius: 0; outline: 0; box-shadow: none; }
+.block-footer .block-footer__narrow { display: none; }
+.block-footer nav { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 32px; }
+.block-footer ul { display: flex; flex-wrap: wrap; column-gap: 32px; margin: 0; padding: 0; list-style: none; }
+.block-footer li { margin: 0; }
+
+.block-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.block-footer a:focus-visible { outline: 2px solid var(--light-paper); outline-offset: 4px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .block-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+
+@media (max-width: 44rem) {
+  .block-footer .block-footer__wide { display: none; }
+  .block-footer .block-footer__narrow { display: block; }
+  .block-footer ul { column-gap: 20px; }
+}

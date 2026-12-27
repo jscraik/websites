@@ -50,10 +50,10 @@ test("HTML validator requires the About portrait and checks class tokens", () =>
     writeFileSync(path, extraClass);
     assert.equal(run("scripts/validate-html-output.mjs").status, 0);
 
-    writeFileSync(path, extraClass.replace('src="/personal/jamie-developer.webp"', 'src="/wrong.webp"'));
+    writeFileSync(path, extraClass.replace('src="/personal/jamie-army.webp"', 'src="/wrong.webp"'));
     result = run("scripts/validate-html-output.mjs");
     assert.equal(result.status, 1);
-    assert.match(result.stderr, /About portrait must use the approved 900x900 developer source/);
+    assert.match(result.stderr, /About portrait must use the approved 800x1000 Army source/);
   } finally {
     writeFileSync(path, original);
   }

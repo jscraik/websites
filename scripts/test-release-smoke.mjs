@@ -16,7 +16,7 @@ const previous = "b".repeat(40);
 const files = new Map([
   ["/", "index.html"],
   ["/proof/", "proof/index.html"],
-  ["/blog/", "blog/index.html"],
+  ["/now/", "now/index.html"],
   ["/contact/", "contact/index.html"]
 ]);
 

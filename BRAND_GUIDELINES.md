@@ -263,7 +263,6 @@ Current navigation language:
 
 - Work
 - About
-- Blog
 - Contact
 
 The nav should feel light, quiet, and stable. Avoid large headers, logo-heavy bars, or product-style navigation.
@@ -478,7 +477,7 @@ Before adding a new page or section:
 - Is the claim bounded by what the artifact proves?
 - Does the page reuse the current palette?
 - Does it preserve the centred pill nav, editorial spacing, and serif-led hierarchy?
-- Is there a clear route back to Work, About, Blog, or Contact?
+- Is there a clear route back to Work, About or Contact?
 
 ## Current Brand Guardrails
 

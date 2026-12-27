@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add a SkillsBar case study, candidate-bound evidence article, draft-aware blog entries, and a published-only RSS feed.
 - Add development-only Lapse inspection and a shared FLIP motion helper for the navigation and case-study actions.
 
+### Removed
+
+- Remove the blog, both articles, the RSS feed and the parts only they used.
+
 ### Changed
 
 - Make article pullquote sharing actionable, clarify homepage entry motion, and promote SkillsBar as the first portfolio route.

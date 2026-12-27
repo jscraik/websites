@@ -64,13 +64,6 @@ const work = defineCollection({
     role: z.string(),
     tags: z.array(z.string()).min(1),
     tone: z.enum(["paper", "dark", "blue", "peach", "green"]),
-    capture: z.object({
-      src: z.string().regex(/^\/products\/[a-z0-9-]+\/[a-z0-9-]+\.(?:png|webp|avif)$/),
-      alt: z.string().min(1),
-      width: z.number().int().positive(),
-      height: z.number().int().positive(),
-      caption: z.string().min(1)
-    }).strict().optional(),
     featured: featuredSchema,
     proof: z.object({
       claim: z.string(),
@@ -82,54 +75,11 @@ const work = defineCollection({
   }).strict()
 });
 
-const blogEntrySchema = z.object({
-    title: z.string(),
-    date: z.string(),
-    order: z.number().int().positive(),
-    publicationState: publicationStateSchema,
-    category: z.enum(["Deployment note", "Trust note", "Working practice", "Career note"]),
-    summary: z.string(),
-    href: z.string().startsWith("/").optional(),
-    proofLink: z.string().startsWith("/"),
-    featured: z.boolean(),
-    featureImage: z.object({
-      src: z.string().startsWith("/"),
-      alt: z.string().min(1),
-      width: z.number().int().positive(),
-      height: z.number().int().positive()
-    }).strict().optional(),
-    proof: z.object({
-      claim: z.string(),
-      evidence: z.string(),
-      caveat: z.string()
-    }).strict()
-  }).strict().superRefine((entry, context) => {
-    if (entry.publicationState !== "draft" && !entry.href) {
-      context.addIssue({
-        code: "custom",
-        path: ["href"],
-        message: "published and unlisted blog entries require a real route"
-      });
-    }
-    if (entry.publicationState === "draft" && entry.href) {
-      context.addIssue({
-        code: "custom",
-        path: ["href"],
-        message: "draft blog entries must not advertise an unbuilt route"
-      });
-    }
-  });
-
-const blog = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),
-  schema: blogEntrySchema
-});
-
 const proof = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/proof" }),
   schema: z.object({
     title: z.string(),
-    status: z.enum(["Article", "Build", "Planned"]),
+    status: z.enum(["Build", "Planned"]),
     order: z.number().int().positive(),
     publicationState: publicationStateSchema,
     href: z.string(),
@@ -140,4 +90,4 @@ const proof = defineCollection({
   }).strict()
 });
 
-export const collections = { work, blog, proof };
+export const collections = { work, proof };

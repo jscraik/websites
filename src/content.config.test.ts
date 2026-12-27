@@ -10,7 +10,7 @@ describe("portfolio content publication contract", () => {
 
     expect(PUBLICATION_STATES).toEqual(["draft", "unlisted", "published"]);
     expect(source).toContain("const publicationStateSchema = z.enum(PUBLICATION_STATES)");
-    expect(source.match(/publicationState: publicationStateSchema/g)).toHaveLength(3);
+    expect(source.match(/publicationState: publicationStateSchema/g)).toHaveLength(2);
   });
 
   it("keeps direct work routes local", () => {

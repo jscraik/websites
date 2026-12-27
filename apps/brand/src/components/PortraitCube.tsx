@@ -3,7 +3,7 @@ import { FlutedGlass, type PaperShaderElement } from "@paper-design/shaders-reac
 import { Pause, Play } from "lucide-react"
 import { Button } from "@brainwav/brand-kit/ui/button"
 import { ToggleGroup, ToggleGroupItem } from "@brainwav/brand-kit/ui/toggle-group"
-import { home, makeCube, type Move } from "./cube"
+import { home, makeCube, type Move } from "@brainwav/brand-kit/cube"
 
 // Where to stand to see each style. The first four go round the sides, then the top and the bottom.
 const quarter = Math.PI / 2, round = Math.PI * 2

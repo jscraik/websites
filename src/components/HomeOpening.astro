@@ -1,0 +1,29 @@
+---
+import "../styles/home-opening.css";
+import { publicProfile } from "../lib/public-profile";
+---
+
+<section class="home-opening" aria-labelledby="opening-title">
+  <div class="home-opening__words">
+    <h1 id="opening-title">I find why developer tools fail and prove it.</h1>
+    <p>
+      Then I check that the fix really worked. I also build tools that catch faults
+      early. I’m moving into software development after 22 years in the Army.
+    </p>
+    <p class="home-opening__now"><strong>Now</strong> {publicProfile.now}</p>
+    <p class="home-opening__actions">
+      <a class="home-opening__button" href={publicProfile.links.email}>Email me about a role</a>
+      <a class="home-link" href="/now/">View my background</a>
+    </p>
+  </div>
+  <img
+    class="home-opening__portrait"
+    src="/personal/jamie-developer.webp"
+    srcset="/jamie-profile-640.webp 640w, /personal/jamie-developer.webp 900w"
+    sizes="(max-width: 719px) 100vw, 680px"
+    width="900"
+    height="900"
+    alt="Jamie Scott Craik at a desk in a cap and orange glasses, with code on the screen behind"
+    fetchpriority="high"
+  />
+</section>

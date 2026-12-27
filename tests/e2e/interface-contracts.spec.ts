@@ -2,95 +2,38 @@ import { expect, test } from "../helpers/test";
 import { preparePage } from "../helpers/visual";
 
 test.describe("portfolio interface contracts", () => {
-  test("SkillsProof artwork and caption fill separate rows without overlap", async ({ page }) => {
+  test("the home page introduces Jamie, then lists Skills SDK first", async ({ page }) => {
     await preparePage(page, "/");
 
-    const panel = page.locator(".feature-block-img--skills");
-    await expect(panel.locator(".skillsbar-artwork")).toBeVisible();
-    await expect(panel.locator(".feature-proof-panel")).toBeVisible();
-
-    // Read all three boxes in the same frame while the entry animation settles.
-    const [panelBox, artworkBox, captionBox] = await panel.evaluate(element => [
-      element.getBoundingClientRect().toJSON(),
-      element.querySelector(".skillsbar-artwork")!.getBoundingClientRect().toJSON(),
-      element.querySelector(".feature-proof-panel")!.getBoundingClientRect().toJSON(),
-    ]);
-    expect(artworkBox.y).toBeCloseTo(panelBox.y, 0);
-    expect(artworkBox.width).toBeCloseTo(panelBox.width, 0);
-    expect(captionBox.y).toBeCloseTo(artworkBox.bottom, 0);
-    expect(artworkBox.height + captionBox.height).toBeCloseTo(panelBox.height, 0);
+    await expect(page.getByRole("link", { name: "Email me about a role" })).toHaveAttribute("href", /^mailto:/);
+    await expect(page.locator(".home-project h2")).toHaveText(["Skills SDK", "SkillsProof", "Brand guide"]);
+    await expect(page.getByRole("link", { name: "Read the SkillsProof case study" })).toHaveAttribute("href", "/work/skillsbar/");
+    // The brand guide is unpublished, so nothing may link to it.
+    await expect(page.locator(".home-project--brand-guide a")).toHaveCount(0);
+    await expect(page.locator(".home-index h2")).toHaveText(["Before software", "More work"]);
+    await expect(page.locator(".home-index").last().getByRole("link", { name: "CLI Tools" })).toBeVisible();
+    await expect(page.locator("[data-entry]")).toHaveCount(0);
   });
 
-  test("pullquote copy buttons copy the quote and current article URL", async ({ page }) => {
-    await page.addInitScript(() => {
-      Object.defineProperty(navigator, "clipboard", {
-        configurable: true,
-        value: {
-          writeText: async (value: string) => {
-            document.documentElement.dataset.copiedPullquote = value;
-          }
-        }
-      });
-    });
-
-    await preparePage(page, "/articles/why-ai-native-devrel/");
-
-    const button = page.getByRole("button", {
-      name: "Copy Fig 1.1 pullquote and article link"
-    });
-    await button.click();
-
-    await expect(button).toHaveText("Copied");
-    await expect(page.locator("[data-copy-status]")).toHaveText(
-      "Copied Fig 1.1 pullquote and article link."
-    );
-
-    const copied = await page.locator("html").getAttribute("data-copied-pullquote");
-    expect(copied).toBe(
-      `Capability is not trust. The path to adoption has to carry the proof.\n\n${page.url()}`
-    );
-  });
-
-  test("pullquote copy buttons explain when the clipboard is unavailable", async ({ page }) => {
-    await page.addInitScript(() => {
-      Object.defineProperty(navigator, "clipboard", {
-        configurable: true,
-        value: {
-          writeText: async () => {
-            throw new Error("clipboard unavailable");
-          }
-        }
-      });
-    });
-
-    await preparePage(page, "/articles/why-ai-native-devrel/");
-
-    const button = page.getByRole("button", {
-      name: "Copy Fig 1.2 pullquote and article link"
-    });
-    await button.click();
-
-    await expect(button).toHaveText("Copy unavailable");
-    await expect(page.locator("[data-copy-status]")).toHaveText(
-      "Copy unavailable. Select the pullquote and article URL manually."
-    );
-  });
-
-  test("the home page exposes one explicit first-visit route and truthful entry motion", async ({ page }) => {
+  test("the home page cube turns, stops on request and stays still with reduced motion", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
     await preparePage(page, "/");
+    const cube = page.locator("[data-cube]");
+    await cube.scrollIntoViewIfNeeded();
+    await expect(cube).toHaveAttribute("data-ready", "");
+    await cube.getByRole("button", { name: "Stop the cube" }).click();
+    await expect(cube.getByRole("button", { name: "Spin the cube" })).toBeVisible();
 
-    const primaryRoute = page.getByRole("link", { name: "Try SkillsProof Explore the interactive demo" });
-    await expect(primaryRoute).toHaveAttribute("href", "/demos/skillsbar/");
-    await expect(primaryRoute).toHaveAttribute("data-primary-start", "true");
-    await expect(page.locator('a[data-primary-start][href="/work/skillsbar/"]')).toHaveCount(0);
-    await expect(page.locator("[data-reveal]")).toHaveCount(0);
-    await expect(page.locator(".home-hero[data-entry]")).toHaveCount(1);
-    await expect(page.locator("#featured-work .feature-block[data-entry]")).toHaveCount(2);
-    await expect(page.locator("#work[data-entry]")).toHaveCount(1);
-    await expect(page.locator(".blog-preview[data-entry]")).toHaveCount(1);
-    await expect(page.locator("[data-entry]")).toHaveCount(5);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await preparePage(page, "/");
+    await cube.scrollIntoViewIfNeeded();
+    await expect(cube.getByRole("img")).toBeVisible();
+    await expect(cube).not.toHaveAttribute("data-ready");
+  });
 
-    const animationName = await page.locator("[data-entry]").first().evaluate((element) =>
+  test("the project carousel moves in when a case study opens", async ({ page }) => {
+    await preparePage(page, "/work/cli-proof-series/");
+    const animationName = await page.locator("#work[data-entry]").evaluate((element) =>
       getComputedStyle(element).animationName
     );
     expect(animationName).toBe("page-entry-rise");
@@ -98,28 +41,28 @@ test.describe("portfolio interface contracts", () => {
 
   test("entry motion is disabled when reduced motion is requested", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await preparePage(page, "/");
+    await preparePage(page, "/work/cli-proof-series/");
 
     const animationNames = await page.locator("[data-entry]").evaluateAll((elements) =>
       elements.map((element) => getComputedStyle(element).animationName)
     );
-    expect(animationNames).toEqual(["none", "none", "none", "none", "none"]);
+    expect(animationNames).toEqual(["none"]);
   });
 
   // Static navigation, heading hierarchy and responsive geometry are covered by
   // tests/a11y/home-navigation.spec.ts after the approved homepage review.
 
   test("the shared layout publishes canonical and share-text metadata", async ({ page }) => {
-    await preparePage(page, "/articles/why-ai-native-devrel/");
+    await preparePage(page, "/now/");
 
     const canonical = page.locator('link[rel="canonical"]');
     await expect(canonical).toHaveAttribute(
       "href",
-      "https://jscraik.com/articles/why-ai-native-devrel/"
+      "https://jscraik.com/now/"
     );
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
       "content",
-      "https://jscraik.com/articles/why-ai-native-devrel/"
+      "https://jscraik.com/now/"
     );
     await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
       "content",
@@ -131,29 +74,22 @@ test.describe("portfolio interface contracts", () => {
     await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute(
       "content", "Portrait of Jamie Scott Craik"
     );
-    await expect(page.locator('link[rel="alternate"][type="application/rss+xml"]')).toHaveAttribute(
-      "href",
-      "/blog/rss.xml"
-    );
     await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute(
       "content",
-      "Capability Is Not Trust | brAInwav"
+      "About | Jamie Scott Craik"
     );
     await expect(page.locator('meta[name="twitter:description"]')).toHaveAttribute(
       "content",
-      "Jamie Scott Craik on the gap between AI capability, trustworthy adoption, evaluation, and visible proof."
+      "Jamie Scott Craik spent 22 years in the British Army. Now studying software development and looking for full-time work from June 2027."
     );
   });
 
   test("editorial routes keep the route rhythm and critical font hints", async ({ page }) => {
     const routeExpectations = [
-      { path: "/", selector: ".home-hero__body" },
-      { path: "/now/", selector: ".about-copy p" },
-      { path: "/blog/", selector: ".latest-article p:not(.eyebrow, .article-date)" },
+      { path: "/", selector: ".home-opening__words p" },
+      { path: "/now/", selector: ".case-opening__words p" },
       { path: "/contact/", selector: ".contact-page > div > p:not(.eyebrow)" },
-      { path: "/proof/", selector: ".proof-index header > p" },
-      { path: "/articles/why-ai-native-devrel/", selector: ".lede" },
-      { path: "/work/ai-native-devrel/", selector: ".case-work-header > p" },
+      { path: "/proof/", selector: ".work-opening p" },
       { path: "/work/brainwav-io/", selector: ".case-work-header > p" }
     ];
 
@@ -182,11 +118,5 @@ test.describe("portfolio interface contracts", () => {
         "/brand/fonts/newsreader-variable.woff2"
       ]);
     }
-
-    await preparePage(page, "/articles/why-ai-native-devrel/");
-    const articleGap = await page.locator(".article-layout").evaluate((element) =>
-      Number.parseFloat(getComputedStyle(element).rowGap)
-    );
-    expect(articleGap, "article masthead-to-body rhythm").toBeGreaterThan(0);
   });
 });

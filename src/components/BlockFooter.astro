@@ -1,0 +1,20 @@
+---
+// The approved Blocks footer: the name in printed dots, the main pages, then places elsewhere.
+// It copies SiteFooter in packages/brand-kit/ui, because this site does not use React.
+import { elsewhereItems, navItems } from "../lib/navigation";
+---
+
+<footer class="block-footer" aria-label="Site footer">
+  <div class="block-footer__inner">
+    <img class="block-footer__wide" src="/brand/name-jamie.svg" width="1128" height="114" alt="Jamie Scott Craik" data-cutout loading="lazy" decoding="async" />
+    <img class="block-footer__narrow" src="/brand/name-jamie-narrow.svg" width="331" height="320" alt="Jamie Scott Craik" data-cutout loading="lazy" decoding="async" />
+    <nav aria-label="Footer navigation">
+      <ul>
+        {navItems.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+      </ul>
+      <ul>
+        {elsewhereItems.map(({ href, label }) => <li><a href={href} rel="me noopener noreferrer">{label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</footer>

@@ -1,0 +1,31 @@
+---
+// A short list beside its heading. Items without a href are plain text.
+import "../styles/home-index.css";
+
+interface Props {
+  title: string;
+  items: { href?: string; title: string; detail: string; date?: string }[];
+  more?: { href: string; label: string };
+  isOrdered?: boolean;
+}
+
+const { title, items, more, isOrdered = false } = Astro.props;
+const headingId = `${title.toLowerCase().replace(/\s+/g, "-")}-title`;
+const List = isOrdered ? "ol" : "ul";
+---
+
+<section class="home-index" aria-labelledby={headingId}>
+  <div class="home-index__intro">
+    <h2 id={headingId}>{title}</h2>
+    {more && <a class="home-link" href={more.href}>{more.label}</a>}
+  </div>
+  <List>
+    {items.map((item) => (
+      <li>
+        <h3>{item.href ? <a href={item.href}>{item.title}</a> : item.title}</h3>
+        <p>{item.detail}</p>
+        {item.date && <span>{item.date}</span>}
+      </li>
+    ))}
+  </List>
+</section>

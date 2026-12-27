@@ -26,6 +26,8 @@ Jamie approved these boundaries on 26 December 2026. The [decision log](DECISION
 
 ### What stays open for brainwav.io
 
+**Its job is confirmed.** On 27 December 2026 Jamie decided that brainwav.io is the technical product website for each project, and jscraik.com holds the case studies about Jamie’s work. Keep features, commands and install steps off the portfolio.
+
 **Jamie has not designed brainwav.io yet.** The brand foundations, product names and confirmed link labels can inform experiments. The site structure, navigation hierarchy, page layouts, journeys and final visual treatment remain open. Label every studio screen as a proposal. A working demonstration in this guide never approves a website design.
 
 ### How to show a system at work
@@ -734,6 +736,25 @@ Around 00:09 the pointer is over the studio. A blue outline encloses its buildin
 **Proposed direction.** Give a reader room to explore without losing the passage they are reading. Let a temporary highlight answer “Where is this?” Reserve a deliberate selection for changing the explanation. Repeat the name in both places and use an outline so colour carries only part of the work.
 
 For a SkillsBar case study, follow one skill from its installed folder to its inspector result. Keep the same name visible as the reader moves between the result and its source. If a map cannot help someone locate a real step or understand a dependency, keep the labelled sequence. The [decision against generic diagrams](DECISIONS.md#turned-down) still applies.
+
+## Personal sites Jamie likes
+
+Jamie sent these eight on 27 December 2026 as inspiration for jscraik.com, without saying which part of each one appeals. The notes come from opening each site on desktop and at phone width that day, and reading its running animations. They are observations, not decisions.
+
+| Site | What makes it memorable | What moves |
+| --- | --- | --- |
+| [Jhey Tompkins](https://www.jhey.dev/) | A claw drops the dot onto the “i” in the name, beside a drawn signature and a peel-off sticker. Local time and current music sit at the bottom | The claw plays once in 3.4 seconds. A small gem keeps turning, 30 seconds a lap |
+| [Jose Ocando](https://www.joseocando.com/work) | The home page goes from two short paragraphs straight to tall pictures of real work | The gallery page stayed empty in our browser, so it could not be judged |
+| [Josh Puckett](https://joshpuckett.me/) | One narrow column. Every project is a name and one line | Nothing |
+| [Rasmus Andersson](https://rsms.me/) | A greeting and one orange dot | Nothing. A project name turns into a solid block under the pointer |
+| [Ben Leonard](https://benleonard.co.uk/) | “Currently” beside “Previously”, and the whole site fits one screen | Nothing |
+| [Ryo Lu](https://ryo.lu/) | One very large sentence about now, with “last seen 15 hours ago” under it as evidence | The page fades in once, the largest words slowest |
+| [Justin Jay Wang](https://justinjay.wang/) | One large picture that changes, and a separate Now page marked with its season | One picture. The clock ticks |
+| [Raphael Schaad](https://raphaelschaad.com/) | Old sentences crossed out, with the new one after them | One word in the first sentence turns like a block between “objects” and “software” |
+
+What they share: a name and a plain sentence come first, at most one thing keeps moving, and phones get the same content in one column with nothing hidden. “Now” is only believable when something shows it is fresh.
+
+What jscraik.com takes from them: one thing that moves (the puzzle cube), a “Now” line with a real date in it, and projects as a name and one line. What it leaves: the gallery to drag, which needs more than a handful of projects, and the clock, weather and music, which say little to someone hiring.
 
 ## How the references work together
 

@@ -113,30 +113,11 @@ async function validateRoute(page, baseUrl, route, viewport) {
 function measureRoute() {
     const body = document.body;
     const doc = document.documentElement;
-    function followsFlow(element, scroller) {
-      // Positioned descendants may escape clipping through another containing block.
-      for (let ancestor = element; ancestor && ancestor !== scroller; ancestor = ancestor.parentElement) {
-        if (["fixed", "absolute"].includes(getComputedStyle(ancestor).position)) return false;
-      }
-      return true;
-    }
-
-    function accessibleScroller(scroller, box) {
-      const overflow = getComputedStyle(scroller).overflowX;
-      const isContained = box.left >= 0 && box.right <= doc.clientWidth && box.width > 0;
-      const isAccessible = scroller.getAttribute("role") === "region"
-        && Boolean(scroller.getAttribute("aria-label")?.trim()) && scroller.tabIndex >= 0;
-      return isContained && isAccessible && ["auto", "scroll"].includes(overflow);
-    }
-
-    function outside(rect, box) {
-      return rect.left < box.left || rect.right > box.right || rect.top < box.top || rect.bottom > box.bottom;
-    }
     const main = document.querySelector("main");
     const shellHeader = body.classList.contains("skillsbar-demo")
       ? document.querySelector("header.demo-nav")
-      : document.querySelector("header.site-header");
-    const shellFooter = document.querySelector("footer.site-footer");
+      : document.querySelector("header.site-header, header.block-header");
+    const shellFooter = document.querySelector("footer.site-footer, footer.block-footer");
     const linksAndButtons = [...document.querySelectorAll("a, button")].map((element) => {
       const rect = element.getBoundingClientRect();
       return {
@@ -151,16 +132,9 @@ function measureRoute() {
       return { src: image.currentSrc || image.src, width: rect.width, height: rect.height, complete: image.complete };
     });
     const overflowingElements = [...document.querySelectorAll("body *")]
-      .filter((element) => !element.closest(".work-carousel, .work-row, .proof-row"))
+      .filter((element) => !element.closest(".work-carousel, .work-row"))
       .filter((element) => {
         const rect = element.getBoundingClientRect();
-        const scroller = element.parentElement?.closest(".about-contributions__scroll");
-        if (scroller instanceof HTMLElement) {
-          const box = scroller.getBoundingClientRect();
-          const follows = followsFlow(element, scroller);
-          if (!follows && outside(rect, box)) return true;
-          if (follows && accessibleScroller(scroller, box)) return false;
-        }
         return rect.left < -32 || rect.right > doc.clientWidth + 2;
       })
       .slice(0, 10)

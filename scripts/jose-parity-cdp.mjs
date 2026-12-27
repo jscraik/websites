@@ -36,19 +36,14 @@ const captures = [
   { name: "about-skills", path: "/now/#skills", referencePath: "/about#skills", candidatePath: "/now/#skills" },
   { name: "about-work-history", path: "/now/#current-focus", referencePath: "/about#work-history", candidatePath: "/now/#current-focus" },
   { name: "about-on-web", path: "/now/#on-the-web", referencePath: "/about#recognition", candidatePath: "/now/#on-the-web" },
-  { name: "blog-top", path: "/blog/", scrollY: 0 },
   { name: "footer", path: "/", selector: ".site-footer" },
 ];
 
 const candidateSurfaceRoutes = [
   "/",
   "/now/",
-  "/blog/",
   "/contact/",
-  "/articles/when-evidence-goes-stale/",
-  "/articles/why-ai-native-devrel/",
   "/proof/",
-  "/work/ai-native-devrel/",
   "/work/brainwav-io/",
   "/work/skillsbar/",
   "/work/skills-sdk/",
@@ -70,8 +65,6 @@ const pixelRatioBudgets = {
   "about-work-history-mobile": 0.98,
   "about-on-web-desktop": 0.96,
   "about-on-web-mobile": 0.98,
-  "blog-top-desktop": 0.26,
-  "blog-top-mobile": 0.17,
 };
 
 

@@ -1,0 +1,57 @@
+/* A case study: the home page's two columns, with each heading beside its story. */
+html.light-theme #main-content .case-page {
+  & dt { color: var(--editorial-muted); font: 400 1rem / 1.4 var(--bds-font-sans); letter-spacing: 0; text-transform: none; }
+  & dd { max-width: 32em; margin-top: 2px; text-wrap: pretty; }
+  & h3 { font-size: 1.5rem; line-height: 1.25; }
+}
+
+html.light-theme #main-content .case-opening {
+  display: grid;
+  grid-template-columns: var(--home-columns);
+  align-items: center;
+  gap: 40px var(--home-column-gap);
+
+  & h1 { font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 1.04; }
+  & dl { display: grid; gap: 16px; margin-top: 8px; }
+}
+
+html.light-theme #main-content .case-opening__words {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+}
+
+html.light-theme #main-content .case-opening__app { width: min(100%, 460px); border-radius: 16px; }
+
+html.light-theme #main-content .case-section {
+  display: grid;
+  grid-template-columns: var(--home-columns);
+  gap: 24px var(--home-column-gap);
+  margin-top: clamp(72px, 9vw, 120px);
+}
+
+html.light-theme #main-content .case-section__body {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 20px;
+
+  & ul { display: grid; gap: 28px; }
+  & li p { margin-top: 4px; }
+}
+
+html.light-theme #main-content .case-results {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: var(--home-columns);
+  gap: 32px var(--home-column-gap);
+  margin-top: 16px;
+
+  & figure { display: grid; grid-template-rows: auto 1fr; gap: 12px; min-width: 0; margin: 0; }
+  & figcaption { color: inherit; font: 400 1.125rem / 1.5 var(--bds-font-sans); }
+  & strong { display: block; font-weight: 500; }
+  & pre { margin: 0; padding: clamp(20px, 3vw, 32px); border: 0; border-radius: 16px; background: var(--light-ink); color: var(--light-paper); white-space: pre-wrap; overflow-wrap: break-word; }
+  & code { padding: 0; background: none; color: inherit; font: 400 1rem / 1.65 var(--bds-font-mono); font-variant-ligatures: none; }
+}
+
+html.light-theme #main-content .case-links { display: grid; justify-items: start; gap: 4px; }

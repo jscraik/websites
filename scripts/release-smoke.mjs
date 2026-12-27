@@ -4,7 +4,7 @@ import { setTimeout as delay } from "node:timers/promises";
 const routes = new Map([
   ["/", "index.html"],
   ["/proof/", "proof/index.html"],
-  ["/blog/", "blog/index.html"],
+  ["/now/", "now/index.html"],
   ["/contact/", "contact/index.html"]
 ]);
 

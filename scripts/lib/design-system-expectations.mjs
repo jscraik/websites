@@ -137,12 +137,3 @@ export const forbiddenGlobalSnippets = [
   "--color-surface-dark: #263129",
   "--color-surface-dark-2: #172219"
 ];
-
-export const requiredBlogSnippets = [
-  "font-family: var(--body-serif);",
-  "font-family: var(--body-sans);",
-  "font-family: var(--body-mono);",
-  "width: min(1100px, calc(100% - var(--space-6)));",
-  "border-radius: var(--radius-pill);",
-  "border-radius: var(--radius-image);"
-];

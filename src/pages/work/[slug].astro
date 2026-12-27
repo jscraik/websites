@@ -8,8 +8,10 @@ type Study = WorkEntry["data"] & { slug: string; route: string };
 type CaseStudyLink = NonNullable<WorkEntry["data"]["caseStudy"]>["links"][number];
 
 export async function getStaticPaths() {
+  // These have their own page in the light design. The others move over one at a time.
+  const pagesInLightDesign = ["skills-sdk", "skillsbar"];
   const caseStudies: WorkEntry[] = (await getCollection("work"))
-    .filter((entry: WorkEntry) => entry.data.publicationState !== "draft" && !entry.data.href)
+    .filter((entry: WorkEntry) => entry.data.publicationState !== "draft" && !entry.data.href && !pagesInLightDesign.includes(entry.id))
     .sort(byOrder);
   return caseStudies.map((entry) => ({
     params: { slug: entry.id },
@@ -18,7 +20,6 @@ export async function getStaticPaths() {
 }
 
 const { study } = Astro.props as { study: Study };
-const isSkillsSdk = study.slug === "skills-sdk";
 const workEntries: WorkEntry[] = (await getCollection("work")).sort(byOrder);
 const proofEntries: ProofEntry[] = (await getCollection("proof")).sort(byOrder);
 const workCards = proofWorkCards(workEntries, proofEntries);
@@ -40,39 +41,17 @@ const workCards = proofWorkCards(workEntries, proofEntries);
       </div>
       <h1 id="case-title">{study.title}</h1>
       <p>{study.subtitle}</p>
-      {study.slug === "skillsbar" && <nav class="sdk-project-links" aria-label="SkillsProof project links"><a class="small-button" href="/demos/skillsbar/"><span>Try the interactive demo</span> <span aria-hidden="true">→</span></a></nav>}
-      {isSkillsSdk && study.caseStudy && (
-        <nav class="sdk-project-links" aria-label="Skills SDK project links">
-          {study.caseStudy.links.map((link: CaseStudyLink) => (
-            <a href={link.href} rel="noopener noreferrer">{link.primary ? "View source" : link.label}<span aria-hidden="true"> ↗</span></a>
-          ))}
-        </nav>
-      )}
     </header>
 
-    {study.capture ? (
-      <figure class="case-product-capture section-shell">
-        <img
-          src={study.capture.src}
-          alt={study.capture.alt}
-          width={study.capture.width}
-          height={study.capture.height}
-          loading="lazy"
-          decoding="async"
-        />
-        <figcaption>{study.capture.caption}</figcaption>
-      </figure>
-    ) : (
     <figure class="case-hero-art section-shell" aria-label={`${study.title} case study visual`}>
       <img class="case-outline" src={`/editorial/${workIllustrations[study.slug] ?? "proof"}-outline.svg`} alt="" width="1000" height="800" loading="lazy" decoding="async" />
     </figure>
-    )}
 
     <section class="case-overview section-shell" aria-labelledby="case-overview-title">
       <h2 id="case-overview-title">Project overview</h2>
       <div class="case-detail-grid" aria-label="Case study detail">
         <div class="case-copy">
-          <h3>{isSkillsSdk || study.slug === "skillsbar" ? "About the project" : "About the organization"}</h3>
+          <h3>About the organization</h3>
           <p>{study.organization}</p>
           <h3>What I did</h3>
           <p>{study.work}</p>
@@ -92,27 +71,6 @@ const workCards = proofWorkCards(workEntries, proofEntries);
         </aside>
       </div>
     </section>
-
-    {isSkillsSdk && (
-      <section class="sdk-command section-shell" aria-labelledby="sdk-command-title">
-        <div class="sdk-command__intro">
-          <p class="eyebrow">The SDK in practice</p>
-          <h2 id="sdk-command-title">A package in. An inspectable result out.</h2>
-          <p>Validate a local skill package, or build a receipt tied to its source revision and content. Both commands are read-only.</p>
-        </div>
-        <div class="sdk-command__example">
-          <p class="input-label">Documented command · SDK 0.1.0 contract</p>
-          <pre><code>{"mise exec -- uv run --frozen skills-sdk validate ./skills/example \\\n  --source-revision <40-lowercase-hex> --json --robot"}</code></pre>
-          <dl>
-            <div><dt>Validation passes</dt><dd>Exit <code>0</code> · <code>skill-package-validation/v1</code></dd></div>
-            <div><dt>A service returns a blocker</dt><dd>Exit <code>2</code> · a structured blocked result</dd></div>
-            <div><dt>Build succeeds</dt><dd>A candidate-bound <code>package-receipt/v2</code>, without writing into the package</dd></div>
-          </dl>
-          <p class="sdk-command__note">Contract reference, not a captured execution. Replace the revision placeholder with the package’s 40-character source revision. Malformed invocations exit before a versioned result exists.</p>
-          <a href="https://github.com/jscraik/skills-sdk/blob/d7eb05289d321c03ddd47b49c6b292b56e510463/docs/cli.md" rel="noopener noreferrer">Read the pinned command contract ↗</a>
-        </div>
-      </section>
-    )}
 
     <section class="case-proof-summary section-shell" aria-labelledby="case-proof-title">
       <p class="eyebrow">Inspectable boundary</p>
@@ -203,12 +161,12 @@ const workCards = proofWorkCards(workEntries, proofEntries);
         <section class="case-evidence section-shell" aria-labelledby="case-evidence-title">
           <div>
             <p class="eyebrow">Inspect the evidence</p>
-            <h2 id="case-evidence-title">{isSkillsSdk ? "Inspect the source and contract" : "Explore the work"}</h2>
+            <h2 id="case-evidence-title">Explore the work</h2>
           </div>
           <div class="case-evidence__links">
             {study.caseStudy.links.slice().sort((a, b) => Number(b.primary) - Number(a.primary)).map((link: CaseStudyLink) => (
               <a class:list={["sdk-evidence-link", { "sdk-evidence-link--primary": link.primary }]} href={link.href} rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}>
-                {isSkillsSdk ? (link.primary ? "View source" : "Command contract") : link.label}<span aria-hidden="true"> ↗</span>
+                {link.label}<span aria-hidden="true"> ↗</span>
               </a>
             ))}
           </div>
@@ -239,26 +197,5 @@ const workCards = proofWorkCards(workEntries, proofEntries);
       grid-template-columns: minmax(0, 1fr);
       padding: var(--space-2);
     }
-  }
-
-  .case-product-capture {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-4);
-    margin-block: 0 var(--space-8);
-  }
-
-  .case-product-capture img {
-    width: auto;
-    max-width: 100%;
-    height: auto;
-    border-radius: var(--radius-image);
-  }
-
-  .case-product-capture figcaption {
-    max-width: 40rem;
-    margin: 0;
-    line-height: 1.5;
   }
 </style>

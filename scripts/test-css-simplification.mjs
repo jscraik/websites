@@ -6,16 +6,12 @@ const cssPath = "src/styles/global.css";
 const css = readFileSync(cssPath, "utf8");
 const shell = readFileSync("src/styles/shell.css", "utf8");
 const routeRhythm = readFileSync("src/styles/route-rhythm.css", "utf8");
-const blogPage = readFileSync("src/pages/blog/index.astro", "utf8");
 const desktopRouteRhythm = routeRhythm.match(
   /@media \(min-width: 57\.5626rem\) \{([\s\S]*?)\n\}\n\n@media \(max-width: 57\.5625rem\)/,
 )?.[1] ?? "";
 const layout = readFileSync("src/layouts/BaseLayout.astro", "utf8");
 const source = [
   "src/pages/index.astro",
-  "src/pages/blog/index.astro",
-  "src/components/BlogArchive.astro",
-  "src/pages/now.astro",
   "src/pages/work/[slug].astro",
   "src/components/SiteNav.astro",
   "src/components/WorkCarousel.astro",
@@ -93,21 +89,6 @@ assert.match(
   /@media \(min-width: 57\.5626rem\)[\s\S]*?\.home-hero__intro\s*{[\s\S]*?padding-inline:\s*var\(--jp-half-gap\);/,
   "the desktop hero copy must retain Jose's half-gutter inset inside its grid column",
 );
-assert.match(
-  blogPage,
-  /@media \(min-width: 72\.0001rem\)[\s\S]*?\.blog-index\s*{[\s\S]*?width:\s*min\(62\.12vw,[\s\S]*?min-height:\s*calc\(var\(--jp-fluid-rem\) \* 52\.83\);/,
-  "the desktop Blog masthead must use Jose's measured column in its owning page stylesheet",
-);
-assert.match(
-  blogPage,
-  /@media \(min-width: 72\.0001rem\)[\s\S]*?\.latest-article article\s*{[\s\S]*?justify-content:\s*space-between;[\s\S]*?min-height:\s*calc\(var\(--jp-fluid-rem\) \* 31\.25\);/,
-  "the latest Blog article must preserve the measured vertical rhythm in its owning page stylesheet",
-);
-assert.match(
-  blogPage,
-  /@media \(min-width: 72\.0001rem\)[\s\S]*?\.latest-article h2\s*{[\s\S]*?font-family:\s*var\(--body-sans\);[\s\S]*?font-weight:\s*600;/,
-  "the latest Blog title must retain Jose's compact sans treatment in its owning page stylesheet",
-);
 
 for (const className of [
   "blog-preview__image",
@@ -143,8 +124,6 @@ for (const className of [
   assert.doesNotMatch(source, selector, `${className} must not be emitted by current Astro source`);
 }
 
-assert.match(source, /class="about-fact-label"/, "About interests retain the shared label treatment without oversized decorative scenes");
-assert.match(source, /class="about-skill-icon"[\s\S]*?<Icon name=/, "About skills use the shared SVG icon component rather than pseudo-element glyphs");
 assert.match(source, /work-thumbnail work-thumbnail--/);
 assert.equal(
   (shell.match(/html body:not\(\.skillsbar-demo\) \.site-header,/g) ?? []).length,
@@ -230,25 +209,11 @@ assert.match(
   /body:has\(\.home-hero\)\s*{[\s\S]*?background:\s*var\(--paper\);/,
   "the home route canvas must use the neutral paper surface",
 );
-assert.match(
-  css,
-  /body:has\(\.about-page\) main\s*{[\s\S]*?background:\s*var\(--paper\);/,
-  "the About route canvas must use the neutral paper surface",
-);
-assert.match(
-  source,
-  /:global\(body:has\(\.blog-index\)\)\s*{[\s\S]*?background:\s*var\(--paper\);/,
-  "the Blog route canvas must use the neutral paper surface",
-);
 assert.doesNotMatch(
   combinedSource,
   /body:has\(\.(?:home-hero|about-page|blog-index)\)[\s\S]*?linear-gradient\(180deg,\s*var\(--surface-card\),\s*var\(--paper\)\)/,
   "route canvases must not add a competing top-level Jose gradient",
 );
-
-for (const variant of ["army", "agents", "terminal", "receipt"]) {
-  assert.match(css, new RegExp(`\\.about-object--${variant}\\b`));
-}
 
 for (const variant of ["paper", "dark", "blue", "peach", "green"]) {
   assert.match(css, new RegExp(`\\.work-thumbnail--${variant}\\b`));

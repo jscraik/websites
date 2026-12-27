@@ -6,10 +6,8 @@
       "url": [
         "http://127.0.0.1:4322/",
         "http://127.0.0.1:4322/now/",
-        "http://127.0.0.1:4322/blog/",
         "http://127.0.0.1:4322/proof/",
-        "http://127.0.0.1:4322/articles/why-ai-native-devrel/",
-        "http://127.0.0.1:4322/work/ai-native-devrel/"
+        "http://127.0.0.1:4322/work/skills-sdk/"
       ],
       "numberOfRuns": 1,
       "settings": {

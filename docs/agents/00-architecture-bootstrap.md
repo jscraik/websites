@@ -39,12 +39,6 @@ requires an explicitly selected, supported authoring workflow.
 
 ## Validation Boundary
 
-Blog frontmatter owns optional `featureImage` metadata (local source, alt text,
-positive integer dimensions). Both featured consumers read the selected entry's
-metadata and omit artwork when it is absent, so changing the featured article
-cannot inherit another article's illustration. Astro validates this strict
-object during content sync; generated-route smoke checks cover both consumers.
-
 Astro's SVGO 4.1.0 uses `css-what` directly and through `css-select`. It asks
 for `css-select` 6, whose `domutils` 3 has published advisories with no fixed 3.x
 release. The overrides use `css-select` 7.0.0, which brings patched `domutils` 4,
@@ -158,17 +152,11 @@ current producers. The José About measurements target the current
 `.recognition-list a` markup; update that selector and its focused contract
 together when the source structure changes.
 
-The Blog divider hairline is a design-system source contract:
-`scripts/lib/surface-hairline-contract.mjs` checks the shared normal and
-high-density border widths and the Blog's use of that token.
-`npm run test:design-system-contract` covers valid and invalid neighbors, while
-`npm run validate:design-system` checks the current source.
-
 Portfolio content is schema-driven. `src/content.config.ts` owns publication
 states, proof links, and the optional case-study narrative consumed by
 `src/pages/work/[slug].astro`; keep content fixtures and route-level coverage
 aligned whenever those schemas change. Shared route inventories must include
-new public article and work paths in smoke, accessibility, visual, and Jose CDP
+new public work paths in smoke, accessibility, visual, and Jose CDP
 surfaces before those routes are treated as covered.
 The source gate runs `scripts/test-built-output-validators.mjs` against a
 disposable copy of the built site so sitemap exclusions and About portrait
@@ -181,7 +169,7 @@ their existing art. `tests/a11y/polish.spec.ts` covers the SkillsBar fixture and
 the neighboring Skills SDK fallback.
 
 Browser motion belongs to shared, testable helpers such as
-`src/scripts/flip.ts`. Production output and committed dependency
+`src/scripts/cube-turn.ts`. Production output and committed dependency
 metadata must not require private development tooling or unauthenticated
 registries.
 The removed Lapse inspector has no remaining CI credential setup; operator
@@ -200,10 +188,6 @@ profile with `noDefaults: true`, then uses isolated contexts for each test.
 CDP runs use one worker so keyboard-focus checks do not compete for the browser.
 The test fixture tears down its contexts and lets worker exit disconnect CDP;
 it must not call `browser.close()` on the runtime owner's external Chrome.
-The About contribution chart permits clipped descendants only inside its named,
-keyboard-focusable horizontal scroll region while that region stays within the viewport.
-The runtime owner can run `CHROME_CDP_URL=<approved-endpoint> node --test scripts/test-render-flow-scroll.mjs`
-after building to verify contained scrolling passes and unclipped or displaced content fails.
 
 The render-flow validator uses the same CDP connection option, creates its own
 context, and closes only that context before disconnecting. Never supply an
