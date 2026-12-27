@@ -38,7 +38,7 @@ export default function IconLibrary() {
     [group, name, label].join(" ").toLowerCase().includes(query.trim().toLowerCase()))
   const active = matches.find(item => item.icon === selected) ?? matches[0]
   return <div className="guide-lab lab-split">
-    <div><h3 id="icon-library">Find a Lucide icon</h3>
+    <div><h2 id="icon-library">Find a Lucide icon</h2>
       <Label htmlFor="icon-filter">Search by task, icon or family</Label>
       <Input ref={field} type="search" id="icon-filter" placeholder="Try “files” or “copy”" onChange={e => search(e.target.value)} />
       <p role="status">{active ? `${matches.length} ${matches.length === 1 ? "icon" : "icons"} · ${active.icon[0]} selected` : "No matches. Try a shorter word or clear the search."}</p>

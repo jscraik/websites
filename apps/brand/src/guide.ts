@@ -48,7 +48,7 @@ export function guideHref(heading?: string) {
   return owner ? `${owner.href}#${heading}` : `#${heading}`;
 }
 
-// The finished text around and inside one chapter: before it, its title, what it says, and after it.
+// Split one chapter into its opening, title and body.
 export function chapter(name: string) {
   const at = chapters.findIndex((c) => c.name === name);
   if (at < 0) throw new Error(`The guide has no chapter called ${name}`);
@@ -58,7 +58,7 @@ export function chapter(name: string) {
   const titleEnd = html.indexOf("</h1>", start) + "</h1>".length;
   if (start < 0 || end < titleEnd) throw new Error(`Cannot find the start and end of ${name}`);
   const opening = html.slice(start, titleEnd);
-  return { ...chapters[at], next, before: html.slice(0, start), opening, title: opening.match(/<h1[^>]*>(.*)<\/h1>/s)![1], body: html.slice(titleEnd, end), after: html.slice(end) };
+  return { ...chapters[at], next, opening, title: opening.match(/<h1[^>]*>(.*)<\/h1>/s)![1], body: html.slice(titleEnd, end) };
 }
 
 // The core message. The home page shows it for Messaging, because the tagline is already at the top of that page.
@@ -69,9 +69,17 @@ export function promise(body: string) {
 }
 
 // The home page: the opening of each chapter, and a link to its page.
-export const home = chapters.map(({ name }, index) => {
-  const { before, opening, body } = chapter(name);
-  return { before: index === 0 ? before : "", html: (name === "Messaging" ? opening.replace(/(<h1[^>]*>).*(<\/h1>)/s, (_, open, close) => `${open}<span>${promise(body).replace("AI-assisted", "<span>AI-assisted</span>")}</span>${close}`) : opening), name, href: pages[name], about: about[name] };
+export const taglineId = getHeadings()[0].slug;
+export const home = chapters.map(({ name, href }) => {
+  const { opening, body } = chapter(name);
+  // On the homepage the chapter number is h2. Keep the title and its anchor underneath it.
+  const html = opening.replace(/<h1([^>]*)>(.*)<\/h1>/s, (_, attributes, title) => {
+    const text = name === "Messaging"
+      ? '<span>' + promise(body).replace("AI-assisted", "<span>AI-assisted</span>") + '</span>'
+      : title;
+    return '<h3' + attributes + '>' + text + '</h3>';
+  });
+  return { html, name, href, about: about[name] };
 });
 
 // Cuts out a part that DESIGN.md generates, by the comments around it.

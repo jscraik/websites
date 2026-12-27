@@ -134,9 +134,7 @@ small { font-size: var(--bw-text-label); }
 .ramp i { display: flex; align-items: center; justify-content: center; height: 5rem; font: normal var(--bw-text-label) var(--bw-mono); writing-mode: vertical-rl; box-shadow: inset 0 0 0 1px var(--line); }
 .ramp.head i { height: auto; writing-mode: horizontal-tb; box-shadow: none; }
 @media (max-width: 48rem) { .ramp { grid-template-columns: 3.5rem repeat(12, minmax(0, 1fr)); } .ramp.head i { writing-mode: vertical-rl; } }
-article > h1:first-child { display: none; }
 article { max-width: 84rem; padding: 0 4vw 6rem; }
-article h1 { font-size: var(--bw-text-h1); line-height: 1.1; }
 /* Print samples, drawn from the measurements beside them. */
 .prints { container-type: inline-size; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0 0; padding: clamp(1rem, 4vw, 2.5rem); background: var(--tile-2); }
 .prints > div { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; background: var(--bw-paper); color: var(--bw-ink); box-shadow: var(--bw-shadow-raised); line-height: 1.35; }
@@ -166,7 +164,6 @@ td, th { padding: .65rem; border-bottom: 1px solid; text-align: left; min-width:
 .swatches b:nth-child(2) { background: var(--bw-blue); }
 .swatches b:nth-child(3) { background: var(--bw-ai-orange); }
 .swatches b:last-child { background: var(--bw-ink); color: var(--bw-paper); }
-article h3 { font-size: var(--bw-text-h3); margin-top: 2.5rem; }
 .theme { white-space: nowrap; min-height: 44px; padding: 0 1rem; border: 0; border-radius: var(--bw-radius-control); box-shadow: inset 0 0 0 1px var(--line); background: transparent; color: var(--fg); font: inherit; font-size: var(--bw-text-label); cursor: pointer; }
 .theme span { display: inline-flex; align-items: center; gap: .5rem; }
 .theme .to-light, :root[data-theme="dark"] .theme .to-dark { display: none; }
@@ -235,7 +232,6 @@ button, summary { -webkit-user-select: none; user-select: none; -webkit-touch-ca
 @media (pointer: coarse) { .mosaic a:active { transition-delay: 100ms; } }
 #toc a { padding-inline: .5rem; border-radius: var(--bw-radius-control); }
 #toc a[aria-current] { background: var(--tile); box-shadow: inset 0 0 0 1px var(--body); } /* Weight stays the same, so the words never move. */
-article h1 { letter-spacing: -.02em; }
 
 /* Colour carries the chapters, after the Dropbox guide: each tile and its opening share one brand colour. */
 .mosaic a.f { --c: var(--bw-deep); --on: var(--bw-paper); }
@@ -351,7 +347,7 @@ body:has(> #top .mosaic) > header .site button[aria-pressed="true"]::before {
 .band > div:first-child { display: flex; flex-direction: column; align-items: flex-start; overflow-wrap: anywhere; }
 .band > div:first-child > * { max-inline-size: 100%; }
 .band h2 { margin: 0; font: 600 var(--bw-text-body) / 1.4 var(--bw-sans); font-variant-numeric: tabular-nums; }
-.band h1 { max-width: min(100%, 16ch); margin: clamp(1rem, 2vw, 1.5rem) 0 1rem; text-wrap: balance; }
+.band h3 { font-size: var(--bw-text-h1); line-height: 1.1; letter-spacing: -.02em; max-width: min(100%, 16ch); margin: clamp(1rem, 2vw, 1.5rem) 0 1rem; text-wrap: balance; }
 .band p { max-width: 38ch; margin: 0 0 1rem; text-wrap: pretty; }
 .band a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-weight: 600; }
 .band a svg { flex: none; }

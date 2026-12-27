@@ -27,7 +27,7 @@ function Sample({ ink, surface, theme }: { ink: string; surface: string; theme: 
 }
 
 function Part({ title, children }: { title: string; children: React.ReactNode }) {
-  return <div className="grid content-start gap-3 border-t border-border px-6 md:px-12 py-10"><h3>{title}</h3>{children}</div>
+  return <div className="grid content-start gap-3 border-t border-border px-6 md:px-12 py-10"><h2 className="field-title">{title}</h2>{children}</div>
 }
 
 export default function ColourTable() {

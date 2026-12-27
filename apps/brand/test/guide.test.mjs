@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { test } from "node:test";
 
 const output = new URL("../dist/", import.meta.url);
@@ -150,7 +150,7 @@ test("links between the design and taste files work inside the guide", () => {
 
 test("the tagline opens the home page and is not a second heading in Messaging", () => {
   const opening = html.slice(html.indexOf('id="07--messaging"'), html.indexOf('id="08--digital"'));
-  assert.match(opening.replace(/<\/?span>/g, ""), /<h1[^>]*>You can pick up an AI-assisted change/);
+  assert.match(opening.replace(/<\/?span>/g, ""), /<h3[^>]*>You can pick up an AI-assisted change/);
 });
 
 test("the sentence check finds words to leave out and long sentences, and nothing else", async () => {
@@ -229,4 +229,18 @@ test("late content holds its space: pictures by shape, words by skeleton", () =>
     const shown = readFileSync(new URL(`${page}/index.html`, output), "utf8");
     assert.match(shown, /data-slot="skeleton" aria-hidden="true"/, page);
   }
+});
+
+test("every guide route starts with one native page title before scripts run", () => {
+  const routes = readdirSync(output, { recursive: true }).filter((path) => path.endsWith("index.html"));
+  assert.ok(routes.length >= 18);
+  for (const route of routes) {
+    const page = readFileSync(new URL(route, output), "utf8");
+    const main = page.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+    const levels = Array.from(main.matchAll(/<h([1-6])\b/g), ([, n]) => Number(n));
+    assert.equal(levels[0], 1, route);
+    assert.equal((page.match(/<h1\b/g) ?? []).length, 1, route);
+    assert.ok(levels.every((level, i) => !i || level <= levels[i - 1] + 1), route + " skips a heading level");
+  }
+  assert.equal((html.match(/<h2 id="\d+--[^>]*>[^<]*<\/h2>\s*<h3 /g) ?? []).length, 11);
 });

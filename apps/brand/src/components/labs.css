@@ -8,7 +8,7 @@
   color: var(--bw-fg);
   overflow-wrap: anywhere;
 }
-.guide-lab :is(h3,p,pre) { margin: 0; }
+.guide-lab :is(h2,h3,p,pre) { margin: 0; }
 .guide-lab p { max-width: 65ch; }
 .guide-lab :is(code,output) { font: var(--bw-text-label)/1.55 var(--bw-mono); }
 .guide-lab pre { white-space: pre-wrap; }

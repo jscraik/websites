@@ -1,7 +1,7 @@
 ---
 import { getImage } from "astro:assets";
 import { frontmatter as design } from "@brainwav/brand-kit/design";
-import { chapters, home, moved } from "../guide";
+import { chapters, home, moved, taglineId } from "../guide";
 import Page from "../components/Page.astro";
 import neuron from "@brainwav/brand-kit/assets/brainwav-screen.avif?url";
 import ArtworkHead from "../components/ArtworkHead.astro";
@@ -73,7 +73,7 @@ const tiles = [
   <main id="top">
     <nav class="mosaic" aria-label="Guide chapters" style={`--ripple:url(${ripple})`}>
       <div class="lead">
-        <h1>Build with AI.<br />Know what worked.</h1>
+        <h1 id={taglineId}>Build with AI.<br />Know what worked.</h1>
         <p>Explore the type, colour and voice that connect Jamie’s portfolio and the brAInwav studio.</p>
       </div>
       <div class="art" aria-hidden="true"><div class="pending-name"><span>br<span class="bw-ai">AI</span>nwav</span></div><img fetchpriority="high" src={neuron} width="1024" height="1024" loading="lazy" alt="" /></div>
@@ -98,31 +98,28 @@ const tiles = [
       })}
     </nav>
     <article class="bw-reading">
-      {home.map(({ before, html, name, href, about }) => (
-          <>
-            <Fragment set:html={before} />
-            <section class={`band paint ${bands[name]}`}>
-              <div>
-                <Fragment set:html={html} />
-                <p>{about}</p>
-                <a href={href}>Open {name}<ArrowRight aria-hidden="true" size={24} /></a>
-              </div>
-              <div class="picture" aria-hidden={["Voice", "Purpose", "Art Direction"].includes(name) ? undefined : "true"}>
-                {name === "Art Direction" && <ReleasePreview />}
-                {name === "Purpose" && <PurposeExample />}
-                {name === "Positioning" && <img src={parcel.src} width={parcel.width} height={parcel.height} style={`--shape:${parcel.width / parcel.height}`} loading="lazy" alt="" />}
-                {name === "Artwork" && <img src={neuron} width="1024" height="1024" style={`--shape:${1024 / 1024}`} loading="lazy" alt="" />}
-                {name === "Colour" && <DotRing />}
-                {name === "Type and imagery" && <img src={openType} width="1120" height="740" style={`--shape:${1120 / 740}`} loading="lazy" alt="" />}
-                {name === "Voice" && <PortraitCube client:seen tile still={openVoice} tiles={voiceTiles} sheet={voiceSheetLarge} alt="" />}
-                {name === "Messaging" && <img src={openMessaging} width="1152" height="864" style={`--shape:${1152 / 864}`} loading="lazy" alt="" />}
-                {name === "Digital" && <DotScreen />}
-                {name === "Handover" && <img src={openHandover} width="1152" height="864" style={`--shape:${1152 / 864}`} loading="lazy" alt="" />}
-                {name === "Print and presentations" && <img src={openPrint.src} width={openPrint.width} height={openPrint.height} style={`--shape:${openPrint.width / openPrint.height}`} loading="lazy" alt="" />}
-              </div>
-            </section>
-          </>
-        ))}
+      {home.map(({ html, name, href, about }) => (
+          <section class={`band paint ${bands[name]}`}>
+            <div>
+              <Fragment set:html={html} />
+              <p>{about}</p>
+              <a href={href}>Open {name}<ArrowRight aria-hidden="true" size={24} /></a>
+            </div>
+            <div class="picture" aria-hidden={["Voice", "Purpose", "Art Direction"].includes(name) ? undefined : "true"}>
+              {name === "Art Direction" && <ReleasePreview />}
+              {name === "Purpose" && <PurposeExample />}
+              {name === "Positioning" && <img src={parcel.src} width={parcel.width} height={parcel.height} style={`--shape:${parcel.width / parcel.height}`} loading="lazy" alt="" />}
+              {name === "Artwork" && <img src={neuron} width="1024" height="1024" style={`--shape:${1024 / 1024}`} loading="lazy" alt="" />}
+              {name === "Colour" && <DotRing />}
+              {name === "Type and imagery" && <img src={openType} width="1120" height="740" style={`--shape:${1120 / 740}`} loading="lazy" alt="" />}
+              {name === "Voice" && <PortraitCube client:seen tile still={openVoice} tiles={voiceTiles} sheet={voiceSheetLarge} alt="" />}
+              {name === "Messaging" && <img src={openMessaging} width="1152" height="864" style={`--shape:${1152 / 864}`} loading="lazy" alt="" />}
+              {name === "Digital" && <DotScreen />}
+              {name === "Handover" && <img src={openHandover} width="1152" height="864" style={`--shape:${1152 / 864}`} loading="lazy" alt="" />}
+              {name === "Print and presentations" && <img src={openPrint.src} width={openPrint.width} height={openPrint.height} style={`--shape:${openPrint.width / openPrint.height}`} loading="lazy" alt="" />}
+            </div>
+          </section>
+      ))}
     </article>
   </main>
 </Page>
