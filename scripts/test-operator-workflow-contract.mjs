@@ -465,7 +465,7 @@ check("CircleCI retains check labels and success-only Astro dependency", () => {
     "orb-pinning", "lint", "typecheck", "test", "audit",
     "osv-audit",
     "native-risk-policy-gate", "native-docs-gate", "native-docs-release-rehearsal",
-    "check", "memory", "security-scan", "snyk-dependency-scan", "publish-pages", "release-portfolio",
+    "check", "memory", "security-scan", "snyk-dependency-scan", "publish-pages", "verify-live-pages", "release-portfolio",
   ].sort());
   assert.equal(jobs.length, Object.keys(byName).length);
   assert.equal(packageJson.scripts.typecheck, "ASTRO_TELEMETRY_DISABLED=1 npm run check");
@@ -495,7 +495,10 @@ check("CircleCI retains check labels and success-only Astro dependency", () => {
   ]);
   assert.deepEqual(byName["publish-pages"].filters, { branches: { only: "main" }, tags: { ignore: "/.*/" } });
   assert.equal(byName["publish-pages"].context, "cloudflare-pages-production");
-  assert.deepEqual(byName["release-portfolio"].requires, ["publish-pages"]);
+  assert.deepEqual(byName["verify-live-pages"], {
+    job: "verify-live-pages", type: "approval", requires: ["publish-pages"], filters: byName["publish-pages"].filters,
+  });
+  assert.deepEqual(byName["release-portfolio"].requires, ["publish-pages", "verify-live-pages"]);
   assert.deepEqual(byName["release-portfolio"].filters, byName["publish-pages"].filters);
   const release = config.jobs["release-portfolio"];
   assert.equal(release.type, "release");
@@ -536,6 +539,7 @@ check("CircleCI publication reports upload and health failures", () => {
     + '[ "${CI_TEST_FAILURE:-}" != running ] || [ "$1 $2 $3 $4 $5" != "run release update portfolio-production --status=running" ] || exit 45\n'
     + '[ "${CI_TEST_FAILURE:-}" != upload-report ] || [ "$1 $2 $3 $4 $5" != "run release update portfolio-production --status=FAILED" ] || exit 77\n');
   const previewUrl = "https://abcdef12.portfolio.pages.dev";
+  const productionUrl = "https://1234abcd.portfolio.pages.dev";
   fake("npx", 'printf "%s\\n" "upload $*" >> "$CI_TEST_TRACE"\n'
     + 'case " $* " in\n'
     + '  *" --branch=release-preview-' + commit + ' "*)\n'
@@ -545,7 +549,13 @@ check("CircleCI publication reports upload and health failures", () => {
     + '      printf "%s\\n" "Deployment complete! Take a peek over at ' + previewUrl + '"\n'
     + '    fi ;;\n'
     + '  *" --branch=main "*)\n'
-    + '    case "$CI_TEST_FAILURE" in upload|upload-report) exit 42 ;; esac ;;\n'
+    + '    case "$CI_TEST_FAILURE" in\n'
+    + '      upload|upload-report) exit 42 ;;\n'
+    + '      production-url) url=https://1234abcd.other.pages.dev ;;\n'
+    + '      reused-preview) url=' + previewUrl + ' ;;\n'
+    + '      *) url=' + productionUrl + ' ;;\n'
+    + '    esac\n'
+    + '    printf "%s\\n" "Deployment complete! Take a peek over at $url" ;;\n'
     + '  *) exit 99 ;;\n'
     + 'esac\n');
   fake("node", 'case "$*" in\n'
@@ -554,7 +564,7 @@ check("CircleCI publication reports upload and health failures", () => {
     + '  "scripts/release-smoke.mjs verify ' + commit + ' ' + previewUrl + ' 5")\n'
     + '    printf "%s\\n" "verify $3 $4 $5" >> "$CI_TEST_TRACE"\n'
     + '    [ "$CI_TEST_FAILURE" != preview-mismatch ] || exit 43 ;;\n'
-    + '  "scripts/release-smoke.mjs verify ' + commit + ' https://jscraik.com 5")\n'
+    + '  "scripts/release-smoke.mjs verify-production ' + commit + ' ' + productionUrl + ' 5")\n'
     + '    printf "%s\\n" "verify $3 $4 $5" >> "$CI_TEST_TRACE"\n'
     + '    [ "$CI_TEST_FAILURE" != production-mismatch ] || exit 43 ;;\n'
     + '  *) exit 99 ;;\n'
@@ -583,7 +593,7 @@ check("CircleCI publication reports upload and health failures", () => {
     const productionUpload = "upload --yes wrangler@4.69.0 pages deploy dist --project-name=portfolio "
       + `--branch=main --commit-hash=${commit} --commit-message=CircleCI main publish ${commit}`;
     const running = "run release update portfolio-production --status=running";
-    const productionVerify = `verify ${commit} https://jscraik.com 5`;
+    const productionVerify = `verify ${commit} ${productionUrl} 5`;
     const failed = "run release update portfolio-production --status=FAILED";
     const failedKeepLive = failed + " --keep-target-version-live";
     assert.deepEqual(success.events, [previewUpload, previewVerify, plan, productionUpload, running, productionVerify]);
@@ -605,6 +615,13 @@ check("CircleCI publication reports upload and health failures", () => {
     const runningFailure = run("running");
     assert.equal(runningFailure.result.status, 45);
     assert.deepEqual(runningFailure.events, [previewUpload, previewVerify, plan, productionUpload, running, failedKeepLive]);
+
+    for (const issue of ["production-url", "reused-preview"]) {
+      const wrongUrl = run(issue);
+      assert.equal(wrongUrl.result.status, 1);
+      assert.match(wrongUrl.result.stderr, /did not return the immutable production URL/);
+      assert.deepEqual(wrongUrl.events, [previewUpload, previewVerify, plan, productionUpload, running, failedKeepLive]);
+    }
 
     const productionMismatch = run("production-mismatch");
     assert.equal(productionMismatch.result.status, 43);

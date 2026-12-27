@@ -176,6 +176,13 @@ main-only `publish-pages` job validates and uploads the checked-out `dist/`
 artifact through the restricted `cloudflare-pages-production` context after
 the required source, audit, security, and dependency jobs succeed.
 
+The publisher verifies the active domain and the exact production deployment
+before and after checking its HTML. A maintainer must check the same revision
+in a browser at `jscraik.com` and approve `verify-live-pages` before
+`release-portfolio` runs. The approval has no production credentials.
+Keep the [browser sign-off evidence](../decisions/2026-08-02-circleci-cloudflare-pages-direct-upload.md#browser-sign-off)
+with the workflow ID and full commit. Never infer approval from the upload.
+
 <!-- coderabbit-ai-generated:v1 -->
 
 <!-- coderabbit-ai-generated-section:v1:468a1d6cd32bb5f0424058d0238cbd8baaa79aa120679da85d1e9d7330e19019 -->
