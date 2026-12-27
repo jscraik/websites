@@ -216,6 +216,12 @@ On pull requests, `native-risk-policy-gate` applies the medium risk ceiling.
 The production publisher requires that job to succeed. The release rehearsal
 verifies the dependency on a pull request without a production context.
 
+On `main`, compare the three public URLs with the checklist at the end of
+`publish-pages`. Follow [browser sign-off](./docs/decisions/2026-08-02-circleci-cloudflare-pages-direct-upload.md#browser-sign-off)
+before approving `verify-live-pages`. Leave the hold in place if any page fails.
+To test this workflow locally, run `node --test scripts/test-release-smoke.mjs`
+and `ruby scripts/check-circleci-docs.rb release`.
+
 Run `node --test scripts/test-circleci-governance.mjs` and
 `ruby scripts/test-circleci-docs.rb` to check the rules and release graph.
 

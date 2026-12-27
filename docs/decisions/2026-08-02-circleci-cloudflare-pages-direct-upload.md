@@ -35,10 +35,15 @@ Use **CircleCI-controlled Cloudflare Pages Direct Upload**:
   the smoke check on the immutable preview deployment URL. A failed preview
   stops publication.
 - The job plans a `portfolio-production` release and uploads the same stamped
-  directory to `main`. It marks the release running and checks the production
-  hostname for the same revision on `/`, `/proof/`, and `/now/`.
-  The `release-portfolio` job then listens for the named `website_uptime`
-  failure signal for 15 minutes.
+  directory to `main`. It marks the release running. The publisher checks that
+  `jscraik.com` is active on this project and that its canonical production
+  deployment matches Wrangler’s new URL, the successful deploy stage, branch
+  and full commit. It verifies all three pages at that immutable URL, then
+  checks the deployment and domain again in case another upload took over.
+- Cloudflare Bot Fight Mode challenged the Node client on the public domain.
+  Keep that protection enabled. A maintainer checks the public domain in a
+  browser at the `verify-live-pages` hold. After approval, `release-portfolio`
+  listens for the `website_uptime` failure signal for 15 minutes.
 - Automatic rollback remains disabled. A CircleCI release version is a Git SHA;
   Cloudflare's rollback API requires a Pages deployment ID. Do not enable
   automatic rollback until the mapping and rollback path have been verified.
@@ -79,10 +84,10 @@ account, DNS, or hosted-state setup.
 - Before rollback, run
   `node scripts/release-smoke.mjs verify <target-sha> <target-origin> 5`
   with the immutable origin without a trailing slash. Only roll back by the
-  verified deployment ID if every target route passes. From the same checkout,
-  run `node scripts/release-smoke.mjs verify <target-sha> https://jscraik.com 5`
-  after rollback. Escalate to the Cloudflare account owner if no stamped
-  target can be verified or the restored site fails verification.
+  verified deployment ID if every target route passes. After rollback, repeat
+  the [browser check](#browser-sign-off) for the target SHA and its route list.
+  Escalate to the Cloudflare account owner if no stamped target can be verified
+  or the restored site fails verification.
 - CircleCI succeeds when the validation window closes without a matching
   failure. A silent or disconnected monitor is therefore not evidence of a
   healthy release. Verify webhook delivery during an active validation window
@@ -92,6 +97,30 @@ account, DNS, or hosted-state setup.
 - Direct Upload is a deliberate Pages project choice. Moving that project to
   Cloudflare Git integration later would require a new Pages project, according
   to Cloudflare's current Direct Upload documentation.
+
+## Browser sign-off
+
+The upload has already changed the live site when CircleCI pauses. The hold
+controls release validation. Cancelling the workflow will not roll back Pages.
+
+1. Open the `main` workflow awaiting approval. Take the full commit SHA and
+   the checklist from the end of `publish-pages`. Confirm this is still the
+   current release before approving. Cancel a superseded hold.
+2. In a fresh private Safari window, open Web Inspector and record the Network
+   panel with caches disabled. Load [Home](https://jscraik.com/),
+   [Work](https://jscraik.com/proof/) and [About](https://jscraik.com/now/)
+   directly. For a rollback, use the target revision’s route list instead.
+3. Check each document for a direct HTTP 200, HTML content and the expected
+   page. Search its response for `deployment-revision`. The meta tag’s content
+   must equal the full SHA followed by a colon and that exact path, including
+   the trailing slash. For Work, expect `<full-sha>:/proof/`.
+4. Record the workflow ID, UTC time, SHA and each URL, status and marker.
+   Keep credentials, cookies and raw network captures out of the record.
+   A challenge, redirect, missing marker or mismatch blocks approval. Investigate
+   the live deployment and any [Cloudflare security events](https://developers.cloudflare.com/waf/analytics/security-events/).
+5. Only after all results match, approve `verify-live-pages` on that workflow.
+   CircleCI records the approval. The approval is a human attestation. CircleCI
+   cannot inspect the browser. Watch `release-portfolio` through its full window.
 
 ## Operator setup outside Git
 
@@ -180,7 +209,8 @@ hosted publication only after the domain reports active.
   passing.
 - CircleCI `pr-pipeline` on `main` — **Expected**: required validation jobs
   finish green, then `publish-pages` uploads the exact checked-out SHA using the
-  restricted context.
+  restricted context. Check the public release and approve `verify-live-pages`
+  before the uptime validation window can start.
 
 These checks prove local command and artifact contracts only. They do not prove
 CircleCI context configuration, a successful hosted upload, custom-domain DNS,
