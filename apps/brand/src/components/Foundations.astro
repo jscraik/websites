@@ -19,7 +19,7 @@ const icons = [
 ---
 <section id="foundations" class="fd" aria-labelledby="foundations-title">
   <div class="show-intro">
-    <h2 id="foundations-title">Foundations</h2>
+    <h1 id="foundations-title">Foundations</h1>
     <p>How much room does an icon need? What makes a panel look like it sits above the page?</p>
     <nav class="study-links" aria-label="Foundations examples">
       <a href="#icon-sizes">Icon sizes</a><a href="#icon-library">Icon library</a>
@@ -29,7 +29,7 @@ const icons = [
   </div>
   <div class="fd-grid">
     <div class="fd-cell paint ink">
-      <h3 id="icon-sizes">Icon sizes</h3>
+      <h2 id="icon-sizes">Icon sizes</h2>
       <p>Switch sizes and watch the labels stay put. Each Lucide icon starts on the same grid.</p>
       <IconSizes client:seen />
       <Measurements values={[["Icon size", "24 px"], ["Grid", "24 px"], ["Stroke", "2 px"]]} />
@@ -42,7 +42,7 @@ const icons = [
   <TokenStudy client:seen roles={design.roles} />
   <div class="fd-grid">
     <div class="fd-cell">
-      <h3 id="surface-depth">Shape and depth</h3>
+      <h2 id="surface-depth">Shape and depth</h2>
       <p>Turn off depth and watch the check results blend into the card. Switch it back on to see the edges again.</p>
       <Toggle client:seen variant="filled" className="self-start" defaultPressed data-depth>Show depth</Toggle>
       <p>Keep the page flat. Use a soft shadow for a card and a deeper one for a floating panel. In dark mode a light ring marks the edge.</p>
@@ -67,7 +67,7 @@ const icons = [
   <Composition client:seen />
   <Simplicity client:seen />
   <div class="source" id="guide-sources">
-    <h3>Source files</h3>
+    <h2>Source files</h2>
     {sources.map(({ id, label, html }) => <details><summary>{label}<ChevronDown size={18} aria-hidden="true" /></summary><div class="bw-reading" id={id} set:html={html} /></details>)}
   </div>
 </section>

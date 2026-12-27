@@ -2,7 +2,7 @@
 
 Jamie Scott Craik makes tools for developers working with AI. The recurring problem is coming back to a change and working out which decisions still stand. Use the reader’s next decision as the starting point.
 
-The name has a personal origin. Leave that account with Jamie. Ask separately for permission and wording for a particular audience.
+Jamie explains the name in [Purpose](BRAND-GUIDE.md#why-i-called-it-brainwav) for readers of the private guide. Keep it there. Ask Jamie about the audience and wording before reusing that account elsewhere.
 
 ## Copy patterns
 

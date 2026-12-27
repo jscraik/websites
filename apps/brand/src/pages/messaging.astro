@@ -3,7 +3,7 @@ import { getImage } from "astro:assets";
 import picture from "@brainwav/brand-kit/assets/opening-messaging.png?url";
 import coverFile from "@brainwav/brand-kit/assets/covers/cover-ring-paper.webp";
 import { ArrowRight } from "lucide-react";
-import { chapter, pages, promise } from "../guide";
+import { chapter, pages, promise, wordmark } from "../guide";
 import Page from "../components/Page.astro";
 import "../components/chapter.css";
 
@@ -14,6 +14,7 @@ const cover = await getImage({ src: coverFile, width: 1200, format: "webp" });
 const fields = [["paper", "ink"], ["blue", "ink"], ["ai-orange", "ink"]];
 const lines = [...body.matchAll(/<tr>\s*<td>(.*?)<\/td>\s*<td>(.*?)<\/td>\s*<td>(.*?)<\/td>\s*<\/tr>/gs)].map(([, promise, evidence, copy], index) => ({ promise, evidence, copy, field: fields[index][0], on: fields[index][1] }));
 const core = promise(body);
+const byline = "by " + wordmark;
 const products = [...body.matchAll(/<p><strong>([^<]+?) by brAInwav<\/strong><br\s*\/?>\s*(.*?)<\/p>/gs)].map(([, product, copy]) => ({ product, copy }));
 if (lines.length !== 3 || !products.length) throw new Error("The Messaging chapter has changed shape; update this page");
 ---
@@ -58,13 +59,13 @@ if (lines.length !== 3 || !products.length) throw new Error("The Messaging chapt
         <p>In a product listing, start with what someone can do. Check each claim against the version you describe.</p>
       </div>
       <ul class="ch-listings">
-        {products.map(({ product, copy }) => <li><strong>{product}</strong><span>by brAInwav</span><p set:html={copy} /></li>)}
+        {products.map(({ product, copy }) => <li><strong>{product}</strong><span set:html={byline} /><p set:html={copy} /></li>)}
       </ul>
     </section>
 
     <details class="ch-details">
       <summary>Show the details: evidence, product copy and when to use the byline</summary>
-      <div class="bw-reading" set:html={body} />
+      <div class="bw-reading" set:html={body.replaceAll(" by brAInwav</strong>", ` ${byline}</strong>`)} />
     </details>
 
     <a class="ch-next paint blue" href={next.href}><span>Next chapter</span><strong>{next.name}<ArrowRight aria-hidden="true" size={40} /></strong></a>

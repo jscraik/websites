@@ -2,7 +2,20 @@
 
 What Jamie chose or turned down while building the brand guide. [DIRECTION.md](DIRECTION.md) explains the thinking; this file records the answers. [DESIGN.md](../DESIGN.md) holds the exact values and rules. Newest first.
 
-Open [style-at-a-glance.png](style-at-a-glance.png) before you design anything, and look at it. It shows Jamie’s taste in one picture: every page of the current brand guide, then the colours and rules.
+Open [style-at-a-glance.png](style-at-a-glance.png) first. It captures an earlier view of the guide. Check the working pages for later changes.
+
+## Layout scope
+
+**27 December 2026 · Jamie’s clarification.** The brand guide layout is one option Jamie chose for the guide. No agent should copy it across websites by default. The split opening, Contents rail, mosaic and chapter bands solve a particular browsing task. Carry the brand identity into a new brief and [choose the structure for its reader](DIRECTION.md#choose-the-layout-for-the-reader).
+
+Jamie asked to explore the guide’s opening in one portfolio prototype. That request applies to that study alone. The earlier Blocks choice concerns the header and footer. Neither choice sets a whole site layout. No final layout has been selected for brainwav.io.
+
+## Guide choices on 27 December 2026
+
+- Jamie asked for three switchable prints of [a coded brain](DIRECTION.md#the-coded-brain) and a fourth treatment with characters. Keep the marks and the background transparent so the page shows through. These experiments leave the palette and marks unchanged.
+- Jamie explained the three parts of brAInwav and welcomed a personal account in the private guide. Keep [the account in Purpose](../BRAND-GUIDE.md#why-i-called-it-brainwav) in Jamie’s voice. The edited wording is a draft. Ask separately before using it elsewhere.
+- Jamie identified rSearch and wSearch as ready. Show them alongside Skills SDK and SkillsProof in the [product examples](../BRAND-GUIDE.md#product-copy). Keep package and command names exact. The studio link list stays as agreed.
+- The [eight portfolio references](README.md#personal-portfolios) are Jamie’s choices. The comparisons are suggestions. Use the [layout check](../DESIGN.md#choose-a-layout-for-the-brief) before adopting a pattern.
 
 ## Creative direction
 
@@ -31,7 +44,7 @@ When Jamie compares two versions, record what was being designed, which version 
 | 26 December 2026 | Keep the same desktop minimum across all eleven chapter introductions and natural heights on mobile. Match the sizes of comparable samples. Keep the illustrated index varied. |
 | 26 December 2026 | Keep the two theme references fixed. The Current marker moves when the guide switches. Working examples follow the selected theme. |
 | 26 December 2026 | Give teaching examples a reason, a failure to avoid and a reproducible comparison. Use one record for the visible example, its exact differences and both copy formats. |
-| 24 December 2026 | One picture sheet shows agents the style. It shows every page of the current brand guide, the six colours and the rules. |
+| 24 December 2026 | The picture sheet collects the guide pages, six colours and rules as they stood that day. Check the current guide for changes. |
 | 23 December 2026 | Blocks for the header and footer of both sites: square blocks, the current page filled with colour, and the name in big printed dots at the end. Chosen over a plain row and a centred pill. The reason is open. The brainwav.io links are Skills SDK, SkillsProof, Jamie’s work and GitHub. |
 | 23 December 2026 | Jamie likes Northline’s line “A calm route through complex work.” Keep it as an attributed [writing reference](DIRECTION.md#50--northline-creative). The reason is open. No change to the brAInwav tagline. |
 | 23 December 2026 | Pictures made of characters (ASCII) open a few chapters: Messaging, Motion and Handover. The other chapters show real things. |
@@ -48,7 +61,7 @@ These were chosen while building, without a recorded date:
 
 - The six colours are Orange, Blue, Ink, Deep, Slate and Paper. Green, red and yellow carry messages only.
 - The tab icon is a glowing blue ring with an orange centre.
-- Neighbouring tiles never share a colour.
+- Neighbouring tiles in the guide mosaic never share a colour.
 
 ## Turned down
 
@@ -72,3 +85,4 @@ These were chosen while building, without a recorded date:
 - The four cover images are samples to choose from.
 - The business card, letterhead and slides in the guide are drawn samples, not approved designs.
 - The raised and sunken shades in dark mode.
+- Compare the print and network side by side in the guide index. Put the local and installed results beneath the larger ring. Try the ring as a second subject beside the brain. The final illustrations and any use outside the guide remain open.

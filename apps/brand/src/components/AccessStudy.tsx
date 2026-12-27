@@ -22,7 +22,7 @@ function Contrast() {
     return () => observer.disconnect()
   }, [role])
   return <div>
-    <h3>Can you read the label?</h3>
+    <h2>Can you read the label?</h2>
     <StudyChoice label="Text on the page" value={tone} choose={set} items={["Main", "Quiet", "Action fill"]} />
     <span className="lab-swatch" ref={ref} style={{ color: `var(--bw-${role})` }}>Compare the installed version</span>
     <p role="status">{ratio === null ? "Contrast measurement unavailable." : ratio > 0 ? `${ratioLabel(ratio)}:1 · ${ratio >= 4.5 ? "Meets" : "Below"} the 4.5:1 threshold for normal text.` : <Skeleton>00.00:1 · Meets the 4.5:1 threshold for normal text.</Skeleton>}</p>
@@ -35,7 +35,7 @@ function Keyboard() {
   const [hits, hit] = useState(0)
   const [targets, show] = useState(false)
   return <div>
-    <h3>Where will the next press land?</h3>
+    <h2>Where will the next press land?</h2>
     <Toggle variant="filled" pressed={targets} onPressedChange={show}>Show targets</Toggle>
     <p className="lab-focus">{focus}</p>
     <div className="lab-line" data-targets={targets} onBlur={() => mark("Tab through the three controls. Use Shift + Tab to go back.")}>
@@ -55,7 +55,7 @@ function Announcement() {
   const Icon = phase === "Loading" ? LoaderCircle : phase === "Passed" ? CircleCheck : CircleX
   const label = phase === "Loading" ? "Checking locally…" : phase === "Passed" ? "Local checks passed" : "Local checks failed. Run them again."
   return <div className="lab-pair">
-    <div><h3>Does the message survive?</h3>
+    <div><h2>Does the message survive?</h2>
       <p>Change the sample response. Listen with a screen reader for the updated status. The device’s reduced motion preference always wins.</p>
       <StudyChoice label="Sample response" items={["Loading", "Passed", "Failed"]} value={phase} choose={change} />
       <div className="lab-line">

@@ -66,6 +66,13 @@ test("Digital keeps the example journey separate from the proposed studio design
   const digital = read("../dist/digital/index.html")
   assert.match(digital, /brainwav\.io example is a proposal/)
   assert.match(digital, /Illustrative help centre/)
+  const preview = digital.match(/<div class="ch-site">([\s\S]*?)<\/astro-island>/)[1]
+  assert.match(preview, /aria-label="Sample page on jscraik.com"/)
+  assert.match(preview, /data-slot="site-header"[\s\S]*?aria-current="page">Work<\/a>/)
+  assert.match(preview, /Which checks still count\?/)
+  assert.match(preview, /class="site-art">\s*<img\b[^>]*\ssrc="[^"]*\/opening-handover\.[^"/]+\.png"/)
+  assert.match(preview, /class="site-art"[\s\S]*?data-slot="site-footer"/)
+  assert.match(preview, /role="status">Work is marked in orange\.<\/p>[\s\S]*?class="site-stage"/)
   assert.equal(digital.match(/name="study-website-structure"/g)?.length, 3)
 })
 

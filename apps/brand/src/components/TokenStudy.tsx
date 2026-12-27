@@ -35,7 +35,7 @@ export default function TokenStudy({ roles }: { roles: Roles }) {
   const [job, choose] = useState("Action")
   const role = jobs[job]
   return <div className="guide-lab">
-    <h3 id="token-study">Where does the colour come from?</h3>
+    <h2 id="token-study">Where does the colour come from?</h2>
     <p>Follow a proposed colour from the palette to its job in the interface. Both samples keep their own theme.</p>
     <StudyChoice label="Colour role" items={Object.keys(jobs)} value={job} choose={choose} />
     <div className="lab-pair">

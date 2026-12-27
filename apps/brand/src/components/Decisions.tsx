@@ -5,9 +5,9 @@ import { Toggle } from "@brainwav/brand-kit/ui/toggle"
 import { Options } from "./Practice"
 import "./decisions.css"
 
-function Exercise({ id, title, hint, children }: { id: string; title: string; hint: string; children: ReactNode }) {
+function Exercise({ id, title, hint, level: Heading = "h2", children }: { id: string; level?: "h2" | "h3"; title: string; hint: string; children: ReactNode }) {
   return <div className="try-study exercise">
-    <div><h3 id={id}>{title}</h3><p>{hint}</p></div>
+    <div><Heading id={id}>{title}</Heading><p>{hint}</p></div>
     <div className="try-example">{children}</div>
   </div>
 }
@@ -160,7 +160,7 @@ export function Journey() {
     visit(back ? stack.slice(0,-1) : [...stack,next])
     trace([...path,next])
   }
-  return <Exercise id="journey" title="Find the quick start" hint="Illustrative help centre. Try three ways to organise the same task. Take a wrong turn and find your way back.">
+  return <Exercise level="h3" id="journey" title="Find the quick start" hint="Illustrative help centre. Try three ways to organise the same task. Take a wrong turn and find your way back.">
     <Options title="Website structure" values={["Hierarchy","Sequence","Connected pages"]} value={mode} change={i => { choose(i); reset() }} />
     <div className="try-sheet route-proof">
       <strong>{page}</strong>

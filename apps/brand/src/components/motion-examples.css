@@ -12,12 +12,12 @@
 #motion .mt-controls button:focus-visible { outline: 2px solid var(--bw-paper); outline-offset: 3px; }
 .mt { --pace: 1; border-bottom: 1px solid var(--line); }
 .mt.slow { --pace: 5; }
-.mt .show-intro h2 { margin: 0; font: var(--bw-heading-weight) var(--bw-text-display) / 1 var(--bw-heading); letter-spacing: -.025em; }
+.mt .show-intro h1 { margin: 0; font: var(--bw-heading-weight) var(--bw-text-display) / 1 var(--bw-heading); letter-spacing: -.025em; }
 .mt-calm { display: none; margin: 0; padding: 1rem 4vw; color: var(--body); }
 .mt-cells { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border-top: 1px solid var(--line); }
 .mt-cell { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 40px 4vw; background: var(--tile); }
 .mt-cell.wide { grid-column: 1 / -1; }
-.mt h3 { margin: 0; font: var(--bw-heading-weight) var(--bw-text-h3) / 1.2 var(--bw-heading); }
+.mt h2 { margin: 0; font: var(--bw-heading-weight) var(--bw-text-h3) / 1.2 var(--bw-heading); }
 .mt-cell > p { margin: 0; color: var(--body); font-size: var(--bw-text-label); }
 .mt-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: auto; }
 .mt figure { display: grid; grid-template-rows: auto 1fr auto; gap: 8px; margin: 0; min-width: 0; }
