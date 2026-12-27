@@ -7,7 +7,6 @@ html.editorial-theme {
   --editorial-muted: oklch(0.76794 0.01448 258.352);
   --editorial-blue: oklch(0.81015 0.04164 254.072);
   --editorial-clay: oklch(0.79735 0.04500 48.873);
-  --editorial-feature: oklch(.47 .058 48.05);
 
   --editorial-space-xs: 8px;
   --editorial-space-sm: 12px;

@@ -25,7 +25,6 @@ html.light-theme #main-content .home-page {
   & img[data-cutout] { outline: 0; }
   & :is(ol, ul, dl, dd) { margin: 0; padding: 0; list-style: none; }
   & li { margin: 0; }
-  & a:focus-visible { outline: 2px solid var(--light-ink); outline-offset: 4px; }
 }
 
 html.light-theme #main-content .home-opening {

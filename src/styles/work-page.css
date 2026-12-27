@@ -36,7 +36,7 @@ html.light-theme #main-content .work-result {
     color: var(--light-paper);
     overflow-x: auto;
   }
-  & pre:focus-visible { outline: 2px solid var(--light-ink); outline-offset: 4px; }
+  & pre:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
   & code { padding: 0; background: none; color: inherit; font: 400 clamp(0.8125rem, 1.25vw, 1rem) / 1.65 var(--bds-font-mono); font-variant-ligatures: none; }
   & figcaption { margin-top: 12px; color: var(--editorial-muted); font: 400 1rem / 1.5 var(--bds-font-sans); text-wrap: pretty; }
 }

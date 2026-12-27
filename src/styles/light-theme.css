@@ -3,6 +3,7 @@
 html.editorial-theme.light-theme {
   --light-paper: #fafaf8;
   --light-ink: #141414;
+  --light-deep: #0f0f0f;
   --light-orange: #fd7b33;
   --light-blue: #2da8ff;
   --light-hover: #f0f0ed;
@@ -16,11 +17,13 @@ html.editorial-theme.light-theme {
   --editorial-muted: #4a4a4a;
   --editorial-blue: #005f99;
   --editorial-clay: #9a4208;
-  --editorial-feature: var(--light-orange);
   --bds-color-portfolio-border: var(--light-line);
   --bds-type-display-xl-weight: 400;
   --bds-type-display-lg-weight: 400;
 }
+
+html.light-theme ::selection { background: var(--light-blue); color: var(--light-ink); }
+html.light-theme .skip-link { background: var(--light-ink); color: var(--light-paper); }
 
 /* Header: the name starts on the page's left column and the menu on its right one.
    The page you are on keeps the solid orange block. */
@@ -61,7 +64,9 @@ html.editorial-theme.light-theme {
   transition: background-color 150ms ease;
 }
 
-.block-header a:focus-visible { outline: 2px solid var(--light-ink); outline-offset: -2px; }
+html.light-theme body .block-header a:focus-visible { outline-offset: -2px; }
+/* The blue outline is too faint on the orange block. */
+html.light-theme body .block-header li a[aria-current="page"]:focus-visible { outline-color: var(--light-ink); }
 
 .block-header a.block-header__home {
   justify-self: start;
@@ -91,7 +96,7 @@ html.editorial-theme.light-theme {
 
 /* Blocks footer */
 .block-footer {
-  background: #0f0f0f;
+  background: var(--light-deep);
   color: var(--light-paper);
   font: 400 1rem / 1.4 var(--bds-font-sans);
 }
@@ -117,7 +122,7 @@ html.editorial-theme.light-theme {
   text-decoration: none;
 }
 
-html.light-theme body .block-footer a:focus-visible { outline: 2px solid var(--light-paper); outline-offset: 4px; }
+html.light-theme body .block-footer a:focus-visible { outline-color: var(--light-blue); }
 
 @media (hover: hover) and (pointer: fine) {
   .block-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
