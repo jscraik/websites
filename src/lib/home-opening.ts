@@ -23,6 +23,6 @@ export const homeProjects: HomeProject[] = [
     // The guide is not published, so it has no link yet.
     id: "brand-guide",
     title: "Brand guide",
-    summary: "One design system for this site and brAInwav, designed and built as a working guide."
+    summary: "The type, colours and artwork for this site and brAInwav, built as a working guide."
   }
 ];

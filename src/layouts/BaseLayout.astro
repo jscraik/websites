@@ -8,6 +8,7 @@ import BlockFooter from "../components/BlockFooter.astro";
 import BlockHeader from "../components/BlockHeader.astro";
 import SiteNav from "../components/SiteNav.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import { publicProfile } from "../lib/public-profile";
 
 interface Props {
   title: string;
@@ -20,7 +21,7 @@ interface Props {
 
 const {
   title,
-  description = "Jamie Scott Craik is moving into professional software development through source-backed products, developer tools, and AI-assisted delivery.",
+  description = publicProfile.summary,
   bodyClass,
   noIndex = false,
   theme = "charcoal"
