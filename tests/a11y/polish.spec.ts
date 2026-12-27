@@ -30,37 +30,18 @@ async function editorialPalette(page: Page) {
 }
 
 test.describe("UI polish contracts", () => {
-  test("project headings fit viewport and attribution card gutters", async ({ page }) => {
+  test("project headings fit the viewport gutters", async ({ page }) => {
     for (const width of [320, 393, 768, 1440]) {
       await page.setViewportSize({ width, height: 1000 });
-      for (const slug of ["skillsbar", "skills-sdk", "cli-proof-series", "brainwav-io"]) {
+      for (const slug of ["skillsbar", "skills-sdk", "cli-proof-series"]) {
         await preparePage(page, `/work/${slug}/`);
         await page.evaluate(() => document.fonts.ready);
-        const failures = await page.locator("h1, .case-role-boundary h2").evaluateAll((headings) => headings.flatMap((heading) => {
-          const card = heading.closest(".case-role-boundary")?.getBoundingClientRect();
-          const left = card ? card.left + 16 : 16;
-          const right = card ? card.right - 16 : innerWidth - 16;
+        const failures = await page.locator("h1").evaluateAll((headings) => headings.flatMap((heading) => {
           const range = document.createRange();
           range.selectNodeContents(heading);
-          return [...range.getClientRects()].filter((r) => r.width && (r.left < left || r.right > right)).map(() => heading.textContent);
+          return [...range.getClientRects()].filter((r) => r.width && (r.left < 16 || r.right > innerWidth - 16)).map(() => heading.textContent);
         }));
         expect(failures, `${slug} at ${width}px`).toEqual([]);
-      }
-    }
-  });
-
-  test("project outline illustrations fit their cards", async ({ page }) => {
-    for (const width of [320, 393, 768, 1440]) {
-      await page.setViewportSize({ width, height: 1000 });
-      for (const slug of ["brainwav-io"]) {
-        await preparePage(page, `/work/${slug}/`);
-        await page.evaluate(() => document.fonts.ready);
-        const art = await page.locator(".case-hero-art .case-outline").evaluate((image: HTMLImageElement) => {
-          const box = image.getBoundingClientRect();
-          const card = image.parentElement!.getBoundingClientRect();
-          return { loaded: image.complete && image.naturalWidth > 0, fits: box.left >= card.left - 1 && box.right <= card.right + 1 && box.bottom <= card.bottom + 1 };
-        });
-        expect(art, `${slug} at ${width}px`).toEqual({ loaded: true, fits: true });
       }
     }
   });
@@ -95,7 +76,7 @@ test.describe("UI polish contracts", () => {
   test("footer targets do not overlap at mobile, intermediate, or desktop widths", async ({ page }) => {
     for (const width of [320, 1024, 1440]) {
       await page.setViewportSize({ width, height: 1000 });
-      await preparePage(page, "/work/brainwav-io/");
+      await preparePage(page, "/demos/skillsbar/");
       const overlaps = await page.locator("footer a").evaluateAll((links) => {
         const rectangles = links.map((link) => ({ label: link.getAttribute("aria-label") || link.textContent, rect: link.getBoundingClientRect() }));
         return rectangles.flatMap((left, index) => rectangles.slice(index + 1).filter((right) =>
@@ -112,68 +93,6 @@ test.describe("UI polish contracts", () => {
       });
       expect(navigation.height, `footer navigation must not stretch at ${width}px`).toBeLessThanOrEqual(navigation.upperBound);
     }
-  });
-
-  test("keyboard focus exposes tags on an inactive carousel card", async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 1000 });
-    await preparePage(page, "/work/brainwav-io/");
-    const card = page.locator('[data-work-row] .work-mini-card[data-active="false"]').nth(1);
-    await page.keyboard.press("Tab");
-    await card.evaluate((element: HTMLElement) => element.focus({ preventScroll: true }));
-    await expect(card).toBeFocused();
-    await expect(card).toHaveAttribute("data-active", "false");
-    await expect(card.locator(".tag-row")).toBeVisible();
-  });
-
-  test("carousel boundary state disables unavailable controls and preserves keyboard movement", async ({ page }) => {
-    await page.setViewportSize({ width: 320, height: 800 });
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await preparePage(page, "/work/brainwav-io/");
-    const previous = page.locator("[data-work-prev]");
-    const next = page.locator("[data-work-next]");
-    const row = page.locator("[data-work-row]");
-    await expect(previous).toBeEnabled();
-    await expect(next).toBeEnabled();
-    await expect(row.locator('[data-active="true"] h3')).toHaveText("CLI Tools");
-    await previous.focus();
-    expect(await row.evaluate((element) => element.scrollLeft)).toBeGreaterThan(4);
-    for (let index = 0; index < 12 && await row.evaluate((element) => element.scrollLeft) > 4; index += 1) {
-      const before = await row.evaluate((element) => element.scrollLeft);
-      await page.keyboard.press("Enter");
-      await expect.poll(() => row.evaluate((element) => element.scrollLeft)).toBeLessThan(before);
-    }
-    await expect(previous).toHaveAttribute("aria-disabled", "true");
-    await expect(previous).toBeDisabled();
-    await previous.evaluate((element: HTMLButtonElement) => element.click());
-    expect(await row.evaluate((element) => element.scrollLeft)).toBe(0);
-    await next.focus();
-    for (let index = 0; index < 12 && await next.getAttribute("aria-disabled") !== "true"; index += 1) {
-      const before = await row.evaluate((element) => element.scrollLeft);
-      await page.keyboard.press("Enter");
-      await expect.poll(() => row.evaluate((element) => element.scrollLeft)).toBeGreaterThan(before);
-      await expect.poll(async () => {
-        const atEnd = await row.evaluate((element) => element.scrollLeft >= element.scrollWidth - element.clientWidth - 4);
-        return await next.getAttribute("aria-disabled") === String(atEnd);
-      }).toBe(true);
-    }
-    await expect(next).toHaveAttribute("aria-disabled", "true");
-    await expect(next).toBeDisabled();
-    await expect.poll(() => row.evaluate(async (element) => {
-      const positions: number[] = [];
-      for (let frame = 0; frame < 5; frame += 1) {
-        positions.push(element.scrollLeft);
-        await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
-      }
-      return positions.every((position) => position === positions[0]);
-    })).toBe(true);
-    const end = await row.evaluate((element) => element.scrollLeft);
-    await next.evaluate((element: HTMLButtonElement) => element.click());
-    expect(await row.evaluate((element) => element.scrollLeft)).toBe(end);
-    await expect(previous).toBeEnabled();
-    await expect(previous).toBeFocused();
-    await previous.focus();
-    await page.keyboard.press("Enter");
-    await expect.poll(() => row.evaluate((element) => element.scrollLeft)).toBeLessThan(end);
   });
 
   test("homepage reading links retain 44px targets across breakpoints", async ({ page }) => {
@@ -221,7 +140,7 @@ test.describe("UI polish contracts", () => {
   });
 
   test("shared shell keeps portfolio and technical surface themes", async ({ page }) => {
-    await preparePage(page, "/work/brainwav-io/");
+    await preparePage(page, "/demos/skillsbar/");
 
     const portfolioShell = await page.evaluate(() => ({
       homeIcon: getComputedStyle(document.querySelector('.site-header .icon-box')!).color,
@@ -254,9 +173,9 @@ test.describe("UI polish contracts", () => {
     await expect(page.locator(".demo-nav")).toBeVisible();
   });
 
-  test("Dark case studies keep the charcoal shell and page canvas", async ({ page }) => {
+  test("The demo keeps the charcoal shell and page canvas", async ({ page }) => {
     await page.setViewportSize({ width: 645, height: 964 });
-    await preparePage(page, "/work/brainwav-io/");
+    await preparePage(page, "/demos/skillsbar/");
 
     const shell = await page.evaluate(() => {
       const viewportProbe = document.createElement("div");
@@ -273,19 +192,22 @@ test.describe("UI polish contracts", () => {
         mainWidth: main.getBoundingClientRect().width,
         headerBackground: getComputedStyle(document.querySelector(".site-header")!).backgroundImage,
         mainBackground: mainStyle.backgroundImage,
-        mainBackgroundColor: mainStyle.backgroundColor
+        mainBackgroundColor: mainStyle.backgroundColor,
+        pageBackgroundColor: getComputedStyle(document.body).backgroundColor
       };
     });
 
     expect(shell.mainWidth).toBe(shell.viewportWidth);
     expect(shell.headerBackground).toBe("none");
     expect(shell.mainBackground).toBe("none");
-    expect(shell.mainBackgroundColor).toBe((await editorialPalette(page)).canvas);
+    const { canvas } = await editorialPalette(page);
+    expect(shell.pageBackgroundColor).toBe(canvas);
+    expect(["rgba(0, 0, 0, 0)", canvas], "main must not cover the dark page").toContain(shell.mainBackgroundColor);
   });
 
-  test("portfolio routes share charcoal navigation and footer surfaces", async ({ page }) => {
+  test("demo routes share charcoal navigation and footer surfaces", async ({ page }) => {
     const routes = [
-      "/work/brainwav-io/"
+      "/demos/skillsbar/"
     ];
     let reference:
       | {
@@ -334,9 +256,9 @@ test.describe("UI polish contracts", () => {
     }
   });
 
-  test("portfolio route canvases stay neutral beneath the shared shell", async ({ page }) => {
+  test("demo route canvases stay neutral beneath the shared shell", async ({ page }) => {
     const routes = [
-      "/work/brainwav-io/"
+      "/demos/skillsbar/"
     ];
 
     for (const route of routes) {
@@ -366,11 +288,6 @@ test.describe("UI polish contracts", () => {
   test("portfolio images carry the surface outline treatment", async ({ page }) => {
     for (const route of coreRoutes) {
       await preparePage(page, route.path);
-
-      if (route.path === "/work/brainwav-io/") {
-        await expect(page.locator(".case-hero-art")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-        await expect(page.locator(".case-outline")).toHaveCSS("border-radius", "16px");
-      }
 
       const imageStyles = await page.locator("img:not([data-cutout])").evaluateAll((images) => {
         const expectedColor = document.body.classList.contains("skillsbar-demo")

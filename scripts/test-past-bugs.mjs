@@ -7,7 +7,6 @@ import fc from "fast-check";
 import { linksToCodestyle } from "./lib/codestyle-link.mjs";
 import { urlsFromAttributes, urlsFromCSS, urlsFromSrcset } from "./lib/jose-reference-report.mjs";
 import { collectPrBodyContractErrors, REQUIRED_FIELDS, REQUIRED_SECTIONS } from "./lib/pr-template-contract.mjs";
-import { featuredWorkCards, workIllustrations } from "../src/lib/portfolio.ts";
 
 const template = readFileSync(new URL("../.github/PULL_REQUEST_TEMPLATE.md", import.meta.url), "utf8");
 const checklist = template.split("## Checklist")[1].split("\n## ")[0].trim();
@@ -91,13 +90,9 @@ test("6b2c465: only web addresses are ever captured", () => {
   }));
 });
 
-test("9b3094d, 0a4a268: artwork follows the project, whatever its link or details say", () => {
-  const ids = fc.constantFrom(...Object.keys(workIllustrations));
-  fc.assert(fc.property(ids, fc.webPath(), fc.string(), (id, href, wrong) => {
-    const entry = { id, data: { order: 1, title: "Project", href, publicationState: "published", isFeatured: true, featured: { illustration: wrong } } };
-    assert.equal(featuredWorkCards([entry])[0].illustration, workIllustrations[id]);
-  }));
-});
+// During a push from a linked worktree, Git sets GIT_DIR for every program it starts. The test below
+// makes its own repository, so without this it would change the real one's settings instead.
+for (const name of Object.keys(process.env)) if (name.startsWith("GIT_")) delete process.env[name];
 
 test("changed files with accents, spaces or quotes in their names still reach the checks", async () => {
   const { collectChangedPaths } = await import("./lib/changed-files.mjs");

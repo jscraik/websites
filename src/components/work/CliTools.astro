@@ -28,7 +28,7 @@ const results = [
   <article class="home-page case-page">
     <header class="case-opening">
       <div class="case-opening__words">
-        <a class="home-link" href="/proof/">All work</a>
+        <a class="text-link" href="/proof/">All work</a>
         <h1>CLI Tools</h1>
         <p>Two small research tools you use by typing commands. wSearch looks up facts in Wikidata. rSearch finds research papers on arXiv.</p>
         <dl>
@@ -59,8 +59,8 @@ const results = [
     </CaseSection>
 
     <CaseSection id="fault">
-      <h2 slot="heading" id="fault-title">A fault, and proof it’s fixed</h2>
-      <p>rSearch got this wrong. If you tried a download with a paper ID that wasn’t valid, it knew the download would fail but still reported success.</p>
+      <h2 slot="heading" id="fault-title">It called a failure a success</h2>
+      <p>If you tried a download in rSearch with a paper ID that wasn’t valid, it knew the download would fail but still reported success.</p>
       <p>Here is the same trial, run before and after the fix. An exit code is the number a tool gives other programs when it finishes. Zero means all is well.</p>
       <CaseResults slot="wide" results={results} />
     </CaseSection>
@@ -72,7 +72,7 @@ const results = [
         <li><h3>Try a valid ID too</h3><p>A valid paper ID still reports success, so the fix didn’t block good requests.</p></li>
         <li><h3>Keep a test</h3><p>The fix came with a test for this fault. It passed on the newest code on 27 December 2026.</p></li>
       </ul>
-      <a class="home-link" href={fix}>Read the fix on GitHub</a>
+      <a class="text-link" href={fix}>Read the fix on GitHub</a>
     </CaseSection>
 
     <CaseSection id="unfinished">
@@ -84,9 +84,9 @@ const results = [
     <CaseSection id="links">
       <h2 slot="heading" id="links-title">Look for yourself</h2>
       <div class="case-links">
-        <a class="home-link" href="https://github.com/jscraik/rSearch">See the rSearch code</a>
-        <a class="home-link" href="https://github.com/jscraik/wSearch">See the wSearch code</a>
-        {studyLink && <a class="home-link" href={studyLink}>Next case study: Skills SDK</a>}
+        <a class="main-button" href="https://github.com/jscraik/rSearch">See the rSearch code</a>
+        <a class="text-link" href="https://github.com/jscraik/wSearch">See the wSearch code</a>
+        {studyLink && <a class="text-link" href={studyLink}>Next case study: Skills SDK</a>}
       </div>
     </CaseSection>
   </article>

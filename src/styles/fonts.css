@@ -1,0 +1,114 @@
+/* The -core files are copies from packages/brand-kit/assets with the letters these pages use.
+   A browser fetches a full file only for a character or weight the core file leaves out. */
+@font-face {
+  font-family: Newsreader;
+  src: url("/brand/fonts/newsreader-core.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0, U+00B7, U+00D7, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+203A, U+2155, U+2191-2193, U+2212, U+2248, U+25CB, U+25CF;
+}
+
+@font-face {
+  font-family: Newsreader;
+  src: url("/brand/fonts/newsreader-variable.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+00A1-00B6, U+00B8-00D6, U+00D8-017F, U+0300-036F, U+1EB7, U+1ECB, U+1ECD, U+2022, U+20AC, U+2190, U+2196-2199;
+}
+
+/* The SkillsProof demo sets three lines in a lighter weight. */
+@font-face {
+  font-family: Newsreader;
+  src: url("/brand/fonts/newsreader-variable.woff2") format("woff2");
+  font-weight: 200 399;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Geist;
+  src: url("/brand/fonts/geist-core.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0, U+00B7, U+00D7, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+203A, U+2155, U+2191-2193, U+2212, U+2248, U+25CB, U+25CF;
+}
+
+@font-face {
+  font-family: Geist;
+  src: url("/brand/fonts/geist-variable.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+00A1-00B6, U+00B8-00D6, U+00D8-017F, U+0300-036F, U+1EB7, U+1ECB, U+1ECD, U+2022, U+20AC, U+2190, U+2196-2199;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/brand/fonts/geist-mono-core.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0, U+00B7, U+00D7, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+203A, U+2155, U+2191-2193, U+2212, U+2248, U+25CB, U+25CF;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/brand/fonts/geist-mono-variable.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+00A1-00B6, U+00B8-00D6, U+00D8-017F, U+0300-036F, U+1EB7, U+1ECB, U+1ECD, U+2022, U+20AC, U+2190, U+2196-2199;
+}
+
+/* Local stand-ins, resized to match so text keeps its place while the fonts load. Values from packages/brand-kit/tokens.css. */
+@font-face {
+  font-family: "Newsreader fallback";
+  font-weight: 400 599;
+  src: local("Georgia");
+  size-adjust: 94.64%;
+  ascent-override: 77.67%;
+  descent-override: 28.01%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Newsreader fallback";
+  font-weight: 600 700;
+  src: local("Georgia Bold"), local("Georgia-Bold");
+  size-adjust: 86.76%;
+  ascent-override: 84.72%;
+  descent-override: 30.55%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Geist fallback";
+  font-weight: 100 599;
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 102.59%;
+  ascent-override: 97.95%;
+  descent-override: 28.75%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Geist fallback";
+  font-weight: 600 900;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 102.01%;
+  ascent-override: 98.52%;
+  descent-override: 28.92%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Geist Mono fallback";
+  src: local("Courier New"), local("CourierNewPSMT");
+  size-adjust: 99.98%;
+  ascent-override: 100.52%;
+  descent-override: 29.5%;
+  line-gap-override: 0%;
+}

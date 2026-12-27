@@ -1,4 +1,4 @@
-import type { WorkEntry } from "./portfolio";
+import { byOrder, workRoute, type WorkEntry } from "./portfolio";
 
 type ProjectEntry = { id: string; data: Pick<WorkEntry["data"], "publicationState" | "href"> };
 
@@ -63,7 +63,14 @@ export const workProjects: WorkProject[] = [
 ];
 
 /** Plain descriptions for the smaller projects, by collection id. */
-export const smallerWork: Record<string, string> = {
-  "cli-proof-series": "Search Wikidata and arXiv from the command line.",
-  "brainwav-io": "How I built this website to show evidence beside each claim."
+const smallerWork: Record<string, string> = {
+  "cli-proof-series": "Search Wikidata and arXiv from the command line."
 };
+
+/** Published projects that the page has not already shown above, for its short list. */
+export function smallerProjects(entries: WorkEntry[], shownAbove: (string | undefined)[]) {
+  return entries
+    .filter(({ id, data }) => data.publicationState === "published" && !shownAbove.includes(`/work/${id}/`))
+    .sort(byOrder)
+    .map((entry) => ({ href: workRoute(entry), title: entry.data.title, detail: smallerWork[entry.id] ?? entry.data.subtitle }));
+}

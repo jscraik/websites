@@ -4,7 +4,7 @@ html.light-theme #main-content .work-opening {
   gap: clamp(20px, 2.4vw, 28px);
   padding-top: clamp(24px, 5vw, 72px);
 
-  & h1 { max-width: 12em; font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 1.04; }
+  & h1 { max-width: 12em; font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 1.1; }
 }
 
 html.light-theme #main-content .work-projects {
@@ -35,8 +35,10 @@ html.light-theme #main-content .work-result {
     background: var(--light-ink);
     color: var(--light-paper);
     overflow-x: auto;
+    scrollbar-color: rgb(255 255 255 / 0.3) transparent;
+    scrollbar-width: thin;
   }
-  & pre:focus-visible { outline: 2px solid var(--light-ink); outline-offset: 4px; }
+  & pre:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
   & code { padding: 0; background: none; color: inherit; font: 400 clamp(0.8125rem, 1.25vw, 1rem) / 1.65 var(--bds-font-mono); font-variant-ligatures: none; }
-  & figcaption { margin-top: 12px; color: var(--editorial-muted); font: 400 1rem / 1.5 var(--bds-font-sans); }
+  & figcaption { margin-top: 12px; color: var(--editorial-muted); font: 400 1rem / 1.5 var(--bds-font-sans); text-wrap: pretty; }
 }

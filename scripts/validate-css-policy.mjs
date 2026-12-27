@@ -76,7 +76,7 @@ function validateCssBlock(relativePath, fullSource, block) {
 
 function policySegments(relativePath, block) {
   if (relativePath === "src/styles/global.css") {
-    return sliceFromMarker(block, "/* Jose parity loop phase 25");
+    return sliceFromMarker(block, "/* CSS policy checks start here.");
   }
 
   return [];

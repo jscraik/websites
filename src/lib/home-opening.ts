@@ -1,6 +1,3 @@
-/** One step of the Army career, oldest first. */
-export type CareerStep = { title: string; detail: string };
-
 /** One project row. A project without a href is shown but does not link anywhere. */
 export type HomeProject = {
   id: "skillsproof" | "skills-sdk" | "brand-guide";
@@ -8,12 +5,6 @@ export type HomeProject = {
   summary: string;
   href?: string;
 };
-
-export const careerPath: CareerStep[] = [
-  { title: "Chef", detail: "Where my Army career began" },
-  { title: "Instructor", detail: "Standards and training" },
-  { title: "Warrant Officer", detail: "Class 1, after 22 years of service" }
-];
 
 export const homeProjects: HomeProject[] = [
   {
@@ -32,6 +23,6 @@ export const homeProjects: HomeProject[] = [
     // The guide is not published, so it has no link yet.
     id: "brand-guide",
     title: "Brand guide",
-    summary: "One design system for this site and brAInwav, designed and built as a working guide."
+    summary: "The type, colours and artwork for this site and brAInwav, built as a working guide."
   }
 ];

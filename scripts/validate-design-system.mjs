@@ -375,11 +375,14 @@ const pageFiles = fs
   .filter((file) => file.endsWith(".astro"))
   .map((file) => path.join("src/pages", file));
 
-for (const file of pageFiles) {
-  const source = read(file);
+// The case study route only picks a component, so check those components instead.
+const caseStudyFiles = fs.readdirSync(path.join(repoRoot, "src/components/work")).map((file) => path.join("src/components/work", file));
+const layoutFiles = [...pageFiles.filter((file) => !file.endsWith("[slug].astro")), ...caseStudyFiles];
+
+for (const file of layoutFiles) {
   addCheck(
     `${file} uses BaseLayout`,
-    source.includes("<BaseLayout"),
+    read(file).includes("<BaseLayout"),
     "expected every page to render inside BaseLayout so global design-system CSS applies"
   );
 }

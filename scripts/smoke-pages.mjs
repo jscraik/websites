@@ -5,17 +5,17 @@ const pages = [
   {
     route: "/",
     file: "index.html",
-    includes: ["Jamie Scott Craik", "Career-switching into professional software development", "SkillsProof", "Skills SDK", "/work/skillsbar/", "/work/skills-sdk/", "/personal/jamie-developer.webp", "Read the SkillsProof case study", "Brand guide"]
+    includes: ["Jamie Scott Craik", "I find why developer tools fail and prove it, then check", "SkillsProof", "Skills SDK", "/work/skillsbar/", "/work/skills-sdk/", "/personal/jamie-developer.webp", "Read the SkillsProof case study", "Brand guide"]
   },
   {
     route: "/404",
     file: "404.html",
-    includes: ["Page not found", "Return to the homepage", "See all work", "noindex, nofollow"]
+    includes: ["Page not found", "See my work", "Go to the home page", "block-header", "noindex, nofollow"]
   },
   {
     route: "/proof/",
     file: "proof/index.html",
-    includes: ["Work you can check", "Skills SDK", "SkillsProof", "What you can check", "Not yet", "Smaller projects"]
+    includes: ["Work you can check", "Skills SDK", "SkillsProof", "What you can check", "Not yet", "A smaller project", "CLI Tools"]
   },
   {
     route: "/now/",
@@ -26,11 +26,6 @@ const pages = [
     route: "/demos/skillsbar/",
     file: "demos/skillsbar/index.html",
     includes: ["SkillsProof", "Every step. Every fault. One glance.", "Installed copy found", "Publication", "Runtime"]
-  },
-  {
-    route: "/work/brainwav-io/",
-    file: "work/brainwav-io/index.html",
-    includes: ["jscraik.com", "proof-led AI work"]
   },
   {
     route: "/work/skillsbar/",
@@ -49,13 +44,14 @@ const pages = [
   }
 ];
 
-// Jamie removed Contact, the blog and the AI-native DevRel project on 27 December 2026.
+// Jamie removed Contact, the blog, AI-native DevRel and Proof Log on 27 December 2026.
 const absentPages = [
   { route: "/contact/", file: "contact/index.html" },
   { route: "/blog/", file: "blog/index.html" },
   { route: "/blog/rss.xml", file: "blog/rss.xml" },
   { route: "/articles/", file: "articles" },
-  { route: "/work/ai-native-devrel/", file: "work/ai-native-devrel" }
+  { route: "/work/ai-native-devrel/", file: "work/ai-native-devrel" },
+  { route: "/work/brainwav-io/", file: "work/brainwav-io" }
 ];
 
 const failures = [];
@@ -84,8 +80,10 @@ for (const page of absentPages) {
 }
 
 const redirects = existsSync("dist/_redirects") ? readFileSync("dist/_redirects", "utf8").split("\n") : [];
-for (const from of ["/contact", "/contact/"]) {
-  if (!redirects.includes(`${from} /now/ 301`)) failures.push(`${from}: the old address must redirect to About.`);
+for (const [from, to] of [["/contact", "/now/"], ["/work/brainwav-io", "/proof/"]]) {
+  for (const address of [from, `${from}/`]) {
+    if (!redirects.includes(`${address} ${to} 301`)) failures.push(`${address}: the old address must redirect to ${to}.`);
+  }
 }
 
 const sitemap = readFileSync(join("dist", "sitemap.xml"), "utf8");

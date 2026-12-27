@@ -10,7 +10,7 @@ test.describe("portfolio interface contracts", () => {
     await expect(page.getByRole("link", { name: "Read the SkillsProof case study" })).toHaveAttribute("href", "/work/skillsbar/");
     // The brand guide is unpublished, so nothing may link to it.
     await expect(page.locator(".home-project--brand-guide a")).toHaveCount(0);
-    await expect(page.locator(".home-index h2")).toHaveText(["Before software", "More work"]);
+    await expect(page.locator(".home-index h2")).toHaveText(["More work"]);
     await expect(page.locator(".home-index").last().getByRole("link", { name: "CLI Tools" })).toBeVisible();
     await expect(page.locator("[data-entry]")).toHaveCount(0);
   });
@@ -29,24 +29,6 @@ test.describe("portfolio interface contracts", () => {
     await cube.scrollIntoViewIfNeeded();
     await expect(cube.getByRole("img")).toBeVisible();
     await expect(cube).not.toHaveAttribute("data-ready");
-  });
-
-  test("the project carousel moves in when a case study opens", async ({ page }) => {
-    await preparePage(page, "/work/brainwav-io/");
-    const animationName = await page.locator("#work[data-entry]").evaluate((element) =>
-      getComputedStyle(element).animationName
-    );
-    expect(animationName).toBe("page-entry-rise");
-  });
-
-  test("entry motion is disabled when reduced motion is requested", async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await preparePage(page, "/work/brainwav-io/");
-
-    const animationNames = await page.locator("[data-entry]").evaluateAll((elements) =>
-      elements.map((element) => getComputedStyle(element).animationName)
-    );
-    expect(animationNames).toEqual(["none"]);
   });
 
   // Static navigation, heading hierarchy and responsive geometry are covered by
@@ -69,10 +51,10 @@ test.describe("portfolio interface contracts", () => {
       "summary_large_image"
     );
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
-      "content", "https://jscraik.com/jamie-profile-640.webp"
+      "content", "https://jscraik.com/social/jamie-scott-craik.jpg"
     );
     await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute(
-      "content", "Portrait of Jamie Scott Craik"
+      "content", "Jamie Scott Craik. I find why developer tools fail and prove it."
     );
     await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute(
       "content",
@@ -88,8 +70,7 @@ test.describe("portfolio interface contracts", () => {
     const routeExpectations = [
       { path: "/", selector: ".home-opening__words p" },
       { path: "/now/", selector: ".case-opening__words p" },
-      { path: "/proof/", selector: ".work-opening p" },
-      { path: "/work/brainwav-io/", selector: ".case-work-header > p" }
+      { path: "/proof/", selector: ".work-opening p" }
     ];
 
     for (const route of routeExpectations) {
@@ -112,9 +93,8 @@ test.describe("portfolio interface contracts", () => {
       expect(contract.copyFound, `${route.path}: editorial copy selector`).toBe(true);
       expect(contract.textWrap, `${route.path}: editorial copy wrapping`).toBe("pretty");
       expect(contract.preloads, `${route.path}: critical font preloads`).toEqual([
-        "/brand/fonts/geist-variable.woff2",
-        "/brand/fonts/geist-mono-variable.woff2",
-        "/brand/fonts/newsreader-variable.woff2"
+        "/brand/fonts/geist-core.woff2",
+        "/brand/fonts/newsreader-core.woff2"
       ]);
     }
   });

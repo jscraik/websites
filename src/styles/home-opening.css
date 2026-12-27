@@ -1,13 +1,12 @@
 /* The home page: calm paper, one text column and one picture column that every
    section shares. Nesting under the main id keeps the older global rules out. */
 html.light-theme #main-content .home-page {
-  --home-gutter: clamp(24px, 5vw, 64px);
   --home-columns: minmax(0, 1fr) minmax(0, 1fr);
   --home-column-gap: clamp(32px, 6vw, 88px);
 
   max-width: 1280px;
   margin: 0 auto;
-  padding: clamp(24px, 3vw, 40px) var(--home-gutter) clamp(72px, 10vw, 136px);
+  padding: clamp(24px, 3vw, 40px) var(--light-gutter) clamp(72px, 10vw, 136px);
   color: var(--light-ink);
   font: 400 1.125rem / 1.5 var(--bds-font-sans);
 
@@ -19,13 +18,12 @@ html.light-theme #main-content .home-page {
     text-wrap: balance;
     overflow-wrap: break-word;
   }
-  & h2 { font-size: clamp(2rem, 3.6vw, 2.75rem); line-height: 1.08; }
+  & h2 { font-size: clamp(2rem, 3.6vw, 2.75rem); line-height: 1.1; }
   & p { max-width: 32em; text-wrap: pretty; }
   & :where(img) { display: block; max-width: 100%; height: auto; border: 0; border-radius: 0; box-shadow: none; }
   & img[data-cutout] { outline: 0; }
   & :is(ol, ul, dl, dd) { margin: 0; padding: 0; list-style: none; }
   & li { margin: 0; }
-  & a:focus-visible { outline: 2px solid var(--light-ink); outline-offset: 4px; }
 }
 
 html.light-theme #main-content .home-opening {
@@ -34,11 +32,12 @@ html.light-theme #main-content .home-opening {
   column-gap: var(--home-column-gap);
   align-items: end;
 
-  & h1 { max-width: none; font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 1.04; hyphens: auto; hyphenate-limit-chars: 14 5 5; }
+  & h1 { max-width: none; font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 1.1; hyphens: auto; hyphenate-limit-chars: 14 5 5; }
 }
 
 html.light-theme #main-content .home-opening__words {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(24px, 3vw, 36px);
 }
 
@@ -55,9 +54,10 @@ html.light-theme #main-content .home-opening__portrait {
   height: clamp(440px, calc(100svh - 160px), 620px);
   object-fit: cover;
   object-position: 47% 30%;
+  border-radius: 16px;
 }
 
-html.light-theme #main-content .home-opening__actions {
+html.light-theme #main-content .page-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -65,7 +65,7 @@ html.light-theme #main-content .home-opening__actions {
   font-size: 1rem;
 }
 
-html.light-theme #main-content .home-opening__button {
+html.light-theme #main-content .main-button {
   display: inline-flex;
   align-items: center;
   min-height: 48px;
@@ -73,15 +73,14 @@ html.light-theme #main-content .home-opening__button {
   border-radius: 8px;
   background: var(--light-orange);
   color: var(--light-ink);
+  font-size: 1rem;
   font-weight: 500;
   text-decoration: none;
+  overflow-wrap: anywhere;
   touch-action: manipulation;
-  transition: transform 150ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
-
-  &:active { transform: scale(0.97); }
 }
 
-html.light-theme #main-content .home-link {
+html.light-theme #main-content .text-link {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -92,16 +91,21 @@ html.light-theme #main-content .home-link {
   text-underline-offset: 0.25em;
 }
 
+/* The app picture has its own 14px corners and edge. Percentages keep the shadow on them at every size. */
+html.light-theme #main-content .app-picture {
+  width: min(100%, 460px);
+  border-radius: 3.04% / 2.39%;
+  outline: 0;
+  box-shadow: var(--light-raised);
+}
+
 @media (hover: hover) and (pointer: fine) {
-  html.light-theme #main-content .home-link:hover { text-decoration-thickness: 0.14em; }
+  html.light-theme #main-content .text-link:hover { text-decoration-thickness: 0.14em; }
+  html.light-theme #main-content .main-button:hover { background: color-mix(in oklch, var(--light-orange) 88%, white); }
 }
 
 @media (max-width: 719px) {
   html.light-theme #main-content .home-page { --home-columns: minmax(0, 1fr); font-size: 1.0625rem; }
   html.light-theme #main-content .home-opening { row-gap: 40px; }
   html.light-theme #main-content .home-opening__portrait { height: auto; aspect-ratio: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html.light-theme #main-content .home-opening__button { transition: none; }
 }

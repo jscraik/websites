@@ -1,21 +1,14 @@
 ---
 // The brand guide's puzzle cube. The picture is always there; the moving cube draws over it once it has loaded.
-interface Props {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-}
-
-const { src, alt, width, height } = Astro.props;
+import ProductPicture from "./ProductPicture.astro";
 ---
 
 <div class="home-cube" data-cube>
   <div class="home-cube__stage">
-    <img src={src} alt={alt} width={width} height={height} data-cutout loading="lazy" decoding="async" />
+    <ProductPicture project="brand-guide" loading="lazy" />
     <canvas data-tiles="/products/cube-tiles.png" data-styles="/products/cube-styles.webp" aria-hidden="true"></canvas>
   </div>
-  <button type="button" class="home-link">Stop the cube</button>
+  <button type="button" class="text-link">Stop the cube</button>
 </div>
 
 <script>

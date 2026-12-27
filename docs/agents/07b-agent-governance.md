@@ -153,8 +153,7 @@ built-in browser first, then a Playwright server the user starts, reached with
 candidate artifact first; the app HTTP port and the browser connection are
 separate evidence lanes.
 
-Check the home page and Work page project lists separately from the
-`WorkCarousel.astro` interaction in the shared case study template. The
+Check the home page and Work page project lists separately. The
 SkillsProof demo has its own navigation and an isolated inspector.
 Its stage selections and example refreshes must preserve fixture evidence, and copying a command must
 never execute it. Native captures and browser fixtures retain their explicit

@@ -11,7 +11,8 @@ html.light-theme #main-content .case-opening {
   align-items: center;
   gap: 40px var(--home-column-gap);
 
-  & h1 { font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 1.04; }
+  /* 19vw only counts when someone doubles their text size: it keeps "SkillsProof" on a phone screen. */
+  & h1 { font-size: clamp(min(2.5rem, 19vw), 5vw, 4.25rem); line-height: 1.1; }
   & dl { display: grid; gap: 16px; margin-top: 8px; }
 }
 
@@ -20,8 +21,6 @@ html.light-theme #main-content .case-opening__words {
   justify-items: start;
   gap: 16px;
 }
-
-html.light-theme #main-content .case-opening__app { width: min(100%, 460px); border-radius: 16px; }
 
 html.light-theme #main-content .case-opening__result {
   display: grid;
@@ -62,9 +61,11 @@ html.light-theme #main-content .case-results {
   gap: 32px var(--home-column-gap);
   margin-top: 16px;
 
-  & figure { display: grid; grid-template-rows: auto 1fr; gap: 12px; min-width: 0; margin: 0; }
-  & figcaption { color: inherit; font: 400 1.125rem / 1.5 var(--bds-font-sans); }
+  /* Both captions share a row, so the two panels start level even when one caption is longer. */
+  & figure { display: grid; grid-row: span 2; grid-template-rows: subgrid; gap: 12px; min-width: 0; margin: 0; }
+  & figcaption { color: inherit; font: 400 1.125rem / 1.5 var(--bds-font-sans); text-wrap: pretty; }
   & strong { display: block; font-weight: 500; }
 }
 
 html.light-theme #main-content .case-links { display: grid; justify-items: start; gap: 4px; }
+html.light-theme #main-content .case-links .main-button { margin-bottom: 8px; }

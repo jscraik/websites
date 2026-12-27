@@ -3,10 +3,15 @@
 html.editorial-theme.light-theme {
   --light-paper: #fafaf8;
   --light-ink: #141414;
+  --light-deep: #0f0f0f;
   --light-orange: #fd7b33;
   --light-blue: #2da8ff;
   --light-hover: #f0f0ed;
   --light-line: rgb(20 20 20 / 0.12);
+  /* Side margins, wide enough to clear the notch when a phone is turned sideways. */
+  --light-gutter: max(clamp(24px, 5vw, 64px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --light-press: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --light-raised: 0 0 0 1px rgb(0 0 0 / 0.05), 0 2px 4px rgb(0 0 0 / 0.06), 0 12px 24px -8px rgb(0 0 0 / 0.14);
 
   color-scheme: light;
   --editorial-canvas: var(--light-paper);
@@ -16,11 +21,22 @@ html.editorial-theme.light-theme {
   --editorial-muted: #4a4a4a;
   --editorial-blue: #005f99;
   --editorial-clay: #9a4208;
-  --editorial-feature: var(--light-orange);
   --bds-color-portfolio-border: var(--light-line);
   --bds-type-display-xl-weight: 400;
   --bds-type-display-lg-weight: 400;
 }
+
+html.light-theme ::selection { background: var(--light-blue); color: var(--light-ink); }
+html.light-theme .skip-link { background: var(--light-ink); color: var(--light-paper); }
+
+/* The skip link is a keyboard action, so it jumps instead of gliding. */
+html.light-theme { scroll-behavior: auto; -webkit-tap-highlight-color: transparent; }
+
+/* Every link answers a press the same way. Menu links fill with colour instead. */
+html.light-theme body :is(.main-button, .text-link, .home-index h3 a, .block-header__home, .block-footer li a) {
+  transition: transform 150ms var(--light-press), background-color 150ms ease;
+}
+html.light-theme body :is(.main-button, .text-link, .home-index h3 a, .block-header__home, .block-footer li a):active { transform: scale(0.97); }
 
 /* Header: the name starts on the page's left column and the menu on its right one.
    The page you are on keeps the solid orange block. */
@@ -37,11 +53,12 @@ html.editorial-theme.light-theme {
   column-gap: clamp(32px, 6vw, 88px);
   max-width: 1280px;
   margin-inline: auto;
-  padding: 16px clamp(24px, 5vw, 64px);
+  padding: 16px var(--light-gutter);
 }
 
 .block-header ul {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   margin: 0 -14px;
   padding: 0;
@@ -61,7 +78,9 @@ html.editorial-theme.light-theme {
   transition: background-color 150ms ease;
 }
 
-.block-header a:focus-visible { outline: 2px solid var(--light-ink); outline-offset: -2px; }
+html.light-theme body .block-header a:focus-visible { outline-offset: -2px; }
+/* The blue outline is too faint on the orange block. */
+html.light-theme body .block-header li a[aria-current="page"]:focus-visible { outline-color: var(--light-ink); }
 
 .block-header a.block-header__home {
   justify-self: start;
@@ -69,7 +88,8 @@ html.editorial-theme.light-theme {
   font: 500 clamp(1.25rem, 2vw, 1.5rem) / 1.4 var(--bds-font-display);
 }
 
-.block-header li a[aria-current="page"] { background: var(--light-orange); font-weight: 500; }
+/* The weight stays the same, or the menu would shift from page to page. */
+.block-header li a[aria-current="page"] { background: var(--light-orange); }
 .block-header li a:not([aria-current]):active { background: var(--light-hover); }
 
 @media (hover: hover) and (pointer: fine) {
@@ -86,12 +106,13 @@ html.editorial-theme.light-theme {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .block-header a { transition: none; }
+  html.light-theme body :is(.block-header a, .main-button, .text-link, .home-index h3 a, .block-footer li a) { transition: none; }
+  html.light-theme body :is(.main-button, .text-link, .home-index h3 a, .block-header__home, .block-footer li a):active { transform: none; opacity: 0.7; }
 }
 
 /* Blocks footer */
 .block-footer {
-  background: #0f0f0f;
+  background: var(--light-deep);
   color: var(--light-paper);
   font: 400 1rem / 1.4 var(--bds-font-sans);
 }
@@ -99,7 +120,7 @@ html.editorial-theme.light-theme {
 .block-footer__inner {
   max-width: 1280px;
   margin-inline: auto;
-  padding: 56px clamp(24px, 5vw, 64px) max(24px, env(safe-area-inset-bottom));
+  padding: 56px var(--light-gutter) max(24px, env(safe-area-inset-bottom));
 }
 
 .block-footer img { width: 100%; height: auto; margin-bottom: 40px; border-radius: 0; outline: 0; box-shadow: none; }
@@ -117,7 +138,7 @@ html.editorial-theme.light-theme {
   text-decoration: none;
 }
 
-html.light-theme body .block-footer a:focus-visible { outline: 2px solid var(--light-paper); outline-offset: 4px; }
+html.light-theme body .block-footer a:focus-visible { outline-color: var(--light-blue); }
 
 @media (hover: hover) and (pointer: fine) {
   .block-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }

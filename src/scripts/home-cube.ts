@@ -56,25 +56,39 @@ function fitCanvas(canvas: HTMLCanvasElement) {
   canvas.height = Math.round(canvas.clientHeight * scale);
 }
 
+/** Asking for less motion stops the cube. Only the button starts it again, so a stopped cube stays stopped. */
+export function controlCube(
+  button: Pick<HTMLButtonElement, "textContent" | "addEventListener">,
+  quiet: Pick<MediaQueryList, "matches" | "addEventListener">,
+  turn: (isPlaying: boolean) => void
+) {
+  let isPlaying = !quiet.matches;
+  const play = (next: boolean) => {
+    isPlaying = next;
+    button.textContent = next ? "Stop the cube" : "Spin the cube";
+    turn(next);
+  };
+  button.addEventListener("click", () => play(!isPlaying));
+  quiet.addEventListener("change", () => { if (quiet.matches) play(false); });
+  play(isPlaying);
+}
+
 async function startCube(root: HTMLElement) {
   const canvas = root.querySelector("canvas");
   const button = root.querySelector("button");
   const cube = canvas && button && (await buildCube(canvas));
   if (!cube) return;
   const turner = makeTurner(cube);
-  const play = (next: boolean) => { button.textContent = next ? "Stop the cube" : "Spin the cube"; turner.play(next); };
   const quiet = matchMedia("(prefers-reduced-motion: reduce)");
 
   new ResizeObserver(() => { fitCanvas(canvas); turner.draw(); }).observe(canvas);
   new IntersectionObserver(([entry]) => turner.show(entry.isIntersecting), { threshold: 0.15 }).observe(canvas);
-  button.addEventListener("click", () => play(button.textContent === "Spin the cube"));
-  quiet.addEventListener("change", () => play(!quiet.matches));
   // If the device takes its 3D drawing away, the still picture comes back.
   canvas.addEventListener("webglcontextlost", () => { turner.end(); delete root.dataset.ready; });
   fitCanvas(canvas);
   turner.draw();
   root.dataset.ready = "";
-  play(!quiet.matches);
+  controlCube(button, quiet, turner.play);
 }
 
 /** Loads the cube shortly before it is seen. With reduced motion or data saving on, the still picture stays and nothing loads. */

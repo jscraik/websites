@@ -10,7 +10,7 @@ test("the Work page says what each project proves, Skills SDK first", async ({ p
   }
   // The brand guide is unpublished, so nothing may link to it.
   await expect(page.locator(".home-project--brand-guide a")).toHaveCount(0);
-  await expect(page.locator(".home-index h3 a")).toHaveText(["CLI Tools", "Proof Log"]);
+  await expect(page.locator(".home-index h3 a")).toHaveText(["CLI Tools"]);
 });
 
 test("the Work page fits every width and keeps 44px links", async ({ page }) => {
