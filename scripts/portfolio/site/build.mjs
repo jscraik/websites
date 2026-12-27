@@ -76,27 +76,15 @@ function generate(page){
  put(path,publicLinks(doc));
 }
 const demo=source('src/pages/demos/skillsbar.astro');
-async function bundle(filename,contents,loader,resolveDir){
- const output=await build({stdin:{contents,loader,resolveDir},bundle:true,jsx:'automatic',define:{'process.env.NODE_ENV':'"production"'},minify:true,format:'iife',target:['safari16','chrome112'],write:false,legalComments:'inline'});
- put('assets/'+filename,output.outputFiles[0].text);
-}
 async function scripts(){
- const vars=`const ROOT=document.body.dataset.root;
- globalThis.ART={...Object.fromEntries(Object.entries(${JSON.stringify(art)}).map(([k,v])=>[k,ROOT+v])),...globalThis.INLINE_ART,...${JSON.stringify(svg)}};\n`;
- // Fetch Three.js only when the keyboard or 404 keys need it.
+ const assets=Object.fromEntries(Object.entries(art).map(([name,file])=>[name,'/'+file]));
  await build({
-  stdin:{contents:vars+read('main.js'),resolveDir:base},
+  entryPoints:{portfolio:resolve(base,'main.js'),inspector:resolve(root,'src/lib/skillsbar-inspector.ts')},
+  define:{PORTFOLIO_ART:JSON.stringify({...assets,...svg})},
   bundle:true,splitting:true,format:'esm',jsx:'automatic',minify:true,
   target:['safari16','chrome112'],legalComments:'inline',
-  outdir:resolve(out,'assets'),entryNames:'portfolio',chunkNames:'[name]-[hash]'
+  outdir:resolve(out,'assets'),chunkNames:'[name]-[hash]'
  });
- // Only use the reviewed local demo implementation. No scripts from captured HTML run.
- const text=demo.match(/<script>([\s\S]*?)<\/script>/)?.[1]
-   // Radix manages aria-checked for this single-select group.
-   .replace(/^.*querySelectorAll<HTMLButtonElement>\("\.scenario"\).*setAttribute\("aria-pressed".*$/m,'')
-   .replace(/^.*getElementById\("copy-command"\).*addEventListener.*$/m,'');
- if(!text?.includes('refresh-demo'))throw Error('Check demo entry point');
- await bundle('inspector.js',text,'ts',resolve(root,'src/pages/demos'));
 }
 function styles(){
  const face=(label,file)=>`@font-face{font-family:${label};font-weight:100 900;font-display:swap;src:url("../brand/fonts/${file}-variable.woff2") format("woff2")}`;

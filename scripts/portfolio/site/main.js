@@ -10,6 +10,7 @@ import {studyMarkup,bindStudy} from './guide.js';
 let createDevice;
 import {mountControls,mountInspector,setPick} from './kit-live.tsx';
 import {deskMarkup,keyboardFor,applySample} from './board.js';
+globalThis.ART=PORTFOLIO_ART;
 const get=id=>document.getElementById(id),section=get('stage'),panel=get('panel'),rig=get('rig'),pads=get('pads'),heading=get('panel-type'),body=get('panel-body');
 const params=new URLSearchParams(location.search),rm=matchMedia('(prefers-reduced-motion: reduce)');
 const reading=get('reading'),viewport=get('viewport');
@@ -65,8 +66,17 @@ function appearance(){
 appearance();
 bindLight(params.get('beam'),reduced);
 const returnKeys=reading.querySelector('.return-keys');
-if(returnKeys)import('./missing.js').then(({bringKeysToLife})=>bringKeysToLife(returnKeys,reduced))
- .catch(()=>get('status').textContent='The 3D preview is unavailable. The links still work.');
+if(returnKeys){
+ // Keep the three native links usable while the 3D enhancement loads.
+ const enhance=()=>{
+  returnKeys.removeEventListener('pointerenter',enhance);
+  returnKeys.removeEventListener('focusin',enhance);
+  import('./missing.js').then(({bringKeysToLife})=>bringKeysToLife(returnKeys,reduced))
+   .catch(()=>get('status').textContent='The 3D preview is unavailable. The links still work.');
+ };
+ returnKeys.addEventListener('pointerenter',enhance);
+ returnKeys.addEventListener('focusin',enhance);
+}
 const puzzle=reading.querySelector('[data-puzzle]');
 if(puzzle)bindPuzzle(puzzle,reduced);
 const miniature=reading.querySelector('.gs-mini .gs-voice');

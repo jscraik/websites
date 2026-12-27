@@ -1,0 +1,34 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { randomBytes } from "node:crypto";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { test } from "node:test";
+
+test("Initial imports, preloads and optional chunks have independent limits", t => {
+  const cwd = mkdtempSync(join(tmpdir(), "js-budget-"));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const dist = join(cwd, "dist");
+  mkdirSync(dist);
+  const write = (name, value) => writeFileSync(join(dist, name), value);
+  const check = () => spawnSync(process.execPath, [resolve("scripts/validate-js-budget.mjs")], { cwd, encoding: "utf8" });
+  const payload = bytes => "//" + randomBytes(bytes).toString("base64");
+  const page = '<script type="module" src="/entry.js"></script>';
+  write("index.html", page);
+  write("entry.js", 'import "./shared.js"; import("./optional.js");');
+  write("shared.js", payload(90000));
+  write("optional.js", payload(160000));
+  write("second.html", page);
+  assert.equal(check().status, 0);
+  write("second.html", '<link rel="modulepreload" href="/optional.js">');
+  assert.match(check().stderr, /Initial JavaScript gzip budget exceeded/);
+  write("second.html", page);
+  write("shared.js", payload(160000));
+  assert.match(check().stderr, /Initial JavaScript gzip budget exceeded/);
+  write("shared.js", "");
+  write("optional.js", payload(180000));
+  assert.match(check().stderr, /Optional JavaScript gzip budget exceeded/);
+  write("entry.js", 'import "./absent.js";');
+  assert.match(check().stderr, /Unmeasured script/);
+});

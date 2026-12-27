@@ -10,7 +10,7 @@ import {terminalArt} from './type-art.js';
 const read=name=>readFileSync(new URL(name,import.meta.url),'utf8');
 const site=name=>read('../../../'+name);
 const sdk=site('src/components/work/SkillsSdk.astro');
-const proof=site('src/pages/demos/skillsbar.astro');
+const proof=site('src/lib/skillsbar-inspector.ts');
 const cli=site('src/components/work/CliTools.astro');
 test('Skills SDK · the case study’s exact boundary',()=>{
  assert.match(sdk,/skill name has 65 characters; the portable limit is 64/);
