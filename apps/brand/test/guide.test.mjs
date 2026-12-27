@@ -4,6 +4,7 @@ import { test } from "node:test";
 
 const output = new URL("../dist/", import.meta.url);
 const html = readFileSync(new URL("index.html", output), "utf8");
+const foundations = readFileSync(new URL("foundations/index.html", output), "utf8");
 
 test("each chapter has a distinct working destination", () => {
   const nav = html.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)[1];
@@ -136,7 +137,6 @@ test("every link to a chapter arrives at the same place", () => {
 });
 
 test("links between the design and taste files work inside the guide", () => {
-  const foundations = readFileSync(new URL("foundations/index.html", output), "utf8");
   const shown = foundations.slice(foundations.indexOf('<div class="source"'));
   for (const id of ["design-file", "taste-library", "taste-direction", "taste-decisions"]) assert.ok(shown.includes(`id="${id}"`), id);
   assert.doesNotMatch(shown, /href="[^"#]*\.(md|css|yaml)[#"]/);
@@ -261,4 +261,14 @@ test("the homepage picks out AI in the tagline, introduction and Purpose copy", 
   assert.ok(html.includes('<h1 id="build-with-ai-know-what-worked">Build with ' + ai + '.'));
   assert.ok(html.includes("and the br" + ai + "nwav studio."));
   assert.ok(html.includes("the name br" + ai + "nwav,"));
+});
+
+test("Handover links to the three design documents where the guide renders them", () => {
+  const handover = readFileSync(new URL("handover/index.html", output), "utf8");
+  const cards = handover.match(/<ul class="ch-files">([\s\S]*?)<\/ul>/)[1];
+  for (const [file, anchor] of [["DESIGN.md", "design-file"], ["taste/DIRECTION.md", "taste-direction"], ["taste/DECISIONS.md", "taste-decisions"]]) {
+    assert.ok(existsSync(new URL("../../../packages/brand-kit/" + file, import.meta.url)), file);
+    assert.ok(cards.includes('href="/foundations/#' + anchor + '">' + file + '</a>'), file);
+    assert.ok(foundations.includes('id="' + anchor + '"'), anchor);
+  }
 });
