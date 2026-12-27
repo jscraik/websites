@@ -36,7 +36,7 @@ Use **CircleCI-controlled Cloudflare Pages Direct Upload**:
   stops publication.
 - The job plans a `portfolio-production` release and uploads the same stamped
   directory to `main`. It marks the release running and checks the production
-  hostname for the same revision on `/`, `/proof/`, `/now/`, and `/contact/`.
+  hostname for the same revision on `/`, `/proof/`, and `/now/`.
   The `release-portfolio` job then listens for the named `website_uptime`
   failure signal for 15 minutes.
 - Automatic rollback remains disabled. A CircleCI release version is a Git SHA;

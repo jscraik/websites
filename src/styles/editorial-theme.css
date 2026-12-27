@@ -211,7 +211,7 @@ html.editorial-theme #main-content :is(.case-proof-summary,.case-role-boundary,.
   background: var(--editorial-surface);
   border-color: var(--border-subtle);
 }
-html.editorial-theme #main-content :is(.large-link,.contact-links a,.case-evidence__links > a:not(.small-button)) {
+html.editorial-theme #main-content :is(.large-link,.case-evidence__links > a:not(.small-button)) {
   color: var(--editorial-blue);
 }
 html.editorial-theme #main-content :is(.case-sidebar,.tag-row,.case-story__body article) {

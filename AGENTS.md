@@ -24,7 +24,7 @@ Claude Code runs it after every edit through `.claude/settings.json`. Never add 
 - Read current files before editing. This checkout often has active portfolio-parity work in progress; preserve unrelated dirty or untracked changes.
 - Prefer repository scripts and stored artifacts over memory or visual impressions. Do not claim visual parity, CI state, hosted readiness, or PR state without checking that lane in the same closeout window.
 - Keep generated/runtime outputs local unless the user explicitly wants them shipped. In particular, keep Playwright scratch under .playwright-tmp/ and .playwright-cache/, and treat ad hoc screenshots or recordings under artifacts/ as evidence artifacts rather than default source changes.
-- For visual work, verify the affected route(s), not only the homepage hero. When a request compares against the Jose Ocando reference or site-wide presentation, inspect the relevant top-level surfaces such as /, /now, /contact, /proof, and affected work pages before closing the claim.
+- For visual work, verify the affected route(s), not only the homepage hero. When a request compares against the Jose Ocando reference or site-wide presentation, inspect the relevant top-level surfaces such as /, /now, /proof, and affected work pages before closing the claim.
 
 ## Codestyle
 - For technical work, read and follow the repository-local [CODESTYLE.md](./CODESTYLE.md) and use its verification commands for the affected scope, then use the global Codex codestyle front door at `/Users/jamiecraik/dev/configs/codex/instructions/CODESTYLE.md` only as the fallback when the local file is unavailable.

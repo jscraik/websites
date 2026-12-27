@@ -42,7 +42,6 @@ const captures = [
 const candidateSurfaceRoutes = [
   "/",
   "/now/",
-  "/contact/",
   "/proof/",
   "/work/brainwav-io/",
   "/work/skillsbar/",

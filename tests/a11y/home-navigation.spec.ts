@@ -3,7 +3,7 @@ import { expect, test } from "../helpers/test";
 test("footer groups identity and links without excess spacing or overlap", async ({ page }) => {
   for (const width of [390, 853, 1440]) {
     await page.setViewportSize({ width, height: 867 });
-    await page.goto("/contact/");
+    await page.goto("/work/brainwav-io/");
     await page.evaluate(() => document.fonts.ready);
     const footer = page.locator(".site-footer");
     await footer.scrollIntoViewIfNeeded();

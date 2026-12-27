@@ -16,8 +16,7 @@ const previous = "b".repeat(40);
 const files = new Map([
   ["/", "index.html"],
   ["/proof/", "proof/index.html"],
-  ["/now/", "now/index.html"],
-  ["/contact/", "contact/index.html"]
+  ["/now/", "now/index.html"]
 ]);
 
 async function artifact(root, revision) {

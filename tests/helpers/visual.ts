@@ -25,7 +25,6 @@ export async function preparePage(page: Page, path: string, options: { stabilize
 export const coreRoutes = [
   { name: "home", path: "/" },
   { name: "about", path: "/now/" },
-  { name: "contact", path: "/contact/" },
   { name: "skillsbar-demo", path: "/demos/skillsbar/" },
   { name: "proof", path: "/proof/" },
   { name: "work-brainwav-io", path: "/work/brainwav-io/" },

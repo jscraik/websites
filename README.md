@@ -76,14 +76,13 @@ For agent/worktree operation, use `bash scripts/new-task.sh --prepare <task-slug
 
 ## Site Map
 
-These paths describe the local portfolio. The **Contact** link in the header uses your email app. Visit `/contact/` directly for profile links.
+These paths describe the local portfolio. The **Contact** link in the header uses your email app. The old `/contact/` address redirects to About.
 
 | Route | What you’ll find |
 | --- | --- |
 | `/` | Jamie’s introduction, selected projects and career history. |
 | `/proof/` | **Work** lists the main projects and links to smaller projects. |
 | `/now/` | **About** covers Jamie’s job goal, Army career and how they work now. |
-| `/contact/` | Email, GitHub, LinkedIn and X links. |
 | `/work/skills-sdk/` | **Skills SDK** shows a validation failure and the fix. |
 | `/work/skillsbar/` | **SkillsProof** explains how to tell whether checks apply to the current skill. |
 | `/demos/skillsbar/` | [Interactive SkillsProof example](#try-the-skillsproof-demo) with sample data. |

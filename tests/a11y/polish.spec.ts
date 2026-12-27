@@ -65,28 +65,6 @@ test.describe("UI polish contracts", () => {
     }
   });
 
-  test("Contact email is reachable in the first viewport", async ({ page }) => {
-    for (const width of [320, 393, 768, 1440]) {
-      await page.setViewportSize({ width, height: 800 });
-      await preparePage(page, "/contact/");
-      const email = page.locator('.contact-page a[href^="mailto:"]');
-      await expect(email).toHaveCount(1);
-      await expect(email).toBeVisible();
-      const bounds = await email.boundingBox();
-      expect(bounds!.height).toBeGreaterThanOrEqual(44);
-      expect(bounds!.y).toBeGreaterThanOrEqual(0);
-      expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(800);
-      expect(bounds!.x).toBeGreaterThanOrEqual(16);
-      expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width - 16);
-      for (let step = 0; step < 30; step++) {
-        await page.keyboard.press("Tab");
-        if (await email.evaluate((element) => element === document.activeElement)) break;
-      }
-      await expect(email).toBeFocused();
-      expect(await email.evaluate((element) => element.matches(":focus-visible"))).toBe(true);
-    }
-  });
-
   test("home page text has readable contrast", async ({ page }) => {
     for (const width of [320, 768, 1440]) {
       await page.setViewportSize({ width, height: 1000 });
@@ -117,7 +95,7 @@ test.describe("UI polish contracts", () => {
   test("footer targets do not overlap at mobile, intermediate, or desktop widths", async ({ page }) => {
     for (const width of [320, 1024, 1440]) {
       await page.setViewportSize({ width, height: 1000 });
-      await preparePage(page, "/contact/");
+      await preparePage(page, "/work/brainwav-io/");
       const overlaps = await page.locator("footer a").evaluateAll((links) => {
         const rectangles = links.map((link) => ({ label: link.getAttribute("aria-label") || link.textContent, rect: link.getBoundingClientRect() }));
         return rectangles.flatMap((left, index) => rectangles.slice(index + 1).filter((right) =>
@@ -243,7 +221,7 @@ test.describe("UI polish contracts", () => {
   });
 
   test("shared shell keeps portfolio and technical surface themes", async ({ page }) => {
-    await preparePage(page, "/contact/");
+    await preparePage(page, "/work/brainwav-io/");
 
     const portfolioShell = await page.evaluate(() => ({
       homeIcon: getComputedStyle(document.querySelector('.site-header .icon-box')!).color,
@@ -276,9 +254,9 @@ test.describe("UI polish contracts", () => {
     await expect(page.locator(".demo-nav")).toBeVisible();
   });
 
-  test("Contact keeps the charcoal shell and page canvas", async ({ page }) => {
+  test("Dark case studies keep the charcoal shell and page canvas", async ({ page }) => {
     await page.setViewportSize({ width: 645, height: 964 });
-    await preparePage(page, "/contact/");
+    await preparePage(page, "/work/brainwav-io/");
 
     const shell = await page.evaluate(() => {
       const viewportProbe = document.createElement("div");
@@ -307,7 +285,6 @@ test.describe("UI polish contracts", () => {
 
   test("portfolio routes share charcoal navigation and footer surfaces", async ({ page }) => {
     const routes = [
-      "/contact/",
       "/work/cli-proof-series/",
       "/work/brainwav-io/"
     ];
@@ -360,7 +337,6 @@ test.describe("UI polish contracts", () => {
 
   test("portfolio route canvases stay neutral beneath the shared shell", async ({ page }) => {
     const routes = [
-      "/contact/",
       "/work/cli-proof-series/",
       "/work/brainwav-io/"
     ];
@@ -387,15 +363,6 @@ test.describe("UI polish contracts", () => {
       expect(canvas.bodyBackgroundColor, `${route}: body canvas color`).toBe((await editorialPalette(page)).canvas);
       expect(canvas.effectiveMainBackgroundColor, `${route}: effective main canvas color`).toBe((await editorialPalette(page)).canvas);
     }
-  });
-
-  test("legacy contact route offers email and the canonical biography", async ({ page }) => {
-    await page.setViewportSize({ width: 1151, height: 964 });
-    await preparePage(page, "/contact/");
-
-    await expect(page.locator(".contact-photo")).toHaveCount(0);
-    await expect(page.locator('.contact-page a[href="/now/"]')).toHaveText("About page");
-    await expect(page.locator('.contact-page a[href^="mailto:"]')).toHaveAttribute("href", "mailto:jscraik@brainwav.io");
   });
 
   test("portfolio images carry the surface outline treatment", async ({ page }) => {

@@ -23,11 +23,6 @@ const pages = [
     includes: ["Looking for", "22 years in the British Army", "Squadron sergeant major", "Warrant Officer Class 1", "University Campus North Lincolnshire", "June 2027"]
   },
   {
-    route: "/contact/",
-    file: "contact/index.html",
-    includes: ["Contact", "Jamie"]
-  },
-  {
     route: "/demos/skillsbar/",
     file: "demos/skillsbar/index.html",
     includes: ["SkillsProof", "Every step. Every fault. One glance.", "Installed copy found", "Publication", "Runtime"]
@@ -54,8 +49,9 @@ const pages = [
   }
 ];
 
-// Jamie removed the blog and the AI-native DevRel project on 27 December 2026.
+// Jamie removed Contact, the blog and the AI-native DevRel project on 27 December 2026.
 const absentPages = [
+  { route: "/contact/", file: "contact/index.html" },
   { route: "/blog/", file: "blog/index.html" },
   { route: "/blog/rss.xml", file: "blog/rss.xml" },
   { route: "/articles/", file: "articles" },
@@ -85,6 +81,11 @@ for (const page of absentPages) {
   if (existsSync(path)) {
     failures.push(`${page.route}: removed, unpublished or externally routed pages must not generate ${path}`);
   }
+}
+
+const redirects = existsSync("dist/_redirects") ? readFileSync("dist/_redirects", "utf8").split("\n") : [];
+for (const from of ["/contact", "/contact/"]) {
+  if (!redirects.includes(`${from} /now/ 301`)) failures.push(`${from}: the old address must redirect to About.`);
 }
 
 const sitemap = readFileSync(join("dist", "sitemap.xml"), "utf8");

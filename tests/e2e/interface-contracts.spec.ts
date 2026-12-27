@@ -88,7 +88,6 @@ test.describe("portfolio interface contracts", () => {
     const routeExpectations = [
       { path: "/", selector: ".home-opening__words p" },
       { path: "/now/", selector: ".case-opening__words p" },
-      { path: "/contact/", selector: ".contact-page > div > p:not(.eyebrow)" },
       { path: "/proof/", selector: ".work-opening p" },
       { path: "/work/brainwav-io/", selector: ".case-work-header > p" }
     ];

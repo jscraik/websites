@@ -362,7 +362,6 @@ main [data-entry]:nth-child(5) { animation-delay: 160ms; }
 .nav-link:active,
 .icon-box:active,
 .large-link:active,
-.contact-links a:active,
 .site-footer a:active {
   transform: scale(0.96);
 }
@@ -1045,8 +1044,7 @@ main [data-entry]:nth-child(5) { animation-delay: 160ms; }
   .nav-link:hover,
   .icon-box.cc-nav:hover,
   .site-footer a:hover,
-  .start-links a:hover span:nth-child(2),
-  .contact-links a:hover {
+  .start-links a:hover span:nth-child(2) {
     color: var(--blue);
   }
 
@@ -1059,21 +1057,10 @@ main [data-entry]:nth-child(5) { animation-delay: 160ms; }
   display: grid;
 }
 
-.contact-panel {
-  max-width: 620px;
-}
-
 .large-link {
   display: inline-block;
   margin: 22px 0 38px;
   color: rgba(47, 128, 255, 0.82);
-}
-
-.contact-links {
-  display: flex;
-  gap: 18px;
-  font-family: var(--body-mono);
-  text-transform: uppercase;
 }
 
 .site-footer {
@@ -1201,8 +1188,7 @@ main [data-entry]:nth-child(5) { animation-delay: 160ms; }
     padding-bottom: 0;
   }
 
-  .lede,
-  .contact-panel p {
+  .lede {
     font-size: 22px;
   }
 
@@ -1243,7 +1229,6 @@ body {
 .work-card-count,
 .tag-row span,
 .carousel-controls,
-.contact-links,
 .footer-links,
 .footer-social-links {
   letter-spacing: 0;
@@ -1352,11 +1337,6 @@ body {
   padding: 24px 0;
 }
 
-.contact-panel p {
-  font-size: 22px;
-  line-height: 1.42;
-}
-
 .large-link {
   font-size: 26px;
 }
@@ -1410,7 +1390,6 @@ body {
 .work-card-count,
 .tag-row span,
 .carousel-controls,
-.contact-links,
 .footer-links,
 .footer-social-links {
   color: rgba(75, 84, 77, 0.82);
@@ -3100,7 +3079,7 @@ body:not(.skillsbar-demo) :is(h3, h4, .latest-article h2, .work-mini-card h3, .f
   border-radius: var(--radius-card);
 }
 
-:is(img, .u-img-cover, .contact-photo, .blog-about-card img, .work-preview__image) {
+:is(img, .u-img-cover, .blog-about-card img, .work-preview__image) {
   border-radius: var(--radius-image);
 }
 
@@ -3356,38 +3335,6 @@ body.skillsbar-demo img {
     letter-spacing: 0;
   }
 
-  .plain-page.contact-page {
-    grid-template-columns: minmax(0, 610px) minmax(260px, 340px);
-    gap: clamp(var(--space-7), 10vw, 148px);
-    align-items: start;
-    width: min(1100px, calc(100% - var(--space-6)));
-    padding-top: clamp(132px, 14.5vh, 172px);
-    padding-bottom: clamp(112px, 14vh, 168px);
-  }
-
-  .contact-page h1 {
-    max-width: 22ch;
-    color: color-mix(in srgb, var(--text-primary) 86%, transparent);
-    font-family: var(--body-serif);
-    font-size: var(--bds-type-heading-1-size);
-    font-weight: 100;
-    line-height: var(--bds-type-heading-1-line-height);
-    letter-spacing: 0;
-  }
-
-  .contact-panel {
-    padding-top: clamp(34px, 5vh, 54px);
-  }
-
-  .contact-panel p {
-    max-width: 65ch;
-    color: var(--bds-color-portfolio-muted);
-    font-family: var(--body-sans);
-    font-size: var(--bds-type-body-lg-size);
-    font-weight: 300;
-    line-height: var(--bds-type-body-lg-line-height);
-  }
-
   .large-link {
     font-size: clamp(23px, 2vw, 29px);
     line-height: 1.25;
@@ -3395,17 +3342,6 @@ body.skillsbar-demo img {
 }
 
 @media (max-width: 920px) {
-  .plain-page.contact-page {
-    padding-top: var(--space-7);
-    padding-bottom: var(--space-8);
-  }
-
-  .contact-page h1 {
-    font-family: var(--body-serif);
-    font-weight: 100;
-    line-height: 0.92;
-    letter-spacing: 0;
-  }
 
   #about-title {
     font-family: var(--body-serif);
@@ -3414,25 +3350,6 @@ body.skillsbar-demo img {
     line-height: 0.92;
     letter-spacing: 0;
   }
-
-  .contact-page h1 {
-    font-size: var(--bds-type-heading-2-size);
-    line-height: var(--bds-type-heading-2-line-height);
-  }
-
-  .contact-panel p {
-    font-size: var(--bds-type-body-md-size);
-    line-height: var(--bds-type-body-md-line-height);
-  }
-}
-
-.contact-page .large-link {
-  display: flex;
-  align-items: center;
-  min-height: 2.75rem;
-  width: fit-content;
-  max-width: 100%;
-  overflow-wrap: anywhere;
 }
 
 /* Jose parity loop phase 1: scoped nav + homepage hero alignment. */
@@ -6045,7 +5962,6 @@ body:not(.skillsbar-demo) :is(.home-hero__position,
   .home-hero h1,
   .article-layout h1,
   .plain-page h1,
-  .contact-page h1,
   #case-title,
   #blog-title,
   #case-overview-title,
@@ -6105,7 +6021,6 @@ body.skillsbar-demo :is(a[href], button, input, select, textarea):focus-visible 
   .carousel-button,
   .footer-links a,
   .footer-social-links a,
-  .contact-links a,
   .article-list a,
   .blog-list-item > a,
   .blog-contact-block a,
@@ -6116,12 +6031,6 @@ body.skillsbar-demo :is(a[href], button, input, select, textarea):focus-visible 
   min-block-size: 40px;
 }
 
-.contact-links a {
-  display: inline-flex;
-  align-items: center;
-  min-inline-size: 40px;
-}
-
 @media (pointer: coarse) {
   :is(.nav-link,
     .icon-link,
@@ -6129,7 +6038,6 @@ body.skillsbar-demo :is(a[href], button, input, select, textarea):focus-visible 
     .carousel-button,
     .footer-links a,
     .footer-social-links a,
-    .contact-links a,
     .article-list a,
     .blog-list-item > a,
     .blog-contact-block a,
@@ -6147,7 +6055,6 @@ body:not(.skillsbar-demo) :is(.nav-link,
   .carousel-button,
   .footer-links a,
   .footer-social-links a,
-  .contact-links a,
   .article-list a,
   .blog-list-item > a,
   .blog-contact-block a,
@@ -6290,7 +6197,6 @@ html body:not(.skillsbar-demo) .blog-index .latest-article .eyebrow {
     .carousel-button,
     .footer-links a,
     .footer-social-links a,
-    .contact-links a,
     .article-list a,
     .blog-list-item > a,
     .blog-contact-block a,
@@ -6307,10 +6213,6 @@ html body:not(.skillsbar-demo) .blog-index .latest-article .eyebrow {
   }
 
   body:not(.skillsbar-demo) .blog-list-item > a {
-    min-inline-size: 44px;
-  }
-
-  .contact-links a {
     min-inline-size: 44px;
   }
 }
