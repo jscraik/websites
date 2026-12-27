@@ -132,7 +132,6 @@ function measureRoute() {
       return { src: image.currentSrc || image.src, width: rect.width, height: rect.height, complete: image.complete };
     });
     const overflowingElements = [...document.querySelectorAll("body *")]
-      .filter((element) => !element.closest(".work-carousel, .work-row"))
       .filter((element) => {
         const rect = element.getBoundingClientRect();
         return rect.left < -32 || rect.right > doc.clientWidth + 2;
@@ -166,7 +165,7 @@ function measureRoute() {
 function validateContent(label, viewport, metrics) {
   if (metrics.overflowingElements.length > 0) {
     const offenders = metrics.overflowingElements.map((item) => "\"" + item.text + "\" [" + Math.round(item.left) + "," + Math.round(item.right) + "]").join(", ");
-    failures.push(label + ": horizontal overflow outside carousel content: " + offenders + ".");
+    failures.push(label + ": horizontal overflow: " + offenders + ".");
   }
   if (metrics.bodyTextLength < 120) failures.push(label + ": rendered body text is nearly blank.");
   if (metrics.mainTop === null) failures.push(label + ": missing main landmark.");

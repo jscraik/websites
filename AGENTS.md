@@ -46,14 +46,15 @@ GitHub override: CONTRIBUTING.md | Defines portfolio branch naming, Harness chec
 
 ## Project Pointers
 - `src/styles/editorial-theme.css` owns the charcoal portfolio theme and
-  `src/styles/light-theme.css` the approved light one. Pages move over one at a
-  time with `<BaseLayout theme="light">`; the home page is the first.
+  `src/styles/light-theme.css` the approved light one, set with
+  `<BaseLayout theme="light">`. Only the not-found page and the SkillsProof
+  demo footer still use the charcoal theme.
   In both,
   keep product demo interfaces isolated. Map artwork by content identity rather
   than overridable destination URLs, and normalise route keys used by CSS.
   The home page uses `HomeProjects.astro` and the Work page uses
-  `WorkProjects.astro`. The shared case study template uses
-  `WorkCarousel.astro`. The SkillsProof browser demo keeps the portfolio
+  `WorkProjects.astro`. Each case study has its own component in
+  `src/components/work/`. The SkillsProof browser demo keeps the portfolio
   footer and has its own navigation. Its inspector keeps native-style typography and explicitly labelled fixture data.
 - Portfolio navigation uses native route links and a static background. Keep
   navigation validation aligned with that behaviour; do not restore the retired

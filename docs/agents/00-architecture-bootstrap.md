@@ -68,8 +68,7 @@ Retire each pin once upstream resolves a patched version and both audits pass.
 
 The home page uses `HomeProjects.astro` and the Work page at `/proof/` uses
 `WorkProjects.astro`. Both use `HomeIndex.astro` for additional projects.
-The shared case study template uses `WorkCarousel.astro` for All work.
-Skills SDK and SkillsProof have dedicated pages. Check the
+Each case study has its own component in `src/components/work/`. Check the
 [content guide](../implementation-notes/content-source-boundary.md#where-to-edit-content)
 for the source of each listing and case study.
 
@@ -156,8 +155,8 @@ current producers. The José About measurements target the current
 together when the source structure changes.
 
 Portfolio content is schema-driven. `src/content.config.ts` owns publication
-states, proof links, and the optional case-study narrative consumed by
-`src/pages/work/[slug].astro`; keep content fixtures and route-level coverage
+states and proof links, and `src/pages/work/[slug].astro` matches each
+published entry to its case study component; keep content fixtures and route-level coverage
 aligned whenever those schemas change. Shared route inventories must include
 new public work paths in smoke, accessibility, visual, and Jose CDP
 surfaces before those routes are treated as covered.

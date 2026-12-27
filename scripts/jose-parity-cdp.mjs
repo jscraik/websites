@@ -43,7 +43,6 @@ const candidateSurfaceRoutes = [
   "/",
   "/now/",
   "/proof/",
-  "/work/brainwav-io/",
   "/work/skillsbar/",
   "/work/skills-sdk/",
   "/work/cli-proof-series/",

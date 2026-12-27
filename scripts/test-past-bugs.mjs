@@ -7,7 +7,6 @@ import fc from "fast-check";
 import { linksToCodestyle } from "./lib/codestyle-link.mjs";
 import { urlsFromAttributes, urlsFromCSS, urlsFromSrcset } from "./lib/jose-reference-report.mjs";
 import { collectPrBodyContractErrors, REQUIRED_FIELDS, REQUIRED_SECTIONS } from "./lib/pr-template-contract.mjs";
-import { featuredWorkCards, workIllustrations } from "../src/lib/portfolio.ts";
 
 const template = readFileSync(new URL("../.github/PULL_REQUEST_TEMPLATE.md", import.meta.url), "utf8");
 const checklist = template.split("## Checklist")[1].split("\n## ")[0].trim();
@@ -88,14 +87,6 @@ test("6b2c465: only web addresses are ever captured", () => {
     const quoted = address.replaceAll("'", "%27");
     assert.deepEqual(urlsFromAttributes(`<a href="${quoted}">`, "href", base).map(String), [new URL(quoted).href]);
     if (!/[,()]/.test(quoted)) assert.deepEqual(urlsFromSrcset(`<img srcset="${quoted} 1x">`, base).map(String), [new URL(quoted).href], expected[0]);
-  }));
-});
-
-test("9b3094d, 0a4a268: artwork follows the project, whatever its link or details say", () => {
-  const ids = fc.constantFrom(...Object.keys(workIllustrations));
-  fc.assert(fc.property(ids, fc.webPath(), fc.string(), (id, href, wrong) => {
-    const entry = { id, data: { order: 1, title: "Project", href, publicationState: "published", isFeatured: true, featured: { illustration: wrong } } };
-    assert.equal(featuredWorkCards([entry])[0].illustration, workIllustrations[id]);
   }));
 });
 

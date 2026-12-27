@@ -76,17 +76,16 @@ For agent/worktree operation, use `bash scripts/new-task.sh --prepare <task-slug
 
 ## Site Map
 
-These paths describe the local portfolio. The **Contact** link in the header uses your email app. The old `/contact/` address redirects to About.
+These paths describe the local portfolio. The **Contact** link in the header uses your email app. The old `/contact/` address redirects to About, and `/work/brainwav-io/` to Work.
 
 | Route | What you’ll find |
 | --- | --- |
 | `/` | Jamie’s introduction, selected projects and career history. |
-| `/proof/` | **Work** lists the main projects and links to smaller projects. |
+| `/proof/` | **Work** lists the main projects and links to a smaller one. |
 | `/now/` | **About** covers Jamie’s job goal, Army career and how they work now. |
 | `/work/skills-sdk/` | **Skills SDK** shows a validation failure and the fix. |
 | `/work/skillsbar/` | **SkillsProof** explains how to tell whether checks apply to the current skill. |
 | `/demos/skillsbar/` | [Interactive SkillsProof example](#try-the-skillsproof-demo) with sample data. |
-| `/work/brainwav-io/` | **Proof Log** explains the portfolio project. |
 | `/work/cli-proof-series/` | **CLI Tools** describes the command-line projects. |
 
 Astro builds routes from pages under `src/pages/` and portfolio content collections under src/content/. See [where to edit portfolio content](docs/implementation-notes/content-source-boundary.md#where-to-edit-content) before changing a project listing or case study.

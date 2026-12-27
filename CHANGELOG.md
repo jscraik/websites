@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Remove the Contact page. Its address redirects to About, which has the email button.
 - Remove the blog, both articles, the RSS feed and the parts only they used.
+- Remove the Proof Log project. Its address redirects to Work. The project carousel, the shared dark case study template and the styles only they used are gone too.
 
 ### Changed
 

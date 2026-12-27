@@ -1,3 +1,6 @@
 # The Contact page was removed on 27 December 2026. About has the email button.
 /contact /now/ 301
 /contact/ /now/ 301
+# Proof Log was removed on 27 December 2026. Work lists the remaining projects.
+/work/brainwav-io /proof/ 301
+/work/brainwav-io/ /proof/ 301

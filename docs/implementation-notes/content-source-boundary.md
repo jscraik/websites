@@ -16,15 +16,14 @@ The current owned model is Astro Content Collections. Check the [collection sche
 | --- | --- | --- |
 | Home page projects and career history | [Home page data](../../src/lib/home-opening.ts) | Open `/` and check the project links and **Before software**. |
 | Main projects on Work | [Work page data](../../src/lib/work-list.ts) | Open `/proof/` and check **My part**, **What you can check** and **Not yet**. |
-| Case study using the shared template | The corresponding Markdown file in [work](../../src/content/work/) | Visit `/work/<entry-id>/` and check the evidence links. |
 | Skills SDK case study | [Dedicated Skills SDK page](../../src/components/work/SkillsSdk.astro) | Open `/work/skills-sdk/` and compare the before and after examples. |
 | SkillsProof case study | [Dedicated SkillsProof page](../../src/components/work/SkillsProof.astro) | Open `/work/skillsbar/` and compare the Runtime results before and after the fix. |
 | CLI Tools case study | [Dedicated CLI Tools page](../../src/components/work/CliTools.astro) | Open `/work/cli-proof-series/` and check the command output. |
-| Proof note | The corresponding Markdown file in [proof](../../src/content/proof/) | Check the [carousel selection rules](../../src/lib/portfolio.ts). Proof notes have no individual routes. |
+| Proof note | The corresponding Markdown file in [proof](../../src/content/proof/) | Proof notes have no individual routes and no page shows them. |
 
 ### How entries reach the site
 
-The [shared case study template](../../src/pages/work/%5Bslug%5D.astro) generates pages for both `published` and `unlisted` work entries. It skips drafts and entries with a separate `href`. Skills SDK, SkillsProof and CLI Tools use dedicated layouts under the same publication rules. Only published entries appear in the sitemap. An unlisted page is reachable by URL. Keep private material out of it.
+The [case study route](../../src/pages/work/%5Bslug%5D.astro) generates pages for both `published` and `unlisted` work entries. It skips drafts and entries with a separate `href`. Each entry needs its own component, or the build stops with an error. Only published entries appear in the sitemap. An unlisted page is reachable by URL. Keep private material out of it.
 
 The [home page](../../src/pages/index.astro) and [Work page](../../src/pages/proof/index.astro) each list published work beyond their main selections. Check both lists after changing a project link. The Work page reads the work collection. Adding a proof note does not add a project there.
 

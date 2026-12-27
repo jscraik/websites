@@ -69,7 +69,7 @@
     "audit": "npm audit --omit=dev",
     "audit:tooling": "npm audit --include=dev",
     "audit:strict": "npm audit --audit-level=high --omit=dev",
-    "test:past-bugs": "node --test scripts/test-past-bugs.mjs && vitest run src/scripts/carousel-controls.test.ts",
+    "test:past-bugs": "node --test scripts/test-past-bugs.mjs",
     "test:portfolio-helpers": "node scripts/test-portfolio-helpers.mjs",
     "test:setup-git-hooks-syntax": "node scripts/test-setup-git-hooks-syntax.mjs",
     "test:operator-workflow-contract": "node scripts/test-operator-workflow-contract.mjs",

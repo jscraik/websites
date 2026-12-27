@@ -5,16 +5,11 @@ const packageJson = JSON.parse(readFileSync("package.json", "utf8"));
 const cssPath = "src/styles/global.css";
 const css = readFileSync(cssPath, "utf8");
 const shell = readFileSync("src/styles/shell.css", "utf8");
-const routeRhythm = readFileSync("src/styles/route-rhythm.css", "utf8");
-const desktopRouteRhythm = routeRhythm.match(
-  /@media \(min-width: 57\.5626rem\) \{([\s\S]*?)\n\}\n\n@media \(max-width: 57\.5625rem\)/,
-)?.[1] ?? "";
 const layout = readFileSync("src/layouts/BaseLayout.astro", "utf8");
 const source = [
   "src/pages/index.astro",
   "src/pages/work/[slug].astro",
   "src/components/SiteNav.astro",
-  "src/components/WorkCarousel.astro",
   "src/components/SiteFooter.astro"
 ].map((path) => readFileSync(path, "utf8")).join("\n");
 const combinedSource = css + "\n" + source;
@@ -64,32 +59,6 @@ assert.match(
   /@media \(min-width: 48rem\) and \(max-width: 57\.5625rem\)[\s\S]*?\.site-header \.col-md-10\s*{[\s\S]*?flex-basis:\s*83\.3333%;[\s\S]*?max-width:\s*83\.3333%;/,
   "the tablet navigation must retain its 10-of-12 Jose grid column",
 );
-assert.match(
-  routeRhythm,
-  /@media \(min-width: 48rem\) and \(max-width: 57\.5625rem\)[\s\S]*?#featured-work\s*{[\s\S]*?width:\s*94%;/,
-  "the tablet featured-work slab must use the same wide Jose container as the shell",
-);
-assert.match(
-  routeRhythm,
-  /@media \(min-width: 48rem\) and \(max-width: 57\.5625rem\)[\s\S]*?\.feature-block\s*{[\s\S]*?border:\s*0;/,
-  "the tablet project cards must not reintroduce the legacy eight-pixel border",
-);
-assert.match(
-  routeRhythm,
-  /@media \(min-width: 57\.5626rem\)[\s\S]*?body:not\(\.skillsbar-demo\):has\(\.home-hero\)\s*{[\s\S]*?background-image:\s*linear-gradient\(180deg,\s*var\(--surface-card\),\s*var\(--paper\)\);/,
-  "the desktop homepage must paint one full-width Jose gradient behind the nav and hero",
-);
-assert.match(
-  routeRhythm,
-  /@media \(min-width: 57\.5626rem\)[\s\S]*?:has\(\.home-hero\) \.header-inner\s*{[\s\S]*?width:\s*100%;[\s\S]*?background:\s*transparent;/,
-  "the desktop hero wrapper must not create an inset competing surface",
-);
-assert.match(
-  routeRhythm,
-  /@media \(min-width: 57\.5626rem\)[\s\S]*?\.home-hero__intro\s*{[\s\S]*?padding-inline:\s*var\(--jp-half-gap\);/,
-  "the desktop hero copy must retain Jose's half-gutter inset inside its grid column",
-);
-
 for (const className of [
   "blog-preview__image",
   "home-hero__dek",
@@ -118,13 +87,18 @@ for (const className of [
   "proof-track",
   "brand-mark__home",
   "brand-mark__roof",
+  "home-hero",
+  "feature-block",
+  "work-carousel",
+  "work-thumbnail",
+  "carousel-controls",
+  "case-hero-art",
 ]) {
   const selector = new RegExp(`\\.${className}\\b`);
   assert.doesNotMatch(css, selector, `${className} must stay removed from the global stylesheet`);
   assert.doesNotMatch(source, selector, `${className} must not be emitted by current Astro source`);
 }
 
-assert.match(source, /work-thumbnail work-thumbnail--/);
 assert.equal(
   (shell.match(/html body:not\(\.skillsbar-demo\) \.site-header,/g) ?? []).length,
   1,
@@ -204,19 +178,10 @@ assert.doesNotMatch(
   /body:has\(\.about-page\) \.site-footer\s*{/,
   "About must not reintroduce a route-specific footer override",
 );
-assert.match(
-  css,
-  /body:has\(\.home-hero\)\s*{[\s\S]*?background:\s*var\(--paper\);/,
-  "the home route canvas must use the neutral paper surface",
-);
 assert.doesNotMatch(
   combinedSource,
   /body:has\(\.(?:home-hero|about-page|blog-index)\)[\s\S]*?linear-gradient\(180deg,\s*var\(--surface-card\),\s*var\(--paper\)\)/,
   "route canvases must not add a competing top-level Jose gradient",
 );
 
-for (const variant of ["paper", "dark", "blue", "peach", "green"]) {
-  assert.match(css, new RegExp(`\\.work-thumbnail--${variant}\\b`));
-}
-
-console.log("CSS simplification contract passed: removed legacy selectors stay absent and dynamic variants remain covered.");
+console.log("CSS simplification contract passed: removed legacy selectors stay absent.");

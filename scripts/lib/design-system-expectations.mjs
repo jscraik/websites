@@ -118,7 +118,6 @@ export const requiredGlobalSnippets = [
   "--icon-stroke: var(--bds-icon-stroke);",
   "/* Design system enforcement layer.",
   "stroke-width: var(--icon-stroke);",
-  "border-radius: var(--radius-card);",
   "border-radius: var(--radius-button);",
   "border-radius: var(--radius-image);",
   "font-family: var(--body-serif);",

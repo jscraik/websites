@@ -64,6 +64,5 @@ export const workProjects: WorkProject[] = [
 
 /** Plain descriptions for the smaller projects, by collection id. */
 export const smallerWork: Record<string, string> = {
-  "cli-proof-series": "Search Wikidata and arXiv from the command line.",
-  "brainwav-io": "How I built this website to show evidence beside each claim."
+  "cli-proof-series": "Search Wikidata and arXiv from the command line."
 };

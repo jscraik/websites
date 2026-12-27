@@ -2,7 +2,7 @@
 # format: <sha256>  <relative-path-from-repo-root>
 cdc6ae8f768e188a0bdd17f2e55e6cb99832a86ead77d06599661a02949dabf6  CODESTYLE.md
 919e17303121c76d42a648231eab5dc6032856ed72212461d6230d4154d0eafd  codestyle/01-foundations.md
-d2b4e44426bc53c71684d297134648f6a342665248387681ab2d2ce1e25886a0  codestyle/02-javascript-ui.md
+8e91a56c0522766a3938fdced3a9f1b62e75c52e932f136a3f1a114bdf2db6e4  codestyle/02-javascript-ui.md
 dac1917b838c06b7414e6af3530790916626d52eed4b72fbfd5ef80007bdd85d  codestyle/03-rust-tauri.md
 a4767881e86660ae85329377d5a29c6df53d3f4eb1402a83605ffc49fe342008  codestyle/04-docs-config-and-release.md
 18fad516294e36be0d97abf2bf70019d2346f68e7b5bb3771c2c0a9d651a936f  codestyle/05-quality-security-ops.md

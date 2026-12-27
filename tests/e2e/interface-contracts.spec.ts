@@ -31,24 +31,6 @@ test.describe("portfolio interface contracts", () => {
     await expect(cube).not.toHaveAttribute("data-ready");
   });
 
-  test("the project carousel moves in when a case study opens", async ({ page }) => {
-    await preparePage(page, "/work/brainwav-io/");
-    const animationName = await page.locator("#work[data-entry]").evaluate((element) =>
-      getComputedStyle(element).animationName
-    );
-    expect(animationName).toBe("page-entry-rise");
-  });
-
-  test("entry motion is disabled when reduced motion is requested", async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await preparePage(page, "/work/brainwav-io/");
-
-    const animationNames = await page.locator("[data-entry]").evaluateAll((elements) =>
-      elements.map((element) => getComputedStyle(element).animationName)
-    );
-    expect(animationNames).toEqual(["none"]);
-  });
-
   // Static navigation, heading hierarchy and responsive geometry are covered by
   // tests/a11y/home-navigation.spec.ts after the approved homepage review.
 
@@ -88,8 +70,7 @@ test.describe("portfolio interface contracts", () => {
     const routeExpectations = [
       { path: "/", selector: ".home-opening__words p" },
       { path: "/now/", selector: ".case-opening__words p" },
-      { path: "/proof/", selector: ".work-opening p" },
-      { path: "/work/brainwav-io/", selector: ".case-work-header > p" }
+      { path: "/proof/", selector: ".work-opening p" }
     ];
 
     for (const route of routeExpectations) {
