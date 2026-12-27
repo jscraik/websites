@@ -102,7 +102,8 @@ addCheck(
 addCheck(
   "homepage shows Skills SDK as the first project",
   homepage.includes("<HomeOpening />") &&
-    homepage.includes("<HomeProjects />") &&
+    homepage.includes("visibleProjects(homeProjects, entries)") &&
+    homepage.includes("<HomeProjects projects={projects} />") &&
     homeProjects[0].title === "Skills SDK" &&
     homeProjects[0].href === "/work/skills-sdk/",
   "expected the homepage opening to list Skills SDK first, linked to its case study"

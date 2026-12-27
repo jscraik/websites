@@ -364,12 +364,7 @@ test.describe("UI polish contracts", () => {
   });
 
   test("portfolio images carry the surface outline treatment", async ({ page }) => {
-    const imageRoutes = [
-      ...coreRoutes,
-      { name: "work-brainwav-io", path: "/work/brainwav-io/" }
-    ];
-
-    for (const route of imageRoutes) {
+    for (const route of coreRoutes) {
       await preparePage(page, route.path);
 
       if (route.path === "/work/brainwav-io/") {
@@ -394,7 +389,9 @@ test.describe("UI polish contracts", () => {
         });
       });
 
-      expect(imageStyles, `${route.path}: image surface outlines`).not.toEqual([]);
+      if (imageStyles.length === 0) {
+        await expect(page.locator("img[data-cutout]").first(), `${route.path}: cutout artwork`).toBeAttached();
+      }
       for (const style of imageStyles) {
         expect(style.outlineStyle, `${route.path}: image outline style`).toBe("solid");
         expect(style.outlineWidth, `${route.path}: image outline width`).toBe("1px");

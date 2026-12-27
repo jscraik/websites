@@ -1,10 +1,12 @@
 ---
+import { publishedStudy } from "../../lib/published-study";
 import "../../styles/home-opening.css";
 import "../../styles/case-page.css";
 import CaseResults from "../../components/CaseResults.astro";
 import CaseSection from "../../components/CaseSection.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
+const studyLink = await publishedStudy("skills-sdk");
 const fix = "https://github.com/jscraik/rSearch/commit/7243a8913f34aaf369cef733b45993d48ab36fb9";
 
 // Copied from a run of wSearch at commit 0434154, without permission to go online.
@@ -84,7 +86,7 @@ const results = [
       <div class="case-links">
         <a class="home-link" href="https://github.com/jscraik/rSearch">See the rSearch code</a>
         <a class="home-link" href="https://github.com/jscraik/wSearch">See the wSearch code</a>
-        <a class="home-link" href="/work/skills-sdk/">Next case study: Skills SDK</a>
+        {studyLink && <a class="home-link" href={studyLink}>Next case study: Skills SDK</a>}
       </div>
     </CaseSection>
   </article>

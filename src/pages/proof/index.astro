@@ -4,12 +4,14 @@ import "../../styles/home-opening.css";
 import HomeIndex from "../../components/HomeIndex.astro";
 import WorkProjects from "../../components/WorkProjects.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { smallerWork, workProjects } from "../../lib/work-list";
+import { visibleProjects, smallerWork, workProjects } from "../../lib/work-list";
 import { byOrder, workRoute } from "../../lib/portfolio";
 
 const description = "Projects by Jamie Scott Craik: what Jamie did, what you can check for yourself, and what isn’t finished.";
-const shownAbove = new Set(workProjects.map(({ links }) => links[0]?.href));
-const smaller = (await getCollection("work"))
+const entries = await getCollection("work");
+const projects = visibleProjects(workProjects, entries);
+const shownAbove = new Set(projects.map(({ links }) => links[0]?.href));
+const smaller = entries
   .sort(byOrder)
   .filter((entry) => entry.data.publicationState === "published" && !shownAbove.has(`/work/${entry.id}/`))
   .map((entry) => ({ href: workRoute(entry), title: entry.data.title, detail: smallerWork[entry.id] ?? entry.data.subtitle }));
@@ -21,7 +23,7 @@ const smaller = (await getCollection("work"))
       <h1>Work you can check</h1>
       <p>For each project I say what I did, what you can check for yourself, and what isn’t finished.</p>
     </header>
-    <WorkProjects />
+    <WorkProjects projects={projects} />
     <HomeIndex title="Smaller projects" items={smaller} />
   </div>
 </BaseLayout>

@@ -6,11 +6,13 @@ import HomeProjects from "../components/HomeProjects.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { careerPath, homeProjects } from "../lib/home-opening";
 import { byOrder, workRoute } from "../lib/portfolio";
-import { smallerWork } from "../lib/work-list";
+import { visibleProjects, smallerWork } from "../lib/work-list";
 import { publicProfile } from "../lib/public-profile";
 
-const shownAbove = new Set(homeProjects.map(({ href }) => href));
-const moreWork = (await getCollection("work"))
+const entries = await getCollection("work");
+const projects = visibleProjects(homeProjects, entries);
+const shownAbove = new Set(projects.map(({ href }) => href));
+const moreWork = entries
   .sort(byOrder)
   .filter((entry) => entry.data.publicationState === "published" && !shownAbove.has(`/work/${entry.id}/`))
   .map((entry) => ({ href: workRoute(entry), title: entry.data.title, detail: smallerWork[entry.id] ?? entry.data.subtitle }));
@@ -19,7 +21,7 @@ const moreWork = (await getCollection("work"))
 <BaseLayout title="Jamie Scott Craik | Software developer in transition" description={publicProfile.summary} theme="light">
   <div class="home-page">
     <HomeOpening />
-    <HomeProjects />
+    <HomeProjects projects={projects} />
     <HomeIndex title="Before software" items={careerPath} more={{ href: "/now/", label: "Read my background" }} isOrdered />
     <HomeIndex title="More work" items={moreWork} more={{ href: "/proof/", label: "See all work" }} />
   </div>

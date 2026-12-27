@@ -1,3 +1,15 @@
+import type { WorkEntry } from "./portfolio";
+
+type ProjectEntry = { id: string; data: Pick<WorkEntry["data"], "publicationState" | "href"> };
+
+/** Select by collection identity, keeping the unlinked guide outside the collection. */
+export function visibleProjects<T extends { id: WorkProject["id"] }>(projects: T[], entries: ProjectEntry[]) {
+  const published = new Set(entries
+    .filter(({ data }) => data.publicationState === "published" && !data.href)
+    .map(({ id }) => id));
+  return projects.filter(({ id }) => id === "brand-guide" || published.has(id === "skillsproof" ? "skillsbar" : id));
+}
+
 /** Links under a project on the Work page. The first one is its case study, when it has one. */
 export type WorkLink = { href: string; label: string };
 

@@ -1,7 +1,10 @@
 ---
 import "../styles/home-projects.css";
 import HomeCube from "./HomeCube.astro";
-import { homeProjects, type HomeProject } from "../lib/home-opening";
+import type { HomeProject } from "../lib/home-opening";
+
+interface Props { projects: HomeProject[] }
+const { projects } = Astro.props;
 
 type Picture = { src: string; width: number; height: number; alt: string; isCutout?: boolean };
 
@@ -30,7 +33,7 @@ const pictures: Record<HomeProject["id"], Picture> = {
 ---
 
 <section class="home-projects" aria-label="Projects">
-  {homeProjects.map(({ id, title, summary, href }) => {
+  {projects.map(({ id, title, summary, href }) => {
     const picture = pictures[id];
     return (
       <article class:list={["home-project", `home-project--${id}`]}>

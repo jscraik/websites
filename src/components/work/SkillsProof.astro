@@ -1,10 +1,12 @@
 ---
+import { publishedStudy } from "../../lib/published-study";
 import "../../styles/home-opening.css";
 import "../../styles/case-page.css";
 import CaseResults from "../../components/CaseResults.astro";
 import CaseSection from "../../components/CaseSection.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
+const studyLink = await publishedStudy("skills-sdk");
 const source = "https://github.com/jscraik/skillsproof";
 const fix = `${source}/pull/39`;
 
@@ -80,7 +82,7 @@ const results = [
       <div class="case-links">
         <a class="home-link" href="/demos/skillsbar/">Try the demo in your browser</a>
         <a class="home-link" href={source}>See the code and how to run it</a>
-        <a class="home-link" href="/work/skills-sdk/">Next case study: Skills SDK</a>
+        {studyLink && <a class="home-link" href={studyLink}>Next case study: Skills SDK</a>}
       </div>
     </CaseSection>
   </article>

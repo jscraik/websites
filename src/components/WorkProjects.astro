@@ -1,7 +1,10 @@
 ---
 import "../styles/home-projects.css";
 import "../styles/work-page.css";
-import { workProjects } from "../lib/work-list";
+import type { WorkProject } from "../lib/work-list";
+
+interface Props { projects: WorkProject[] }
+const { projects } = Astro.props;
 
 // Copied from a run of Skills SDK at commit 0c6343a, on a skill with no header.
 const checkResult = `"status": "blocked",
@@ -17,7 +20,7 @@ const checkResult = `"status": "blocked",
 ---
 
 <section class="home-projects work-projects" aria-label="Main projects">
-  {workProjects.map(({ id, title, summary, part, evidence, limit, links }) => (
+  {projects.map(({ id, title, summary, part, evidence, limit, links }) => (
     <article class:list={["home-project", `home-project--${id}`]}>
       <div class="home-project__words">
         <h2>{title}</h2>
