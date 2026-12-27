@@ -67,20 +67,22 @@ account, DNS, or hosted-state setup.
 - The release smoke check requires HTTP 200 HTML and the expected
   revision-and-route marker on each selected page. It rejects redirects,
   stale releases, and a fallback page served with HTTP 200.
-  <!-- coderabbit-ai-generated:v1 -->
-
-  <!-- coderabbit-ai-generated-section:v1:921a30de9a329020372db0de1e19c4037737e7a69bfbecb01e4394656c5bb6a6 -->
-
-- If the production smoke fails after upload, verify the current deployment
-  and select an earlier successful production deployment with a
-  `deployment-revision` marker on all three smoke routes. Roll back by
-  deployment ID, then run
-  `node scripts/release-smoke.mjs verify <restored-sha> https://jscraik.com 5`
-  using the restored deployment's full Git SHA. Deployments published before
-  stamping was introduced are outside this procedure. If no stamped target
-  exists, escalate to the Cloudflare account owner before rolling back.
-
-  <!-- /coderabbit-ai-generated:v1 -->
+- If the production smoke check fails after upload, confirm which deployment
+  is live. Select an earlier successful production deployment and record its
+  Pages deployment ID, immutable HTTPS origin and full Git SHA.
+- Use a clean, trusted checkout of **the target deployment’s commit** for
+  both checks below. Its `scripts/release-smoke.mjs` defines the routes that
+  received a `deployment-revision` marker. Before the route change these were
+  `/`, `/proof/`, `/blog/` and `/contact/`. The new set is `/`, `/proof/` and
+  `/now/`. This lets the first release with the new routes roll back to the
+  previous four-route deployment.
+- Before rollback, run
+  `node scripts/release-smoke.mjs verify <target-sha> <target-origin> 5`
+  with the immutable origin without a trailing slash. Only roll back by the
+  verified deployment ID if every target route passes. From the same checkout,
+  run `node scripts/release-smoke.mjs verify <target-sha> https://jscraik.com 5`
+  after rollback. Escalate to the Cloudflare account owner if no stamped
+  target can be verified or the restored site fails verification.
 - CircleCI succeeds when the validation window closes without a matching
   failure. A silent or disconnected monitor is therefore not evidence of a
   healthy release. Verify webhook delivery during an active validation window
