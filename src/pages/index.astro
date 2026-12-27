@@ -5,17 +5,12 @@ import HomeOpening from "../components/HomeOpening.astro";
 import HomeProjects from "../components/HomeProjects.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { careerPath, homeProjects } from "../lib/home-opening";
-import { byOrder, workRoute } from "../lib/portfolio";
-import { visibleProjects, smallerWork } from "../lib/work-list";
+import { smallerProjects, visibleProjects } from "../lib/work-list";
 import { publicProfile } from "../lib/public-profile";
 
 const entries = await getCollection("work");
 const projects = visibleProjects(homeProjects, entries);
-const shownAbove = new Set(projects.map(({ href }) => href));
-const moreWork = entries
-  .sort(byOrder)
-  .filter((entry) => entry.data.publicationState === "published" && !shownAbove.has(`/work/${entry.id}/`))
-  .map((entry) => ({ href: workRoute(entry), title: entry.data.title, detail: smallerWork[entry.id] ?? entry.data.subtitle }));
+const moreWork = smallerProjects(entries, projects.map(({ href }) => href));
 ---
 
 <BaseLayout title="Jamie Scott Craik | Software developer in transition" description={publicProfile.summary} theme="light">

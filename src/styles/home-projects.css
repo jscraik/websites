@@ -18,7 +18,7 @@ html.light-theme #main-content .home-project__words {
   gap: 12px;
 }
 
-html.light-theme #main-content .home-project:not(.home-project--skillsproof) > img { width: min(100%, 460px); }
+html.light-theme #main-content .home-project > img { width: min(100%, 460px); }
 
 /* The still picture holds the space, so nothing moves when the turning cube takes over. */
 html.light-theme #main-content .home-cube {

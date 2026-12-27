@@ -57,7 +57,7 @@ html.light-theme #main-content .home-opening__portrait {
   border-radius: 16px;
 }
 
-html.light-theme #main-content .home-opening__actions {
+html.light-theme #main-content .page-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -65,7 +65,7 @@ html.light-theme #main-content .home-opening__actions {
   font-size: 1rem;
 }
 
-html.light-theme #main-content .home-opening__button {
+html.light-theme #main-content .main-button {
   display: inline-flex;
   align-items: center;
   min-height: 48px;
@@ -82,7 +82,7 @@ html.light-theme #main-content .home-opening__button {
   &:active { transform: scale(0.97); }
 }
 
-html.light-theme #main-content .home-link {
+html.light-theme #main-content .text-link {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -94,15 +94,16 @@ html.light-theme #main-content .home-link {
 }
 
 /* The app picture has its own 14px corners and edge. Percentages keep the shadow on them at every size. */
-html.light-theme #main-content :is(.home-project--skillsproof img, .case-opening__app) {
+html.light-theme #main-content .app-picture {
+  width: min(100%, 460px);
   border-radius: 3.04% / 2.39%;
   outline: 0;
   box-shadow: var(--light-raised);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  html.light-theme #main-content .home-link:hover { text-decoration-thickness: 0.14em; }
-  html.light-theme #main-content .home-opening__button:hover { background: color-mix(in oklch, var(--light-orange) 88%, white); }
+  html.light-theme #main-content .text-link:hover { text-decoration-thickness: 0.14em; }
+  html.light-theme #main-content .main-button:hover { background: color-mix(in oklch, var(--light-orange) 88%, white); }
 }
 
 @media (max-width: 719px) {
@@ -112,5 +113,5 @@ html.light-theme #main-content :is(.home-project--skillsproof img, .case-opening
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.light-theme #main-content .home-opening__button { transition: none; }
+  html.light-theme #main-content .main-button { transition: none; }
 }

@@ -4,17 +4,12 @@ import "../../styles/home-opening.css";
 import HomeIndex from "../../components/HomeIndex.astro";
 import WorkProjects from "../../components/WorkProjects.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { visibleProjects, smallerWork, workProjects } from "../../lib/work-list";
-import { byOrder, workRoute } from "../../lib/portfolio";
+import { smallerProjects, visibleProjects, workProjects } from "../../lib/work-list";
 
 const description = "Projects by Jamie Scott Craik: what Jamie did, what you can check for yourself, and what isn’t finished.";
 const entries = await getCollection("work");
 const projects = visibleProjects(workProjects, entries);
-const shownAbove = new Set(projects.map(({ links }) => links[0]?.href));
-const smaller = entries
-  .sort(byOrder)
-  .filter((entry) => entry.data.publicationState === "published" && !shownAbove.has(`/work/${entry.id}/`))
-  .map((entry) => ({ href: workRoute(entry), title: entry.data.title, detail: smallerWork[entry.id] ?? entry.data.subtitle }));
+const smaller = smallerProjects(entries, projects.map(({ links }) => links[0]?.href));
 ---
 
 <BaseLayout title="Work | Jamie Scott Craik" description={description} theme="light">

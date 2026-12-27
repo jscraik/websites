@@ -4,6 +4,7 @@ import "../../styles/home-opening.css";
 import "../../styles/case-page.css";
 import CaseResults from "../../components/CaseResults.astro";
 import CaseSection from "../../components/CaseSection.astro";
+import ProductPicture from "../../components/ProductPicture.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 const studyLink = await publishedStudy("skillsbar");
@@ -25,7 +26,7 @@ const results = [
   <article class="home-page case-page">
     <header class="case-opening">
       <div class="case-opening__words">
-        <a class="home-link" href="/proof/">All work</a>
+        <a class="text-link" href="/proof/">All work</a>
         <h1>Skills SDK</h1>
         <p>An AI skill is a set of instructions that teaches an AI agent how to do a task. Skills SDK finds faults in a skill’s files before you share or install it.</p>
         <dl>
@@ -34,7 +35,7 @@ const results = [
           <div><dt>Status</dt><dd>Early version, public since August 2026.</dd></div>
         </dl>
       </div>
-      <img src="/products/skills-sdk-parcel.webp" alt="A sealed parcel labelled Skills SDK by brAInwav" width="960" height="672" data-cutout decoding="async" />
+      <ProductPicture project="skills-sdk" />
     </header>
 
     <CaseSection id="problem">
@@ -67,7 +68,7 @@ const results = [
         <li><h3>Look for new faults</h3><p>The first fix could raise a false alarm when a skill had no name at all. That was corrected before the change went in.</p></li>
         <li><h3>Run it again</h3><p>The before and after check was repeated on 27 December 2026. Those are the results above.</p></li>
       </ul>
-      <a class="home-link" href={fix}>Read the fix on GitHub</a>
+      <a class="text-link" href={fix}>Read the fix on GitHub</a>
     </CaseSection>
 
     <CaseSection id="unfinished">
@@ -79,8 +80,8 @@ const results = [
     <CaseSection id="links">
       <h2 slot="heading" id="links-title">Look for yourself</h2>
       <div class="case-links">
-        <a class="home-opening__button" href={source}>See the code and how to run it</a>
-        {studyLink && <a class="home-link" href={studyLink}>Next case study: SkillsProof</a>}
+        <a class="main-button" href={source}>See the code and how to run it</a>
+        {studyLink && <a class="text-link" href={studyLink}>Next case study: SkillsProof</a>}
       </div>
     </CaseSection>
   </article>

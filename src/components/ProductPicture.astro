@@ -1,0 +1,23 @@
+---
+// A project's picture. Use loading="lazy" when it sits below the first screen.
+import { productPictures } from "../lib/product-pictures";
+
+interface Props {
+  project: keyof typeof productPictures;
+  loading?: "lazy";
+}
+
+const { project, loading } = Astro.props;
+const { src, alt, width, height, isCutout } = productPictures[project];
+---
+
+<img
+  class:list={[{ "app-picture": project === "skillsproof" }]}
+  src={src}
+  alt={alt}
+  width={width}
+  height={height}
+  data-cutout={isCutout || undefined}
+  loading={loading}
+  decoding="async"
+/>
