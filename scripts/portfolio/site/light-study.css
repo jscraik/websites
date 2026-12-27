@@ -1,0 +1,42 @@
+/* Reply once to input. The longer path around a button needs a little more time. */
+@property --trace-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes trace-rule{
+ 0%{opacity:0;transform:translateX(-25%) scaleX(.24)}
+ 42%{opacity:1;transform:translateX(-4%) scaleX(1)}
+ 72%{opacity:1}
+ 100%{opacity:0;transform:translateX(31%) scaleX(.12)}
+}
+@keyframes trace-edge{
+ 0%{--trace-angle:-90deg;opacity:0}
+ 14%,80%{opacity:1}
+ 100%{--trace-angle:270deg;opacity:0}
+}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+ body:not([data-motion=still]) [data-trace]{position:relative}
+ [data-trace]::after{
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  opacity:0;
+ }
+ body:not([data-motion=still]) [data-trace=header]::after{
+  inset-inline-start:var(--trace-left);
+  inset-block-end:-1px;
+  inline-size:var(--trace-width);
+  block-size:2px;
+  border-radius:2px;
+  background:linear-gradient(to right,transparent,var(--bw-ai-orange) 48% 73%,var(--bw-orange-700) 83%,transparent);
+  animation:trace-rule 420ms ease;
+ }
+ @supports(mask-composite:exclude){
+  body:not([data-motion=still]) [data-trace=button]::after{
+   inset:0;
+   border-radius:inherit;
+   padding:2px;
+   background:conic-gradient(from var(--trace-angle),transparent 60%,var(--bw-orange-700) 85%,var(--bw-paper) 95% 99%,transparent);
+   mask:linear-gradient(white 0 0) content-box,linear-gradient(white 0 0);
+   mask-composite:exclude;
+   animation:trace-edge 480ms linear;
+  }
+ }
+}

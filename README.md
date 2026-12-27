@@ -26,7 +26,9 @@ The demo uses fixed examples. It runs no commands, reads no local skills and mak
 
 ## Local npm workspaces
 
-The root install covers both workspaces. Run `npm run build` to generate the portfolio in `dist/`.
+The root install covers both workspaces. Run `npm run build` to generate the portfolio in `dist/`, then `npm run preview` to try the replacement. The development server shows the original Astro pages that supply the content.
+
+The [portfolio renderer](scripts/portfolio/site/build.mjs) reads those pages and builds the interactive version at the same URLs. It uses the shared controls and selected artwork from the guide. Only the root `dist/` goes to Pages. Run `npm run test:portfolio` after the build to check the project examples, focus and cube controls.
 
 | Workspace | Purpose | Root command |
 | --- | --- | --- |

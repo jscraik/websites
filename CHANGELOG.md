@@ -22,6 +22,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Explore four projects on the portfolio, try the optional keyboard and use the three shortcut keys on the missing page. The existing links still work.
+
 - Give each case study one main button, move the not-found page to the light design and make the hobby pictures on About smaller.
 - Cut the fonts most pages download from 356 KB to 72 KB, matched the stand-in fonts so less text moves while a page loads, and gave headings a little more line spacing.
 - Match keyboard focus outlines on the light pages to the brand blue, and give selected text and the skip link clearer colours.

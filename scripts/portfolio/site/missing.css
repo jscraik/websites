@@ -1,0 +1,114 @@
+.missing{
+ display:grid;
+ grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);
+ align-items:center;
+ gap:var(--g);
+ min-block-size:56svh;
+}
+.missing h1{
+ margin-block:.32em .35em;
+ font-size:clamp(3rem,6.35vw,5.5rem);
+ letter-spacing:-.065em;
+}
+.missing h1 em{display:block;line-height:1.07}
+.missing p{max-inline-size:33ch;font-size:var(--bw-text-body);text-wrap:pretty}
+.return-keys{
+ position:relative;
+ aspect-ratio:3/2;
+ align-self:center;
+ container-type:inline-size;
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ align-items:center;
+ gap:2%;
+ padding-inline:9%;
+ isolation:isolate;
+}
+.return-keys canvas{
+ position:absolute;
+ inset:0;
+ inline-size:100%;
+ block-size:100%;
+ pointer-events:none;
+ visibility:hidden;
+}
+.return-keys a[data-key]{
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ aspect-ratio:1;
+ gap:0;
+ border-radius:18%;
+ background:var(--bw-gray-1000);
+ box-shadow:inset 0 0 0 1px var(--bw-ink-12),inset 0 -.35em .22em var(--bw-ink-12);
+ font-weight:550;
+ text-decoration:none;
+ color:var(--bw-ink);
+}
+.return-keys a[data-key="0"]{background:var(--bw-ai-orange)}
+.return-keys a b{font:520 13cqw/1 var(--bw-sans)}
+.return-keys a span{font-size:clamp(.875rem,4cqw,1.25rem)}
+.return-keys a:active{background:var(--bw-blue)}
+.return-keys[data-live]::before{
+ content:"";
+ position:absolute;
+ inset:35% 9% 19% 8%;
+ rotate:-9deg;
+ border-radius:14% / 28%;
+ background:var(--bw-ink);
+ box-shadow:0 2cqw 1.5cqw rgb(4 10 20 / .30),0 4cqw 4cqw rgb(4 10 20 / .24);
+}
+.return-keys[data-live] canvas{visibility:visible}
+.return-keys[data-live] a[data-key]{
+ position:absolute;
+ inset-inline-start:var(--key-x);
+ inset-block-start:var(--key-y);
+ inline-size:23%;
+ block-size:32%;
+ background:none;
+ box-shadow:none;
+ translate:-50% -50%;
+ rotate:-9deg;
+ z-index:1;
+}
+body:not([data-motion=still]) .return-keys[data-live] a[data-key="0"]::before{
+ content:"";
+ position:absolute;
+ inset:-68% -2% 0;
+}
+body[data-motion=still] .return-keys[data-live] a[data-key="0"]{
+ inset-inline-start:var(--raised-x);
+ inset-block-start:var(--raised-y);
+ rotate:2deg;
+}
+.return-keys[data-live] a>*{opacity:0}
+/* A tab can lose focus while Safari still paints the keyboard outline. */
+.return-keys[data-live] a[data-raised]:focus-visible{outline:none}
+.return-keys[data-live] a[data-raised]:focus-visible::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ border-radius:inherit;
+ translate:-1% -58%;
+ rotate:11deg;
+ pointer-events:none;
+}
+body[data-motion=still] .return-keys[data-live] a[data-raised]:focus-visible::after{translate:0;rotate:none}
+.return-keys a:focus-visible{outline:3px solid var(--bw-focus);outline-offset:3px}
+/* Two contrasting edges keep focus visible over the light keys and dark case. */
+.return-keys[data-live] a[data-key]:focus-visible{z-index:2}
+.return-keys[data-live] a[data-key]:not([data-raised]):focus-visible,
+.return-keys[data-live] a[data-raised]:focus-visible::after{
+ outline:2px solid var(--bw-blue-700);
+ outline-offset:2px;
+ box-shadow:0 0 0 6px var(--bw-paper);
+}
+@media(max-width:46.25rem){
+ .missing{grid-template-columns:1fr;gap:var(--g);padding-block:36px}
+ .missing h1{font-size:clamp(2.75rem,12.4vw,4.5rem)}
+ .missing p{max-inline-size:40ch}
+ .return-keys{inline-size:min(100%,31rem);justify-self:center}
+}
+@media(forced-colors:active){
+ .return-keys a[data-key]{border:2px solid LinkText}
+}
