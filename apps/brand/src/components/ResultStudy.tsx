@@ -70,7 +70,7 @@ export default function ResultStudy() {
   const [long, extend] = useState(false)
   const [gaps, show] = useState(false)
   return <div className="guide-lab">
-    <h3 id="result-study">One result, four layouts</h3>
+    <h2 id="result-study">One result, four layouts</h2>
     <p>Sample data only. Pick a version in Collection, then switch layouts. Can you still tell what needs testing?</p>
     <div className="lab-tools">
       <StudyChoice label="Presentation" items={Object.keys(reasons)} value={layout} choose={change} />

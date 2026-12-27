@@ -1,0 +1,57 @@
+---
+import { evidence, links, paths } from "./release-evidence";
+
+interface Props { view: "Print" | "Network" | "Cover" }
+const { view } = Astro.props;
+const print = view === "Print";
+const compact = view !== "Cover";
+const sides = ["var(--bw-blue-700)", "var(--bw-ink)"];
+const [localStops, installedStops] = paths.map((route): number[] => route.slice(1, -1));
+const rows = Array.from({ length: print ? 11 : compact ? 34 : 82 }, (_, i) => i);
+
+// Both studies use the same circular plate. Its fine ink carries no release data.
+function engraving(i: number) {
+  const angle = i * 180 / rows.length;
+  const twist = Math.cos(angle * Math.PI / 60);
+  return `rotate(${angle.toFixed(2)}) translate(0 -208) rotate(${(44 * twist).toFixed(1)})`;
+}
+
+function position(node: typeof evidence[number]) {
+  const angle = Math.atan2(node.y - 360, node.x - 360);
+  return [Math.round(208 * Math.cos(angle)), Math.round(208 * Math.sin(angle))];
+}
+---
+<svg class="release-ring" viewBox="-310 -310 620 620" aria-hidden="true" focusable="false">
+  {sides.map((colour, side) =>
+    <g transform={side ? undefined : "scale(-1 1)"} stroke={colour} fill="none">
+      {print ? rows.map(i => {
+        const r = 118 + i * 18;
+        return <path d={`M0 -${r}A${r} ${r} 0 0 1 0 ${r}`} stroke-linecap="round"
+          stroke-width={18 - Math.abs(i - 5) * 2.6} stroke-dasharray=".1 22" />;
+      }) : rows.map(i => <ellipse rx="35" ry="88" transform={engraving(i)}
+        stroke-width={compact ? 4 : 1.8} />)}
+    </g>
+  )}
+  {!print && <>
+    <g fill="none" stroke="var(--bw-paper)" stroke-width={compact ? 34 : 20}>
+      <circle r="208" />
+    </g>
+    {links.map(({start, end, label, dashed}) =>
+      <path d={`M${position(start)}A208 208 0 0 ${Number(dashed)} ${position(end)}`} fill="none"
+        stroke={sides[Number(dashed)]} stroke-width={compact ? 13 : 7} stroke-dasharray={dashed ? "18 14" : undefined}>
+        <title>{start.label.replace("|", " ")} · {label} · {end.label.replace("|", " ")}</title>
+      </path>)}
+    {evidence.map((node, index) => {
+      const [x, y] = position(node);
+      const local = localStops.includes(index);
+      const open = installedStops.includes(index);
+      const r = Math.round(node.r * (compact ? .55 : .36));
+      return <g transform={`translate(${x} ${y})`}>
+        <circle r={r + 9} fill="var(--bw-paper)" />
+        <circle r={r} fill={open ? "var(--bw-paper)" : sides[local ? 0 : 1]}
+          stroke={open ? "var(--bw-ink)" : "none"} stroke-width={compact ? 10 : 6} />
+      </g>;
+    })}
+  </>}
+  <circle r="73" fill="var(--bw-ai-orange)" />
+</svg>

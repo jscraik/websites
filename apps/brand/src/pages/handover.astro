@@ -14,8 +14,16 @@ const list = body.match(/Before sharing<\/h3>\s*<ul>(.*?)<\/ul>/s)?.[1];
 const items = [...(list ?? "").matchAll(/<li>(.*?)<\/li>/gs)].map(([, text]) => { const [first, ...rest] = text.trim().split(/(?<=\.)\s+/); return [first, rest.join(" ")]; });
 if (example?.length !== 4 || items.length < 3 || /[<&]/.test(items.flat().join(""))) throw new Error("The Handover chapter has changed shape; update this page");
 const parts = [["What changed", "paper"], ["What passed", "blue"], ["What is still open", "slate"], ["What to do next", "ink"]];
-const files = [["DESIGN.md", "Colours, type and sizes"], ["tokens.css", "The same values for code, made from DESIGN.md"], ["brand.yaml", "Names, artwork and voice settings"], ["assets/brainwav.png", "The artwork for new layouts"]];
-for (const [file] of files) if (!body.includes(file)) throw new Error(`The Handover chapter no longer mentions ${file}`);
+const sourceLinks: Record<string, string> = {
+  "DESIGN.md": "/foundations/#design-file",
+  "taste/DIRECTION.md": "/foundations/#taste-direction",
+  "taste/DECISIONS.md": "/foundations/#taste-decisions",
+};
+const fileList = body.split('id="files-and-decisions"')[1]?.match(/<ul>(.*?)<\/ul>/s)?.[1] ?? "";
+const files = [...fileList.matchAll(/<li><strong>([^<]+)<\/strong> — ([^<]+)<\/li>/g)].map(([, file, description]) => ({
+  file, description, href: sourceLinks[file],
+}));
+if (files.length !== 6) throw new Error("Check the brand kit file list in Handover");
 ---
 <Page title="Handover | brAInwav brand guide" here={pages[name]}>
   <link slot="head" rel="preload" href={picture} as="image" type="image/png" />
@@ -55,7 +63,12 @@ for (const [file] of files) if (!body.includes(file)) throw new Error(`The Hando
         <p>Jamie owns brand decisions. Send the placement, the draft and the decision you need.</p>
       </div>
       <ul class="ch-files">
-        {files.map(([file, holds]) => <li><strong>{file}</strong><span>{holds}</span></li>)}
+        {files.map(({ file, description, href }) => (
+          <li>
+            <strong>{href ? <a href={href}>{file}</a> : file}</strong>
+            <span>{description}</span>
+          </li>
+        ))}
       </ul>
     </section>
 

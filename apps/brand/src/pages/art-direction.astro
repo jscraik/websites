@@ -3,6 +3,10 @@ import { chapter } from "../guide";
 import Page from "../components/Page.astro";
 import ArtStudy from "../components/ArtStudy";
 import PortraitLab from "../components/PortraitLab";
+import SculptureStudy from "../components/SculptureStudy";
+import { frontmatter as design } from "@brainwav/brand-kit/design";
+import { PNG } from "pngjs";
+import { initial, plate, render, type Inks } from "../components/sculpture";
 import portrait from "../../../../public/jamie-profile-640.webp";
 import ReleasePrint from "../components/ReleasePrint.astro";
 import { evidence } from "../components/release-evidence";
@@ -10,6 +14,13 @@ import { ArrowDown, ArrowRight } from "lucide-react";
 import "../components/chapter.css";
 import "../components/portrait-lab.css";
 const { title, body } = chapter("Art Direction");
+// The still and the first interactive frame use the same geometry and palette.
+const { paper, ink, deep } = design.colors;
+const colours: Inks = { paper, ink, deep, ...design.printInks };
+function poster(dark: boolean) {
+  const data = Buffer.from(render({ ...initial, dark }, colours).pixels);
+  return "data:image/png;base64," + PNG.sync.write({ ...plate, data }).toString("base64");
+}
 ---
 <Page title="Art Direction | brAInwav brand guide" here="/art-direction/">
   <main id="top" class="art-page">
@@ -17,7 +28,10 @@ const { title, body } = chapter("Art Direction");
       <div><strong>11 / Art Direction</strong><h1>{title}</h1></div>
       <div>
         <Fragment set:html={body} />
-        <a class="portrait-jump" href="#portrait-lab">Try the portrait laboratory <ArrowDown size={18} aria-hidden="true" /></a>
+        <div class="art-links">
+          <a class="portrait-jump" href="#coded-brain">A brain in code <ArrowDown size={18} aria-hidden="true" /></a>
+          <a class="portrait-jump" href="#portrait-lab">Try the portrait laboratory <ArrowDown size={18} aria-hidden="true" /></a>
+        </div>
       </div>
     </header>
     <ArtStudy client:seen><ReleasePrint /></ArtStudy>
@@ -31,6 +45,10 @@ const { title, body } = chapter("Art Direction");
       <div><h2>Give the detail a job</h2><p>Use the words from the work itself. Here, “passed” and “untested” belong to different copies. Keep each result beside the thing it describes.</p></div>
       <div><h2>Test the crop</h2><p>Show the whole ring on a cover. For a small space, crop to one group and put both results in the caption so the limit survives.</p></div>
     </section>
+    <SculptureStudy client:seen colours={colours}>
+      <img class="proof-light" src={poster(false)} width={plate.width} height={plate.height} alt="" />
+      <img class="proof-dark" src={poster(true)} width={plate.width} height={plate.height} alt="" />
+    </SculptureStudy>
     <PortraitLab client:seen src={portrait.src} />
     <a class="ch-next" href="/foundations/"><span>Interactive examples</span><strong>Foundations <ArrowRight aria-hidden="true" size={32} /></strong></a>
   </main>
@@ -40,6 +58,7 @@ const { title, body } = chapter("Art Direction");
   .art-page :is(header,.art-study,.art-rules) { display: grid; border-bottom: 1px solid var(--bw-line); }
   .art-page header, .art-rules > div { padding: clamp(24px,4vw,64px); }
   .art-page header { gap: 16px; align-items: end; }
+  .art-links { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
   .art-page h1 { margin: 16px 0 0; font: var(--bw-heading-weight) var(--bw-text-h1)/1 var(--bw-heading); letter-spacing: -.02em; }
   .art-page h2 { margin: 0 0 12px; font: var(--bw-heading-weight) var(--bw-text-h2)/1.1 var(--bw-heading); }
   .art-page p { margin: 0; max-width: 45ch; line-height: 1.55; }

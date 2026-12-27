@@ -4,7 +4,25 @@ import { test } from "node:test"
 import { evidence, links, paths, release, trace, traceAction } from "../src/components/release-evidence.ts"
 
 const html = readFileSync(new URL("../dist/art-direction/index.html", import.meta.url), "utf8")
+const home = readFileSync(new URL("../dist/index.html", import.meta.url), "utf8")
 const pairs = paths.flatMap(route => route.slice(1).map((to, index) => evidence[route[index]].id + "-" + evidence[to].id))
+
+test("the illustrated link compares two whole plates without repeating its accessible name", () => {
+  const tile = home.match(/<a class="direction-tile" href="\/art-direction\/">(.+?)<\/a>/s)[1]
+  assert.match(tile, /Art Direction.*class="sp" aria-hidden="true"/s)
+  assert.equal(tile.match(/class="release-ring"/g).length, 2)
+  assert.match(tile, /01 · Print.*02 · Network/s)
+  for (const link of links) assert.ok(tile.includes(link.label))
+})
+
+test("chapter eleven keeps the version and both results readable without the artwork", () => {
+  const proof = home.match(/<figure class="release-proof"(.+?)<\/figure>/s)[1]
+  const caption = proof.match(/<figcaption>(.*)<\/figcaption>/s)[1]
+  const [local, installed] = paths.map(path => evidence[path.at(-2)].label)
+  assert.ok(caption.includes(`Local · ${release.version}</small><strong>${local}`))
+  assert.ok(caption.includes(`Installed build</small><strong>${installed}`))
+  assert.equal(proof.match(/<title>/g).length, pairs.length)
+})
 
 test("two paths share a start and a decision, with labelled links for each adjacent pair only", () => {
   assert.equal(links.length, 8)

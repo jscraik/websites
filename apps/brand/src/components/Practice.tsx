@@ -22,8 +22,8 @@ export function Options({ title, values, value, change }: {
   </fieldset>
 }
 
-// Inside Foundations each study sits under a subject heading, so it is one level down.
-function Study({ title, hint, level: Heading = "h4", children }: { title: string, hint: string, level?: "h3" | "h4", children: ReactNode }) {
+// Colour studies sit inside a subsection. Standalone examples and Typography pass their own level.
+function Study({ title, hint, level: Heading = "h4", children }: { title: string, hint: string, level?: "h2" | "h3" | "h4", children: ReactNode }) {
   return <div className="try-study">
     <div><Heading>{title}</Heading><p>{hint}</p></div>
     <div className="try-example">{children}</div>
@@ -114,7 +114,7 @@ function Accent() {
 function Spacing() {
   const [gap, change] = useState(1)
   const [guides, setGuides] = useState(false)
-  return <Study level="h3" title="Which label belongs to which value?" hint="Compare equal gaps with the proposed 4 px gap inside a group and 24 px between groups. Show the gaps to see where that space goes.">
+  return <Study level="h2" title="Which label belongs to which value?" hint="Compare equal gaps with the proposed 4 px gap inside a group and 24 px between groups. Show the gaps to see where that space goes.">
     <Options title="Vertical gaps" values={["12 / 12 px", "4 / 24 px", "8 / 48 px"]} value={gap} change={change} />
     <Toggle variant="outline" className="w-fit" pressed={guides} onPressedChange={setGuides}>Show gaps</Toggle>
     <dl className="try-sheet try-gaps" data-guides={guides}>
@@ -135,7 +135,7 @@ function Gutter() {
     return () => observer.disconnect()
   }, [])
   const size = [8, 24, 32, 48, 64][step]
-  return <Study level="h3" title="How much room is left for the title?" hint="The striped gutters take space from both sides. Move the slider from 24 to 64 px and watch where the title wraps.">
+  return <Study level="h2" title="How much room is left for the title?" hint="The striped gutters take space from both sides. Move the slider from 24 to 64 px and watch where the title wraps.">
     <label className="try-slider">Gutter · {size} px per side
       <Slider min={0} max={4} value={[step]} onValueChange={([next]) => change(next)} aria-label="Gutter" aria-valuetext={size + " pixels"} />
     </label>
@@ -204,7 +204,7 @@ function SpacingScale() {
   const specimen = useRef<HTMLDivElement>(null)
   return <div className="spacing-scale">
     <div className="spacing-specimen" ref={specimen}>
-      <h3 id="scale-title">Proposed spacing scale</h3>
+      <h2 id="scale-title">Proposed spacing scale</h2>
       <p>How far can the label move from the tick before they look unrelated?</p>
       <div className="spacing-sample">
         <div>Skills SDK · Sample check <output>{gap} px</output></div>
@@ -237,7 +237,7 @@ export const SpacingStudies = () => <><SpacingScale /><Spacing /><Gutter /></>
 function Inspector() {
   const [sample, change] = useState(1)
   const [wrap, setWrap] = useState(1)
-  return <Study level="h3" title="Keep the version in sight" hint="Switch between sample lists. Try the long name in each layout. With an empty list, check whether the text explains what to do next.">
+  return <Study level="h2" title="Keep the version in sight" hint="Switch between sample lists. Try the long name in each layout. With an empty list, check whether the text explains what to do next.">
     <Options title="Sample list" values={["Short name", "Long name", "Empty"]} value={sample} change={change} />
     <Options title="Layout" values={["Single line", "Allow wrapping"]} value={wrap} change={setWrap} />
     <div className="try-sheet try-inspector" role="status" data-wrap={wrap === 1}>
@@ -295,7 +295,7 @@ export function ComponentPractice() {
   const [delay, setDelay] = useState(0)
   return <>
     <Inspector />
-    <Study level="h3" title="Try a version check" hint="Local simulation. Submit a blank value, then try 1.2.0 with Enter. Compare the space below the field and the feedback during a slow check.">
+    <Study level="h2" title="Try a version check" hint="Local simulation. Submit a blank value, then try 1.2.0 with Enter. Compare the space below the field and the feedback during a slow check.">
       <Options title="Feedback" values={["Late message", "Reserved space"]} value={mode} change={change} />
       <Options title="Response time" values={["600 ms", "3 seconds"]} value={delay} change={setDelay} />
       <VersionForm mode={mode} delay={delay} />

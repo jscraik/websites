@@ -11,6 +11,35 @@ const read = path => readFileSync(new URL(path, import.meta.url), "utf8")
 const colour = read("../dist/colour/index.html")
 const purpose = read("../dist/purpose/index.html")
 
+test("the name has one account in Purpose and a working link from the coded brain", () => {
+  const id = "why-i-called-it-brainwav"
+  assert.equal(purpose.split(`id="${id}"`).length, 2)
+  const section = purpose.split(`id="${id}"`)[1].split("</section>")[0]
+  assert.match(section, /Jamie Scott Craik.*<strong>brain<\/strong>.*<strong>AI<\/strong>.*<strong>wav<\/strong>/s)
+  assert.ok(read("../dist/art-direction/index.html").includes(`href="/purpose/#${id}"`))
+})
+
+test("Messaging preserves the two CLI package names and commands", () => {
+  const page = read("../dist/messaging/index.html")
+  for (const [name, pkg] of [["rSearch", "@brainwav/rsearch"], ["wSearch", "@brainwav/wsearch-cli"]]) {
+    assert.ok(page.includes(`<strong>${name}</strong>`))
+    assert.ok(page.includes(`<code>${name.toLowerCase()}</code>`))
+    assert.ok(page.includes(`<code>${pkg}</code>`))
+  }
+})
+
+test("the three agent documents scope layouts separately and all eight portfolio entries resolve", () => {
+  const page = read("../dist/foundations/index.html")
+  const ids = ["design-file--choose-a-layout-for-the-brief", "taste-direction--choose-the-layout-for-the-reader",
+    "taste-decisions--layout-scope", "taste-direction--the-coded-brain"]
+  const entries = [...page.matchAll(/href="#(taste-direction--(?:01|02|68|69|7[0-3])--[^"]+)"/g)]
+  assert.equal(new Set(entries.map(match => match[1])).size, 8)
+  for (const id of [...ids, ...entries.map(match => match[1])]) {
+    assert.ok(page.includes(`href="#${id}"`), id)
+    assert.equal(page.split(`id="${id}"`).length, 2, id)
+  }
+})
+
 test("the ratio label never rounds a failing sample up to the threshold", () => {
   const { colors } = readDesign()
   assert.equal(contrast("#777777", "#ffffff"), "4.47")

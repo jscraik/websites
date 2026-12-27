@@ -1,31 +1,9 @@
 import { crop, glasses, letters, ramp, sampleStep, silhouette, stock, tone, type Method, type Print, type Treatment } from "./portrait-study.ts"
+import { dither } from "./dither.ts"
+export { dither } from "./dither.ts"
 
 type Pen = CanvasRenderingContext2D
 export const previewScale = 640 / crop.side
-
-// Thresholds are centred within each of the 16 steps, including at the endpoints.
-const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
-
-export function dither(tones: Float32Array, width: number, method: Method) {
-  const work = tones.slice()
-  for (let i = 0; i < work.length; i++) {
-    const x = i % width, y = Math.floor(i / width)
-    const limit = method === "Bayer" ? (bayer[(y % 4) * 4 + x % 4] + .5) / 16 : .5
-    const mark = work[i] >= limit ? 1 : 0
-    if (method === "Error diffusion") diffuse(work, i, x, width, work[i] - mark)
-    work[i] = mark
-  }
-  return work
-}
-
-// Floyd–Steinberg. A neighbour off the edge never wraps into the next row.
-function diffuse(work: Float32Array, i: number, x: number, width: number, error: number) {
-  if (x + 1 < width) work[i + 1] += error * 7 / 16
-  if (i + width >= work.length) return
-  if (x > 0) work[i + width - 1] += error * 3 / 16
-  work[i + width] += error * 5 / 16
-  if (x + 1 < width) work[i + width + 1] += error / 16
-}
 
 function context(surface: HTMLCanvasElement, willReadFrequently = false) {
   const pen = surface.getContext("2d", { willReadFrequently })

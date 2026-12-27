@@ -7,6 +7,9 @@ You open yesterday’s pull request. The last message says “done”. Which ver
 
 brAInwav makes developer tools for that moment. Use this guide when writing a README, designing a screen or handing work to the next person. Start with the job. Pick one result the reader can check.
 
+### Why I called it brAInwav
+An accident in service left me with a brain injury. I chose **brain** because I had to retrain mine. I put **AI** in capitals because it’s helped me every step of my recovery. The **wav** at the end is my nod to technology.
+
 ### Mission
 Help people who build software with AI recover the thread, direct the work and check what changed.
 
@@ -64,7 +67,7 @@ Use the supplied 1024 × 1024 PNG intact on a cover, About page or launch graphi
 On screen, use it at 160 px wide or more. On a sharp screen, such as most phones, it can go down to 96 px. In tests, the main branches stayed clear at those sizes and faded below them. In print, keep it at 50 mm or wider until a smaller proof has been checked.
 
 ### Narrow placements
-Below those sizes, or where a dark square does not fit, set **brAInwav** as live text. Use Geist SemiBold at 18 px or larger on screen with half an em clear. **AI** in the wordmark is always AI orange. The other letters are Paper on Ink, or Ink on Paper. Never set the wordmark on orange. In a sentence, the name takes the colour of the words around it.
+Below those sizes, or where a dark square does not fit, set **brAInwav** as live text. Use Geist SemiBold at 18 px or larger on screen with half an em clear. **AI** in the wordmark is always AI orange. The other letters are Paper on Ink, or Ink on Paper. Never set the wordmark on orange. In the guide opening, Purpose introduction and product bylines, pick out AI in orange too. Use the readable orange for text on light backgrounds. Keep other running text in the surrounding colour.
 
 ### At icon size
 ![brAInwav icon: a blue ring around an orange centre, with a faint neuron behind it](assets/brainwav-icon.svg)
@@ -177,7 +180,9 @@ Use Geist Mono, with ui-monospace, SFMono-Regular, Consolas or monospace as fall
 Try the choices in [the type examples](#typography).
 
 ### Show the work
-Choose one readable screenshot with sample data or a naturally lit photo of a real workspace. Crop distractions and remove private details. Use [Lucide](https://lucide.dev) icons, with a text label. Skip robot faces, stock handshakes and decorative code. Draw with characters in three places only: the covers, the ripple behind the opening words, and the openings of Messaging, Motion and Handover. Where colour itself matters, use solid dots instead; characters make a colour look darker.
+Choose one readable screenshot with sample data or a naturally lit photo of a real workspace. Crop distractions and remove private details. Use [Lucide](https://lucide.dev) icons with a text label. Skip robot faces, stock handshakes and decorative code.
+
+Reserve character drawings for covers, the ripple behind the opening words and the openings of Messaging, Motion and Handover. The private Art Direction studies also let you try the technique. Where colour itself matters, use solid dots. Gaps between characters change the apparent shade.
 
 ## 06 / Voice
 # Write for someone picking this up tomorrow.
@@ -223,8 +228,14 @@ You can pick up an AI-assisted change and see what still needs checking.
 **Skills SDK by brAInwav**\
 Check an Agent Skills package without running it or changing its files. Inspect the package and save a versioned receipt locally.
 
-**PR Shepherd by brAInwav**\
-See which checks still need attention before you merge.
+**SkillsProof by brAInwav**\
+Use the local Mac prototype to see which checks have evidence for this package and which still need a test.
+
+**rSearch by brAInwav**\
+Search arXiv from the terminal, read a paper’s details or download its PDF. The command is `rsearch` and the package is `@brainwav/rsearch`.
+
+**wSearch by brAInwav**\
+Look up a Wikidata entry from the terminal and save the result as JSON. The command is `wsearch` and the package is `@brainwav/wsearch-cli`.
 
 Use the bylines only for confirmed owned products. Verify each capability against the version being described. A passing check alone gives no authority to merge.
 
@@ -317,14 +328,23 @@ Use 16:9. Give the cover a square artwork area and a separate title. Set titles 
 - Confirm ownership and spell brAInwav exactly. Preserve every technical identifier.
 - Name the job and give the reader one clear next action.
 - Tie results to the version and environment checked. Separate local, installed, hosted and released states.
-- Keep personal history private unless Jamie chooses the wording and audience.
+- Jamie’s account of the name belongs in this private guide. Ask Jamie to choose the wording and audience before using it elsewhere.
 - Use intact artwork or live text. Check the smallest crop and the actual contrast.
 - Remove private data. Confirm permission for vendor marks, claims and publication.
 
 ### Files and decisions
 Jamie Scott Craik owns brand decisions. Send questions to Jamie through the existing project review channel with the placement, draft and decision needed.
 
-Colours, type and sizes are set in **DESIGN.md**; **tokens.css** is made from it. **brand.yaml** holds names, artwork and voice settings. Use **assets/brainwav.png** for new layouts. The original JPEG remains in **assets/brainwav-original.jpg**. Record changes with the owner, date and a proof. This edition proposes working defaults.
+Start in the brand kit. The three design files answer different questions.
+
+- **DESIGN.md** — Colours, type and sizes.
+- **taste/DIRECTION.md** — How to choose a layout, image or interaction for the reader.
+- **taste/DECISIONS.md** — What Jamie chose, turned down or left open.
+- **tokens.css** — Values generated from DESIGN.md.
+- **brand.yaml** — Names, artwork and voice settings.
+- **assets/brainwav.png** — Artwork for new layouts.
+
+The original JPEG remains in **assets/brainwav-original.jpg**. Record changes with the owner, date and a proof. This edition proposes working defaults.
 
 ## 11 / Art Direction
 # One ring, two answers.

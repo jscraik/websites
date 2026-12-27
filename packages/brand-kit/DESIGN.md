@@ -1,7 +1,7 @@
 ---
 version: beta
 name: brAInwav
-description: One set of design decisions for jscraik.com (editorial) and brainwav.io (technical).
+description: Shared brand foundations for jscraik.com and brainwav.io. Choose a layout for each brief. The guide’s layout belongs to the guide.
 # The only place design values are written. After a change, run: npm run brand:theme
 # "{name}" points at another colour in this file.
 colors:
@@ -20,6 +20,12 @@ colors:
   white-12: "rgb(255 255 255 / .12)"
   ink-55: "rgb(20 20 20 / .55)"
   white-55: "rgb(255 255 255 / .55)"
+# Experimental drawing inks in Art Direction. Excluded from theme, chart and roles.
+printInks:
+  magenta: "#e52377"
+  cyan: "#56e4fe"
+  plum: "#1e0c32"
+  phosphor: "#caff8d"
 # The six brand colours, as the guide shows them.
 brand:
   - { name: Orange, token: ai-orange, on: ink, use: "AI detail, action fill" }
@@ -162,16 +168,24 @@ type:
 
 # brAInwav design decisions
 
-**Status: draft for Jamie to approve.** Read this before building any page or component.
+**Working guide.** Use the confirmed choices below. Jamie still decides which proposals to adopt.
+
+## Choose a layout for the brief
+
+**Jamie chose this layout for the brand guide.** Never use the guide as a default website template. Its split opening, Contents rail, ruled mosaic and numbered chapter bands help readers browse and compare eleven chapters. Those choices carry no authority over another site, product or page.
+
+Before drawing a new screen, name the reader, the task, the essential content and the first action. Choose a structure that fits them. Reuse the agreed type, colour roles, voice, controls and accessibility rules within their scope. If a guide pattern fits, say what it helps the reader do and compare it with a simpler alternative using the same content. Respect a layout Jamie selects for a particular brief.
+
+**Check the choice.** Remove the logo and the artwork. Can the reader still find the right project, command or result? If the only reason for the layout is that it resembles the guide, reconsider it. See [examples by task](taste/DIRECTION.md#choose-the-layout-for-the-reader) and the [scope of the decision](taste/DECISIONS.md#layout-scope).
 
 ## Look at this first
 
-Open [style-at-a-glance.png](taste/style-at-a-glance.png) before you design anything, and look at it. It shows Jamie’s taste in one picture: every page of the current brand guide, then the colours and rules.
+Open [style-at-a-glance.png](taste/style-at-a-glance.png) first. It captures the guide at one point in time. Check the working pages for later changes.
 
 If you cannot view pictures, this is what it shows: a calm page of square blocks on a ruled grid, in flat orange, blue, near-black, dark grey and off-white. Neighbouring blocks never share a colour. Large Newsreader headings sit beside one detailed object: a ripple of keyboard characters, a puzzle cube carrying Jamie’s portrait, a glossy parcel, an orange “AI” made of characters, letters made of dots, or printed cards. Pages that teach a tool are quieter: one band of colour across the top, then plain controls on off-white.
 
 - The picture gives the feeling. This file gives the exact values and wins if they differ.
-- Use the style, not copies of these objects. Each new page needs its own subject.
+- Use the picture to judge type, contrast and detail. Give each project its own subject and composition.
 - Check [what Jamie chose and turned down](taste/DECISIONS.md) before suggesting a direction. [DIRECTION.md](taste/DIRECTION.md) explains the thinking.
 
 ## How to use this file
@@ -192,22 +206,26 @@ If you cannot view pictures, this is what it shows: a calm page of square blocks
 
 ### Two sites
 
+These are the starting points in the guide. Check the project itself for the current navigation, layout and theme. The Technology preview leaves the design of brainwav.io open.
+
 | | jscraik.com | brainwav.io |
 |---|---|---|
-| Theme | Editorial, light | Technical |
+| Guide view | Editorial, light by default | Technology, dark by default |
 | Job | Portfolio and career story | Technical studio and business |
 | Feel | Restrained, human | Vibrant, quirky, interactive |
 
 ### Type
 
-- Newsreader for headings and personal statements. Regular on editorial pages, 650 on technical ones. The kit’s file holds weights 400 to 700 and Western European letters only.
+- Newsreader for headings and personal statements. Use 400 for Editorial headings and 650 for Technology headings. Personal accounts use the regular weight.
 - Geist for body text, controls, navigation and dense lists.
 - Geist Mono for code, commands, versions and status.
 - Font files and licences are in [`assets/`](assets/). Do not load fonts from another service.
+- The guide preloads three core files. Extra characters load through `unicode-range`. The CSS exposes 400–650 for Newsreader and 400–700 for Geist and Geist Mono. See [the subset script](scripts/subset-fonts.py) for the source ranges retained for interpolation.
 
 ### Names and words
 
-- Write **brAInwav** with that capitalisation. Owned products: "{product} by brAInwav" at first mention.
+- Write **brAInwav** as one word. The capital **AI** sits inside **brain**. Use the exact spelling even when colour is unavailable. Read [Jamie’s account of the name](BRAND-GUIDE.md#why-i-called-it-brainwav) in the private guide. Ask Jamie before using that account for another audience.
+- Use “{product} by brAInwav” on the first public mention of an owned product. Preserve literal package names and commands.
 - Plain British English. Say what was checked and what was not.
 
 ### Libraries
@@ -264,6 +282,12 @@ Keyboard opening must expose the first action immediately. With reduced motion, 
 - Generic branching-line diagrams, including the one Jamie turned down on 22 December. The narrow Art Direction exception above covers only named evidence paths. Large punctuation remains out.
 - Roboto Slab and Montserrat, replaced by the fonts above.
 
+### Private Art Direction experiments
+
+Use the [coded brain](taste/DIRECTION.md#the-coded-brain) and the ring to compare print techniques at one angle. The study may show character art and use the four experimental inks in `printInks` inside the picture. Keep those inks out of the brand palette, marks, controls and status colours. Keep the unaffected interface in the reader’s theme.
+
+Begin with a still. Turn the model only on request, stop it off screen and leave the angle control available with reduced motion. Print settings belong to the experiment. Never apply its turn duration to a control or use the brain as a replacement for the neuron.
+
 ## Proposed
 
 ### Colour
@@ -285,8 +309,7 @@ Components use roles, never palette names or raw values. Each role is a CSS vari
 | ok, bad, warn | Passed, failed and warning messages | Colour alone. Add an icon and words. |
 
 - Tailwind class names from shadcn/ui differ in one place: `bg-accent` is the quiet hover fill (`surface-2`). The orange action fill is `bg-primary`.
-- brainwav.io uses the dark values. The brand website’s Editorial and Technology switch shows both: `data-site="technical"` on the root sets the heading weight, and picking a site also picks its theme.
-- The technical theme is dark. Jamie has seen it in the prototype but has not approved it on its own.
+- In the guide, choosing Technology sets `data-site="technical"` and starts in dark mode. Editorial starts in light mode. The reader can then switch either view to the other theme. The final theme for brainwav.io remains open.
 
 ### Layout
 
@@ -351,7 +374,7 @@ Jamie supplied these rules on 22 December 2026. They replace the earlier 400 ms 
 - Use a shared shadcn/ui component from [`ui/`](ui/README.md) first. [`components.yaml`](ui/components.yaml) says which one to choose and when not to use it. For anything interactive they do not cover, add the shadcn/ui component there. Use a plain `a` for a link. In an `.astro` file the shared components work without a `client:` directive; find them from a script by a `data-` attribute.
 - Only draw your own `button` when the shared one cannot do the job, such as a menu row or a grid cell. Say why in `data-plain="…"`, or the check stops it.
 - On a screen, classes on a shared component only place it: margin, width, flex or grid. To change how one looks, use a variant, or change the component in `ui/` so every screen gets it.
-- `npm run brand:check` enforces these rules, the colour roles and the shared text sizes. It says what to use instead.
+- `npm run brand:check` runs the shadcn lint rules and the kit’s style checks. They catch selected component overrides, literal colour values and typed font sizes. Review semantic roles, spacing and the rendered controls separately. The spacing list above is a proposal.
 - Do not add another UI or animation library, or build a custom control, without Jamie's approval.
 - Every control works by keyboard, with a visible focus outline and a 44 px touch target.
 
@@ -398,7 +421,7 @@ Count the words a reader sees when the page opens. Closed details do not count.
 
 ### Header, footer and detail
 
-- Every page of both sites uses `SiteHeader` and `SiteFooter` from `ui/site-frame.tsx`. Jamie chose this look, called Blocks, on 23 December 2026.
+- Jamie chose Blocks as a header and footer reference on 23 December 2026. Try `SiteHeader` and `SiteFooter` from `ui/site-frame.tsx` in site proposals. The guide has its own Contents rail. The portfolio opening is under review and the studio layout is open.
 - Header: the name, then one square block for each main page, four at most. The page you are on is filled: Orange on jscraik.com, Blue on brainwav.io. On a phone the blocks sit in a row below the name, so there is no menu button.
 - Footer: Deep, with the name in printed dots, the main pages again, then the places outside the site.
 - Links on jscraik.com: Work, About and Contact. Elsewhere: GitHub, LinkedIn and X.
@@ -410,13 +433,13 @@ Count the words a reader sees when the page opens. Closed details do not count.
 
 ### Products and images
 
-- Owned products confirmed by Jamie: **Skills SDK** and **SkillsProof**. Do not add "by brAInwav" to any other name without asking.
+- The [product examples](BRAND-GUIDE.md#product-copy) cover **Skills SDK**, **SkillsProof**, **rSearch** and **wSearch**. Ask Jamie before extending the byline to another name. Product copy and the studio navigation are separate decisions.
 - If a screenshot is missing, show text. Never draw a stand-in that could pass for the product's interface. Ask for the image.
 - Keep supplied project text as written, and report spelling that is not British.
 
 ## Suggested workflow for a screen
 
-1. **Decide.** Name the reader, the task and one thing to leave out. If the direction is unclear, compare three layouts with the same content. Ask Jamie to choose when the decision affects the brand.
+1. **Decide.** [Choose a layout for the brief](#choose-a-layout-for-the-brief). Name one thing to leave out. If the direction is unclear, compare three layouts with the same content. Ask Jamie to choose when the decision affects the brand.
 2. **Build.** Use one or two relevant skills at a time. Start with the shared component for the main task. Inspect the result before changing type, spacing or motion.
 3. **Compare.** Change one variable. Record the task, alternatives, observation and reason to keep, reject or retry the change. Label the recommendation as proposed until Jamie decides.
 4. **Review.** Test the screen with a keyboard, long names, empty data, errors and slow responses. Then check the whole flow in both themes, with reduced motion and on a phone. Record any checks still outstanding.

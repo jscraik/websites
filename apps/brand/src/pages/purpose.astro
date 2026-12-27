@@ -18,8 +18,10 @@ const jobs = under("Mission").match(/(recover the thread), (direct the work) and
 const questions = [...body.match(/<p>(.*?)<\/p>/s)![1].matchAll(/[^.?]+\?/g)].map(([question]) => question.trim());
 const looks = [["blue", "ink"], ["ai-orange", "ink"], ["paper", "ink"], ["ink", "paper"], ["blue", "ink"]];
 const principles = [...body.matchAll(/<li><strong>(.*?)\.<\/strong>\s*(.*?)<\/li>/gs)].map(([, principle, means], index) => ({ principle, means, look: looks[index] }));
-// Deep links go to the interactive example. Keep the full table in the chapter transcript.
-const [intro, table = "", sources] = body.replace(' id="personality"', "").split(/(<table>.*?<\/table>)/s);
+// Give the account its own place on the page and keep one target for each deep link.
+const story = body.match(/<h3 id="why-i-called-it-brainwav">([^<]+)<\/h3>\s*<p>(.*?)<\/p>/s);
+if (!story) throw new Error("Purpose needs Jamie’s account of the name");
+const [intro, table = "", sources] = body.replace(story[0], "").replace(' id="personality"', "").split(/(<table>.*?<\/table>)/s);
 const columns = [...table.matchAll(/<th>([^<]+)<\/th>/g)].map(([, label]) => label);
 const traits = [...table.matchAll(/<tr>\s*<td>([^<]+)<\/td>\s*<td>([^<]+)<\/td>\s*<td>([^<]+)<\/td>\s*<td>([^<]+)<\/td>\s*<\/tr>/g)]
   .map(([, name, example, avoid, why]) => ({ name, example, avoid, why }));
@@ -42,6 +44,14 @@ const answers = ["0.4.2 passed on this branch.", "Not yet. Only the local copy w
       <ul class="ch-bands ch-fonts ch-lines">
         {actions.map(([action, job, field, on]) => <li style={`background:var(--bw-${field});color:var(--bw-${on})`}><span>{action}</span><strong>{job[0].toUpperCase() + job.slice(1)}</strong></li>)}
       </ul>
+    </section>
+
+    <section id="why-i-called-it-brainwav" class="ch-part name-story" aria-labelledby="name-title">
+      <div>
+        <h2 id="name-title">{story[1]}</h2>
+        <p>Jamie Scott Craik</p>
+      </div>
+      <p set:html={story[2]} />
     </section>
 
     <section class="ch-part" aria-labelledby="answer-title">
@@ -102,6 +112,8 @@ const answers = ["0.4.2 passed on this branch.", "Not yet. Only the local copy w
 </Page>
 <style is:global>
   .purpose-page { overflow-wrap: anywhere; }
+  .name-story > p { font: 400 var(--bw-text-h2)/1.35 var(--bw-heading); color: var(--bw-fg); text-wrap: pretty; }
+  .name-story > p strong { font-weight: 650; }
   #personality-title { scroll-margin-top: 16px; }
   .trait-links { display: grid; justify-items: start; margin-top: 16px; }
   .trait-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .2em; }
