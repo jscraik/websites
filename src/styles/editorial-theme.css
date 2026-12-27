@@ -188,47 +188,33 @@ html.editorial-theme body .carousel-button:disabled {
 }
 
 /* Editorial pages share the palette; product artwork remains isolated. */
-html.editorial-theme #main-content .about-hero-shell {
-  background: var(--editorial-canvas);
-}
-html.editorial-theme #main-content .jump-icon {
-  background: var(--editorial-surface);
-  color: var(--editorial-blue);
-  box-shadow: none;
-}
-html.editorial-theme #main-content :is(.jump-icon,.skill-icon)::before,
-html.editorial-theme #main-content :is(.jump-icon,.skill-icon)::after {
+html.editorial-theme #main-content :is(.skill-icon)::before,
+html.editorial-theme #main-content :is(.skill-icon)::after {
   border-color: var(--editorial-blue);
 }
-html.editorial-theme #main-content .jump-icon--file::after {
-  box-shadow: 0 5px 0 var(--editorial-blue);
-}
-html.editorial-theme #main-content .about-band .about-object .about-fact-label {
-  color: #4f564d;
-}
-html.editorial-theme #main-content :is(.case-study, .about-page, .about-band, .plain-page, .proof-index) {
+html.editorial-theme #main-content :is(.case-study, .plain-page) {
   color: var(--editorial-body);
 }
-html.editorial-theme #main-content :is(.case-study, .about-page, .about-band, .plain-page, .proof-index) :is(h1,h2,h3) {
+html.editorial-theme #main-content :is(.case-study, .plain-page) :is(h1,h2,h3) {
   color: var(--editorial-title);
 }
-html.editorial-theme #main-content :is(.case-study, .about-page, .about-band, .plain-page, .proof-index) :is(p,li,dd,figcaption) {
+html.editorial-theme #main-content :is(.case-study, .plain-page) :is(p,li,dd,figcaption) {
   color: var(--editorial-body);
 }
-html.editorial-theme #main-content :is(.case-study, .about-page, .about-band, .plain-page, .proof-index) :is(.eyebrow,.input-label,dt,.case-meta,.proof-card > span,.about-history-date,.about-fact-label) {
+html.editorial-theme #main-content :is(.case-study, .plain-page) :is(.eyebrow,.input-label,dt,.case-meta) {
   color: var(--editorial-muted);
 }
-html.editorial-theme #main-content :is(.case-study, .about-page, .about-band, .plain-page, .proof-index) h1 {
+html.editorial-theme #main-content :is(.case-study, .plain-page) h1 {
   font-weight: 300;
 }
-html.editorial-theme #main-content :is(.proof-card,.case-proof-summary,.case-role-boundary,.case-evidence,.about-history-badge,.case-meta__icon,.article-receipt,.case-tags span) {
+html.editorial-theme #main-content :is(.case-proof-summary,.case-role-boundary,.case-evidence,.case-meta__icon,.article-receipt,.case-tags span) {
   background: var(--editorial-surface);
   border-color: var(--border-subtle);
 }
-html.editorial-theme #main-content :is(.large-link,.contact-links a,.about-jump a,.about-skill-list,.about-capability-list,.case-evidence__links > a:not(.small-button),.recognition-list a) {
+html.editorial-theme #main-content :is(.large-link,.case-evidence__links > a:not(.small-button)) {
   color: var(--editorial-blue);
 }
-html.editorial-theme #main-content :is(.case-sidebar,.tag-row,.history-list,.recognition-list,.about-jump,.proof-card dl div,.case-story__body article) {
+html.editorial-theme #main-content :is(.case-sidebar,.tag-row,.case-story__body article) {
   border-color: var(--border-subtle);
 }
 html.editorial-theme #main-content .case-hero-art :is(p,strong) {
@@ -236,7 +222,7 @@ html.editorial-theme #main-content .case-hero-art :is(p,strong) {
 }
 /* Preserve product artwork colour roles independently of the portfolio shell. */
 
-html.editorial-theme .feature-block, html.editorial-theme .work-thumbnail, html.editorial-theme .case-hero-art, html.editorial-theme .about-object {
+html.editorial-theme .feature-block, html.editorial-theme .work-thumbnail, html.editorial-theme .case-hero-art {
 
   --bds-color-brainwav-bg: #0b0f17;
   --bds-color-brainwav-surface: #141a23;

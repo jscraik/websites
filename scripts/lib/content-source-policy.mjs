@@ -11,7 +11,6 @@ const requiredReadmeStatements = [
 	"portfolio content collections under src/content/",
 	"src/content.config.ts",
 	"src/content/work/",
-	"src/content/blog/",
 	"src/content/proof/",
 	"npm run validate:portfolio-content",
 	"npm run validate:content-source-boundary",
@@ -19,10 +18,8 @@ const requiredReadmeStatements = [
 const requiredSurfaces = [
 	"src/content.config.ts",
 	"src/content/work",
-	"src/content/blog",
 	"src/content/proof",
 	"src/pages/work/[slug].astro",
-	"src/pages/blog/index.astro",
 ];
 const dependencyBuckets = ["dependencies", "devDependencies", "optionalDependencies"];
 const forbiddenDependencies =

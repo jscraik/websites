@@ -11,14 +11,6 @@ const tokensPath = "src/styles/brand-tokens.json";
 const tokens = JSON.parse(readFileSync(tokensPath, "utf8"));
 const tokensCssPath = "src/styles/brand-tokens.css";
 const tokensCss = readFileSync(tokensCssPath, "utf8");
-const aboutPagePath = process.env.PAGE_SURFACE_ABOUT_PATH ?? "src/pages/now.astro";
-const aboutPageSource = readFileSync(aboutPagePath, "utf8");
-const blogPagePath = process.env.PAGE_SURFACE_BLOG_PATH ?? "src/pages/blog/index.astro";
-const blogEntry = readFileSync(blogPagePath, "utf8");
-const blogPageSource = blogEntry.includes('import BlogArchive from "../../components/BlogArchive.astro"') &&
-  blogEntry.includes("<BlogArchive otherArticles={otherArticles} />")
-  ? blogEntry + "\n" + readFileSync("src/components/BlogArchive.astro", "utf8")
-  : blogEntry;
 
 const failures = [];
 
@@ -168,102 +160,10 @@ for (const match of css.matchAll(inflatedHeroIntroPattern)) {
   );
 }
 
-if (/class=["']about-page\s+section-shell["']/.test(aboutPageSource)) {
-  failures.push(
-    aboutPagePath + ": forbidden About wrapper found. The About intro should be a header-height .about-page section, not a page-wide section-shell around every About section."
-  );
-}
-
-if (!/class=["']about-hero-spacer["']/.test(aboutPageSource)) {
-  failures.push(
-    aboutPagePath + ": missing About hero spacer column. The About intro should keep the Jose-derived 5/1/2 header grid instead of collapsing to a local two-column exception."
-  );
-}
-
-if (!/class=["']about-fact-label["']/.test(aboutPageSource)) {
-  failures.push(
-    aboutPagePath + ": missing About fact label element. Fun Facts cards should use the shared Jose label-tag sizing pattern instead of ad hoc card text."
-  );
-}
-
-if (!/class=["']about-band-heading["']/.test(aboutPageSource)) {
-  failures.push(
-    aboutPagePath + ": missing About band heading wrapper. Section headings and meta labels should share one Jose-style heading block before the grid."
-  );
-}
-
-if (!/class=["']about-skills-stack["']/.test(aboutPageSource)) {
-  failures.push(
-    aboutPagePath + ": missing About skills stack. The Skills section should keep the Jose-style title, skill grid, and capabilities stack rather than a split-section exception."
-  );
-}
-
-if (!/class=["']about-capabilities["']/.test(aboutPageSource)) {
-  failures.push(
-    aboutPagePath + ": missing All Capabilities block. The Skills section should include the capabilities pill row from the Jose reference structure."
-  );
-}
-
-if (!/class=["']about-history-stack["']/.test(aboutPageSource)) {
-  failures.push(
-    aboutPagePath + ": missing About history stack. Work History should use the Jose-style centered stack instead of the generic split-section layout."
-  );
-}
-
-if (!/class=["']work-history-inner\s+cc-top["']/.test(aboutPageSource)) {
-  failures.push(
-    aboutPagePath + ": missing Work History top row. Each history item should expose company, spacer, and date metadata in the Jose-style grid."
-  );
-}
-
-if (!/class=["']about-web-stack["']/.test(aboutPageSource)) {
-  failures.push(
-    aboutPagePath + ": missing About web stack. On the Web should use the Jose-style centered recognition list rather than the generic split-section layout."
-  );
-}
-
-if (!/class=["']recognition-list-li\s+cc-header["']/.test(aboutPageSource)) {
-  failures.push(
-    aboutPagePath + ": missing recognition list header row. The On the Web table should expose Date, Venue, Occasion, and Subject as a Jose-style grid header."
-  );
-}
-
-if (!/#on-the-web\.about-web-band\s*{[^}]*min-height:\s*100svh;/m.test(css)) {
-  failures.push(
-    cssPath + ": mobile On the Web must own at least one small viewport height so hash navigation cannot expose the following footer."
-  );
-}
-
-if (!/class=["']blog-page-main["']/.test(blogPageSource)) {
-  failures.push(
-    blogPagePath + ": missing Blog page main wrapper. Browse all articles and the author block should stay in the Jose-style centered Blog page flow."
-  );
-}
-
-if (!/class=["']blog-author-copy["']/.test(blogPageSource)) {
-  failures.push(
-    blogPagePath + ": missing Blog author copy wrapper. The Blog author section should keep the Jose-style image, spacer, and rich text column structure."
-  );
-}
-
-if (!/class=["']text-lg\s+w-richtext["']/.test(blogPageSource)) {
-  failures.push(
-    blogPagePath + ": missing Blog author richtext block. The author copy should keep the Jose-style text-lg w-richtext paragraph stack."
-  );
-}
-
 const requiredPaperRules = [
   {
     name: "Homepage neutral route canvas",
     pattern: /body:has\(\.home-hero\)\s*{[\s\S]*?background:\s*var\(--paper\);[\s\S]*?}/m
-  },
-  {
-    name: "About neutral route canvas",
-    pattern: /body:has\(\.about-page\) main\s*{\s*\n\s*background:\s*var\(--paper\);/m
-  },
-  {
-    name: "About hero neutral route canvas",
-    pattern: /\.about-page\.about-hero-shell\s*{[\s\S]*?background:\s*var\(--paper\);[\s\S]*?}/m
   },
   {
     name: "Footer Jose gradient",
@@ -279,10 +179,6 @@ for (const rule of requiredPaperRules) {
   if (!rule.pattern.test(surfaceCss)) {
     failures.push(`${cssPath} or ${shellCssPath}: missing required var(--paper) surface rule for ${rule.name}.`);
   }
-}
-
-if (!/:global\(body:has\(\.blog-index\)\)\s*{[\s\S]*?background:\s*var\(--paper\);[\s\S]*?}/m.test(blogPageSource)) {
-  failures.push(`${blogPagePath}: Blog route canvas must use the neutral var(--paper) surface.`);
 }
 
 if (failures.length > 0) {

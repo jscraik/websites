@@ -1,5 +1,14 @@
 # Contributing
 
+For a local preview, start with the [portfolio quick start](README.md#quick-start)
+or the [brand guide](apps/brand/README.md). For a change you plan to submit,
+follow the [task workflow](WORKFLOW.md) from worktree setup to review.
+
+Use [Linear](https://linear.app/jscraik/project/harness-cockpit-routing-7e06204c08ff)
+for bugs and feature requests. Report security issues through the
+[private security channel](.github/ISSUE_TEMPLATE/config.yml). Keep sensitive
+details out of public pull requests.
+
 ## Table of Contents
 
 - [Minimum workflow contract](#minimum-workflow-contract)
@@ -16,6 +25,7 @@
 - [Review artifacts requirement](#review-artifacts-requirement)
 - [Credential-safe evidence snippets](#credential-safe-evidence-snippets)
 - [Branch protection recommendation](#branch-protection-recommendation)
+- [Native CircleCI governance](#native-circleci-governance)
 
 ## Minimum workflow contract
 
@@ -24,9 +34,9 @@
 - Pull request required for every merge.
 - Required checks must pass before merge.
 - CodeRabbit + Codex review artifacts are required before merge.
-- The coding agent must not approve its own PR; review must be independent.
+- Review must be independent. The coding agent cannot approve its own PR.
 - Merge only after all gates pass.
-- Delete branch/worktree after merge.
+- After merge, check ownership and remaining changes before authorised cleanup.
 
 ## Why this workflow exists
 
@@ -39,7 +49,7 @@ This workflow keeps delivery auditable, reversible, and consistent even for solo
 2. Keep commits small and focused.
 3. Open a PR to merge into `main`.
 4. Do not merge until checks, reviews, and checklist items are complete.
-5. After merge, delete the remote branch and remove local worktree/branch.
+5. After merge, confirm ownership and authorisation before removing the task branch and worktree.
 
 Use the checked-in [PR template](.github/PULL_REQUEST_TEMPLATE.md).
 [CircleCI's configuration](.circleci/config.yml) defines the validation jobs.
@@ -54,14 +64,24 @@ file, receipt and independent review requirements.
 
 - Use lower-case, kebab-case slugs.
 - Issue links are optional. When there is a relevant Linear issue, reference it in the PR.
-- Avoid `main`-like names and do not include secrets or issue-pii.
+- Avoid `main`-like names and do not include secrets or personal information.
 
 ## Required pre-merge gates
 
-- bash scripts/validate-codestyle.sh
-- npm run check
-- test -f memory.json && jq -e '.meta.version == "1.0" and (.preamble.bootstrap | type == "boolean") and (.preamble.search | type == "boolean") and (.entries | type == "array")' memory.json >/dev/null
+Run these local checks from the task worktree with the pinned tools and
+`jq` available. The last command checks the structure of the repository’s
+`memory.json` file. It prints nothing on success.
 
+```sh
+bash scripts/validate-codestyle.sh
+npm run check
+test -f memory.json && jq -e '.meta.version == "1.0" and (.preamble.bootstrap | type == "boolean") and (.preamble.search | type == "boolean") and (.entries | type == "array")' memory.json >/dev/null
+```
+
+Also run the [checks for your change](WORKFLOW.md#2-prove-the-changed-behaviour-locally).
+Before merge, verify the required hosted checks, review evidence and approval
+count for the exact commit under review. A waiver needs an explicit policy
+exception and cannot count as an independent approval.
 
 ## Required tooling baseline
 
@@ -73,58 +93,19 @@ those checks locally. The production job verifies jq before source validation;
 missing or failed tool installation must stop publication. Run `mise exec -- npm run validate:source` separately
 to build the site and check the generated routes.
 
-Harness-managed repositories should keep this baseline available locally before claiming the repo is ready:
+Use [the tooling policy](docs/agents/02-tooling-policy.md) to diagnose mise
+trust or runtime errors. The complete tool list lives in
+[the mise configuration](.mise.toml). Verify the managed environment with
+`bash scripts/check-environment.sh`. It checks tooling, repository files
+and Harness attestation. A missing tool blocks the checks that depend on it.
 
-- `prek`
-- `mise`
-- `vale`
-- `argos`
-- `cosign`
-- `cloudflared`
-- `vitest`
-- `ruff`
-- `eslint`
-- `agent-browser`
-- `agentation` (backed by the `agentation-mcp` CLI)
-- `mermaid-cli` (via the `mmdc` CLI)
-- `markdownlint-cli2`
-- `wrangler`
-- `gitleaks`
-- `semgrep`
-- `semver`
-- `trivy`
-- `rsearch` (arXiv research)
-- `wsearch` (Wikidata search)
+When changing mise activation, run `bash scripts/test-environment-trust.sh`
+first. This tests the handling of trust reports with a stand-in. Follow it
+with the real environment check.
 
-Recommended policy:
-
-- Pin repo-managed tooling in `.mise.toml` where possible.
-- Treat `scripts/codex-preflight.sh` as required project bootstrap infrastructure.
-- Treat `CODESTYLE.md`, `codestyle/`, `codestyle/CHECKSUMS.sha256`, and `scripts/validate-codestyle.sh` as required repo-local contract files.
-- Keep the full codestyle pack as real repo-local files in generated repositories, including `CODESTYLE.md` plus all `codestyle/*.md` modules.
-- Scaffold `scripts/codex-enforced` and `scripts/codex-learn` together with preflight so repo-local wrappers own repo-local state.
-- Keep `bash scripts/codex-preflight.sh --stack auto --mode required` as the default preflight command; only relax mode (`optional` or `off`) when the project documents why.
-- Adjust preflight binary/path lists per project scope instead of deleting the script.
-- Keep repo-scoped telemetry and learned overrides under `.harness/memory/`, and global telemetry under `~/.codex/`.
-- Treat `scripts/verify-work.sh` as the canonical repo-facing verification command and keep it wired to repo-local preflight defaults.
-- Treat `scripts/check-codestyle-parity.sh` as the fail-closed codestyle parity gate and require exact proof-of-pass in change summaries and PRs.
-- Treat `scripts/validate-codestyle.sh` as the fail-closed codestyle validation gate and require exact proof-of-pass in change summaries and PRs.
-- When executable behavior changes, run the smallest real code path that exercises the exact production code touched before claiming verification.
-- Prefer invoking production functions, classes, CLI commands, shell scripts, validators, or routes directly. If no existing test covers the path, create a temporary reproduction harness under `codex-scripts/` and keep that directory gitignored.
-- If the exact path cannot run because of unavailable credentials, external services, unsafe side effects, or missing generated state, record the blocker clearly, run the nearest meaningful validation, and do not describe production behavior as verified unless the touched path actually ran.
-- Treat `scripts/new-task.sh` as the canonical task-entry helper so each task starts with a repo-local branch/worktree boundary instead of branch switching inside a shared checkout.
-- Treat `scripts/new-task.sh` as a fail-closed upstream-sync helper: default-base worktrees fetch `origin/<base>` before creation and require explicit `--allow-stale-base` when a stale cached base is acceptable.
-- Treat `scripts/prepare-worktree.sh` as required first-push bootstrap for freshly created worktrees so local hooks run with dependencies, canonical hook wiring, remote branch collision checks, and detached-head fast-forwarding to latest `origin/main`.
-- Treat `scripts/check-git-common-config.sh` as the shared Git config guard; shared non-bare `.git/config` must not contain `core.worktree`, and repairs should run `bash scripts/check-git-common-config.sh --repair` so the resolved common config is fixed directly.
-- Treat `scripts/check-environment.sh` as the local readiness gate for required tooling.
-- When changing mise activation, run `bash scripts/test-environment-trust.sh`
-  before `bash scripts/check-environment.sh`, as CircleCI does. The first
-  command tests report handling with a stand-in. The second checks the real
-  tools and requires a passing Harness attestation.
-- Run `npm run validate:pr-readiness -- --phase pre-pr --base origin/main --scope-file <scope-file>` before `gh pr create`; run `npm run validate:pr-readiness -- --phase merge --pr <number> --scope-file <scope-file>` before requesting merge. The strict gate fails closed on remote ancestry, current-head reviews, required checks, declared PR scope, and dirty-worktree boundaries.
-- Block merge or promotion work when a required CLI is missing rather than silently skipping the corresponding validation lane.
-- For repositories with explicit `ui` / `chatgpt_apps_sdk` capabilities or matching dependency signals, install `@brainwav/design-system-guidance` and treat its absence as a readiness failure.
-
+Keep the [Codestyle pack](CODESTYLE.md), its checksums and both validation
+scripts together. Capture the results of `npm run codestyle:parity` and
+`bash scripts/validate-codestyle.sh` in the handoff and PR.
 
 ## Project Brain workflow
 
@@ -140,72 +121,55 @@ Recommended policy:
 
 ## Repo-local verification wrapper
 
-- `harness init` scaffolds `scripts/verify-work.sh` as the canonical repo-local verification entrypoint.
-- The wrapper always runs `scripts/codex-preflight.sh` in `required` Local Memory mode with scaffold-safe path and binary expectations.
-- `scripts/check-codestyle-parity.sh` is the canonical codestyle parity gate and is reused by `verify-work`, local hooks, and downstream repo docs.
-- `scripts/validate-codestyle.sh` is the canonical fail-closed codestyle validation gate and is reused by `verify-work`, local hooks, and downstream repo docs.
-- `scripts/new-task.sh` is the canonical task bootstrap helper. Use it to create one task = one worktree = one branch = one agent thread inside the project itself. Its default remote-base path is fail-closed; use `--allow-stale-base` only when the run explicitly accepts cached-base risk.
-- `scripts/check-git-common-config.sh` guards shared Git config before preflight, verification, and worktree bootstrap. Shared non-bare `.git/config` must not contain `core.worktree`; repair failures with `bash scripts/check-git-common-config.sh --repair`, and keep worktree-local values in per-worktree config.
-- Repo-local launches should prefer `./scripts/codex-enforced` so preflight failures are recorded into repo-scoped learn state.
-- `scripts/codex-enforced` should guard `main` by auto-creating a dedicated task worktree (via `scripts/new-task.sh --bootstrap`) before launching Codex for feature work.
-- Use `./scripts/codex-learn analyze` and `./scripts/codex-learn apply` to inspect repo-scoped failure patterns and write override files into `.harness/memory/`.
-- Start new work with `bash scripts/new-task.sh <task-slug>`, then enter the generated worktree and continue there.
-- Use `bash scripts/new-task.sh --bootstrap <task-slug>` when you want to create and bootstrap the worktree in one command.
-- Use `bash scripts/validate-codestyle.sh --fast` during iteration for focused codestyle validation.
-- When executable behavior changes, run the smallest real code path that exercises the exact production code touched before claiming verification.
-- Prefer production functions, classes, CLI commands, shell scripts, validators, or routes directly. If no existing test covers the path, create a temporary reproduction harness under `codex-scripts/`, keep it gitignored, and import or invoke production code instead of copying implementation into the harness.
-- If the exact path cannot run because of unavailable credentials, external services, unsafe side effects, or missing generated state, record the blocker clearly and run the nearest meaningful validation instead.
-- Use `bash scripts/validate-codestyle.sh` before handoff for the fail-closed codestyle bundle.
-- Use `bash scripts/verify-work.sh` for the broader verification bundle.
-- Use `bash scripts/verify-work.sh --fast` for preflight + codestyle fast lane coverage.
-- Before the first push from a fresh worktree, run `bash scripts/prepare-worktree.sh` to ensure detached checkouts are attached with local and remote branch collision checks, then fast-forwarded to latest `origin/main`.
-- Generated `.codex/environments/environment.toml` setup, `Tools` actions, and tool bootstrap actions should invoke `scripts/prepare-worktree.sh` when available so Codex app bootstrap matches manual worktree setup.
+Run `bash scripts/verify-work.sh --fast` for required preflight and focused
+Codestyle checks. Use `bash scripts/verify-work.sh` for the broader bundle.
+For the preflight alone, run `bash scripts/codex-preflight.sh --stack auto --mode required`.
+
+- Start a task with [the worktree helper](WORKFLOW.md#1-establish-a-task-worktree).
+  If a fresh worktree skipped setup, run `bash scripts/prepare-worktree.sh`
+  before the first push. Check the branch first. Setup can attach a detached
+  checkout, update it, install dependencies and wire hooks.
+- If the shared Git configuration check fails, inspect
+  `bash scripts/check-git-common-config.sh` before any repair. A non-bare
+  shared configuration must omit `core.worktree`. Coordinate any change
+  with other worktree owners.
+- For Codex sessions, prefer `./scripts/codex-enforced`. Keep learned overrides
+  in `.harness/memory/` and review suggestions before applying them.
+- Exercise the changed command or route directly. If blocked, record the
+  reason and what the nearest available check actually established.
 
 ## Repo-local harness wrapper
 
-- `harness init` also scaffolds `scripts/harness-cli.sh` for repositories that want a repo-local wrapper around the published CLI package.
-- The wrapper resolves `@brainwav/coding-harness/dist/cli.js` from the current repository before running any harness command.
-- `scripts/run-harness-gate.sh` treats source checkouts as fail-closed when `pnpm`/`tsx` are unavailable so gates do not silently fall back to stale binaries.
-- If the wrapper cannot resolve the package, treat that as local install/bootstrap drift rather than a harness command failure.
-- Repair from the repo root with:
-  - `npm install`
-  - `npm install --save-dev @brainwav/coding-harness`
-- After repair, rerun:
-  - `bash scripts/harness-cli.sh <command>`
-  - `npm exec harness -- <command>`
+Use `bash scripts/harness-cli.sh --help` to check CLI resolution. The portfolio
+wrapper looks for `node_modules/@brainwav/coding-harness/dist/cli.js`.
+If it is missing, check the workspace and its declared dependencies first.
+Adding a development dependency changes the project and lockfile.
 
+The [public registry fallback](docs/agents/02-tooling-policy.md#harness-fallback)
+requires explicit opt-in with `HARNESS_CLI_ALLOW_NPM_EXEC=1`. It can download
+a package. Keep ordinary portfolio checks on the root npm scripts.
 
 ## Recommended security scanner baseline
 
-For repositories that use Harness, recommend installing these scanners as project prerequisites:
-
-- Gitleaks
-- Trivy
-- Semgrep
-- Snyk in CircleCI through the pinned Snyk orb and `SNYK_TOKEN` environment variable
-
-Recommended policy:
-
-- Keep scanner binaries available in local development environments and CI runners.
-- Run scanner checks in CI on pull requests and pushes to protected branches.
-- Keep Snyk monitoring disabled unless the repository explicitly approves external snapshot writes.
-- Treat scanner findings as merge blockers unless explicitly waived with rationale.
+The managed tool list includes Gitleaks, Trivy and Semgrep. Check the
+[CircleCI configuration](.circleci/config.yml) for the jobs that actually
+run on your branch. Treat findings as blockers unless explicitly waived
+with a reason. Keep external monitoring and snapshot uploads disabled
+unless separately authorised.
 
 ## Test runner artifact configuration
 
-CI pipelines collect test results and artifacts from the `artifacts/test-results` directory. Your test framework must be configured to emit JUnit XML reports (or other supported formats) to this location.
-
-Example configurations:
-
-- **Vitest**: `vitest --reporter=junit --outputFile=artifacts/test-results/junit.xml`
-- **Jest**: Configure `jest.config.js` with `reporters: [['jest-junit', { outputDirectory: 'artifacts/test-results', outputName: 'junit.xml' }]]`
-- **Mocha**: `mocha --reporter mocha-junit-reporter --reporter-options mochaFile=artifacts/test-results/junit.xml`
-
-Ensure `artifacts/test-results` is created before running tests (CI scaffolds include a step for this).
+CircleCI’s shared check job creates `artifacts/test-results/` and collects
+reports from it. Configure a new test runner to write JUnit XML there.
+For example, a Vitest job can use `vitest run --reporter=junit --outputFile=artifacts/test-results/junit.xml`.
+Check that the report contains the expected tests. An empty directory
+provides no test evidence.
 
 ## Review artifacts requirement
 
-Each PR must include:
+For the current PR head, include the following evidence. Check the
+[accepted review formats](docs/implementation-notes/pr-readiness-gate.md#proof-lanes)
+before treating a provider comment as a completed review.
 
 - CodeRabbit review artifact (URL, report, or comment reference).
 - Codex review artifact (URL, report, or comment reference).
@@ -225,7 +189,9 @@ If a required review artifact is missing, block merge until it is added or expli
 
 ## Branch protection recommendation
 
-Configure GitHub branch protection (or rulesets) on `main`:
+These recommendations describe proposed settings for `main`. Check the
+active rulesets and branch protection for the actual requirements. Where
+they overlap, the strongest applicable human approval count applies.
 
 - Require pull request before merge.
 - Allow `0` required reviewers for solo-maintainer repositories.
@@ -233,13 +199,12 @@ Configure GitHub branch protection (or rulesets) on `main`:
 - Require conversation resolution before merge.
 - Restrict branch deletions.
 - Block force pushes.
-- Require linear history.
-- Require the current app-bound status checks `ci/circleci: check` and
+- If linear history is required, use squash or rebase merges.
+- Require the app-bound status checks `ci/circleci: check` and
   `semgrep-cloud-platform/scan`.
 - Require branches to be up to date before merge.
 - Require code quality results with severity `all`.
 - In public repositories, require `CodeQL` code scanning results with `high_or_higher` security alerts and `errors` alerts thresholds.
-- Allow merge commits, squash merges, and rebase merges.
 - Require workflows to pin third-party actions to full commit SHAs.
 - Configure required checks workflows to run on both `pull_request` and `merge_group` when using merge queue.
 - Block direct pushes to `main`.

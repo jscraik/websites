@@ -1,0 +1,55 @@
+---
+import "../styles/home-projects.css";
+import "../styles/work-page.css";
+import type { WorkProject } from "../lib/work-list";
+
+interface Props { projects: WorkProject[] }
+const { projects } = Astro.props;
+
+// Copied from a run of Skills SDK at commit 0c6343a, on a skill with no header.
+const checkResult = `"status": "blocked",
+"findings": [
+  {
+    "code": "invalid_frontmatter",
+    "message": "SKILL.md requires
+                closed frontmatter",
+    "severity": "blocker"
+  }
+],
+"mutation_performed": false`;
+---
+
+<section class="home-projects work-projects" aria-label="Main projects">
+  {projects.map(({ id, title, summary, part, evidence, limit, links }) => (
+    <article class:list={["home-project", `home-project--${id}`]}>
+      <div class="home-project__words">
+        <h2>{title}</h2>
+        <p>{summary}</p>
+        <dl>
+          <div><dt>My part</dt><dd>{part}</dd></div>
+          <div><dt>What you can check</dt><dd>{evidence}</dd></div>
+          <div><dt>Not yet</dt><dd>{limit}</dd></div>
+        </dl>
+        {links.length > 0 && (
+          <div class="work-links">
+            {links.map(({ href, label }, index) => (
+              <a class="home-link" href={href} aria-label={index > 0 ? `${label}: ${title}` : undefined}>{label}</a>
+            ))}
+          </div>
+        )}
+      </div>
+      {id === "skills-sdk" && (
+        <figure class="work-result">
+          <pre tabindex="0" aria-label="Skills SDK result for a broken skill"><code>{checkResult}</code></pre>
+          <figcaption>A real result for a broken skill, shortened. It changed nothing.</figcaption>
+        </figure>
+      )}
+      {id === "skillsproof" && (
+        <img src="/products/skillsbar/focus-navigator-20261020.png" alt="The SkillsProof app with sample data: two checks passed and Security needs attention" width="460" height="586" loading="lazy" decoding="async" />
+      )}
+      {id === "brand-guide" && (
+        <img src="/products/brand-guide.webp" alt="A puzzle cube from the brand guide, with Jamie’s portrait across its sides" width="960" height="908" data-cutout loading="lazy" decoding="async" />
+      )}
+    </article>
+  ))}
+</section>

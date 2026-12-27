@@ -8,8 +8,8 @@ import { test } from "node:test";
 const entrypoint = "scripts/validate-content-source-boundary.mjs";
 const policy = "scripts/lib/content-source-policy.mjs";
 const boundaryDoc = "docs/implementation-notes/content-source-boundary.md";
-const collectionPaths = ["src/content/work", "src/content/blog", "src/content/proof"];
-const sourcePaths = ["src/content.config.ts", "src/pages/work/[slug].astro", "src/pages/blog/index.astro"];
+const collectionPaths = ["src/content/work", "src/content/proof"];
+const sourcePaths = ["src/content.config.ts", "src/pages/work/[slug].astro"];
 const manifest = {
 	scripts: { "validate:content-source-boundary": "node " + entrypoint },
 };

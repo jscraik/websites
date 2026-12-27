@@ -5,6 +5,7 @@ export const publicProfile = {
     service: "22 years in the British Army"
   },
   independentSince: "November 2024",
+  now: "Studying software development, building Skills SDK and looking for full-time work from June 2027.",
   links: {
     email: "mailto:jscraik@brainwav.io",
     emailLabel: "jscraik@brainwav.io",

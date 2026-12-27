@@ -1,0 +1,87 @@
+---
+import { publishedStudy } from "../../lib/published-study";
+import "../../styles/home-opening.css";
+import "../../styles/case-page.css";
+import CaseResults from "../../components/CaseResults.astro";
+import CaseSection from "../../components/CaseSection.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const studyLink = await publishedStudy("skillsbar");
+const source = "https://github.com/jscraik/skills-sdk";
+const fix = `${source}/pull/241`;
+
+// Run on 27 December 2026 at a85f44c (before) and 0c6343a (after), with the same skill.
+const results = [
+  { title: "Before the fix", detail: "The bad skill gets through.", code: `"status": "pass",\n"findings": []` },
+  { title: "After the fix", detail: "The bad skill is stopped, with the reason.", code: `"status": "blocked",\n"message": "skill name has 65 characters; the portable limit is 64"` }
+];
+---
+
+<BaseLayout
+  title="Skills SDK case study | Jamie Scott Craik"
+  description="How Jamie Scott Craik built Skills SDK to find faults in AI skills, with one real fault shown before and after its fix."
+  theme="light"
+>
+  <article class="home-page case-page">
+    <header class="case-opening">
+      <div class="case-opening__words">
+        <a class="home-link" href="/proof/">All work</a>
+        <h1>Skills SDK</h1>
+        <p>An AI skill is a set of instructions that teaches an AI agent how to do a task. Skills SDK finds faults in a skill’s files before you share or install it.</p>
+        <dl>
+          <div><dt>My part</dt><dd>I chose what it should check, set the standard and own every decision.</dd></div>
+          <div><dt>Made with</dt><dd>Python. Codex and Claude, two AI coding tools, wrote code under my direction.</dd></div>
+          <div><dt>Status</dt><dd>Early version, public since August 2026.</dd></div>
+        </dl>
+      </div>
+      <img src="/products/skills-sdk-parcel.webp" alt="A sealed parcel labelled Skills SDK by brAInwav" width="960" height="672" data-cutout decoding="async" />
+    </header>
+
+    <CaseSection id="problem">
+      <h2 slot="heading" id="problem-title">The problem</h2>
+      <p>A skill can look finished and still be broken. Its name can break the rules, a file can be missing, or its details can be written in a way other tools can’t read.</p>
+      <p>There’s a second problem. A skill can pass a check, then change. The old pass still looks good, but it no longer describes the skill you have.</p>
+    </CaseSection>
+
+    <CaseSection id="decisions">
+      <h2 slot="heading" id="decisions-title">What I decided</h2>
+      <ul>
+        <li><h3>Look, don’t touch</h3><p>The main check never runs the skill or changes its files.</p></li>
+        <li><h3>Tie every result to one version</h3><p>Each result records exactly which files it checked, so an old pass can’t stand in for a new one.</p></li>
+        <li><h3>Say what’s wrong</h3><p>A blocked skill comes back with the reason, so you know what to fix.</p></li>
+      </ul>
+    </CaseSection>
+
+    <CaseSection id="fault">
+      <h2 slot="heading" id="fault-title">A fault, and proof it’s fixed</h2>
+      <p>The rules for skills allow a name of up to 64 characters. In December 2026, Skills SDK didn’t check that. It passed skills that other tools could refuse.</p>
+      <p>Here is the same skill, with a 65-character name, checked before and after the fix.</p>
+      <CaseResults slot="wide" results={results} />
+    </CaseSection>
+
+    <CaseSection id="checks">
+      <h2 slot="heading" id="checks-title">How the fix was checked</h2>
+      <ul>
+        <li><h3>Right at the limit</h3><p>A 64-character name still passes, and a longer one is blocked.</p></li>
+        <li><h3>Take the fix away</h3><p>Three of the new tests failed without it, so they do catch the fault.</p></li>
+        <li><h3>Look for new faults</h3><p>The first fix could raise a false alarm when a skill had no name at all. That was corrected before the change went in.</p></li>
+        <li><h3>Run it again</h3><p>The before and after check was repeated on 27 December 2026. Those are the results above.</p></li>
+      </ul>
+      <a class="home-link" href={fix}>Read the fix on GitHub</a>
+    </CaseSection>
+
+    <CaseSection id="unfinished">
+      <h2 slot="heading" id="unfinished-title">What isn’t finished</h2>
+      <p>A pass means a skill’s files are put together correctly. It doesn’t mean the skill gives good results.</p>
+      <p>Publishing and installing skills are still being built. No one outside the project has reported using it yet.</p>
+    </CaseSection>
+
+    <CaseSection id="links">
+      <h2 slot="heading" id="links-title">Look for yourself</h2>
+      <div class="case-links">
+        <a class="home-link" href={source}>See the code and how to run it</a>
+        {studyLink && <a class="home-link" href={studyLink}>Next case study: SkillsProof</a>}
+      </div>
+    </CaseSection>
+  </article>
+</BaseLayout>

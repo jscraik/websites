@@ -7,6 +7,7 @@
     "./tokens.css": "./tokens.css",
     "./theme.css": "./ui/theme.css",
     "./guide": "./BRAND-GUIDE.md",
+    "./cube": "./cube.ts",
     "./assets/*": "./assets/*",
     "./ui/use-form": "./ui/use-form.ts",
     "./ui/*": "./ui/*.tsx",

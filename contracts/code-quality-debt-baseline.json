@@ -327,15 +327,6 @@
       "detail": "file has 614 lines; max is 400"
     },
     {
-      "id": "oversized_file:src/pages/blog/index.astro",
-      "category": "oversized_file",
-      "path": "src/pages/blog/index.astro",
-      "line": 1,
-      "actual": 636,
-      "max": 400,
-      "detail": "file has 636 lines; max is 400"
-    },
-    {
       "id": "oversized_file:src/pages/demos/skillsbar.astro",
       "category": "oversized_file",
       "path": "src/pages/demos/skillsbar.astro",

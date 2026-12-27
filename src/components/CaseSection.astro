@@ -1,0 +1,15 @@
+---
+// One part of a case study: its heading on the left, the story on the right.
+// Pass the heading as <h2 slot="heading" id={`${id}-title`}> so each page shows its own outline.
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+---
+
+<section class="case-section" aria-labelledby={`${id}-title`}>
+  <slot name="heading" />
+  <div class="case-section__body"><slot /></div>
+  <slot name="wide" />
+</section>

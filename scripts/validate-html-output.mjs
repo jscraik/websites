@@ -99,7 +99,7 @@ function validateImage({ file, html, match, line, attrs }, page) {
   if (/^(image|photo|picture|graphic|icon)$/i.test(attrs.alt ?? "")) fail(file, line, "image has generic alt text.");
   if (!attrs.width || !attrs.height) fail(file, line, "image is missing width or height.");
   validatePortrait(file, line, attrs, page);
-  if (isBelowFoldPortrait(file, html, match.index, attrs)) {
+  if (isBelowFoldPortrait(html, match.index, attrs)) {
     if (attrs.loading !== "lazy") fail(file, line, "below-fold portrait must use loading=\"lazy\".");
     if (attrs.decoding !== "async") fail(file, line, "below-fold portrait must use decoding=\"async\".");
   }
@@ -109,8 +109,8 @@ function validatePortrait(file, line, attrs, page) {
   if (attrs.src === "/jamie-profile-480.webp") validateResponsiveSources(file, line, attrs);
   if (file === "dist/now/index.html" && (attrs.class ?? "").split(/\s+/).includes("about-portrait")) {
     page.aboutPortraitFound = true;
-    if (attrs.src !== "/personal/jamie-developer.webp" || attrs.width !== "900" || attrs.height !== "900") {
-      fail(file, line, "About portrait must use the approved 900x900 developer source and matching dimensions.");
+    if (attrs.src !== "/personal/jamie-army.webp" || attrs.width !== "608" || attrs.height !== "760") {
+      fail(file, line, "About portrait must use the approved 608x760 Army source and matching dimensions.");
     }
   }
 }
@@ -155,12 +155,10 @@ function validateHashLinks({ file, hashLinks, ids }) {
   }
 }
 
-function isBelowFoldPortrait(file, html, index, attrs) {
-  const isBlogAuthor = file === "dist/blog/index.html" && attrs.src === "/jamie-profile-480.webp";
+function isBelowFoldPortrait(html, index, attrs) {
   const footerStart = html.lastIndexOf("<footer", index);
   const footerEnd = html.lastIndexOf("</footer>", index);
-  const isFooterPortrait = footerStart > footerEnd && attrs.src === "/jamie-profile-96.webp";
-  return isBlogAuthor || isFooterPortrait;
+  return footerStart > footerEnd && attrs.src === "/jamie-profile-96.webp";
 }
 
 function parseAttrs(source) {

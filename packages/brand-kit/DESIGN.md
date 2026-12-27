@@ -194,9 +194,15 @@ If you cannot view pictures, this is what it shows: a calm page of square blocks
 - **Proposed** lines are drafts. Use them, and say in your report that you did.
 - If this file does not cover a choice, ask Jamie. Do not invent a brand decision.
 - If nobody can answer, take the plainest option, keep going and list it in your report. Never guess a fact or an ownership claim: leave it out.
-- Proposed: where another file in this repository disagrees, this file wins for new pages. The live portfolio does not change until Jamie asks.
+- Proposed: where another file in this repository disagrees, this file wins for new pages. The live portfolio changes only when Jamie asks.
 
 ## Decided
+
+### Layout
+
+- The box grid (Mosaic) is the layout of the brand guide only. Jamie confirmed this on 27 December 2026.
+- On jscraik.com and brainwav.io, start from the content: what the visitor needs first, and the real picture that shows it. Take the colours, type and voice from here, never the guide’s arrangement.
+- Use the real photo of Jamie. Do not cut it out of its background.
 
 ### Two sites
 
@@ -418,9 +424,9 @@ Count the words a reader sees when the page opens. Closed details do not count.
 - Jamie chose Blocks as a header and footer reference on 23 December 2026. Try `SiteHeader` and `SiteFooter` from `ui/site-frame.tsx` in site proposals. The guide has its own Contents rail. The portfolio opening is under review and the studio layout is open.
 - Header: the name, then one square block for each main page, four at most. The page you are on is filled: Orange on jscraik.com, Blue on brainwav.io. On a phone the blocks sit in a row below the name, so there is no menu button.
 - Footer: Deep, with the name in printed dots, the main pages again, then the places outside the site.
-- Links on jscraik.com: Work, About, Blog and Contact. Elsewhere: GitHub, LinkedIn and X.
+- Links on jscraik.com: Work, About and Contact. Elsewhere: GitHub, LinkedIn and X.
 - Links on brainwav.io, confirmed by Jamie on 23 December 2026: Skills SDK, SkillsProof and Jamie’s work. Elsewhere: GitHub. Do not add others without asking.
-- The live jscraik.com still has its pill menu. Changing it is a separate job that needs Jamie’s approval.
+- The jscraik.com home page uses Blocks, chosen on 27 December 2026. It is built as a plain Astro component, `src/components/BlockHeader.astro`, without the lines between the blocks (proposed). The other pages keep the pill menu until each one moves to the light theme.
 - Show more detail about an item in place, with an accordion. Several may be open.
 - For a project, the panel is a short summary of about 100 words: what it is, what Jamie did, one piece of evidence and one limit. Use only supplied facts.
 - End the panel with a "Read the full case study" link. Never put the whole case study in the panel. Until the brainwav.io page exists, link to the current jscraik.com case study.

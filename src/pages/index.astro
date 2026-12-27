@@ -1,157 +1,28 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import StartLinks from "../components/StartLinks.astro";
-import WorkCarousel from "../components/WorkCarousel.astro";
-import BrandWord from "../components/BrandWord.astro";
-import Icon from "../components/Icon.astro";
-import AnimatedButton from "../components/AnimatedButton.astro";
 import { getCollection } from "astro:content";
-import { byOrder, featuredWorkCards, proofWorkCards } from "../lib/portfolio";
-import type { CollectionEntry } from "astro:content";
-import type { ProofEntry, WorkEntry } from "../lib/portfolio";
+import HomeIndex from "../components/HomeIndex.astro";
+import HomeOpening from "../components/HomeOpening.astro";
+import HomeProjects from "../components/HomeProjects.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { careerPath, homeProjects } from "../lib/home-opening";
+import { byOrder, workRoute } from "../lib/portfolio";
+import { visibleProjects, smallerWork } from "../lib/work-list";
 import { publicProfile } from "../lib/public-profile";
 
-type BlogEntry = CollectionEntry<"blog">;
-
-const workEntries: WorkEntry[] = (await getCollection("work")).sort(byOrder);
-const proofEntries: ProofEntry[] = (await getCollection("proof")).sort(byOrder);
-const allBlogEntries: BlogEntry[] = (await getCollection("blog")).sort(byOrder);
-const blogEntries = allBlogEntries.filter((entry) => entry.data.publicationState === "published");
-const draftBlogEntries = allBlogEntries.filter((entry) => entry.data.publicationState === "draft");
-const featuredBlog = blogEntries.find((entry) => entry.data.featured) ?? blogEntries[0];
-if (!featuredBlog) {
-  throw new Error("No blog entries found in the 'blog' content collection");
-}
-const featuredCards = featuredWorkCards(workEntries);
-const workCards = proofWorkCards(workEntries, proofEntries);
-
+const entries = await getCollection("work");
+const projects = visibleProjects(homeProjects, entries);
+const shownAbove = new Set(projects.map(({ href }) => href));
+const moreWork = entries
+  .sort(byOrder)
+  .filter((entry) => entry.data.publicationState === "published" && !shownAbove.has(`/work/${entry.id}/`))
+  .map((entry) => ({ href: workRoute(entry), title: entry.data.title, detail: smallerWork[entry.id] ?? entry.data.subtitle }));
 ---
 
-<BaseLayout title="Jamie Scott Craik | Software developer in transition" description={publicProfile.summary}>
-  <header class="header-inner section-shell" aria-labelledby="home-title">
-    <div class="home-hero" data-entry>
-      <div class="home-hero__intro v-stack cc-lg">
-        <p class="home-hero__identity">Jamie Scott Craik</p>
-        <h1 id="home-title" class="home-hero__headline">I build software and developer tools with practical AI.</h1>
-        <div>
-          <p class="home-hero__body">
-            I am moving into professional software development after 22 years of Army
-            leadership, instruction, and operational delivery.
-          </p>
-          <div class="profile-row cc-home-hero" aria-label="Jamie Scott Craik">
-            <div class="pfp-img-wrap">
-              <img src="/jamie-profile-96.webp" alt="Jamie Scott Craik" class="u-img-cover" width="96" height="96" />
-            </div>
-            <div class="profile-row-meta">
-              <div class="input-label">Army veteran · independent builder</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <StartLinks latestArticleHref={featuredBlog.data.href ?? "/blog/"} />
-    </div>
-  </header>
-
-  <section id="featured-work" class="featured-band section-shell" aria-labelledby="featured-title">
-    <div class="section-label">
-      <span>Featured work</span>
-      <span>Curated projects</span>
-    </div>
-    <div class="featured-list">
-      {featuredCards.map((card, index) => (
-        <article class="feature-block" data-entry>
-          <div class="feature-block-inner">
-            <div class="feature-block__content">
-              <h2 id={index === 0 ? "featured-title" : undefined}>
-                {card.title === "brAInwav" ? (
-                  <BrandWord />
-                ) : card.title}
-              </h2>
-              <div class="feature-block__copy">
-                <p class="eyebrow">{card.eyebrow}</p>
-                <p class="feature-quote">"{card.quote}"</p>
-              </div>
-              <AnimatedButton href={card.href} label={card.cta} />
-            </div>
-            <div class={"feature-block-img feature-block-img--" + card.visual}>
-              <div class="work-preview">
-                <div class={card.visual === "skills" ? "skillsbar-artwork" : "work-preview__image work-preview__image--" + card.visual} aria-hidden="true">
-                  {card.visual === "skills" ? (
-                    <div class="skillsbar-preview">
-                      <img class="featured-native-capture" src="/products/skillsbar/focus-navigator-20261020.png" alt="" width="460" height="586" loading="lazy" decoding="async" />
-                    </div>
-                  ) : card.visual === "terminal" ? (
-                    <img class="project-outline" src={`/editorial/${card.illustration}-outline.svg`} alt="" width="1000" height="800" loading="lazy" decoding="async" />
-                  ) : (
-                    <>
-                      <span></span>
-                      <span></span>
-                      <span></span>
-                      <span></span>
-                    </>
-                  )}
-                </div>
-                <div class="feature-proof-panel" aria-label={card.previewTitle}>
-                  <p class="eyebrow">From the work</p>
-                  <h3>{card.previewTitle}</h3>
-                  <p>{card.previewMeta}</p>
-                  <dl>
-                    {card.frames.map(([label, value, description]) => (
-                      <div>
-                        <dt>{label}</dt>
-                        <dd>
-                          <span>{value}</span>
-                          <small>{description}</small>
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <WorkCarousel cards={workCards} />
-
-  <section class="blog-preview section-shell" aria-labelledby="blog-preview-title" data-entry>
-    <div class="blog-title-block">
-      <div class="blog-heading-lockup">
-        <h2 id="blog-preview-title">Blog</h2>
-        <span class="icon-box blog-heading-icon" aria-hidden="true">
-          <Icon name="pencil" />
-        </span>
-      </div>
-      <div class="blog-preview__drafts" aria-label="In my drafts">
-        <p class="eyebrow">Writing next</p>
-        {draftBlogEntries.map((draft) => (
-          <a
-            href={draft.data.proofLink}
-            aria-label={`Inspect evidence related to draft: ${draft.data.title}`}
-          >
-            <Icon name="pencil" /><span>{draft.data.title}</span>
-          </a>
-        ))}
-      </div>
-    </div>
-    <article>
-      {featuredBlog.data.featureImage && (
-        <a class="blog-preview__image" href={featuredBlog.data.href} aria-label={`Read ${featuredBlog.data.title}`}>
-          <img src={featuredBlog.data.featureImage.src} alt={featuredBlog.data.featureImage.alt} width={featuredBlog.data.featureImage.width} height={featuredBlog.data.featureImage.height} loading="lazy" decoding="async" />
-        </a>
-      )}
-      <h3>{featuredBlog.data.title}</h3>
-      <p class="article-date">{featuredBlog.data.date}</p>
-      <p>{featuredBlog.data.summary}</p>
-      <AnimatedButton
-        class="small-button--light"
-        href={featuredBlog.data.href}
-        label="Keep reading"
-      />
-    </article>
-  </section>
-
+<BaseLayout title="Jamie Scott Craik | Software developer in transition" description={publicProfile.summary} theme="light">
+  <div class="home-page">
+    <HomeOpening />
+    <HomeProjects projects={projects} />
+    <HomeIndex title="Before software" items={careerPath} more={{ href: "/now/", label: "Read my background" }} isOrdered />
+    <HomeIndex title="More work" items={moreWork} more={{ href: "/proof/", label: "See all work" }} />
+  </div>
 </BaseLayout>

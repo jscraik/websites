@@ -1,0 +1,17 @@
+---
+// The same check before and after a fix, side by side.
+interface Props {
+  results: { title: string; detail: string; code: string }[];
+}
+
+const { results } = Astro.props;
+---
+
+<div class="case-results">
+  {results.map(({ title, detail, code }) => (
+    <figure>
+      <figcaption><strong>{title}</strong> {detail}</figcaption>
+      <pre><code>{code}</code></pre>
+    </figure>
+  ))}
+</div>

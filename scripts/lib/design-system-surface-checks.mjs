@@ -1,5 +1,4 @@
-import { forbiddenGlobalSnippets, requiredBlogSnippets, requiredGlobalSnippets } from "./design-system-expectations.mjs";
-import { hasDensityAwareBlogDividers } from "./surface-hairline-contract.mjs";
+import { forbiddenGlobalSnippets, requiredGlobalSnippets } from "./design-system-expectations.mjs";
 
 const brandIdentitySnippets = [
   "version 1.1.0",
@@ -98,25 +97,9 @@ function checkForbiddenGlobalCss(globalCss, addCheck) {
   }
 }
 
-function checkBlogCss(globalCss, blogPage, addCheck) {
-  for (const snippet of requiredBlogSnippets) {
-    addCheck(
-      `blog snippet ${snippet.slice(0, 40)}`,
-      blogPage.includes(snippet),
-      `expected blog page scoped styles to contain ${snippet}`
-    );
-  }
-  addCheck(
-    "Blog dividers use a density-aware shared hairline",
-    hasDensityAwareBlogDividers(globalCss, blogPage),
-    "expected --border-hairline to resolve to 1px normally and 0.5px at 2dppx, with Blog dividers using it"
-  );
-}
-
-export function checkDesignSurfaces({ tokensJson, brandGuide, readme, globalCss, blogPage }, addCheck) {
+export function checkDesignSurfaces({ tokensJson, brandGuide, readme, globalCss }, addCheck) {
   checkBrandGuide(brandGuide, tokensJson.positioning.flagship_product, addCheck);
   checkReadme(readme, addCheck);
   checkRequiredGlobalCss(globalCss, addCheck);
   checkForbiddenGlobalCss(globalCss, addCheck);
-  checkBlogCss(globalCss, blogPage, addCheck);
 }

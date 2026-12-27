@@ -4,21 +4,33 @@ This note records the content-storage decision for the Jamie Scott Craik portfol
 
 ## Decision
 
-The portfolio content source of truth is the repository. Blog posts, featured work, case studies, proof notes, and page metadata should be stored as file-backed content that can be reviewed, diffed, validated, and shipped with the Astro site.
+The portfolio content source of truth is the repository. Featured work, case studies, proof notes, and page metadata should be stored as file-backed content that can be reviewed, diffed, validated, and shipped with the Astro site.
 
 Do not add a database, hosted CMS, or remote content API for portfolio content unless the editing workflow has outgrown file-backed content and the change has a written architecture decision.
 
-## Preferred Model
+## Where to edit content
 
-Astro Content Collections are the preferred next storage model for durable portfolio content:
+The current owned model is Astro Content Collections. Check the [collection schemas](../../src/content.config.ts) for required fields. The home page and Work page also have their own introductions and project summaries.
 
-- src/content/blog/ for blog posts and article metadata.
-- src/content/work/ for featured work and case studies.
-- src/content/proof/ for proof logs, receipts, and project notes.
-- frontmatter for title, summary, date, featured state, ordering, tags, hero image, and proof boundary fields.
-- generated Astro routes for /blog/[slug], /work/[slug], and /proof/[slug].
+| Change | Edit | Check in the local preview |
+| --- | --- | --- |
+| Home page projects and career history | [Home page data](../../src/lib/home-opening.ts) | Open `/` and check the project links and **Before software**. |
+| Main projects on Work | [Work page data](../../src/lib/work-list.ts) | Open `/proof/` and check **My part**, **What you can check** and **Not yet**. |
+| Case study using the shared template | The corresponding Markdown file in [work](../../src/content/work/) | Visit `/work/<entry-id>/` and check the evidence links. |
+| Skills SDK case study | [Dedicated Skills SDK page](../../src/components/work/SkillsSdk.astro) | Open `/work/skills-sdk/` and compare the before and after examples. |
+| SkillsProof case study | [Dedicated SkillsProof page](../../src/components/work/SkillsProof.astro) | Open `/work/skillsbar/` and compare the Runtime results before and after the fix. |
+| CLI Tools case study | [Dedicated CLI Tools page](../../src/components/work/CliTools.astro) | Open `/work/cli-proof-series/` and check the command output. |
+| Proof note | The corresponding Markdown file in [proof](../../src/content/proof/) | Check the [carousel selection rules](../../src/lib/portfolio.ts). Proof notes have no individual routes. |
 
-Legacy exception: src/data/work.ts and inline article arrays were allowed as transitional file-backed content while the prototype settled. The current owned model is Astro Content Collections. Do not reintroduce central data arrays for durable portfolio content unless a validator-backed migration note explains the temporary route.
+### How entries reach the site
+
+The [shared case study template](../../src/pages/work/%5Bslug%5D.astro) generates pages for both `published` and `unlisted` work entries. It skips drafts and entries with a separate `href`. Skills SDK, SkillsProof and CLI Tools use dedicated layouts under the same publication rules. Only published entries appear in the sitemap. An unlisted page is reachable by URL. Keep private material out of it.
+
+The [home page](../../src/pages/index.astro) and [Work page](../../src/pages/proof/index.astro) each list published work beyond their main selections. Check both lists after changing a project link. The Work page reads the work collection. Adding a proof note does not add a project there.
+
+### Migration history
+
+The original decision stated “Astro Content Collections are the preferred next storage model”. The migration from `src/data/work.ts` is complete. Do not reintroduce central data arrays for durable portfolio content unless a validator-backed migration note explains the temporary route.
 
 ## Why
 
@@ -41,16 +53,12 @@ A database requires an architecture decision record before implementation. The A
 - export and backup strategy;
 - validation commands that prove the site still renders without hidden runtime state.
 
-Valid future reasons might include authenticated editing, comments, subscribers, private user state, or a non-Git publishing workflow. They do not include ordinary blog posts, case studies, proof logs, tags, or homepage curation.
+Valid future reasons might include authenticated editing, comments, subscribers, private user state, or a non-Git publishing workflow. They do not include case studies, proof logs, tags, or homepage curation.
 
 ## Guardrail
 
-Run this validator after content architecture, package dependency, or page-routing changes:
+Run these checks from the repository root after installing dependencies as described in the [quick start](../../README.md#quick-start).
 
-    npm run validate:content-source-boundary
-
-Run the content contract validator after adding or changing portfolio entries:
-
-    npm run validate:portfolio-content
-
-The validator checks that the documented source boundary exists, the package script remains wired, known database/CMS dependencies are not added accidentally, and portfolio source files do not introduce database or hosted-CMS environment contracts.
+- `npm run validate:portfolio-content` checks work and proof metadata and local links. Run it after editing an entry.
+- `npm run validate:content-source-boundary` checks the documentation, package script and source for known database or hosted CMS dependencies and environment variables. Run it after changing routes, dependencies or content storage.
+- `npm run test:smoke` builds the portfolio and checks selected generated pages. Review the affected page in the local preview as well, especially when a listing and case study use different files.

@@ -24,7 +24,7 @@ Claude Code runs it after every edit through `.claude/settings.json`. Never add 
 - Read current files before editing. This checkout often has active portfolio-parity work in progress; preserve unrelated dirty or untracked changes.
 - Prefer repository scripts and stored artifacts over memory or visual impressions. Do not claim visual parity, CI state, hosted readiness, or PR state without checking that lane in the same closeout window.
 - Keep generated/runtime outputs local unless the user explicitly wants them shipped. In particular, keep Playwright scratch under .playwright-tmp/ and .playwright-cache/, and treat ad hoc screenshots or recordings under artifacts/ as evidence artifacts rather than default source changes.
-- For visual work, verify the affected route(s), not only the homepage hero. When a request compares against the Jose Ocando reference or site-wide presentation, inspect the relevant top-level surfaces such as /, /now, /blog, /contact, /proof, and affected work pages before closing the claim.
+- For visual work, verify the affected route(s), not only the homepage hero. When a request compares against the Jose Ocando reference or site-wide presentation, inspect the relevant top-level surfaces such as /, /now, /proof, and affected work pages before closing the claim.
 
 ## Codestyle
 - For technical work, read and follow the repository-local [CODESTYLE.md](./CODESTYLE.md) and use its verification commands for the affected scope, then use the global Codex codestyle front door at `/Users/jamiecraik/dev/configs/codex/instructions/CODESTYLE.md` only as the fallback when the local file is unavailable.
@@ -45,12 +45,16 @@ GitHub override: .github/PULL_REQUEST_TEMPLATE.md | Records release mode, eviden
 GitHub override: CONTRIBUTING.md | Defines portfolio branch naming, Harness checks and review artefacts | jscraik | Retire when shared contributor guidance routes contributors to these project checks.
 
 ## Project Pointers
-- `src/styles/editorial-theme.css` owns the approved charcoal portfolio theme;
+- `src/styles/editorial-theme.css` owns the charcoal portfolio theme and
+  `src/styles/light-theme.css` the approved light one. Pages move over one at a
+  time with `<BaseLayout theme="light">`; the home page is the first.
+  In both,
   keep product demo interfaces isolated. Map artwork by content identity rather
   than overridable destination URLs, and normalise route keys used by CSS.
-  `src/components/WorkCarousel.astro` owns the shared homepage and case-study
-  carousel. The SkillsBar browser demo uses the portfolio shell while its
-  inspector keeps native-style typography and explicitly labelled fixture data.
+  The home page uses `HomeProjects.astro` and the Work page uses
+  `WorkProjects.astro`. The shared case study template uses
+  `WorkCarousel.astro`. The SkillsProof browser demo keeps the portfolio
+  footer and has its own navigation. Its inspector keeps native-style typography and explicitly labelled fixture data.
 - Portfolio navigation uses native route links and a static background. Keep
   navigation validation aligned with that behaviour; do not restore the retired
   moving/reparented highlight when adjusting the shared shell.
@@ -173,15 +177,9 @@ record it as blocked for agent execution and use the nearest safe fallback.
   preparation or broad site-quality proof. Add focused validators named in
   `package.json` when the touched surface requires them.
 - Run `npm run validate:page-surfaces` for page backgrounds, section surfaces,
-  spacing bands, or Blog card layout. Run
+  or spacing bands. Run
   `npm run validate:astro-anti-patterns` for component markup, hydration,
   scoped or responsive CSS, and animation-rule changes.
-- The Blog hairline contract runs through `npm run test:design-system-contract`
-  and `npm run validate:design-system`: it checks the shared density-aware
-  border token and its use by Blog dividers.
-- The runtime owner can run `scripts/test-render-flow-scroll.mjs` after building
-  for the About contribution chart's contained-scroll contract. The render-flow
-  validator must still reject unclipped content and containers outside the viewport.
 - Run `ASTRO_TELEMETRY_DISABLED=1 npm run build` when output generation matters,
   and `npm run check` when Astro or TypeScript diagnostics are relevant.
 - For Jose-reference or parity-claim work, run:

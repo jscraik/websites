@@ -11,8 +11,7 @@ const portfolio = "https://jscraik.com", github = { label: "GitHub", href: "http
 const sites = {
   jscraik: {
     address: "jscraik.com",
-    art: check,
-    links: [{ label: "Work", href: `${portfolio}/proof/` }, { label: "About", href: `${portfolio}/now/` }, { label: "Blog", href: `${portfolio}/blog/` }, { label: "Contact", href: "mailto:jscraik@brainwav.io" }],
+    links: [{ label: "Work", href: `${portfolio}/proof/` }, { label: "About", href: `${portfolio}/now/` }, { label: "Contact", href: "mailto:jscraik@brainwav.io" }],
     elsewhere: [github, { label: "LinkedIn", href: "https://www.linkedin.com/in/jscraik/" }, { label: "X", href: "https://x.com/jscraik" }],
     action: `${portfolio}/work/skillsbar/`,
   },
