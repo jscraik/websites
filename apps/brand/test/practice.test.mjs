@@ -70,6 +70,7 @@ test("Digital keeps the example journey separate from the proposed studio design
   assert.match(preview, /aria-label="Sample page on jscraik.com"/)
   assert.match(preview, /data-slot="site-header"[\s\S]*?aria-current="page">Work<\/a>/)
   assert.match(preview, /Which checks still count\?/)
+  assert.match(preview, /class="site-art">\s*<img\b[^>]*\ssrc="[^"]*\/opening-handover\.[^"/]+\.png"/)
   assert.match(preview, /class="site-art"[\s\S]*?data-slot="site-footer"/)
   assert.match(preview, /role="status">Work is marked in orange\.<\/p>[\s\S]*?class="site-stage"/)
   assert.equal(digital.match(/name="study-website-structure"/g)?.length, 3)
