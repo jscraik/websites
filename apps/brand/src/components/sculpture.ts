@@ -2,7 +2,7 @@ import { ascii, grid } from "./ascii-screen.ts"
 import { channels } from "../../../../packages/brand-kit/lib/contrast.ts"
 import { brainSurface } from "./brain.ts"
 import { ringSurface } from "./ring-print.ts"
-import { dither } from "./dither.ts"
+import { ditherInPlace } from "./dither.ts"
 
 export const plate = { width: 384, height: 288 }
 export const experiments = {
@@ -59,7 +59,7 @@ function finish(tones: Float32Array, depth: Float32Array, view: View, colours: I
   if (method === "Characters") return ascii(tones, width, channels(highlight!), alpha)
   const pixels = new Uint8ClampedArray(tones.length * 4)
   const inks = [shadow, highlight].map(key => key ? [...channels(key), alpha] : [0, 0, 0, 0])
-  const mask = dither(tones.map((t, i) => value(view, t, depth[i], i)), width, method)
+  const mask = ditherInPlace(tones.map((t, i) => value(view, t, depth[i], i)), width, method)
   for (let i = 0; i < tones.length; i++) {
     if (tones[i] || (print === "Ink" && !mask[i])) pixels.set(inks[mask[i]], 4 * i)
   }

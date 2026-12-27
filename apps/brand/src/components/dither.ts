@@ -8,7 +8,11 @@ export function bayerThreshold(x: number, y: number) {
 }
 
 export function dither(tones: Float32Array, width: number, method: Method) {
-  const work = tones.slice()
+  return ditherInPlace(tones.slice(), width, method)
+}
+
+// Overwrite the caller's buffer with the print mask and return that same buffer.
+export function ditherInPlace(work: Float32Array, width: number, method: Method) {
   for (let i = 0; i < work.length; i++) {
     const x = i % width, y = Math.floor(i / width)
     const limit = method === "Bayer" ? bayerThreshold(x, y) : .5
