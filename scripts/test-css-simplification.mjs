@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { classSelector, usesClass } from "./lib/astro-classes.mjs";
 
 const packageJson = JSON.parse(readFileSync("package.json", "utf8"));
 const cssPath = "src/styles/global.css";
@@ -12,6 +13,9 @@ const source = [
   "src/components/SiteNav.astro",
   "src/components/SiteFooter.astro"
 ].map((path) => readFileSync(path, "utf8")).join("\n");
+const astroFiles = readdirSync("src", { recursive: true })
+  .filter((path) => path.endsWith(".astro"))
+  .map((path) => ({ path, text: readFileSync(`src/${path}`, "utf8") }));
 const combinedSource = css + "\n" + source;
 
 assert.equal(
@@ -59,6 +63,20 @@ assert.match(
   /@media \(min-width: 48rem\) and \(max-width: 57\.5625rem\)[\s\S]*?\.site-header \.col-md-10\s*{[\s\S]*?flex-basis:\s*83\.3333%;[\s\S]*?max-width:\s*83\.3333%;/,
   "the tablet navigation must retain its 10-of-12 Jose grid column",
 );
+for (const markup of [
+  '<div class="work-carousel">',
+  '<div class="shell work-carousel__track">',
+  "<div class={`work-carousel ${size}`}>",
+  '<div class:list={["shell", { "work-carousel": isOpen }]}>',
+]) {
+  assert.ok(usesClass(markup, "work-carousel"), `the class check must reject ${markup}`);
+}
+assert.equal(usesClass('<div class="work-carousels" data-kind="work-carousel">', "work-carousel"), false, "the class check must read whole class names only");
+for (const rule of [".work-carousel {}", ".work-carousel__track {}", ".work-carousel--wide:hover {}"]) {
+  assert.match(rule, classSelector("work-carousel"), `the selector check must reject ${rule}`);
+}
+assert.doesNotMatch(".work-carousels {} .work-carousel-old {}", classSelector("work-carousel"), "the selector check must read whole class names only");
+
 for (const className of [
   "blog-preview__image",
   "home-hero__dek",
@@ -94,9 +112,12 @@ for (const className of [
   "carousel-controls",
   "case-hero-art",
 ]) {
-  const selector = new RegExp(`\\.${className}\\b`);
+  const selector = classSelector(className);
   assert.doesNotMatch(css, selector, `${className} must stay removed from the global stylesheet`);
-  assert.doesNotMatch(source, selector, `${className} must not be emitted by current Astro source`);
+  for (const { path, text } of astroFiles) {
+    assert.doesNotMatch(text, selector, `${className} must not be styled in src/${path}`);
+    assert.equal(usesClass(text, className), false, `${className} must not be emitted by src/${path}`);
+  }
 }
 
 assert.equal(

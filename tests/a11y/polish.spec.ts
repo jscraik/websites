@@ -192,6 +192,7 @@ test.describe("UI polish contracts", () => {
         mainWidth: main.getBoundingClientRect().width,
         headerBackground: getComputedStyle(document.querySelector(".site-header")!).backgroundImage,
         mainBackground: mainStyle.backgroundImage,
+        mainBackgroundColor: mainStyle.backgroundColor,
         pageBackgroundColor: getComputedStyle(document.body).backgroundColor
       };
     });
@@ -199,7 +200,9 @@ test.describe("UI polish contracts", () => {
     expect(shell.mainWidth).toBe(shell.viewportWidth);
     expect(shell.headerBackground).toBe("none");
     expect(shell.mainBackground).toBe("none");
-    expect(shell.pageBackgroundColor).toBe((await editorialPalette(page)).canvas);
+    const { canvas } = await editorialPalette(page);
+    expect(shell.pageBackgroundColor).toBe(canvas);
+    expect(["rgba(0, 0, 0, 0)", canvas], "main must not cover the dark page").toContain(shell.mainBackgroundColor);
   });
 
   test("demo routes share charcoal navigation and footer surfaces", async ({ page }) => {
