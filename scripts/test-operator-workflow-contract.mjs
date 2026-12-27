@@ -422,9 +422,8 @@ check("aggregate source validation reuses its single Astro build", () => {
 });
 
 check("render-flow validation protects route shell landmarks", () => {
-  assert.match(renderFlow, /header\.demo-nav/);
-  assert.match(renderFlow, /header\.site-header, header\.block-header/);
-  assert.match(renderFlow, /footer\.site-footer/);
+  assert.ok(renderFlow.includes('header[data-slot="site-header"]'));
+  assert.ok(renderFlow.includes('footer[data-slot="site-footer"]'));
   assert.match(renderFlow, /missing route shell header landmark/);
   assert.match(renderFlow, /missing shared footer landmark/);
   assert.match(renderFlow, /CHROME_CDP_URL/);
