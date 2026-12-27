@@ -13,7 +13,7 @@ export const chapters = getHeadings().filter(({ depth }) => depth === 2).map(({ 
 
 // What the home page says about each chapter.
 const about: Record<string, string> = {
-  Purpose: "What brAInwav is for, and the five principles behind it.",
+  Purpose: "Why Jamie chose the name brAInwav, who the tools help and the five principles behind them.",
   Positioning: "Which products belong, and how to sign each one.",
   Artwork: "The neuron, the name and the ring, and how much room each one needs.",
   Colour: "Six colours, which pairs are easy to read, and every exact value.",
@@ -22,7 +22,7 @@ const about: Record<string, string> = {
   Messaging: "The tagline, the promise behind it, and how to describe a product.",
   Digital: "Websites, social posts and email, and the words to use when you ask for a change.",
   "Print and presentations": "Cards, letters and slides to scale, and how large the artwork can print.",
-  "Art Direction": "Compare two pictures of the same release. Follow the checks and see which copy passed.",
+  "Art Direction": "Follow the checks on a sample release. See why the next step is to compare versions.",
   Handover: "How to finish a piece of work: what changed, what passed and what comes next.",
 };
 

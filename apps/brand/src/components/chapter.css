@@ -155,22 +155,25 @@
 /* Messaging. The tagline breaks between its two sentences when there is room. */
 @media (min-width: 48.01rem) { .ch-lead.even:has(.ch-picture) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } }
 .ch-lead.even h1 { text-wrap: wrap; }
-.ch-core span { white-space: nowrap; }
+.ch-core span { display: inline-block; max-inline-size: 100%; overflow-wrap: anywhere; }
 .ch-lines li { padding-bottom: 1.25rem; }
 .ch-lines li:first-child { box-shadow: none; }
 .ch-bands.ch-lines li > span { min-height: 0; margin: 0 0 .5rem; font-weight: 600; }
 .ch-bands.ch-lines li > small { margin-top: auto; padding-top: 1rem; }
 .ch-core { padding: 7rem 4vw; }
 .ch-core h2 { margin: 0 0 1rem; font: 600 var(--bw-text-body) / 1.4 var(--bw-sans); }
-.ch-core p { margin: 0; max-width: 20ch; font: var(--bw-heading-weight) var(--bw-text-display) / 1.05 var(--bw-heading); letter-spacing: -.025em; }
+.ch-core p { margin: 0; max-width: 20ch; overflow-wrap: anywhere; font: var(--bw-heading-weight) var(--bw-text-display) / 1.05 var(--bw-heading); letter-spacing: -.025em; }
 .ch-cover { display: grid; place-items: center; padding: clamp(1.5rem, 5vw, 4rem); background: var(--bw-blue); }
 .ch-cover img { display: block; width: 100%; height: auto; box-shadow: var(--bw-shadow-floating); }
-.ch-listings { display: grid; gap: 1rem; }
+.ch-listings { display: grid; gap: 1rem; overflow-wrap: anywhere; container: listings / inline-size; }
 .ch-listings li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 2rem; align-items: start; padding: 1.75rem; border-radius: var(--bw-radius-card); background: var(--tile); box-shadow: var(--bw-shadow-raised); }
 .ch-listings strong { font: var(--bw-heading-weight) var(--bw-text-h2) / 1.15 var(--bw-heading); }
 .ch-listings span { color: var(--body); font: var(--bw-text-label) var(--bw-mono); }
 .ch-listings p { grid-column: 1 / -1; max-width: 52ch; }
 @media (max-width: 48rem) { .ch-core { padding-block: 4rem; } .ch-listings li { grid-template-columns: minmax(0, 1fr); } }
+@container listings (inline-size < 24rem) {
+  .ch-listings li { grid-template-columns: minmax(0, 1fr); padding-inline: min(1.75rem, 7cqi); }
+}
 /* Digital */
 /* A whole small site: the shared header and footer around a sample page. */
 .ch-site { display: grid; gap: 1.5rem; }

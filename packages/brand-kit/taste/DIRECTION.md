@@ -2,7 +2,22 @@
 
 Working direction · Companion to the [reference notes](README.md)
 
-Open [style-at-a-glance.png](style-at-a-glance.png) before you design anything, and look at it. It shows Jamie’s taste in one picture: every page of the current brand guide, then the colours and rules.
+Open [style-at-a-glance.png](style-at-a-glance.png) first. Use the picture to understand the visual direction and the working guide to check later changes.
+
+## Choose the layout for the reader
+
+**The guide is one application of the identity.** Jamie chose its layout for browsing the guide. Treat the split opening, Contents rail, ruled mosaic and numbered bands as options. Never start a new website by cloning those sections. The [decision and its limits](DECISIONS.md#layout-scope) apply even when the guide is the only visual reference supplied.
+
+Write one sentence about who is here and what they need to do first. Lay out the real content, then decide where an illustration earns its space. Keep the type, colour roles and voice recognisable. Try the simplest credible structure alongside a borrowed pattern and explain which helps the reader more.
+
+| Reader’s question | A structure to try | What would get in the way? |
+| --- | --- | --- |
+| Which chapter explains colour? | A visual index and Contents rail for the guide. | Eleven introductions before the first link. |
+| What did Jamie make? | A personal introduction and a short, linked list of work or an illustrated selection. | Giving the studio more prominence than Jamie or hiding a project behind a chapter title. |
+| How do I run this tool? | The task, a copyable command, then the expected result. | A decorative opening that pushes the command out of reach. |
+| Which version passed? | Two labelled results beside the next action. | A mosaic that separates a result from its version. |
+
+These are starting points. A request to explore the guide’s layout for a particular prototype ends with that brief. [DESIGN.md](../DESIGN.md#choose-a-layout-for-the-brief) gives the check to run before handing over a screen.
 
 ## My creative direction
 
@@ -13,6 +28,12 @@ I want to know where to look straight away, then find a detail worth staying for
 When I’m browsing, give me room to be curious. When I’m working, keep my place and show me exactly what changed. Let the work demonstrate the technical skill.
 
 This brief interprets the [recorded choices](DECISIONS.md). Use the [reference catalogue](README.md#how-much-weight-to-give-a-reference) for evidence and [DESIGN.md](../DESIGN.md) for implementation. The studies below explore possibilities. A saved site alone never changes a brand rule.
+
+### Where the name comes from
+
+Read [Why I called it brAInwav](../BRAND-GUIDE.md#why-i-called-it-brainwav) in Purpose. Jamie tells this part in the first person. Keep **AI** inside **brain** and **wav** at the end. The spelling carries the story even in plain text. Give the words room in Newsreader and let Jamie’s name sit beside them.
+
+Keep this account in the private guide. Ask Jamie about wording and audience before taking it elsewhere. For a developer picking up a change, start with their question. Keep the sample software release separate from the story of the name.
 
 ### Approved comparison rules
 
@@ -116,7 +137,21 @@ For an ASCII study, set a fixed grid in Geist Mono. Try a space, a full stop, a 
 | brAInwav studio | Compare two covers with the same title position. Let the subject determine the drawing. | Newsreader title, Ink or Paper field, Blue structure and one Orange emphasis. |
 | Product interface | Show the selected object, its version and the result of a check together. | Readable Geist labels, selectable values and the next action. |
 
-Keep the [existing artwork rules](../BRAND-GUIDE.md#cover-images). Character drawings belong on covers, the opening ripple and the Messaging, Motion and Handover openings. Keep the neuron intact. A cover study does not establish a product mark or a new placement.
+Keep the [existing artwork rules](../BRAND-GUIDE.md#cover-images). Character drawings belong on covers, the opening ripple and the Messaging, Motion and Handover openings. The private Art Direction studies can demonstrate the technique in place. Keep the neuron intact. A study does not establish a product mark or a new placement.
+
+### The coded brain
+
+Jamie suggested a brain drawn in code as a personal subject. Draw an original side profile with a recognisable arch, folds, two hemispheres and a stem. Treat it as an illustration. Keep Jamie’s first-person account in Purpose. Never imply the picture represents a scan, a diagnosis or progress through recovery.
+
+**Three choices for one view.** Jamie asked to try all three. Keep the subject, crop, light and angle fixed when switching. The latest luminous portrait suggests a way to preserve the lit edge on a dark field. The circuit, wireframe and code references suggest how a close look might reveal the construction.
+
+| Reference | What to borrow | What to check |
+| --- | --- | --- |
+| Stippled cube | Use ink on paper. Let small, irregular marks describe a round surface and its contact shadow. | The turn should still read from the shaded side. |
+| Bridge in mist | Let a regular dot screen fade into empty paper with distance. | The near edge stays clear even when the far side disappears. |
+| Two-colour portrait | Use Floyd–Steinberg error diffusion between bright and dark inks. Keep the hot ground inside the print. | Check the dark folds at phone size. Experimental inks stay out of controls, status and brand tokens. |
+
+The ASCII option uses a fourth print at the same angle. Compare the letters in the lit folds with the dots in shadow. Start with a clear ground and partly transparent marks. Change one at a time so the reader can see what the paper contributes. Compare against the ring to separate the effect from the subject. Begin with a still and let the reader turn it. Keep an angle control for people who prefer reduced motion. If the image only makes sense in motion, revise the still.
 
 ## Three ways to apply it
 
@@ -249,7 +284,7 @@ Imagine a case study about a tool that turns a messy input into an organised res
 
 ## Reference library
 
-The studies follow the order in Jamie’s screenshots after the two personal portfolios. Each separates the example from a possible use in Jamie’s work. The suggestions are design judgements. They remain open to correction.
+Studies 01 and 02 are the original portfolio references. Studies 03 to 67 follow the earlier collection. [Six more portfolios](#portfolio-openings) join the first two without changing their numbers. Jamie chose the references. Each application below is a proposal.
 
 **Reading the measurements.** The live samples use a 1024px-wide Safari viewport. Type pairs such as 24/36 give computed font size and line height in CSS pixels. Dimensions describe individual elements at that width, sometimes inside layered or animated layouts. They explain relationships and carry no requirement to reproduce a value. The [brand guide](../BRAND-GUIDE.md) and [tokens](../tokens.css) own implementation choices.
 
@@ -754,6 +789,36 @@ For a SkillsBar case study, follow one skill from its installed folder to its in
 - **How much personality?** Shopify spends its energy on the headline, Metalab on a form, basement on a place and Josh on the projects themselves. Pick the most revealing of those for the opening. Leave room for the work to change the pace.
 - **Where does movement help?** A transformation can explain a process. A fixed frame can make differences easier to compare. For repeated selection, judge the design by how quickly the newest result can be read.
 
+## Portfolio openings
+
+Jamie selected these eight people on 27 December 2026. We looked at the first view at 1280 and 390 CSS px with reduced motion. These observations apply to the sampled views. For an archive, compare [01 · Jose Ocando’s Work page](https://www.joseocando.com/work), where the filters condense on a phone, with [02 · Josh Puckett](https://joshpuckett.me/), where project names stand out in a narrow run of prose. The light view kept that hierarchy from the earlier dark sample.
+
+### 68 · [Jhey Tompkins](https://www.jhey.dev/)
+
+A large two-line name sits beside small technical details, a drawing and a signature. The experiments have their own links. Try giving Jamie’s name the first line and letting a working example introduce the craft. Keep a direct project link visible when the example is still.
+
+### 69 · [Rasmus Andersson](https://rsms.me/)
+
+A small orange mark sits beside quiet navigation. Projects, writing and a personal note share the wider view. The personal note comes forward on a phone. Decide which line should introduce Jamie when the columns collapse. Test that a visitor can still find the work.
+
+### 70 · [Ben Leonard](https://benleonard.co.uk/)
+
+Fine rules, modest labels and aligned columns give current and previous work distinct places on a dark page. The indentation survives at the narrower width. Try dates and a few words about Jamie’s role when comparing related tools. Drop a rule if the labels already do the job.
+
+### 71 · [Ryo Lu](https://ryo.lu/)
+
+Links in a large sentence explain what Ryo does now. A folded corner invites a detour into ryOS. Try one useful link in Jamie’s introduction. A playful detail can reward curiosity as long as people can reach the work without discovering it.
+
+### 72 · [Justin Jay Wang](https://justinjay.wang/)
+
+A serif introduction leads into current work and a captioned image. On a phone the small section label moves above the writing. Try putting Jamie’s contribution beside a picture of the result. The caption should identify what changed even when the photograph is cropped.
+
+### 73 · [Raphael Schaad](https://raphaelschaad.com/)
+
+The name and role are easy to find before the eye moves into a fine network of colour on a dark field. Pair a short introduction with one detailed object. Cover it and check whether the words still explain whose work this is. Keep data claims out of an illustrative network.
+
+**Compare the openings.** Use the same project in a linked sentence and an illustrated entry. Ask a reader what Jamie did and which link opens the project. Change the composition if both designs leave either answer unclear. Keep both existing portfolio studies intact.
+
 ## How to review a design
 
 1. Read only the project names and first lines. Can you tell the projects apart?
@@ -806,4 +871,4 @@ For each comparison, record the context, the choice, what lost, Jamie’s reason
 - Studies 28 and 29 use Jamie’s desktop screenshots and accompanying page text. The approximate panel width compares visible proportions in the lesson screenshot. The described playback controls were not tested.
 - Both portfolios and 20 site homepages were sampled directly in Safari on 22 December 2026 using page structure, computed styles and element positions. Live versions can differ from the saved editions. The links labelled Mobbin lead to public examples matched by name. The exact originally saved frames are unknown.
 - The Mobbin connector returned internal errors. The public Runner and app pages exposed labels but their preview areas were blank in the captured views. Runner’s visual treatment therefore comes from the [earlier notes](README.md). App studies use those notes, Jamie’s visible Mobbin interface, public listings and linked product guides. Guide typography has not been attributed to app screens.
-- No timed motion, touch behaviour or mobile layout was verified. The interaction comparisons above are proposals. This study does not change the portfolio theme, brand assets or stored visual baseline.
+- The reference review did not verify timed motion, touch behaviour or mobile layouts on those sites. The interaction comparisons are proposals. This study does not change the portfolio theme, brand assets or stored visual baseline.

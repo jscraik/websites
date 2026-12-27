@@ -114,7 +114,7 @@ const examples = [
         // Larger type can wrap the sticky header. On phones its first row scrolls away.
         if (target === header) {
           const edge = header.offsetHeight + parseFloat(getComputedStyle(header).top);
-          root.style.scrollPaddingTop = (edge - 1) + "px";
+          root.style.setProperty("--guide-header-edge", edge + "px");
           return;
         }
         // A wide table or colour ramp must be reachable by keyboard, in Safari too.

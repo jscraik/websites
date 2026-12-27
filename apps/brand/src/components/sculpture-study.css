@@ -1,0 +1,60 @@
+.sculpture-study {
+  --inset: clamp(1.5rem, 4vw, 4rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-block-end: 1px solid var(--bw-line);
+}
+.sculpture-intro { padding: var(--inset); }
+.sculpture-intro p, .sculpture-prints p { color: var(--bw-muted); }
+.sculpture-intro a { color: var(--bw-fg); text-underline-offset: .18em; }
+.sculpture-stage { margin: 0; align-self: start; }
+.sculpture-stage > div { display: grid; justify-items: center; }
+.sculpture-stage :is(img, canvas) {
+  grid-area: 1 / 1;
+  inline-size: min(100%, 48rem);
+  block-size: auto;
+  aspect-ratio: 4 / 3;
+  image-rendering: pixelated;
+}
+/* Downsampling the double-resolution letters pixel by pixel drops whole rows. */
+.sculpture-stage canvas[data-print="ASCII"] { image-rendering: auto; }
+.sculpture-stage[data-ready="true"] img,
+[data-theme="dark"] .sculpture-stage .proof-light,
+:root:not([data-theme="dark"]) .sculpture-stage .proof-dark { display: none; }
+.sculpture-stage figcaption {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  text-align: center;
+  font-size: var(--bw-text-label);
+  padding-block: .75rem;
+}
+.sculpture-controls { display: grid; gap: 1rem; padding: var(--inset); font-variant-numeric: tabular-nums; }
+.sculpture-controls[inert] { visibility: hidden; }
+.sculpture-controls .lab-choice { display: grid; justify-items: start; gap: .5rem; }
+.sculpture-prints { display: grid; gap: .5rem; }
+.sculpture-prints p { font-size: var(--bw-text-label); min-block-size: 3lh; }
+.sculpture-dials { display: grid; gap: .5rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+.sculpture-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+.sculpture-play { display: grid; place-items: center; }
+.sculpture-play span { grid-area: 1 / 1; }
+.sculpture-play [aria-hidden="true"] { visibility: hidden; }
+@container artwork (min-width: 48rem) {
+  .sculpture-study { grid-template-columns: minmax(0, 1fr) clamp(25rem, 42%, 40rem); grid-template-rows: auto 1fr; }
+  .sculpture-intro { padding-block-end: 0; }
+  .sculpture-stage { grid-area: 1 / 1 / 3 / 2; position: sticky; inset-block-start: calc(var(--guide-header-edge) + 1rem); margin-block-start: max(var(--inset), 20rem - 20cqi); }
+  .sculpture-controls { align-content: start; padding-block-start: 1.5rem; }
+}
+@media (min-height: 36rem) {
+  @container artwork (width < 48rem) {
+    .sculpture-study { --print-width: min(100cqi, 45svh, (100svh - var(--guide-header-edge)) * .55); }
+    .sculpture-stage[data-ready="true"] { position: sticky; inset-block-start: var(--guide-header-edge); z-index: 1; background: var(--bw-bg); }
+    .sculpture-stage :is(img, canvas) { inline-size: var(--print-width); }
+    .sculpture-controls :is(button, [role="slider"]) { scroll-margin-block-start: calc(var(--print-width) * .75 + 3rem); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sculpture-actions > :first-child { display: none; }
+}
+@media (scripting: none) {
+  .sculpture-controls { display: none; }
+}
