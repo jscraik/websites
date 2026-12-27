@@ -8,6 +8,7 @@ html.editorial-theme.light-theme {
   --light-blue: #2da8ff;
   --light-hover: #f0f0ed;
   --light-line: rgb(20 20 20 / 0.12);
+  --light-raised: 0 0 0 1px rgb(0 0 0 / 0.05), 0 2px 4px rgb(0 0 0 / 0.06), 0 12px 24px -8px rgb(0 0 0 / 0.14);
 
   color-scheme: light;
   --editorial-canvas: var(--light-paper);

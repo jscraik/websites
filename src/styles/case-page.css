@@ -21,7 +21,7 @@ html.light-theme #main-content .case-opening__words {
   gap: 16px;
 }
 
-html.light-theme #main-content .case-opening__app { width: min(100%, 460px); border-radius: 16px; }
+html.light-theme #main-content .case-opening__app { width: min(100%, 460px); }
 
 html.light-theme #main-content .case-opening__result {
   display: grid;

@@ -93,6 +93,13 @@ html.light-theme #main-content .home-link {
   text-underline-offset: 0.25em;
 }
 
+/* The app picture has its own 14px corners and edge. Percentages keep the shadow on them at every size. */
+html.light-theme #main-content :is(.home-project--skillsproof img, .case-opening__app) {
+  border-radius: 3.04% / 2.39%;
+  outline: 0;
+  box-shadow: var(--light-raised);
+}
+
 @media (hover: hover) and (pointer: fine) {
   html.light-theme #main-content .home-link:hover { text-decoration-thickness: 0.14em; }
   html.light-theme #main-content .home-opening__button:hover { background: color-mix(in oklch, var(--light-orange) 88%, white); }
