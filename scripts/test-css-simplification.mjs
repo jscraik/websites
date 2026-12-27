@@ -68,6 +68,10 @@ for (const markup of [
   '<div class="shell work-carousel__track">',
   "<div class={`work-carousel ${size}`}>",
   '<div class:list={["shell", { "work-carousel": isOpen }]}>',
+  '<div class={label.endsWith("}") ? "work-carousel" : "shell"}>',
+  '<div class={`shell ${isOn ? "work-carousel" : ""}`}>',
+  '<div class = "work-carousel">',
+  '<div class:list = {["work-carousel"]}>',
 ]) {
   assert.ok(usesClass(markup, "work-carousel"), `the class check must reject ${markup}`);
 }

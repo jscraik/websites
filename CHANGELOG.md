@@ -26,7 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Cut the fonts most pages download from 356 KB to 72 KB, matched the stand-in fonts so less text moves while a page loads, and gave headings a little more line spacing.
 - Match keyboard focus outlines on the light pages to the brand blue, and give selected text and the skip link clearer colours.
 - Make every link on the light pages respond when pressed, with a gentler version for people who ask for less motion.
-- Keep the home page cube stopped until someone presses its button, even if their motion setting changes.
+- Keep the home page cube stopped once someone stops it, until they press its button again, even if their motion setting changes.
 - Replace vague phrases on the home, About and Skills SDK pages, and name both AI coding tools on About.
 - Name each case study’s real fault in its heading, and tell the Army story once in the home page opening instead of in a separate list.
 - Give shared links a wide picture with Jamie’s headline, bring the home page’s search text up to date and add an iPhone home screen icon.
