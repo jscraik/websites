@@ -45,7 +45,7 @@ const pages = [
   {
     route: "/work/cli-proof-series/",
     file: "work/cli-proof-series/index.html",
-    includes: ["CLI Tools", "wSearch queries Wikidata", "wiki.entity.get.v1", "arxiv.download.dryrun.v1", "planning-output evidence"]
+    includes: ["CLI Tools", "My part", "How the fix was checked", "What isn’t finished", "Would download 0, skip 0, fail 1"]
   }
 ];
 

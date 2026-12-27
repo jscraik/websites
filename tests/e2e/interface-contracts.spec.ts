@@ -32,7 +32,7 @@ test.describe("portfolio interface contracts", () => {
   });
 
   test("the project carousel moves in when a case study opens", async ({ page }) => {
-    await preparePage(page, "/work/cli-proof-series/");
+    await preparePage(page, "/work/brainwav-io/");
     const animationName = await page.locator("#work[data-entry]").evaluate((element) =>
       getComputedStyle(element).animationName
     );
@@ -41,7 +41,7 @@ test.describe("portfolio interface contracts", () => {
 
   test("entry motion is disabled when reduced motion is requested", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await preparePage(page, "/work/cli-proof-series/");
+    await preparePage(page, "/work/brainwav-io/");
 
     const animationNames = await page.locator("[data-entry]").evaluateAll((elements) =>
       elements.map((element) => getComputedStyle(element).animationName)

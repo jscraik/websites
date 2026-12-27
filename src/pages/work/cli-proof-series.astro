@@ -1,0 +1,91 @@
+---
+import "../../styles/home-opening.css";
+import "../../styles/case-page.css";
+import CaseResults from "../../components/CaseResults.astro";
+import CaseSection from "../../components/CaseSection.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const fix = "https://github.com/jscraik/rSearch/commit/7243a8913f34aaf369cef733b45993d48ab36fb9";
+
+// Copied from a run of wSearch at commit 0434154, without permission to go online.
+const refusal = `"status": "error",\n"message": "Network access is disabled. Re-run with `;
+
+// Run on 27 December 2026 at e4e5111 (before) and 7243a89 (after), with the same invalid paper ID.
+const summary = `"summary": "Would download 0, skip 0, fail 1"`;
+const results = [
+  { title: "Before the fix", detail: "The trial fails, but the tool calls it a success.", code: `${summary},\n"status": "success"\n\nexit code 0` },
+  { title: "After the fix", detail: "The tool says something is wrong.", code: `${summary},\n"status": "warn"\n\nexit code 4` }
+];
+---
+
+<BaseLayout
+  title="CLI Tools case study | Jamie Scott Craik"
+  description="How Jamie Scott Craik built two small research tools that say clearly when something fails, with one real fault shown before and after its fix."
+  theme="light"
+>
+  <article class="home-page case-page">
+    <header class="case-opening">
+      <div class="case-opening__words">
+        <a class="home-link" href="/proof/">All work</a>
+        <h1>CLI Tools</h1>
+        <p>Two small research tools you use by typing commands. wSearch looks up facts in Wikidata. rSearch finds research papers on arXiv.</p>
+        <dl>
+          <div><dt>My part</dt><dd>I chose what the tools should do, how they stay safe and what they say when something fails.</dd></div>
+          <div><dt>Made with</dt><dd>TypeScript. Codex and Claude, two AI coding tools, wrote code under my direction.</dd></div>
+          <div><dt>Status</dt><dd>Early versions, started in January 2026.</dd></div>
+        </dl>
+      </div>
+      <figure class="case-opening__result">
+        <pre><code>{refusal}<span>--network."</span></code></pre>
+        <figcaption>A real answer from wSearch, shortened. It won’t go online until you allow it.</figcaption>
+      </figure>
+    </header>
+
+    <CaseSection id="problem">
+      <h2 slot="heading" id="problem-title">The problem</h2>
+      <p>People aren’t the only ones who use tools like these. Scripts and AI agents run them too, and they act on whatever the tool reports.</p>
+      <p>If a tool fails but says it worked, the next step carries on as if nothing is wrong.</p>
+    </CaseSection>
+
+    <CaseSection id="decisions">
+      <h2 slot="heading" id="decisions-title">What I decided</h2>
+      <ul>
+        <li><h3>Ask before going online</h3><p>wSearch refuses to contact Wikidata until you give it permission.</p></li>
+        <li><h3>Let people try first</h3><p>rSearch can show what a download would do without downloading anything.</p></li>
+        <li><h3>Give answers a program can read</h3><p>Every structured answer has a clear status, so a script can tell success from failure.</p></li>
+      </ul>
+    </CaseSection>
+
+    <CaseSection id="fault">
+      <h2 slot="heading" id="fault-title">A fault, and proof it’s fixed</h2>
+      <p>rSearch got this wrong. If you tried a download with a paper ID that wasn’t valid, it knew the download would fail but still reported success.</p>
+      <p>Here is the same trial, run before and after the fix. An exit code is the number a tool gives other programs when it finishes. Zero means all is well.</p>
+      <CaseResults slot="wide" results={results} />
+    </CaseSection>
+
+    <CaseSection id="checks">
+      <h2 slot="heading" id="checks-title">How the fix was checked</h2>
+      <ul>
+        <li><h3>Run three versions</h3><p>The same trial ran on the code before the fix, the code after it and the newest code. The newest code still gives the right answer.</p></li>
+        <li><h3>Try a valid ID too</h3><p>A valid paper ID still reports success, so the fix didn’t block good requests.</p></li>
+        <li><h3>Keep a test</h3><p>The fix came with a test for this fault. It passed on the newest code on 27 December 2026.</p></li>
+      </ul>
+      <a class="home-link" href={fix}>Read the fix on GitHub</a>
+    </CaseSection>
+
+    <CaseSection id="unfinished">
+      <h2 slot="heading" id="unfinished-title">What isn’t finished</h2>
+      <p>The fix is in the code on GitHub, but not in a release yet. The version of rSearch people can install came out in February 2026, before the fix.</p>
+      <p>No one outside the project has reported using either tool yet.</p>
+    </CaseSection>
+
+    <CaseSection id="links">
+      <h2 slot="heading" id="links-title">Look for yourself</h2>
+      <div class="case-links">
+        <a class="home-link" href="https://github.com/jscraik/rSearch">See the rSearch code</a>
+        <a class="home-link" href="https://github.com/jscraik/wSearch">See the wSearch code</a>
+        <a class="home-link" href="/work/skills-sdk/">Next case study: Skills SDK</a>
+      </div>
+    </CaseSection>
+  </article>
+</BaseLayout>

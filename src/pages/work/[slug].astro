@@ -9,7 +9,7 @@ type CaseStudyLink = NonNullable<WorkEntry["data"]["caseStudy"]>["links"][number
 
 export async function getStaticPaths() {
   // These have their own page in the light design. The others move over one at a time.
-  const pagesInLightDesign = ["skills-sdk", "skillsbar"];
+  const pagesInLightDesign = ["skills-sdk", "skillsbar", "cli-proof-series"];
   const caseStudies: WorkEntry[] = (await getCollection("work"))
     .filter((entry: WorkEntry) => entry.data.publicationState !== "draft" && !entry.data.href && !pagesInLightDesign.includes(entry.id))
     .sort(byOrder);

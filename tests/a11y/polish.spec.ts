@@ -52,7 +52,7 @@ test.describe("UI polish contracts", () => {
   test("project outline illustrations fit their cards", async ({ page }) => {
     for (const width of [320, 393, 768, 1440]) {
       await page.setViewportSize({ width, height: 1000 });
-      for (const slug of ["cli-proof-series", "brainwav-io"]) {
+      for (const slug of ["brainwav-io"]) {
         await preparePage(page, `/work/${slug}/`);
         await page.evaluate(() => document.fonts.ready);
         const art = await page.locator(".case-hero-art .case-outline").evaluate((image: HTMLImageElement) => {
@@ -116,7 +116,7 @@ test.describe("UI polish contracts", () => {
 
   test("keyboard focus exposes tags on an inactive carousel card", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 1000 });
-    await preparePage(page, "/work/cli-proof-series/");
+    await preparePage(page, "/work/brainwav-io/");
     const card = page.locator('[data-work-row] .work-mini-card[data-active="false"]').nth(1);
     await page.keyboard.press("Tab");
     await card.evaluate((element: HTMLElement) => element.focus({ preventScroll: true }));
@@ -128,7 +128,7 @@ test.describe("UI polish contracts", () => {
   test("carousel boundary state disables unavailable controls and preserves keyboard movement", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 800 });
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await preparePage(page, "/work/cli-proof-series/");
+    await preparePage(page, "/work/brainwav-io/");
     const previous = page.locator("[data-work-prev]");
     const next = page.locator("[data-work-next]");
     const row = page.locator("[data-work-row]");
@@ -285,7 +285,6 @@ test.describe("UI polish contracts", () => {
 
   test("portfolio routes share charcoal navigation and footer surfaces", async ({ page }) => {
     const routes = [
-      "/work/cli-proof-series/",
       "/work/brainwav-io/"
     ];
     let reference:
@@ -337,7 +336,6 @@ test.describe("UI polish contracts", () => {
 
   test("portfolio route canvases stay neutral beneath the shared shell", async ({ page }) => {
     const routes = [
-      "/work/cli-proof-series/",
       "/work/brainwav-io/"
     ];
 
@@ -374,7 +372,7 @@ test.describe("UI polish contracts", () => {
     for (const route of imageRoutes) {
       await preparePage(page, route.path);
 
-      if (["/work/cli-proof-series/", "/work/brainwav-io/"].includes(route.path)) {
+      if (route.path === "/work/brainwav-io/") {
         await expect(page.locator(".case-hero-art")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
         await expect(page.locator(".case-outline")).toHaveCSS("border-radius", "16px");
       }
