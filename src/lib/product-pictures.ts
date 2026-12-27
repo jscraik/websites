@@ -1,7 +1,7 @@
 /** The picture that stands for each main project, wherever it appears. */
 export const productPictures = {
   skillsproof: {
-    src: "/products/skillsbar/focus-navigator-20261020.png",
+    src: "/products/skillsbar/focus-navigator-20261020.webp",
     alt: "The SkillsProof app with sample data: two checks passed and Security needs attention",
     width: 460,
     height: 586,

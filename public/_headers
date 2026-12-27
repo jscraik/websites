@@ -1,0 +1,7 @@
+# Files in _astro get a new name whenever they change, so browsers can keep them.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Font names stay the same. If a font changes, rename its file.
+/brand/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
