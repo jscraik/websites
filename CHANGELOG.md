@@ -22,6 +22,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The JavaScript check now ignores `JS_BUDGET_GZIP_BYTES`. Remove it from local scripts. Fixed gzip limits of 150,000 bytes for initial code and 175,000 bytes for optional code replace the 30,000-byte total. This keeps on-demand 3D code out of the initial allowance. Run `npm run test:ci` to check both limits.
+
 - Explore four projects on the portfolio, try the optional keyboard and use the three shortcut keys on the missing page. The existing links still work.
 
 - Give each case study one main button, move the not-found page to the light design and make the hobby pictures on About smaller.
