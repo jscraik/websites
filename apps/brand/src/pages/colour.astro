@@ -1,11 +1,14 @@
 ---
 import { frontmatter as design } from "@brainwav/brand-kit/design";
+import { channels, contrast, luminance } from "../../../../packages/brand-kit/lib/contrast";
 import { ArrowRight, Copy } from "lucide-react";
 import { chapter, pages, take } from "../guide";
 import Page from "../components/Page.astro";
 import DotRing from "../components/DotRing.astro";
 import ColourTable from "../components/System";
 import ColourModes from "../components/ColourModes.astro";
+import ColourEmphasis from "../components/ColourEmphasis";
+import ColourPrint from "../components/ColourPrint.astro";
 import { ColourRelationships, ColourStudies } from "../components/Practice";
 import "../components/chapter.css";
 
@@ -19,11 +22,10 @@ const details = take(shades.rest.replace(caption, ""), "brand").rest.replace(/<d
 const jobs = Object.fromEntries([...body.matchAll(/<tr>\s*<td>(\w+)<\/td>[\s\S]*?<td>([^<]+)<\/td>\s*<\/tr>/g)].map(([, colour, job]) => [colour, job]));
 const colours = [["Paper", "paper", "ink"], ["Ink", "ink", "paper"], ["Blue", "blue", "ink"], ["Orange", "ai-orange", "ink"]];
 
-const light = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+const light = (hex: string) => luminance(channels(hex));
 const pairs = [["Ink on Paper", "ink", "paper"], ["Ink on Blue", "ink", "blue"], ["Ink on Orange", "ink", "ai-orange"], ["Blue on Paper", "blue", "paper"], ["Orange on Paper", "ai-orange", "paper"], ["Orange on Blue", "ai-orange", "blue"]].map(([label, text, field]) => {
-  const [high, low] = [light(design.colors[text]), light(design.colors[field])].sort((a, b) => b - a);
-  const ratio = (high + 0.05) / (low + 0.05);
-  return { label, text, field, ratio: (Math.floor(ratio * 100) / 100).toFixed(2), reads: ratio >= 4.5 };
+  const ratio = contrast(design.colors[text], design.colors[field]);
+  return { label, text, field, ratio, reads: Number(ratio) >= 4.5 };
 });
 const relationships = pairs.filter(({ field }) => field === "blue" || field === "ai-orange")
   .sort((a, b) => Number(a.reads) - Number(b.reads))
@@ -34,7 +36,7 @@ const relationships = pairs.filter(({ field }) => field === "blue" || field === 
   }));
 ---
 <Page title="Colour | brAInwav brand guide" here={pages.Colour}>
-  <main id="top" class="ch">
+  <main id="top" class="ch colour-page">
     <section class="ch-open" aria-labelledby="chapter-title">
       <div class="ch-lead paint paper">
         <div>
@@ -68,6 +70,22 @@ const relationships = pairs.filter(({ field }) => field === "blue" || field === 
         </details>
       </div>
       <ColourRelationships pairs={relationships} client:seen />
+    </section>
+
+    <section class="ch-part" id="colour-emphasis" aria-labelledby="emphasis-title">
+      <div>
+        <h2 id="emphasis-title">What caught your eye first?</h2>
+        <p><span class="emphasis-try">Move the orange between the picture and the action. Then add it to the heading too. </span>Which copy passed? What would you do next?</p>
+        <p class="emphasis-try">Try the same choices in greyscale and in the other theme. The words and symbols should still tell the story.</p>
+        <details class="colour-notes">
+          <summary>Does orange always feel the same?</summary>
+          <p>Compare the serif letters of Etsy with the stencilled name on The Home Depot’s orange square. Cover the colour and each still has a recognisable voice.</p>
+          <p>Shade, neighbouring colours and culture can all affect a reading. Ask someone what they noticed before telling them what you intended.</p>
+          <a href="https://www.ignytebrands.com/the-psychology-of-color-in-branding/">Ignyte on colour in branding</a>
+          <a href="/purpose/#personality-title">See how the five traits guide a release</a>
+        </details>
+      </div>
+      <ColourEmphasis client:seen><ColourPrint /></ColourEmphasis>
     </section>
 
     <section class="ch-part" aria-labelledby="pairs-title">
@@ -122,6 +140,18 @@ const relationships = pairs.filter(({ field }) => field === "blue" || field === 
     <a class="ch-next paint orange" href={next.href}><span>Next chapter</span><strong>{next.name}<ArrowRight aria-hidden="true" size={40} /></strong></a>
   </main>
 </Page>
+
+<style is:global>
+  .colour-page { overflow-wrap: anywhere; container: colour-page / inline-size; }
+  @container colour-page (max-width: 41rem) {
+    .colour-page .ch-palette { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  }
+  @container colour-page (max-width: 19rem) {
+    .colour-page :is(.ch-palette,.ch-darks) { grid-template-columns: minmax(0,1fr); }
+    .ch-part .ramps { overflow-x: auto; }
+    .ch-part .ramp { min-width: 18rem; }
+  }
+</style>
 
 <script>
   const said = document.getElementById("copied")!;

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import { measuredRatio, ratioLabel } from "./screen-contrast"
 import { Checkbox } from "@brainwav/brand-kit/ui/checkbox"
 import { Input } from "@brainwav/brand-kit/ui/input"
 import { Label } from "@brainwav/brand-kit/ui/label"
@@ -9,30 +10,18 @@ import { Toggle } from "@brainwav/brand-kit/ui/toggle"
 const surfaces = [["Page", "--bw-bg"], ["Raised", "--bw-surface"], ["Sunken", "--bw-surface-2"]]
 const inks = [["Headings and text", "--bw-fg"], ["Quiet text", "--bw-muted"], ["Accent", "--bw-accent-text"], ["Focus and links", "--bw-focus"], ["Passed", "--bw-ok"], ["Failed", "--bw-bad"], ["Warning", "--bw-warn"]]
 
-// The browser may answer in rgb() or another colour space, so paint one pixel and read it back.
-function channels(colour: string) {
-  const canvas = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!
-  canvas.fillStyle = colour
-  canvas.fillRect(0, 0, 1, 1)
-  return Array.from(canvas.getImageData(0, 0, 1, 1).data).slice(0, 3)
-}
-export const light = (colour: string) =>
-  channels(colour).map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
-    .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0)
-
 // Measured from what is on screen, so a changed token changes the number.
 function Sample({ ink, surface, theme }: { ink: string; surface: string; theme: number }) {
   const ref = useRef<HTMLTableCellElement>(null)
-  const [ratio, setRatio] = useState<number>()
+  const [ratio, setRatio] = useState<number | null>()
   useEffect(() => {
     const style = getComputedStyle(ref.current!)
-    const [high, low] = [light(style.color), light(style.backgroundColor)].sort((a, b) => b - a)
-    setRatio((high + 0.05) / (low + 0.05))
+    setRatio(measuredRatio(style.color, style.backgroundColor))
   }, [theme])
   return (
     <td ref={ref} style={{ color: `var(${ink})`, background: `var(${surface})` }} className="p-3 text-sm">
       Check a skill before you run it.
-      <span className="block font-mono text-label">{ratio ? `${ratio.toFixed(1)}:1${ratio < 4.5 ? " ✕ too faint" : ""}` : "…"}</span>
+      <span className="block font-mono text-label">{ratio === null ? "Unavailable" : ratio ? `${ratioLabel(ratio)}:1${ratio < 4.5 ? " ✕ too faint" : ""}` : "…"}</span>
     </td>
   )
 }

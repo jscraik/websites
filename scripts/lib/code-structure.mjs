@@ -74,3 +74,43 @@ export function functionSpan(node, source) {
 	const last = source.getLineAndCharacterOfPosition(node.end - 1).line + 1;
 	return { line: first, lines: last - first + 1 };
 }
+
+const caps = { fileLines: MAX_FILE_LINES, functionLines: 15, nesting: 3, complexity: 10 };
+
+function checkFunction(node, source) {
+	const { line, lines } = functionSpan(node, source);
+	const measures = [
+		["function lines", lines, caps.functionLines],
+		["control-flow nesting", controlDepth(node), caps.nesting],
+		["complexity", functionComplexity(node), caps.complexity],
+	];
+	return measures
+		.filter(([, actual, max]) => actual > max)
+		.map(([label, actual, max]) => line + ": " + label + " " + actual + " exceeds " + max);
+}
+
+function checkNodes(source, inspect) {
+	const findings = [];
+	function visit(node) {
+		if (isFunctionLike(node) && node.body) findings.push(...checkFunction(node, source));
+		const dependency = inspect?.(node, source);
+		if (dependency) {
+			const line = source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1;
+			findings.push(line + ": " + dependency);
+		}
+		ts.forEachChild(node, visit);
+	}
+	ts.forEachChild(source, visit);
+	return findings;
+}
+
+export function structureFindings(source, inspect) {
+	const syntax = source.parseDiagnostics.map(
+		(diagnostic) => "TypeScript parser: " + ts.flattenDiagnosticMessageText(diagnostic.messageText, " "),
+	);
+	if (syntax.length > 0) return syntax;
+	const findings = checkNodes(source, inspect);
+	const lines = physicalLines(source.text);
+	if (lines > caps.fileLines) findings.push("file lines " + lines + " exceeds " + caps.fileLines);
+	return findings;
+}

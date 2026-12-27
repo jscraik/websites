@@ -14,6 +14,16 @@ When I’m browsing, give me room to be curious. When I’m working, keep my pla
 
 This brief interprets the [recorded choices](DECISIONS.md). Use the [reference catalogue](README.md#how-much-weight-to-give-a-reference) for evidence and [DESIGN.md](../DESIGN.md) for implementation. The studies below explore possibilities. A saved site alone never changes a brand rule.
 
+### Approved comparison rules
+
+Jamie approved these boundaries on 26 December 2026. The [decision log](DECISIONS.md#chosen) records the choices. [DESIGN.md](../DESIGN.md#how-to-compare-two-designs) sets the dimensions and implementation rules.
+
+**Portfolio opening.** Review the navigation, the opening composition and the first illustrated projects in one view. Cover the brAInwav wordmark. Can someone name Jamie Scott Craik, recognise a project from its picture and say where the link goes? Try 390, 975 and 1440 px at the same scroll position. The studio supplies the visual language. Leave the rest of the homepage and the SkillsProof case study alone until this view works. Neither portrait prototype has been selected.
+
+**Like for like.** Use equal widths for comparable colour cells and the same minimum height for the eleven chapter introductions. Let text grow, especially at 200%. The illustrated index can vary the space it gives each subject. When comparing light with dark, hold both reference samples still and move the Current marker. Switch back again. Live examples should change with the rest of the page.
+
+**Teach the difference.** Say what stayed fixed and name what changed. Pair the preferred example with a weaker one. Give the reason and the failure to avoid. Use one record for the controls, labels and Markdown and JSON copies. A missing value in a pair means that setting does not apply on that side. Keep zero and false intact. A study can compare two treatments without declaring either a permanent choice.
+
 ### What stays open for brainwav.io
 
 **Jamie has not designed brainwav.io yet.** The brand foundations, product names and confirmed link labels can inform experiments. The site structure, navigation hierarchy, page layouts, journeys and final visual treatment remain open. Label every studio screen as a proposal. A working demonstration in this guide never approves a website design.
@@ -66,6 +76,22 @@ Give the reader one thing to notice first and a second detail that helps explain
 
 Use the [interaction studies](#how-it-might-feel-in-the-hand) for repeated actions and the [controlled comparisons](#controlled-comparisons) for unsettled choices.
 
+### What colour and personality can tell us
+
+The orange examples make a useful test. Cover the colour of Penguin’s bird, Etsy’s serif name and The Home Depot’s angled stencil. Their shapes and lettering still distinguish them. A red script and a red target have just as little in common. [Ignyte’s colour article](https://www.ignytebrands.com/the-psychology-of-color-in-branding/) considers shade, context and culture. Treat warmth, distance or confidence as possible readings to ask about. Avoid promising trust from Blue or innovation from Orange.
+
+**Try one release.** Move Orange from the picture to the action, then put it on the picture, heading and action together. Keep the copy, layout and hit area fixed. Ask what someone noticed first, which copy passed and what they would do next. Record those answers before explaining the intention. Repeat in greyscale and in the other theme. Prefer the single action for this task. An orange field can still carry a portrait on a cover. These are design judgements awaiting a reader test.
+
+**Let the behaviour carry the personality.** [Ignyte’s personality article](https://www.ignytebrands.com/the-psychology-of-brand-personality/) connects presentation with conduct. Lead with competence and sincerity. Let the artwork supply surprise. Use the [five existing traits](../BRAND-GUIDE.md#personality) to check one handover.
+
+| Trait | What a reader can do | What would give the wrong impression |
+|---|---|---|
+| Curious | Follow a check back to its source. | A cluster lights up but explains nothing. |
+| Precise | Identify v1.2.0 as the local version. | The caption implies the installed version is known. |
+| Candid | Read both results in a crop or without colour. | A pass hides the untested build, or the untested build looks like a failure. |
+| Patient | Retry a failed copy or renderer without losing focus, the crop or settings. | A failure resets the whole study. |
+| Practical | Compare versions, then test a match or record a mismatch before repeating the check. | “Done” leaves the next person guessing. |
+
 ## What the saves have in common
 
 Two names appear in both saved lists. **Mobbin and Retool** are useful because each has to do two different jobs. A site can spend space introducing one idea. Inside the product, that same space might be better spent showing six more results or keeping the selected item beside its controls.
@@ -75,6 +101,10 @@ That also explains how [Josh Puckett’s project list](https://joshpuckett.me/) 
 ## Images built from the work
 
 **Jamie’s preference.** Jamie likes ASCII art. The [decision log](DECISIONS.md) also records a liking for large solid dots, printed dots and blocks of colour filled with words. Each technique gives the eye something different to discover.
+
+**Art Direction exception.** In the [sample release](../../../apps/brand/src/components/release-evidence.ts), the solid route follows the local source to its passing result. Return to the release before following the dashed route to the untested installed copy. Both results inform the comparison. Print both beside the picture. A cropped, hidden or greyscale picture must leave the same answer. Keep the fine connecting lines and dots quiet during the trace. Proximity never supplies evidence. The sample contains no measured counts.
+
+**Portrait study.** Hold the crop and one print still. Change the other print and check the cap, glasses and chin on the cover and at 48 and 96 px. At a split of 0% or 100%, keep the hidden settings for later and disable their controls. The effective recipe describes the visible print. The [lab settings](../../../apps/brand/src/components/portrait-study.ts) own the exact crop, mask, tone and optional shader values. Compare 72 columns of lettering with 120 on the same image. These are experiments, including the halftone starting point.
 
 **Proposed direction.** Make an image someone can recognise across the room. Give them a reason to move closer. On a cover about checking a release, the first thing they see might be a blue trace with one orange point. Up close, the trace resolves into the names of checks used in that release. If the words could go on any project, choose more specific material.
 
@@ -180,7 +210,7 @@ Use [NewForm’s guidance on visual weight](https://app.newform.community/blog/i
 
 | Recorded rejection | What to do instead |
 |---|---|
-| Branching nodes, generic line drawings and oversized punctuation as illustrations | Start with a project result, a person or a real object. Keep functional icons for actions. |
+| Generic branching diagrams, line drawings and oversized punctuation as illustrations | Start with a project result, a person or a real object. Only the Art Direction evidence study can use the named paths above. |
 | Teal or other colours outside the kit | Borrow the reference’s composition and redraw it in the approved palette. |
 | A dark panel behind colour variants | Judge the colours on their intended surface. |
 | A box cutting words into an illustration | Move the words or fade the drawing within its own outline. |
@@ -750,6 +780,7 @@ Keep the subject, crop, copy, theme and viewport fixed unless one of them is the
 | Composition | Centred or off-centre, then test an edge crop separately | Where the eye lands and what survives on a phone |
 | Surface | Clean, paper, fine grain or coarse grain | Whether the material suits the subject without obscuring it |
 | Motion | Mechanical steps, fluid easing or a spring over the same distance | Whether the change is clear and easy to interrupt |
+| Release | Artwork, action or all three, then repeat in greyscale | What someone saw first, which copy passed and what they would do next |
 | Colour | Monochrome, one accent or a full field | Whether the right detail attracts attention |
 | Particles | Still, orbiting, assembling or dispersing | Whether the subject reads with motion stopped |
 | Project index | A sentence, a crop or a working preview | How easily someone can choose the right project |

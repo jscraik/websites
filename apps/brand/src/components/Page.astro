@@ -106,15 +106,23 @@ const examples = [
         picture.addEventListener("error", settle);
       });
       const root = document.documentElement, theme = document.querySelector(".theme"), sites = document.querySelectorAll(".site button");
-      const tint = () => { document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.querySelector("header")).backgroundColor; };
+      const header = document.querySelector("body > header");
+      const tint = () => { document.querySelector('meta[name="theme-color"]').content = getComputedStyle(header).backgroundColor; };
       tint();
       matchMedia("(prefers-color-scheme: dark)").addEventListener("change", tint);
-      // A table wider than the screen can be reached and scrolled with the keyboard, in Safari too.
       const reach = new ResizeObserver((entries) => entries.forEach(({ target }) => {
+        // Larger type can wrap the sticky header. On phones its first row scrolls away.
+        if (target === header) {
+          const edge = header.offsetHeight + parseFloat(getComputedStyle(header).top);
+          root.style.scrollPaddingTop = (edge - 1) + "px";
+          return;
+        }
+        // A wide table or colour ramp must be reachable by keyboard, in Safari too.
         if (target.scrollWidth > target.clientWidth) target.setAttribute("tabindex", "0");
         else target.removeAttribute("tabindex");
       }));
-      document.querySelectorAll("article table").forEach((table) => reach.observe(table));
+      reach.observe(header);
+      document.querySelectorAll("article table, .colour-page .ramps").forEach((table) => reach.observe(table));
       // Chapter titles are "#" under a "##" chapter number. They look right, but a screen reader would
       // hear a dozen page titles, so announce each one a level below its number.
       document.querySelectorAll("article h2 ~ h1").forEach((title) => title.setAttribute("aria-level", "3"));
@@ -138,6 +146,21 @@ const examples = [
     </script>
   </body>
 </html>
+<style is:global>
+  @media (scripting: none) {
+    html { scroll-padding-top: 0; }
+    body > header { position: static; }
+    body > header :is(.site, .theme) { display: none; }
+  }
+  @media (max-width: 48rem) {
+    /* The 44 px switch and its top inset must scroll away together in the first 52 px. */
+    body > header { padding-top: 8px; }
+    body > header .site { container: site-switch / inline-size; }
+    @container site-switch (max-width: 12rem) {
+      body > header .site button { padding-inline: 4px; }
+    }
+  }
+</style>
 
 <style is:global>
   #toc .chapter-no { flex: none; margin-right: 12px; color: var(--bw-muted); font: var(--bw-text-label) var(--bw-mono); }

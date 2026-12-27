@@ -41,7 +41,7 @@ const groups: { title: string; items: [string, string, (typeof CircleCheck)?][] 
 <style>
   #colour-modes { padding-block: clamp(32px, 4vw, 64px); gap: 24px; }
   .modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .mode { display: grid; gap: 24px; padding: clamp(16px, 2vw, 32px); border: 1px solid color-mix(in srgb, var(--edge) 40%, transparent); }
+  .mode { display: grid; gap: 24px; padding: clamp(16px, 2vw, 32px); border: 1px solid color-mix(in srgb, var(--edge) 40%, transparent); container: specimen / inline-size; }
   .mode-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .mode-title span { display: inline-flex; align-items: center; gap: 8px; font-size: var(--bw-text-label); visibility: hidden; }
   :global([data-theme="light"]) [data-mode="light"] .mode-title span,
@@ -54,4 +54,9 @@ const groups: { title: string; items: [string, string, (typeof CircleCheck)?][] 
   .patch { display: grid; place-items: center; border: 1px solid var(--rule); font: var(--bw-heading-weight) var(--bw-text-h2)/1 var(--bw-heading); }
   @media (max-width: 54rem) { .modes { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 26rem) { .mode ul { gap: 8px; } .mode { padding: 12px; } }
+  @container specimen (max-width: 15rem) {
+    .mode ul { grid-template-columns: minmax(0,1fr); }
+    .mode li { grid-template: auto auto / minmax(0,3rem) minmax(0,1fr); gap: 4px 12px; }
+    .mode .patch { grid-row: 1 / 3; }
+  }
 </style>

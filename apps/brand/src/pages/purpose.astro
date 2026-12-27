@@ -2,6 +2,7 @@
 import { ArrowRight } from "lucide-react";
 import { chapter, pages } from "../guide";
 import Page from "../components/Page.astro";
+import Personality from "../components/Personality";
 import WordBlocks from "../components/WordBlocks.astro";
 import "../components/chapter.css";
 
@@ -17,13 +18,19 @@ const jobs = under("Mission").match(/(recover the thread), (direct the work) and
 const questions = [...body.match(/<p>(.*?)<\/p>/s)![1].matchAll(/[^.?]+\?/g)].map(([question]) => question.trim());
 const looks = [["blue", "ink"], ["ai-orange", "ink"], ["paper", "ink"], ["ink", "paper"], ["blue", "ink"]];
 const principles = [...body.matchAll(/<li><strong>(.*?)\.<\/strong>\s*(.*?)<\/li>/gs)].map(([, principle, means], index) => ({ principle, means, look: looks[index] }));
-const personality = body.match(/<strong>Personality<\/strong>\s*(.*?)\.<\/p>/s)?.[1].split(/,\s*/);
-if (!jobs || questions.length !== 3 || principles.length !== 5 || !personality) throw new Error("The Purpose chapter has changed shape; update this page");
+// Deep links go to the interactive example. Keep the full table in the chapter transcript.
+const [intro, table = "", sources] = body.replace(' id="personality"', "").split(/(<table>.*?<\/table>)/s);
+const columns = [...table.matchAll(/<th>([^<]+)<\/th>/g)].map(([, label]) => label);
+const traits = [...table.matchAll(/<tr>\s*<td>([^<]+)<\/td>\s*<td>([^<]+)<\/td>\s*<td>([^<]+)<\/td>\s*<td>([^<]+)<\/td>\s*<\/tr>/g)]
+  .map(([, name, example, avoid, why]) => ({ name, example, avoid, why }));
+const expected = under("Personality").toLowerCase();
+const listed = traits.map(row => row.name.toLowerCase()).join(", ") + ".";
+if (!jobs || questions.length !== 3 || principles.length !== 5 || columns.length !== 4 || traits.length !== 5 || listed !== expected) throw new Error("The Purpose chapter has changed shape; update this page");
 const actions = [["Resume", jobs[1], "paper", "ink"], ["Direct", jobs[2], "blue", "ink"], ["Verify", jobs[3], "slate", "paper"]];
 const answers = ["0.4.2 passed on this branch.", "Not yet. Only the local copy was run.", "Install 0.4.2, then open one skill."];
 ---
 <Page title="Purpose | brAInwav brand guide" here={pages[name]}>
-  <main id="top" class="ch">
+  <main id="top" class="ch purpose-page">
     <section class="ch-open" aria-labelledby="chapter-title">
       <div class="ch-lead even paint deep">
         <div>
@@ -62,19 +69,63 @@ const answers = ["0.4.2 passed on this branch.", "Not yet. Only the local copy w
       </ul>
     </section>
 
-    <section class="ch-part" aria-labelledby="personality-title">
+    <section id="personality" class="ch-part" aria-labelledby="personality-title">
       <div>
         <h2 id="personality-title">How we come across</h2>
-        <p>Five words to check your work against.</p>
+        <p>Show competence by naming the check. Be candid about what’s still open. See how a few words change a sample handover.</p>
+        <div class="trait-links">
+          <a href="/art-direction/#release-print">Trace the checks</a>
+          <a href="/colour/#colour-emphasis">Try the same release in colour</a>
+          <a href="https://www.ignytebrands.com/the-psychology-of-brand-personality/">Ignyte on brand personality</a>
+        </div>
       </div>
-      <div class="ch-words big"><ul>{personality.map((word) => <li>{word}</li>)}</ul></div>
+      <Personality traits={traits} client:seen />
     </section>
 
     <details class="ch-details">
-      <summary>Show the details: the mission, vision and principles in full</summary>
-      <div class="bw-reading" set:html={body} />
+      <summary>Read the mission, vision, principles and personality examples in full</summary>
+      <div class="bw-reading">
+        <Fragment set:html={intro} />
+        <table class="trait-table" aria-label="Personality examples">
+          <thead><tr>{columns.map(label => <th scope="col">{label}</th>)}</tr></thead>
+          <tbody>{traits.map(({ name, example, avoid, why }) => <tr>
+            <th scope="row">{name}</th>
+            {[example, avoid, why].map((text, i) => <td><span aria-hidden="true">{columns[i + 1]}</span>{text}</td>)}
+          </tr>)}</tbody>
+        </table>
+        <Fragment set:html={sources} />
+      </div>
     </details>
 
     <a class="ch-next paint slate" href={next.href}><span>Next chapter</span><strong>{next.name}<ArrowRight aria-hidden="true" size={40} /></strong></a>
   </main>
 </Page>
+<style is:global>
+  .purpose-page { overflow-wrap: anywhere; }
+  #personality-title { scroll-margin-top: 16px; }
+  .trait-links { display: grid; justify-items: start; margin-top: 16px; }
+  .trait-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .2em; }
+  .persona { min-width: 0; container-type: inline-size; }
+  .persona .lab-choice { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .persona .traits { margin: 16px 0 0; }
+  .persona .traits > div { display: grid; align-items: baseline; grid-template-columns: 1fr; gap: 8px; padding-block: 20px; border-top: 1px solid var(--bw-line); }
+  .persona .traits dt { font: var(--bw-heading-weight) var(--bw-text-h2)/1.1 var(--bw-heading); }
+  .persona dd { margin: 0; }
+  .persona dd span { display: block; margin-top: 8px; color: var(--bw-muted); }
+  .trait-table td span { display: none; }
+  .purpose-page .ch-details { container: transcript / inline-size; }
+  @container transcript (max-width: 40rem) {
+    .trait-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .trait-table tbody, .trait-table tbody tr { display: grid; }
+    .trait-table tbody tr { gap: 12px; padding-block: 20px; border-top: 1px solid var(--bw-line); }
+    .trait-table tbody :is(th,td) { min-width: 0; padding: 0; border: none; }
+    .trait-table tbody th { font: var(--bw-heading-weight) var(--bw-text-h3)/1.2 var(--bw-heading); }
+    .trait-table td span { display: block; font-weight: 600; }
+  }
+  @media (scripting: none) {
+    .persona :is(.lab-choice, [data-slot="accordion"]) { display: none; }
+  }
+  @container (min-width: 30rem) {
+    .persona .traits > div { grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: 20px; }
+  }
+</style>

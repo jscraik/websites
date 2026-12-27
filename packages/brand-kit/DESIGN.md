@@ -237,9 +237,25 @@ Chosen by Jamie on 22 December 2026.
 - Icons are [Lucide](https://lucide.dev), with a text label.
 - One opening heading per page may run up to 88 px. Other headings follow the `type.sizes` above.
 
+### How to compare two designs
+
+Jamie chose these five boundaries on 26 December 2026. See the [decision log](taste/DECISIONS.md#chosen) for scope and the [worked comparisons](taste/DIRECTION.md#approved-comparison-rules) for review questions.
+
+| Decision | Why | Anti-pattern |
+|---|---|---|
+| Review Jamie Scott Craik’s navigation, opening image and illustrated project grid together at 390, 975 and 1440 px. | The first view should identify the maker, the project and the route into it even with the studio mark covered. | A generic developer headline above unrelated artwork, or a studio logo doing all the work. |
+| Only the Art Direction evidence study may trace a network. Each highlighted line must name its source, destination and relationship. | Readers need to distinguish a local result from a missing installed check. | Highlighting neighbours picked by distance, or drawing a line from a pass to an unknown version. |
+| Give all eleven chapter introductions a desktop minimum of 32rem (512 px at the default size). At 48rem and below, use natural height. Equalise comparable swatches. | Readers can compare like items and still enlarge the text. The illustrated index keeps its varied rhythm. | Clipping longer text to fit a fixed box or making every illustrated tile identical. |
+| Hold the light and dark reference specimens fixed when the guide changes theme. Move the Current marker. Let live examples follow the theme. | A stable pair makes the difference visible in either direction. | Recolouring both specimens or freezing the working example. |
+| Give each new teaching comparison a preferred example, a weaker one, a reason and an anti-pattern. Derive the screen, Markdown, JSON and exact changes from one record. | A reader can reproduce the choice and see why it matters. | Hand-copying values into a caption or exporting controls that affect only a hidden print. |
+
+Keep the reason close to the decision. In the Colour study, reserve the strongest orange for the next action. Show both results in words with distinct symbols. In greyscale the Orange and Blue pair has almost no brightness contrast. A reassuring colour alone cannot tell a reader what passed.
+
+Keyboard opening must expose the first action immediately. With reduced motion, show the final height on the first frame. Keep focus on the trigger until the reader moves it. A hidden action can otherwise be skipped by a quick Tab. Keep settings through an error and offer a retry in place.
+
 ### Rejected
 
-- The branching-line node diagram Jamie turned down on 22 December.
+- Generic branching-line diagrams, including the one Jamie turned down on 22 December. The narrow Art Direction exception above covers only named evidence paths. Large punctuation remains out.
 - Roboto Slab and Montserrat, replaced by the fonts above.
 
 ## Proposed
