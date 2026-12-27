@@ -7,9 +7,10 @@ html { --guide-header-edge: 4rem; scroll-padding-top: calc(var(--guide-header-ed
 body { padding-left: 3.5rem; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
 :where(body) > header { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; padding: .5rem 4vw; background: var(--bg); border-bottom: 1px solid var(--line); }
-:where(body) > header a { display: inline-flex; align-items: center; min-height: 44px; color: var(--fg); font-size: var(--bw-text-h3); text-decoration: none; }
-:where(body) > header > span { font-size: var(--bw-text-label); color: var(--body); }
+:where(body) > header a { display: inline-flex; align-items: center; min-height: 44px; color: var(--fg); font-size: var(--bw-text-h3); font-weight: 600; text-decoration: none; }
+:where(body) > header > span { margin-right: auto; font-size: var(--bw-text-label); color: var(--body); }
 .bw-ai { color: var(--bw-ai-orange); }
+@media (prefers-contrast: more) { :where(body) > header .bw-ai { color: var(--bw-accent-text); } }
 .lead .bw-ai, .ch-listings .bw-ai, .ch-details .bw-ai { color: var(--bw-accent-text); }
 :root:not([data-theme="dark"]) .lead h1 .bw-ai { color: var(--bw-orange-800); }
 .rail { position: fixed; inset: 0 auto 0 0; z-index: 3; width: 3.5rem; display: flex; align-items: center; justify-content: center; background: var(--bg); border-right: 1px solid var(--line); }
@@ -55,10 +56,12 @@ body { padding-left: 3.5rem; }
 .t { font-size: var(--bw-text-body); line-height: 1.3; }
 .sp { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; line-height: 1.2; }
 .sp em { font-style: normal; color: var(--accent-ink); }
-.colour .sp { flex-direction: row; align-items: stretch; justify-content: flex-start; }
-.colour i { flex: 1; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12px; font: normal var(--bw-text-label) var(--bw-mono); color: var(--bw-ink); }
-.colour i.dark { color: var(--bw-paper); }
-@container (max-width: 260px) { .colour i { writing-mode: vertical-rl; align-items: center; justify-content: center; padding: 0; } }
+.mosaic :is(.colour, .logo-tile) .t { padding-block-end: 0; }
+.mosaic :is(.colour, .logo-tile) .sp { align-items: center; justify-content: center; overflow: clip; padding-block-end: 3cqb; }
+.icon-proof { position: relative; inline-size: min(64cqi, max(96px, 50cqb), 144px); }
+.icon-proof svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; color: var(--bw-blue-700); }
+.icon-proof :is(path, rect) { vector-effect: non-scaling-stroke; }
+.icon-proof img { position: relative; display: block; width: 100%; height: auto; }
 small { font-size: var(--bw-text-label); }
 /* These tiles show the picture that opens their chapter. */
 .sp > img { display: block; flex: 0 1 auto; width: 100%; min-width: 0; min-height: 0; height: auto; object-fit: contain; }
@@ -77,8 +80,6 @@ small { font-size: var(--bw-text-label); }
 /* Characters this small turn faint, so they are drawn a little thicker in their own colour. */
 .msg-tile img { filter: drop-shadow(0 0 .4px var(--bw-ai-orange)) drop-shadow(0 0 .4px var(--bw-ai-orange)); }
 .log-tile img { filter: drop-shadow(0 0 .4px var(--bw-ink)) drop-shadow(0 0 .4px var(--bw-ink)); }
-.logo-tile .sp { justify-content: center; }
-.logo-tile img { width: min(62cqw, 62cqh); align-self: center; }
 .log-tile .sp { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 16px; }
 .log-tile .sp div { display: grid; gap: .5rem; min-width: 0; font: var(--bw-text-label) / 1.35 var(--bw-mono); }
 .log-tile .sp span { display: grid; grid-template-columns: 1.5ch minmax(0, 1fr); gap: .5ch; text-wrap: balance; }
@@ -166,12 +167,12 @@ td, th { padding: .65rem; border-bottom: 1px solid; text-align: left; min-width:
 .swatches b:nth-child(2) { background: var(--bw-blue); }
 .swatches b:nth-child(3) { background: var(--bw-ai-orange); }
 .swatches b:last-child { background: var(--bw-ink); color: var(--bw-paper); }
-.theme { white-space: nowrap; min-height: 44px; padding: 0 1rem; border: 0; border-radius: var(--bw-radius-control); box-shadow: inset 0 0 0 1px var(--line); background: transparent; color: var(--fg); font: inherit; font-size: var(--bw-text-label); cursor: pointer; }
-.theme span { display: inline-flex; align-items: center; gap: .5rem; }
-.theme .to-light, :root[data-theme="dark"] .theme .to-dark { display: none; }
-:root[data-theme="dark"] .theme .to-light { display: inline-flex; }
-:where(body) > header > span { margin-right: auto; }
-@media (max-width: 48rem) { :where(body) > header { gap: .5rem; } .theme { padding: 0 .65rem; font-size: var(--bw-text-label); } }
+/* Reserve both labels so switching theme leaves the rest of the header still. */
+.theme { display: inline-grid; place-items: center; white-space: nowrap; min-height: 44px; padding: 0 .5rem; border: 0; border-radius: var(--bw-radius-control); background: transparent; color: var(--fg); font: inherit; font-size: var(--bw-text-label); cursor: pointer; }
+.theme span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: .5rem; }
+.theme .to-light, :root[data-theme="dark"] .theme .to-dark { visibility: hidden; }
+:root[data-theme="dark"] .theme .to-light { visibility: visible; }
+@media (max-width: 48rem) { :where(body) > header { gap: .5rem; } }
 .print-tile .back, .print-tile .front { color: var(--bw-ink); }
 .bw-reading { background: var(--bg); color: var(--fg); }
 .bw-reading a { color: var(--fg); }
@@ -235,10 +236,10 @@ button, summary { -webkit-user-select: none; user-select: none; -webkit-touch-ca
 #toc a { padding-inline: .5rem; border-radius: var(--bw-radius-control); }
 #toc a[aria-current] { background: var(--tile); box-shadow: inset 0 0 0 1px var(--body); } /* Weight stays the same, so the words never move. */
 
-/* Colour carries the chapters, after the Dropbox guide: each tile and its opening share one brand colour. */
+/* Each chapter tile uses a field and a legible foreground from the brand palette. */
 .mosaic a.f { --c: var(--bw-deep); --on: var(--bw-paper); }
 .mosaic a.sign-tile { --c: var(--bw-blue); --on: var(--bw-ink); }
-.mosaic a.colour { --c: var(--bw-ink); --on: var(--bw-paper); }
+.mosaic a.colour { --c: var(--bw-paper); --on: var(--bw-ink); }
 .mosaic a.type { --c: var(--bw-ai-orange); --on: var(--bw-ink); }
 .mosaic a.voice-tile { --c: var(--bw-slate); --on: var(--bw-paper); }
 .mosaic a.msg-tile { --c: var(--bw-ink); --on: var(--bw-paper); }
@@ -246,8 +247,19 @@ button, summary { -webkit-user-select: none; user-select: none; -webkit-touch-ca
 .mosaic a.print-tile { --c: var(--bw-ink); --on: var(--bw-paper); }
 .mosaic a.log-tile { --c: var(--bw-ai-orange); --on: var(--bw-ink); }
 .mosaic a.logo-tile { --c: var(--bw-paper); --on: var(--bw-ink); }
+/* The neighbours change when the mosaic reflows. Keep each shared edge distinct. */
+@media (width <= 48rem) {
+  .mosaic a.sign-tile { --c: var(--bw-paper); }
+}
+@media (48rem < width <= 64rem) {
+  .mosaic a.msg-tile { --c: var(--bw-slate); }
+}
+@media (width > 64rem) {
+  .mosaic a.logo-tile { --c: var(--bw-slate); --on: var(--bw-paper); }
+  .icon-proof svg { color: var(--bw-paper); }
+  .mosaic a.log-tile { --c: var(--bw-blue); }
+}
 .mosaic a[class] { background: var(--c); color: var(--on); --line: color-mix(in srgb, currentColor 45%, transparent); }
-.mosaic a.colour { color: var(--fg); }
 .mosaic a.direction-tile {
   --c: var(--bw-paper);
   --on: var(--bw-ink);
@@ -289,32 +301,21 @@ button, summary { -webkit-user-select: none; user-select: none; -webkit-touch-ca
     gap: .25rem;
   }
 }
-.mosaic a.colour:focus-visible { outline-color: var(--on); }
-.colour .t { background: var(--c); color: var(--on); }
 .mosaic a .sp em, .mosaic a .sp > span { color: inherit; }
 .mosaic a .t { font-weight: 600; }
 .print-tile .front { background: var(--bw-paper); }
 .mosaic a .front em { color: var(--bw-ai-orange); }
 .mosaic a:focus-visible { outline-color: currentColor; }
-/* The ink swatch sits on an ink tile, so it needs an edge. */
-.colour i.dark { box-shadow: inset 0 0 0 1px var(--bw-white-55); }
 
 /* Editorial or Technology: the whole guide shown as one site or the other. */
-.site { display: grid; grid-template-columns: 1fr 1fr; padding: 0 2px; border-radius: var(--bw-radius-control); box-shadow: inset 0 0 0 1px var(--line); }
-.site button { position: relative; isolation: isolate; min-height: 44px; padding: 0 .875rem; border: 0; background: transparent; color: var(--fg); font: inherit; font-size: var(--bw-text-label); cursor: pointer; }
-/* The mark sits 4 px inside the frame, so its corners are 8 − 4. The whole 44 px stays pressable. */
-.site button[aria-pressed="true"] { color: var(--bg); }
-.site button[aria-pressed="true"]::before { content: ""; position: absolute; inset: 4px 2px; z-index: -1; border-radius: calc(var(--bw-radius-control) - 4px); background: var(--fg); }
-.theme { display: inline-flex; align-items: center; }
-/* Keep the guide controls quieter than the chapter artwork. */
-body:has(> #top .mosaic) > header :is(.theme, .site) { box-shadow: none; }
-body:has(> #top .mosaic) > header .theme { padding-inline: .5rem; }
-body:has(> #top .mosaic) > header .site button[aria-pressed="true"] { color: var(--fg); }
-body:has(> #top .mosaic) > header .site button[aria-pressed="true"]::before {
-  inset: auto .875rem 4px; height: 2px; background: currentColor;
+.site { display: grid; grid-template-columns: 1fr 1fr; padding: 0 2px; }
+.site button { position: relative; min-height: 44px; padding: 0 .875rem; border: 0; background: transparent; color: var(--fg); font: inherit; font-size: var(--bw-text-label); cursor: pointer; }
+/* The same underline marks the selected view on every guide page. */
+.site button[aria-pressed="true"]::before {
+  content: ""; position: absolute; inset: auto .875rem 4px; border-bottom: 2px solid currentColor;
 }
 @media (hover: hover) and (pointer: fine) {
-  body:has(> #top .mosaic) > header :is(.theme, .site button):hover { background: var(--line); }
+  :where(body) > header :is(.theme, .site button):hover { background: var(--line); }
 }
 @media (prefers-reduced-motion: no-preference) { .site button { transition: scale 150ms var(--bw-ease-out); } .site button:active { scale: .97; } }
 /* On a phone it takes the first row and scrolls away; the row with Contents stays. */
@@ -324,7 +325,7 @@ body:has(> #top .mosaic) > header .site button[aria-pressed="true"]::before {
   .site { order: -1; flex: 1 0 100%; }
 }
 /* On the smallest phones the three controls only fit on one row with less padding. */
-@media (max-width: 22rem) { :where(body) > header { gap: .25rem; } :where(body) > header .contents, .theme { padding: 0 .4rem; } }
+@media (max-width: 22rem) { :where(body) > header { column-gap: .25rem; } :where(body) > header .contents, .theme { padding: 0 .4rem; } }
 
 /* Every section opens in one of the six colours, the same way the chapters do. */
 #foundations { --c: var(--bw-blue); --on: var(--bw-ink); }

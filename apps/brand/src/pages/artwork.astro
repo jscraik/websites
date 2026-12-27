@@ -1,5 +1,8 @@
 ---
 import { getImage } from "astro:assets";
+import charcoalMark from "../../../../public/brand/jsc-charcoal.png";
+import whiteMark from "../../../../public/brand/jsc-off-white.png";
+import tab from "../../../../public/favicon-jsc.png?url";
 import neuronFile from "@brainwav/brand-kit/assets/brainwav-screen.webp";
 import neuron from "@brainwav/brand-kit/assets/brainwav-screen.avif?url";
 import ArtworkHead from "../components/ArtworkHead.astro";
@@ -15,6 +18,8 @@ import Page from "../components/Page.astro";
 import "../components/chapter.css";
 
 const { name, title, next, body } = chapter("Artwork");
+// Read the same personal marks used by the portfolio. Keep the original colours and padding.
+const [charcoal, white] = await Promise.all([charcoalMark, whiteMark].map(src => getImage({ src, width: 512, format: "png" })));
 // The screen copy is saved almost without loss: ordinary compression breaks the dark glow into squares.
 const small = (width: number) => getImage({ src: neuronFile, width: width * 2, format: "webp", quality: 100 });
 const sizes = [
@@ -153,6 +158,27 @@ const choices = [["160 px and wider", "The neuron", "paper"], ["96 to 159 px", "
       <div class="ch-covers" set:html={covers.join("")} />
     </section>
 
+    <section class="ch-part" id="jsc-mark" aria-labelledby="jsc-title">
+      <div>
+        <h2 id="jsc-title">Jamie’s portfolio mark</h2>
+        <p>Lead with Jamie Scott Craik on jscraik.com. Use the joined initials in tight spaces such as the home link or a browser tab. The neuron identifies the br<span class="bw-ai">AI</span>nwav studio.</p>
+      </div>
+      <div class="jsc-specimens">
+        <figure>
+          <img src={charcoal.src} width="512" height="512" loading="lazy" alt="Joined JSC initials in charcoal" />
+          <figcaption>Charcoal on Paper</figcaption>
+        </figure>
+        <figure>
+          <img src={white.src} width="512" height="512" loading="lazy" alt="Joined JSC initials in off-white" />
+          <figcaption>Off-white on Ink</figcaption>
+        </figure>
+        <figure class="jsc-tab">
+          <span><img src={tab} width="16" height="16" loading="lazy" alt="JSC" />Jamie Scott Craik</span>
+          <figcaption>Browser tab · 16 × 16 px</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <details class="ch-details">
       <summary>Show the details: exact sizes, the icon file and the cover rules</summary>
       <div class="bw-reading" set:html={body} />
@@ -161,3 +187,32 @@ const choices = [["160 px and wider", "The neuron", "paper"], ["96 to 159 px", "
     <a class="ch-next paint orange" href={next.href}><span>Next chapter</span><strong>{next.name}<ArrowRight aria-hidden="true" size={40} /></strong></a>
   </main>
 </Page>
+
+<style is:global>
+  #jsc-mark .bw-ai { color: var(--bw-accent-text); }
+  .jsc-specimens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jsc-specimens figure {
+    display: grid;
+    margin: 0;
+    padding: clamp(.75rem, 2vw, 1.5rem);
+    background: var(--bw-paper);
+    color: var(--bw-ink);
+    font-size: var(--bw-text-label);
+    outline: 1px solid var(--bw-outline);
+    outline-offset: -1px;
+  }
+  .jsc-specimens figure:nth-child(2) { background: var(--bw-ink); color: var(--bw-paper); }
+  .jsc-specimens figure > img { place-self: center; inline-size: min(90%, 18rem); block-size: auto; }
+  .jsc-specimens .jsc-tab {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem 1rem;
+    flex-wrap: wrap;
+    background: var(--bw-surface);
+    color: var(--bw-fg);
+  }
+  .jsc-tab span { display: inline-flex; align-items: center; gap: .5rem; }
+  .jsc-tab figcaption { color: var(--bw-muted); font-family: var(--bw-mono); }
+</style>

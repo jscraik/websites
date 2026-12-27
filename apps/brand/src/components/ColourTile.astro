@@ -1,0 +1,42 @@
+---
+import { frontmatter as design } from "@brainwav/brand-kit/design";
+const palette = ["ai-orange", "blue", "paper", "ink"];
+---
+
+<div class="palette-proof">
+  <svg viewBox="0 0 126 126" aria-hidden="true">
+    <defs>
+      <pattern id="plate-orange-dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle fill="var(--bw-ai-orange)" cx="2.5" cy="2.5" r="1.9"/></pattern>
+      <clipPath id="plate-blue"><circle cx="86" cy="40" r="39"/></clipPath>
+      <clipPath id="plate-paper"><circle cx="40" cy="86" r="39"/></clipPath>
+      <pattern id="plate-paper-dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle fill="var(--bw-paper)" cx="2.5" cy="2.5" r="1.6"/></pattern>
+    </defs>
+    <circle cx="86" cy="86" r="39" fill="var(--bw-ink)"/>
+    <circle cx="40" cy="86" r="39" fill="var(--bw-paper)" stroke="var(--bw-ink)"/>
+    <circle cx="40" cy="40" r="39" fill="var(--bw-ai-orange)"/>
+    <circle cx="86" cy="40" r="39" fill="var(--bw-blue)"/>
+    <circle cx="40" cy="40" r="39" fill="url(#plate-orange-dots)" clip-path="url(#plate-blue)"/>
+    <circle cx="40" cy="40" r="39" fill="url(#plate-paper-dots)" clip-path="url(#plate-paper)"/>
+  </svg>
+  <div>
+    {palette.map(token => <span style={`--swatch:var(--bw-${token})`}>{design.colors[token].toUpperCase()}</span>)}
+  </div>
+</div>
+
+<style>
+  .palette-proof {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: min(4cqi, 2rem);
+    inline-size: min(88cqi, 122cqb);
+    block-size: 90%;
+    color: var(--bw-ink);
+    font: 500 clamp(var(--bw-text-label), 7cqi, var(--bw-text-body))/1 var(--bw-mono);
+  }
+  .palette-proof svg { min-inline-size: 0; inline-size: min(100%, 65cqb); max-block-size: 100%; }
+  .palette-proof div { display: grid; gap: clamp(.25rem, 3.5cqb, .875rem); }
+  .palette-proof span { display: flex; align-items: center; gap: .5em; }
+  .palette-proof span::before { content: ""; inline-size: .8em; aspect-ratio: 1; background: var(--swatch); border-radius: 50%; }
+  .palette-proof span:nth-child(3)::before { border: 1px solid var(--bw-ink); }
+</style>
