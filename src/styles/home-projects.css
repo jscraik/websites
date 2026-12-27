@@ -26,7 +26,7 @@ html.light-theme #main-content .home-cube {
   justify-items: start;
   gap: 8px;
 
-  & button { padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; visibility: hidden; }
+  & button { padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; -webkit-user-select: none; user-select: none; visibility: hidden; }
   &[data-ready] button { visibility: visible; }
   &[data-ready] img { opacity: 0; }
   &[data-ready] canvas { opacity: 1; }

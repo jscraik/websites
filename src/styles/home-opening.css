@@ -1,13 +1,12 @@
 /* The home page: calm paper, one text column and one picture column that every
    section shares. Nesting under the main id keeps the older global rules out. */
 html.light-theme #main-content .home-page {
-  --home-gutter: clamp(24px, 5vw, 64px);
   --home-columns: minmax(0, 1fr) minmax(0, 1fr);
   --home-column-gap: clamp(32px, 6vw, 88px);
 
   max-width: 1280px;
   margin: 0 auto;
-  padding: clamp(24px, 3vw, 40px) var(--home-gutter) clamp(72px, 10vw, 136px);
+  padding: clamp(24px, 3vw, 40px) var(--light-gutter) clamp(72px, 10vw, 136px);
   color: var(--light-ink);
   font: 400 1.125rem / 1.5 var(--bds-font-sans);
 
@@ -38,6 +37,7 @@ html.light-theme #main-content .home-opening {
 
 html.light-theme #main-content .home-opening__words {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(24px, 3vw, 36px);
 }
 
@@ -76,6 +76,7 @@ html.light-theme #main-content .main-button {
   font-size: 1rem;
   font-weight: 500;
   text-decoration: none;
+  overflow-wrap: anywhere;
   touch-action: manipulation;
 }
 
