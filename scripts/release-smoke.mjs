@@ -97,7 +97,7 @@ async function checkProject(env) {
     throw new Error("Expected the Pages project to have an assigned pages.dev domain");
   }
   const domain = await pagesResource(env, `/domains/${publicHost}`);
-  const attached = Array.isArray(project.domains) && project.domains.includes(publicHost);
+  const attached = Array.isArray(project.domains) && project.domains.some((host) => host === publicHost);
   if (domain.name !== publicHost || domain.status !== "active" || !attached) {
     throw new Error(`Expected ${publicHost} to be active on this Pages project`);
   }

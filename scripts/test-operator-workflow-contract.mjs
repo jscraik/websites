@@ -526,6 +526,7 @@ check("CircleCI publication reports upload and health failures", () => {
   const publish = config.jobs["publish-pages"].steps.find(
     (step) => step.run?.name === "Publish main artifact to Cloudflare Pages",
   ).run.command;
+  assert.doesNotMatch(publish, /<<</, "CircleCI parses Bash here-strings as unclosed template tags");
   const temporary = mkdtempSync(path.join(tmpdir(), "portfolio-release-contract-"));
   const bin = path.join(temporary, "bin");
   const trace = path.join(temporary, "trace");

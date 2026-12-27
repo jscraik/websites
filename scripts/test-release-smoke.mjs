@@ -130,6 +130,7 @@ test("rejects an invalid project or domain list before reading any HTML", async 
   const fixture = cloudflare(t);
   for (const change of [
     { name: "other" }, { production_branch: "other" }, { domains: ["www.jscraik.com"] },
+    { domains: ["jscraik.com.example", "notjscraik.com"] },
     { subdomain: "other.pages.dev" }, { subdomain: "portfolio.pages.dev.example" },
     { subdomain: ["portfolio.pages.dev"] }, { domains: "sub.jscraik.com" }, { canonical_deployment: null }
   ]) {

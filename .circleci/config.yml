@@ -384,7 +384,7 @@ jobs:
               --branch="release-preview-$commit_hash" \
               --commit-hash="$commit_hash" \
               --commit-message="CircleCI release preview $commit_hash")"
-            preview_url="$(deployment_url preview <<< "$preview_output")"
+            preview_url="$(printf '%s\n' "$preview_output" | deployment_url preview)"
             node scripts/release-smoke.mjs verify "$commit_hash" "$preview_url" 5
             circleci run release plan portfolio-production \
               --environment-name=production \
@@ -409,7 +409,7 @@ jobs:
               --commit-message="CircleCI main publish $commit_hash")"
             release_uploaded=1
             circleci run release update portfolio-production --status=running
-            production_url="$(deployment_url production "$preview_url" <<< "$production_output")"
+            production_url="$(printf '%s\n' "$production_output" | deployment_url production "$preview_url")"
             node scripts/release-smoke.mjs verify-production "$commit_hash" "$production_url" 5
             trap - ERR
 
