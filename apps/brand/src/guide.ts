@@ -13,7 +13,7 @@ export const chapters = getHeadings().filter(({ depth }) => depth === 2).map(({ 
 
 // What the home page says about each chapter.
 const about: Record<string, string> = {
-  Purpose: "What brAInwav is for, and the five principles behind it.",
+  Purpose: "Why Jamie chose the name brAInwav, who the tools help and the five principles behind them.",
   Positioning: "Which products belong, and how to sign each one.",
   Artwork: "The neuron, the name and the ring, and how much room each one needs.",
   Colour: "Six colours, which pairs are easy to read, and every exact value.",
@@ -22,7 +22,7 @@ const about: Record<string, string> = {
   Messaging: "The tagline, the promise behind it, and how to describe a product.",
   Digital: "Websites, social posts and email, and the words to use when you ask for a change.",
   "Print and presentations": "Cards, letters and slides to scale, and how large the artwork can print.",
-  "Art Direction": "Compare two pictures of the same release. Follow the checks and see which copy passed.",
+  "Art Direction": "Follow the checks on a sample release. See why the next step is to compare versions.",
   Handover: "How to finish a piece of work: what changed, what passed and what comes next.",
 };
 
@@ -48,17 +48,19 @@ export function guideHref(heading?: string) {
   return owner ? `${owner.href}#${heading}` : `#${heading}`;
 }
 
-// The finished text around and inside one chapter: before it, its title, what it says, and after it.
+// Split one chapter into its opening, title and body.
 export function chapter(name: string) {
   const at = chapters.findIndex((c) => c.name === name);
   if (at < 0) throw new Error(`The guide has no chapter called ${name}`);
   const start = html.indexOf(`<h2 id="${chapters[at].slug}"`);
   const next = chapters[at + 1];
   const end = next ? html.indexOf(`<h2 id="${next.slug}"`) : html.length;
-  const titleEnd = html.indexOf("</h1>", start) + "</h1>".length;
-  if (start < 0 || end < titleEnd) throw new Error(`Cannot find the start and end of ${name}`);
-  const opening = html.slice(start, titleEnd);
-  return { ...chapters[at], next, before: html.slice(0, start), opening, title: opening.match(/<h1[^>]*>(.*)<\/h1>/s)![1], body: html.slice(titleEnd, end), after: html.slice(end) };
+  if (start < 0 || end <= start) throw new Error(`Cannot find the start and end of ${name}`);
+  const section = html.slice(start, end);
+  const heading = /<h1\b[^>]*>(.*?)<\/h1>/s.exec(section);
+  if (!heading || !heading[1].trim()) throw new Error(`Missing title for the ${name} chapter`);
+  const titleEnd = heading.index + heading[0].length;
+  return { ...chapters[at], next, opening: section.slice(0, titleEnd), title: heading[1], body: section.slice(titleEnd) };
 }
 
 // The core message. The home page shows it for Messaging, because the tagline is already at the top of that page.
@@ -68,10 +70,20 @@ export function promise(body: string) {
   return found[1];
 }
 
+export const wordmark = 'br<span class="bw-ai">AI</span>nwav';
+
 // The home page: the opening of each chapter, and a link to its page.
-export const home = chapters.map(({ name }, index) => {
-  const { before, opening, body } = chapter(name);
-  return { before: index === 0 ? before : "", html: (name === "Messaging" ? opening.replace(/(<h1[^>]*>).*(<\/h1>)/s, (_, open, close) => `${open}<span>${promise(body).replace("AI-assisted", "<span>AI-assisted</span>")}</span>${close}`) : opening), name, href: pages[name], about: about[name] };
+export const taglineId = getHeadings()[0].slug;
+export const home = chapters.map(({ name, href }) => {
+  const { opening, body } = chapter(name);
+  // On the homepage the chapter number is h2. Keep the title and its anchor underneath it.
+  const html = opening.replace(/<h1([^>]*)>(.*)<\/h1>/s, (_, attributes, title) => {
+    const text = name === "Messaging"
+      ? '<span>' + promise(body).replace("AI-assisted", "<span>AI-assisted</span>") + '</span>'
+      : title;
+    return '<h3' + attributes + '>' + text + '</h3>';
+  });
+  return { html, name, href, about: about[name].replaceAll("brAInwav", wordmark) };
 });
 
 // Cuts out a part that DESIGN.md generates, by the comments around it.

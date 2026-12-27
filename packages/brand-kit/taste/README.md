@@ -1,8 +1,8 @@
 # Taste library
 
-Open [style-at-a-glance.png](style-at-a-glance.png) before you design anything, and look at it. It shows Jamie’s taste in one picture: every page of the current brand guide, then the colours and rules.
+Open [style-at-a-glance.png](style-at-a-glance.png) before designing. It records a point in the guide’s history. [Choose the layout for the reader](DIRECTION.md#choose-the-layout-for-the-reader) on each new project.
 
-Jamie’s selections · 67 studies, including five based on exports alone
+Jamie’s selections · 73 studies, including five based on exports alone
 
 **Jamie’s signature.** A calm editorial interface gives one intricate, computationally expressive piece of work room to draw the eye. Start with the [creative brief](DIRECTION.md#my-creative-direction). Check [what Jamie chose and turned down](DECISIONS.md) before carrying a reference into a design.
 
@@ -57,7 +57,7 @@ When a new save challenges an earlier choice, keep both and say where each works
 
 ## How to read the evidence
 
-- **Selection.** Four Mobbin screenshots identify 21 saved sites and four web apps. Mobbin and Retool each appear twice, once for the site and once for the working interface. Jamie also selected two portfolios and the style of two AI for UI pages.
+- **Selection.** Four Mobbin screenshots identify 21 saved sites and four web apps. Mobbin and Retool each appear twice, once for the site and once for the working interface. The original selection included two portfolios and the style of two AI for UI pages. Jamie’s December update brings the [portfolio list](#personal-portfolios) to eight.
 - **AI for UI.** Jamie’s desktop screenshots show how the same visual language works for browsing and reading. The accompanying page text describes the interactions. Exact CSS values, motion and mobile behaviour remain unverified for these pages.
 - **Earlier notes.** The original draft drew on site thumbnails, three search results per app and separate portfolio observations. These preserve details from earlier versions. The matched public Mobbin links in each study may show a different frame.
 - **Direct measurements.** The follow-up examined page structure, computed type and element positions in Safari at 1024px wide for both portfolios and 20 of the 21 sites. These samples cover individual elements at one width. They cannot establish responsive behaviour, timing or how a gesture feels.
@@ -72,7 +72,13 @@ Each study links to its source and offers a possible application. The numbers fo
 | Study | Detail worth revisiting |
 | --- | --- |
 | [01 · Jose Ocando](DIRECTION.md#01--jose-ocando--let-the-visitor-curate-the-view) | Near-white gallery, fine columns and loosely placed images. Search and filters give a second route into the work. |
-| [02 · Josh Puckett](DIRECTION.md#02--josh-puckett--make-a-sentence-do-the-work-of-a-thumbnail) | Grey prose and bright names in one narrow column on near-black. A line of text can identify a project. |
+| [02 · Josh Puckett](DIRECTION.md#02--josh-puckett--make-a-sentence-do-the-work-of-a-thumbnail) | A line of text can identify a project. Contrast brings linked names forward in a narrow column. |
+| [68 · Jhey Tompkins](DIRECTION.md#68--jhey-tompkins) | A large name, a small hand-drawn detail and a route to working experiments. |
+| [69 · Rasmus Andersson](DIRECTION.md#69--rasmus-andersson) | Projects, writing and a personal note share a quiet page. |
+| [70 · Ben Leonard](DIRECTION.md#70--ben-leonard) | Sparse labels and fine rules separate current and previous work. |
+| [71 · Ryo Lu](DIRECTION.md#71--ryo-lu) | A short introduction doubles as a set of links. A playful second route stays optional. |
+| [72 · Justin Jay Wang](DIRECTION.md#72--justin-jay-wang) | A personal introduction leads to current work and a captioned image. |
+| [73 · Raphael Schaad](DIRECTION.md#73--raphael-schaad) | Name and role stay legible alongside a detailed network. |
 
 ### Saved sites
 

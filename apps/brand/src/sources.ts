@@ -14,6 +14,8 @@ const files = [
 
 export const sources = await Promise.all(files.map(async ({ file, id, label, read }) => {
   const html = (await read())
+    // A complete document starts two levels below the page title, under Source files.
+    .replace(/<(\/?)h([1-4])(?=[\s>])/g, (_, slash, depth) => '<' + slash + 'h' + (Number(depth) + 2))
     // Each file's headings get its own prefix, so no two on the page share a name.
     .replace(/ id="([^"]+)"/g, (_, heading) => ` id="${id}--${heading}"`)
     .replace(/<a href="([^"]*)"([^>]*)>([\s\S]*?)<\/a>/g, (link, href, rest, text) => {

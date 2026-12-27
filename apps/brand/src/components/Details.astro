@@ -7,7 +7,7 @@ import { Reach } from "./Decisions";
 ---
 <section id="details" class="mt" aria-labelledby="details-title">
   <div class="show-intro">
-    <h2 id="details-title">Small details</h2>
+    <h1 id="details-title">Small details</h1>
     <p>Try a quick flick, hold a button or move through a list with the arrow keys. Compare how each side responds.</p>
     <nav class="study-links" aria-label="Small details examples">
       <a href="#reach">Fitts’ law</a><a href="#quick-flick">Gestures</a><a href="#steady-numbers">Layout shifts</a>
@@ -17,7 +17,7 @@ import { Reach } from "./Decisions";
   <Reach client:seen />
   <div class="mt-cells">
     <div class="mt-cell">
-      <h3 id="quick-flick">A quick flick closes it</h3>
+      <h2 id="quick-flick">A quick flick closes it</h2>
       <p>Speed counts as well as distance. The right one only counts distance, so it ignores the same quick flick.</p>
       <div class="mt-pair">
         <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage dt-phone"><div class="dt-sheet" data-sheet="speed"><i></i><b>Filters</b><span>Drag me down</span></div></div><small class="mt-note">far enough, or fast enough</small></figure>
@@ -27,7 +27,7 @@ import { Reach } from "./Decisions";
     </div>
 
     <div class="mt-cell">
-      <h3>It lands where you threw it</h3>
+      <h2>It lands where you threw it</h2>
       <p>Throw the box at a corner. It should keep going. The right one falls back to whichever corner is nearest.</p>
       <div class="mt-pair">
         <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage dt-room"><div class="dt-box" data-throw="ahead"></div></div><small class="mt-note">where the throw was heading</small></figure>
@@ -37,7 +37,7 @@ import { Reach } from "./Decisions";
     </div>
 
     <div class="mt-cell">
-      <h3>Holding means again</h3>
+      <h2>Holding means again</h2>
       <p>Hold the plus. It steps once, waits a moment, then keeps going. The right one stops at one.</p>
       <div class="mt-pair">
         {[["mt-do", "Do", true], ["mt-dont", "Don’t", false]].map(([kind, label, repeat]) => (
@@ -49,7 +49,7 @@ import { Reach } from "./Decisions";
     </div>
 
     <div class="mt-cell">
-      <h3 id="steady-numbers">Numbers that stay put</h3>
+      <h2 id="steady-numbers">Numbers that stay put</h2>
       <p>Every digit is the same width, so nothing beside it moves while it counts.</p>
       <div class="mt-pair">
         <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="dt-usage dt-count tabular"><span>Checks run this week</span><p><b data-count>1,204</b> checks</p><dl><dt>Passed</dt><dd>1,187</dd><dt>Failed</dt><dd>17</dd></dl></div></div><small class="mt-note">tabular-nums</small></figure>
@@ -59,7 +59,7 @@ import { Reach } from "./Decisions";
     </div>
 
     <div class="mt-cell">
-      <h3>Save the space first</h3>
+      <h2>Save the space first</h2>
       <p>Hold a picture’s place before it arrives, so the words never jump.</p>
       <div class="mt-pair">
         <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage top"><div class="dt-post held"><i></i><b>Skills SDK</b><span>Read the case study</span></div></div><small class="mt-note">space held from the start</small></figure>
@@ -69,7 +69,7 @@ import { Reach } from "./Decisions";
     </div>
 
     <div class="mt-cell">
-      <h3>Corners that fit</h3>
+      <h2>Corners that fit</h2>
       <p>Inner corner = outer corner minus the gap. On the left, 24 − 12 = 12 px. On the right, both are 24 px.</p>
       <div class="mt-pair">
         <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="dt-corner"><i></i></div></div><small class="mt-note">24 − 12 = 12 px inside</small></figure>
@@ -78,7 +78,7 @@ import { Reach } from "./Decisions";
     </div>
 
     <div class="mt-cell">
-      <h3>Cut the corner to a submenu</h3>
+      <h2>Cut the corner to a submenu</h2>
       <p>Open “Move”, then head straight for Done. You cross other items on the way, and it should stay open.</p>
       <div class="mt-pair">
         {[["mt-do", "Do", true], ["mt-dont", "Don’t", false]].map(([kind, label, safe]) => (
@@ -91,7 +91,7 @@ import { Reach } from "./Decisions";
     </div>
 
     <div class="mt-cell">
-      <h3>A slip doesn’t close it</h3>
+      <h2>A slip doesn’t close it</h2>
       <p>Open it, then select the name by dragging out past the edge of the box. Your half-typed work should survive.</p>
       <div class="mt-pair">
         {[["mt-do", "Do", true], ["mt-dont", "Don’t", false]].map(([kind, label, careful]) => (
@@ -104,7 +104,7 @@ import { Reach } from "./Decisions";
     </div>
 
     <div class="mt-cell">
-      <h3>The list makes room</h3>
+      <h2>The list makes room</h2>
       <p>Drag a task. The others move aside, so you see where it will land. Or pick one and press ↑ or ↓.</p>
       <div class="mt-pair">
         {[["mt-do", "Do", true], ["mt-dont", "Don’t", false]].map(([kind, label, room]) => (
@@ -116,7 +116,7 @@ import { Reach } from "./Decisions";
     </div>
 
     <div class="mt-cell">
-      <h3 id="keyboard-speed">Keys never wait</h3>
+      <h2 id="keyboard-speed">Keys never wait</h2>
       <p>A highlight you move with the keyboard jumps straight there. Easing makes it trail behind your fingers.</p>
       <div class="mt-pair">
         {[["mt-do", "Do", ""], ["mt-dont", "Don’t", "eased"]].map(([kind, label, extra]) => (
@@ -127,7 +127,7 @@ import { Reach } from "./Decisions";
     </div>
 
     <div class="mt-cell">
-      <h3 id="change-direction">Change your mind halfway</h3>
+      <h2 id="change-direction">Change your mind halfway</h2>
       <p>Press again before it finishes. The left one turns round from where it is. The right one jumps to its end point first.</p>
       <div class="dt-picks" role="group" aria-label="Example">
         {[["sheet", "Sheet"], ["order", "Reorder"], ["slides", "Carousel"]].map(([id, name], i) => <Toggle variant="filled" pressed={i === 0} data-scene={id}>{name}</Toggle>)}
@@ -149,7 +149,7 @@ import { Reach } from "./Decisions";
     </div>
 
     <div class="mt-cell">
-      <h3>Same button, same size</h3>
+      <h2>Same button, same size</h2>
       <p>Press Copy. The label changes, but the button and its neighbour stay where they are.</p>
       <div class="mt-pair">
         {[["mt-do", "Do", "keeps"], ["mt-dont", "Don’t", ""]].map(([kind, label, extra]) => (
@@ -159,7 +159,7 @@ import { Reach } from "./Decisions";
     </div>
 
     <div class="mt-cell">
-      <h3>Soft edges, both themes</h3>
+      <h2>Soft edges, both themes</h2>
       <p>A card lifts with a soft shadow, which turns into a thin light ring in dark mode. A hard outline looks drawn on.</p>
       <div class="mt-pair">
         <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="mt-card">Card</div></div><small class="mt-note">soft shadow · ring in dark</small></figure>
@@ -168,7 +168,7 @@ import { Reach } from "./Decisions";
     </div>
 
     <div class="mt-cell">
-      <h3 id="phone-height">Mind the browser bar</h3>
+      <h2 id="phone-height">Mind the browser bar</h2>
       <p>On a phone, size the page to what you can see (<code>100dvh</code>). At <code>100vh</code> the bar covers the button.</p>
       <div class="mt-pair">
         <figure><figcaption class="mt-do">Do</figcaption><div class="mt-stage"><div class="dt-mini fits"><b>Send</b><i>browser bar</i></div></div><small class="mt-note">height: 100dvh</small></figure>
@@ -177,7 +177,7 @@ import { Reach } from "./Decisions";
     </div>
 
     <div class="mt-cell wide">
-      <h3>Draw only what you can see</h3>
+      <h2>Draw only what you can see</h2>
       <p>A sample list of 5,000 checks. Scroll it: only the rows in view exist, so it stays quick. <output class="dt-drawn"></output></p>
       <div class="dt-long" tabindex="0" role="list" aria-label="Sample list of 5,000 checks"><div></div></div>
     </div>
