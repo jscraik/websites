@@ -2,7 +2,7 @@
 
 What Jamie chose, where it applies and what remains open. [DIRECTION.md](DIRECTION.md) explains the thinking. [DESIGN.md](../DESIGN.md) holds the current kit values and rules. Newest first.
 
-Open [style-at-a-glance.png](style-at-a-glance.png) first. It captures an earlier view of the guide. Check the working pages for later changes.
+Open [style-at-a-glance.png](style-at-a-glance.png) first. The sheet shows all 18 guide pages with Technology selected in light mode.
 
 ## Layout scope
 

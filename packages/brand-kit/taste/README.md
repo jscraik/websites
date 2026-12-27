@@ -1,6 +1,6 @@
 # Taste library
 
-Open [style-at-a-glance.png](style-at-a-glance.png) before designing. It records a point in the guide’s history. [Choose the layout for the reader](DIRECTION.md#choose-the-layout-for-the-reader) on each new project.
+Open [style-at-a-glance.png](style-at-a-glance.png) before designing. The sheet shows all 18 guide pages with Technology selected in light mode. [Choose the layout for the reader](DIRECTION.md#choose-the-layout-for-the-reader) on each new project.
 
 Jamie’s selections · 91 studies, including five based on exports alone
 
