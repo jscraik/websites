@@ -1,6 +1,6 @@
 ---
 import { getImage } from "astro:assets";
-import { frontmatter as design } from "@brainwav/brand-kit/design";
+import ColourTile from "../components/ColourTile.astro";
 import { chapters, home, moved, taglineId } from "../guide";
 import Page from "../components/Page.astro";
 import neuron from "@brainwav/brand-kit/assets/brainwav-screen.avif?url";
@@ -26,7 +26,9 @@ import icon from "@brainwav/brand-kit/assets/brainwav-icon.svg?url";
 import openPrint from "@brainwav/brand-kit/assets/opening-print.webp";
 import openHandover from "@brainwav/brand-kit/assets/opening-handover.png?url";
 
-// The tile is about 200px wide, so it gets a small copy of the portrait.
+// These tiles are about 200px wide. Keep the larger originals for the chapter openings.
+const parcelPreview = await getImage({ src: parcel, width: 1200, widths: [480, 768, 1200], format: "webp", quality: 88 });
+const tileParcel = parcelPreview.srcSet.values[0].url;
 const tileVoice = (await getImage({ src: voiceFile, width: 480, format: "webp", quality: 90 })).src;
 
 // Each chapter is introduced in the colour its page opens with.
@@ -39,7 +41,7 @@ const tiles = [
   ["Colour", "bleed colour"],
   ["Type and imagery", "type"],
   ["Voice", "white voice-tile"],
-  ["Artwork", "logo-tile"],
+  ["Artwork", "bleed logo-tile"],
   ["Positioning", "sign-tile"],
   ["Messaging", "soft msg-tile"],
   ["Digital", "w web-tile"],
@@ -83,10 +85,22 @@ const tiles = [
           <div class="sp" aria-hidden="true">
             {name === "Art Direction" && <ReleasePreview tile />}
             {name === "Purpose" && <WordBlocks />}
-            {name === "Colour" && ["ai-orange", "blue", "paper", "ink"].map((name) => <i style={`background:var(--bw-${name})`} class={name === "ink" ? "dark" : ""}>{design.colors[name].toUpperCase()}</i>)}
+            {name === "Colour" && <ColourTile />}
             {name === "Type and imagery" && <><img src={openType} width="1120" height="740" alt="" /><small>Newsreader<br />Geist</small></>}
-            {name === "Artwork" && <img src={icon} width="64" height="64" alt="" />}
-            {name === "Positioning" && <img src={parcel.src} width={parcel.width} height={parcel.height} fetchpriority="low" loading="lazy" alt="" />}
+            {name === "Artwork" && (
+              <div class="icon-proof">
+                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor">
+                  <path opacity=".2" d="M-120 16H184 M-120 48H184 M16 -24V88 M48 -24V88 M-24 -24L88 88 M88 -24L-24 88" />
+                  <path opacity=".4" d="M-120 0H184 M-120 32H184 M-120 64H184 M0 -24V88 M32 -24V88 M64 -24V88" />
+                  {/* The dashed line marks one sixteenth of the icon width on each side. */}
+                  <rect x="-4" y="-4" width="72" height="72" stroke-dasharray="3 3" opacity=".65" />
+                  <path d="M-7 -4h6m-3 -3v6 M65 -4h6m-3 -3v6 M-7 68h6m-3 -3v6 M65 68h6m-3 -3v6" />
+                </svg>
+                <img src={icon} width="96" height="96" alt="" />
+              </div>
+            )}
+            {name === "Positioning" && <img src={tileParcel} data-fallback-src={parcel.src}
+              width={parcel.width} height={parcel.height} loading="lazy" alt="Skills SDK" />}
             {name === "Messaging" && <img src={openMessaging} width="1152" height="864" alt="" />}
             {name === "Digital" && <DigitalTile />}
             {name === "Print and presentations" && <><div class="back">Build with AI.<br />Know what worked.</div><div class="front"><b>br<em>AI</em>nwav</b>Jamie Scott Craik</div></>}
@@ -108,7 +122,9 @@ const tiles = [
             <div class="picture" aria-hidden={["Voice", "Purpose", "Art Direction"].includes(name) ? undefined : "true"}>
               {name === "Art Direction" && <ReleasePreview />}
               {name === "Purpose" && <PurposeExample />}
-              {name === "Positioning" && <img src={parcel.src} width={parcel.width} height={parcel.height} style={`--shape:${parcel.width / parcel.height}`} loading="lazy" alt="" />}
+              {name === "Positioning" && <img src={parcelPreview.src} srcset={parcelPreview.srcSet.attribute}
+                sizes="auto, (max-width: 48rem) 92vw, min(46vw, 37rem)" data-fallback-src={parcel.src}
+                width={parcel.width} height={parcel.height} style={`--shape:${parcel.width / parcel.height}`} loading="lazy" alt="Skills SDK" />}
               {name === "Artwork" && <img src={neuron} width="1024" height="1024" style={`--shape:${1024 / 1024}`} loading="lazy" alt="" />}
               {name === "Colour" && <DotRing />}
               {name === "Type and imagery" && <img src={openType} width="1120" height="740" style={`--shape:${1120 / 740}`} loading="lazy" alt="" />}

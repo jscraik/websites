@@ -2,9 +2,11 @@
 
 Open [style-at-a-glance.png](style-at-a-glance.png) before designing. It records a point in the guide’s history. [Choose the layout for the reader](DIRECTION.md#choose-the-layout-for-the-reader) on each new project.
 
-Jamie’s selections · 73 studies, including five based on exports alone
+Jamie’s selections · 91 studies, including five based on exports alone
 
-**Jamie’s signature.** A calm editorial interface gives one intricate, computationally expressive piece of work room to draw the eye. Start with the [creative brief](DIRECTION.md#my-creative-direction). Check [what Jamie chose and turned down](DECISIONS.md) before carrying a reference into a design.
+**Starting a project?** Point the agent at [Jamie’s design system](../DESIGN.md#how-agents-use-the-design-system). Copy the [project checklist](PROJECT-BRIEF.md) into the project. Check [what sets the direction](../DESIGN.md#what-carries-across-projects) for private, paid and university work. See how [one search form](DIRECTION.md#one-component-three-projects) can serve three different audiences.
+
+**Start with the subject.** Jamie likes a calm editorial page with an intricate object and can also enjoy a story that fills the screen. Read the [creative brief](DIRECTION.md#my-creative-direction), [recent examples](#portfolio-studies) and [what Jamie chose and turned down](DECISIONS.md) before carrying a detail into a design.
 
 Jamie likes ASCII art, large dots, printed halftones and pictures built from words. See [Images built from the work](DIRECTION.md#images-built-from-the-work) for proposed uses and the limits on where to use them.
 
@@ -12,13 +14,13 @@ Use this catalogue to find a reference and check what the evidence supports. [DI
 
 ## What Jamie has chosen
 
-The design document is a draft. Its **Decided** section records these choices.
+These are the current brand choices. [New concepts for either site](../DESIGN.md#comparing-new-concepts) can explore different typefaces, palettes and layouts. The guide’s Mosaic grid belongs to the guide.
 
 | Context | Direction | Type |
 | --- | --- | --- |
 | jscraik.com | Light editorial portfolio and career story, restrained and personal | Newsreader 400 for headings |
 | brainwav.io | Technical studio and business, with more colour, play and interaction | Newsreader 650 for headings |
-| Both | Square blocks and grids, 8px control corners, labelled Lucide icons | Geist for text, navigation, controls and dense lists. Geist Mono for code, commands, versions and status |
+| Shared kit | Square blocks, 8px control corners, labelled Lucide icons | Geist for text, navigation, controls and dense lists. Geist Mono for code, commands, versions and status |
 
 One opening heading may reach 88px. The much larger examples below illustrate proportion. Roboto Slab and Montserrat have been retired. Jamie also rejected the branching node diagram. FLORA remains useful for studying how to explain a process with actual inputs and outputs.
 
@@ -26,7 +28,13 @@ One opening heading may reach 88px. The much larger examples below illustrate pr
 
 ## How to add a reference
 
-Save the link or still as it arrives. Preserve a page ID when it identifies a particular version. A favourite can be useful for one detail even when the rest belongs to a different brand.
+1. **Identify the source.** Add the next study number, title and date here. Keep a page ID where it identifies the version. For a private picture or recording use a short description or filename and the relevant frame or time. Keep private files and local paths out of the repository.
+2. **Describe the detail.** In [DIRECTION.md](DIRECTION.md#what-jamie-picked-and-why), say what stays put, what changes and what the reader can discover. For a still, describe composition, type, colour or material. For a clip, give approximate offsets. On a site, name the action actually tried. Flag any missing media.
+3. **Offer multiple choices.** Ask what Jamie would keep, such as the colour shift, curved strip or pace. Include the combination and a comparison-only option. Ask what to avoid, why and where it applies if that would change the advice. A missing answer stays open.
+4. **Record the answer.** Keep Jamie’s wording beside the observation. Link a confirmed choice or rejection from [DECISIONS.md](DECISIONS.md). A detail left unselected is still open. Promote a change to [DESIGN.md](../DESIGN.md) only when Jamie approves that rule and its scope. Update the study count and check the links.
+<!-- 2026-12-27: “give me multi choice questions” -->
+
+For example, the still in study 37 supports the following distinctions.
 
 | Record | Example from the butterfly still, study 37 |
 |---|---|
@@ -36,7 +44,7 @@ Save the link or still as it arrives. Preserve a page ID when it identifies a pa
 | Technique | A modular grid next to a photographic halftone. |
 | Relationship | Like the word portrait in study 38, the image changes as you move closer. Here the two treatments also meet at a seam. |
 | Application | Compare two renderings of the same project on a cover. Hold the silhouette steady. |
-| Boundary | Leave the borrowed palette and butterfly behind. Use original material and the kit colours. |
+| Boundary | Use an original subject. Use kit colours for a branded cover. A new concept can explore other colours. |
 
 ### How much weight to give a reference
 
@@ -45,7 +53,7 @@ Classify the *detail* worth keeping. The same image can support several judgemen
 | Class | How to use it |
 |---|---|
 | Signature | A distinctive combination Jamie has confirmed, such as calm typography beside complex imagery. |
-| Foundation | A settled default such as the Newsreader and Geist pairing. Check the [kit](../DESIGN.md) for implementation. |
+| Foundation | A choice for the current brand such as the Newsreader and Geist pairing. Check the [kit](../DESIGN.md) for implementation. |
 | Influence | Borrow a specific decision, such as the crop in study 39. Leave the rest open. |
 | Experiment | Compare an idea against the current choice on the same content. |
 | Rejected | Record the context and the alternative Jamie chose in [DECISIONS.md](DECISIONS.md). |
@@ -229,6 +237,31 @@ Use the recording to describe what a reader sees. Attribute measurements to the 
 | Study | Recording | What to look for |
 |---|---|---|
 | [67 · Telescope Studio](DIRECTION.md#67--telescope-studio) | 15:54:37 | At 00:09, the blue outline on the map matches the highlighted group in the index. The explanation stays in place. |
+
+### Portfolio studies
+
+Jamie supplied these references on 27 December 2026. Follow a study number to see what Jamie chose. The first recording and the article show different pages of the same site. The second recording shows movement missing from the live view of Sarah Oh’s work.
+
+| Study | Where to look |
+| --- | --- |
+| [74 · The portfolio ribbon](DIRECTION.md#74--the-portfolio-ribbon) | Watch the wordmark at 00:04, 00:10 and 00:15 in Jamie’s 09:30:08 recording of [portfolios.here](https://portfolios.here/). |
+| [75 · The CD case](DIRECTION.md#75--the-cd-case) | Read the print on the disc in [Developer Portfolio Examples](https://portfolios.here/guides/developer-portfolio-examples). |
+| [76 · jojowawa](DIRECTION.md#76--jojowawa) | Look inside the two o’s in [jojowawa](https://jojowawa.app/). |
+| [77 · Sean Chin](DIRECTION.md#77--sean-chin) | Read [Sean’s introduction](https://seanch.in/) before and after hovering over Figma. |
+| [78 · YASLY](DIRECTION.md#78--yasly) | Follow View Work on [Danny Jones’s site](https://yasly.com/) and compare the pace. |
+| [79 · Nived](DIRECTION.md#79--nived) | Open Photography over [Nived’s portrait](https://nivedhere.framer.website/). |
+| [80 · Shailesh Singh](DIRECTION.md#80--shailesh-singh) | Follow [Shailesh’s shelf](https://www.shaileshportfolio.in/) into the room and out to the sky. |
+| [81 · Matt Modrowski](DIRECTION.md#81--matt-modrowski) | Compare [Matt’s introduction](https://mattmodrowski.com/) with the first project. |
+| [82 · Sarah Oh](DIRECTION.md#82--sarah-oh) | In Jamie’s 09:56:23 recording of [Work](https://sarahoh.info/) and the [archive](https://sarahoh.info/misc), compare the opening collage, butterfly at 00:43 and loops at 00:50. |
+| [83 · Shirley Wang](DIRECTION.md#83--shirley-wang) | Scroll [Shirley’s projects](https://shirley-wang.com/) and watch the biography. |
+| [84 · Ding](DIRECTION.md#84--ding) | Compare the map and activity tiles on [Ding’s dashboard](https://ding.one/). |
+| [85 · Elvin Hu](DIRECTION.md#85--elvin-hu) | Compare the small Ito preview on [Elvin’s page](https://elvinhu.com/) with the full project. |
+| [86 · Engineering directory](DIRECTION.md#86--engineering-directory) | Move between names in the [developer directory](https://portfolios.here/in/engineering) and watch the preview. |
+| [87 · Seyi](DIRECTION.md#87--seyi) | Scroll past [Seyi’s opening](https://www.seyi.dev/) and move between the large project titles. |
+| [88 · Naresh Khatri](DIRECTION.md#88--naresh-khatri) | In Jamie’s 10:07:13 recording compare the keys at 00:02, the introduction at 00:23 and the overlap at 00:33. |
+| [89 · Will Newton](DIRECTION.md#89--will-newton) | Follow the change from the opening to the gallery and the hidden circle at 00:17–00:20 in Jamie’s 10:08:24 recording. |
+| [90 · Work Louder](DIRECTION.md#90--work-louder) | Compare the hardware against sky, silver and black on [Work Louder](https://www.worklouder.cc/). Switch between Agent and Creator on the [Creator Micro](https://www.worklouder.cc/creator-micro-2) and watch the same six keys. |
+| [91 · Codex Micro](DIRECTION.md#91--codex-micro) | Compare Jamie’s front view with [the controller](https://openai.com/supply/co-lab/work-louder/) and [Work Louder’s walkthrough](https://www.youtube.com/watch?v=3-2OH6ReiPM). Watch the lights at 00:28, the dial at 01:50 and the joystick at 02:02. Keep the compact layout and interactions. Compare the case details and symbols separately. |
 
 ## Typography evidence
 

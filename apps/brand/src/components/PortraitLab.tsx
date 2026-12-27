@@ -121,7 +121,7 @@ function usePrinter(refs: Surfaces, study: Study) {
 }
 
 function Dial({ label, value, min, max, step, unit, set, disabled }: DialProps) {
-  return <div className="portrait-dial">
+  return <div className="study-dial">
     <div><strong>{label}</strong><span>{value}{unit}</span></div>
     <Slider disabled={disabled} min={min} max={max} step={step} value={[value]} aria-label={label}
       aria-valuetext={value + unit} onValueChange={([next]) => set(next)} />

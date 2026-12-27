@@ -3,7 +3,7 @@
 const { sin, cos, exp, abs, max, min, PI } = Math
 type Point = [number, number, number]
 type Shape = (u: number, v: number) => Point
-type Mesh = { points: Float32Array; stride: number }
+type Mesh = { points: Float32Array; projected: Float32Array; stride: number }
 type ImagePlane = { depth: Float32Array; back: Float32Array; width: number }
 export const brain = { meridians: 256, parallels: 96, foldDepth: .062 }
 const bump = (t: number) => exp(-t * t)
@@ -31,8 +31,9 @@ function hemisphere(side: number): Shape {
 
 function cerebellum(u: number, v: number): Point {
   const a = cos(u) * cos(v), b = sin(u) * cos(v), c = sin(v)
-  const rib = .977 + .022 * cos(35 * b - 1.9 * a - 5 * c * c + 1.4 * sin(3 * a + 2 * b))
-  return [.47 + .362 * a * rib, .45 + .241 * b * rib - .029 * a, .51 * c * rib]
+  const crease = bump(c / .18)
+  const rib = .976 + .023 * cos(36 * b - 2 * a - 5 * c * c + 1.4 * sin(3 * a + 2 * b) + 1.8 * crease)
+  return [.47 + .362 * a * rib, .438 + .221 * b * rib - .029 * a - .05 * crease, .51 * c * rib]
 }
 
 function stem(u: number, v: number): Point {
@@ -50,7 +51,7 @@ function mesh(shape: Shape, around: number, rows: number): Mesh {
       points.set(shape(i * PI * 2 / around, v), j * stride + 3 * i)
     }
   }
-  return { points, stride }
+  return { points, stride, projected: new Float32Array(points.length) }
 }
 
 let solids: Mesh[] | undefined
@@ -87,8 +88,7 @@ function span({ depth, back }: ImagePlane, offset: number, x: number, end: numbe
 }
 
 function draw(plane: ImagePlane, mesh: Mesh, rotation: number, scale: number) {
-  const { points, stride } = mesh
-  const p = new Float32Array(points.length)
+  const { points, stride, projected: p } = mesh
   const c = cos(rotation), s = sin(rotation)
   for (let i = 0; i < points.length; i += 3) {
     p[i] = plane.width / 2 + scale * (points[i] * c - points[i + 2] * s)
@@ -109,12 +109,23 @@ function slope(depth: Float32Array, i: number, step: number) {
 
 function shade(depth: Float32Array, i: number, width: number, scale: number) {
   const dx = slope(depth, i, 1), dy = slope(depth, i, width)
-  const light = (.63 + .47 * dx + .66 * dy) / Math.sqrt(1 + dx * dx + dy * dy)
+  const length = Math.sqrt(1 + dx * dx + dy * dy)
+  const light = (.63 + .47 * dx + .66 * dy) / length
+  // Reflected light keeps the underside legible where it meets the stem.
+  const bounce = .32 * max(0, -dy) / length
   const r = Math.round(scale * .045)
   const over = max(0, depth[i - r] - depth[i], depth[i - width * r] - depth[i])
   const shadow = 1 / (1 + .64 * over / r)
   const fill = .145 + .165 * (depth[i] / scale)
-  return .04 + 1.72 * (fill + .78 * max(0, light)) * shadow
+  return .04 + bounce + 1.72 * (fill + .78 * max(0, light)) * shadow
+}
+
+function lightSurface(face: Float32Array, width: number, scale: number) {
+  const tones = new Float32Array(face.length)
+  for (let i = 0; i < face.length; i++) {
+    if (Number.isFinite(face[i])) tones[i] = shade(face, i, width, scale)
+  }
+  return tones
 }
 
 export function brainSurface(angle: number, width: number) {
@@ -122,6 +133,5 @@ export function brainSurface(angle: number, width: number) {
   const depth = new Float32Array(width * scale * 2).fill(-Infinity)
   const back = depth.slice()
   for (const part of sculpture()) draw({ depth, back, width }, part, (angle % 360) * PI / 180, scale)
-  const lit = (face: Float32Array) => face.map((z, i) => Number.isFinite(z) ? shade(face, i, width, scale) : 0)
-  return { tones: lit(depth), reverse: lit(back), depth }
+  return { tones: lightSurface(depth, width, scale), reverse: lightSurface(back, width, scale), depth }
 }
