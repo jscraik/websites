@@ -1,0 +1,72 @@
+/* The final bar is the 65th character. The source parcel has its own contact shadow. */
+.parcel-cover,.parcel-stage{
+ background-color:#e8e5db;
+ background-image:radial-gradient(ellipse at 24% 12%,#fff9,transparent 80%),radial-gradient(#42332220 .65px,transparent .75px);
+ background-size:auto,6px 6px;color:#171613
+}
+.work-art.art-parcel .box-shot{position:absolute;left:-3%;top:7%;width:76%;height:87%;max-height:none;object-fit:contain}
+.slip{position:absolute;display:grid;align-content:space-between;top:14%;left:62%;width:29%;height:72%;padding:2.8cqw;transform:rotate(8deg);border-radius:.45cqw;
+ box-shadow:0 .2cqw .4cqw #3e2c1626,0 2.4cqw 2.6cqw -.75cqw #43321750,inset 0 0 0 .14cqw #0001;background:linear-gradient(142deg,#fffefa 48%,#f7f5ea);font:580 2.9cqw/1.1 Mono,monospace;transition:transform 220ms cubic-bezier(.15,.75,.23,1)}
+.slip-file{border-bottom:.25cqw solid;padding-bottom:1.35cqw}
+.slip-no{font:600 9.4cqw/1 Geist,sans-serif;letter-spacing:-.065em;font-variant-numeric:tabular-nums}
+.slip-no span{font:500 4.4cqw/1 Mono,monospace;letter-spacing:-.06em}
+.parcel-stamp{color:#ac340f;display:inline-block;justify-self:start;transform:rotate(-5deg);border:.11em solid currentColor;border-radius:.16em;padding:.23em .44em;text-transform:uppercase;font:710 2.72cqw/1 Mono,monospace;letter-spacing:.03em}
+.slip svg{width:100%;height:5.6cqw}
+.sample-parcel{--ring:#005f99}
+.parcel-stage{display:grid;grid-template-columns: .89fr 1.11fr;align-items:center;gap:4.7cqw;position:relative;padding:4.3cqw 4.8cqw 4.3cqw 4.4cqw}
+.parcel-copy{min-width:0}
+.parcel-stage .box-shot{display:block;width:122%;height:auto;margin:-6% 0 0 -12%}
+.parcel-stage h3 span{grid-area:1/1}
+.parcel-stage h3 span[aria-hidden]{visibility:hidden}
+.parcel-stage h3{display:grid;font:530 clamp(30px,5cqw,43px)/1.01 News,Georgia,serif;letter-spacing:-.045em;text-wrap:balance}
+.parcel-stage .parcel-copy p{font:440 clamp(16px,2.1cqw,19px)/1.45 Geist,sans-serif;max-width:35ch;margin:.7em 0 0;color:#454239;letter-spacing:-.018em}
+.parcel-label{position:relative;min-width:0;background:linear-gradient(150deg,#fffefa,#fffffe 60%,#f9f8f1);font:500 clamp(14px,1.93cqw,16px)/1.45 Mono,monospace;padding:clamp(18px,3.4cqw,32px);
+ box-shadow:0 1px 3px #3e2c1626,0 2cqw 2.2cqw -1.25cqw #43321730;color:#171613;border-radius:3px}
+.parcel-label:after{content:"";position:absolute;inset:100% 0 auto;height:5px;background:linear-gradient(135deg,#faf9f4 50%,transparent 50%) 0 0 /10px 100%,linear-gradient(225deg,#faf9f4 50%,transparent 50%) 0 0 /10px 100%}
+.parcel-file,.parcel-result,.parcel-size,.parcel-actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.parcel-file{border-bottom:2px solid;margin-bottom:16px;padding-bottom:12px}
+.parcel-file strong{font-size:1.22em;font-weight:660;letter-spacing:-.04em}
+.parcel-file span{font:530 14px/1.2 Geist,sans-serif;color:#514c45}
+.parcel-label label{margin-bottom:8px}
+.parcel-label textarea{resize:vertical;overflow-wrap:anywhere;min-height:7.75em}
+.parcel-size{margin:15px 0;white-space:nowrap;font-weight:530}
+.parcel-size b{font-size:1.15em;color:#ae370f}
+.parcel-bars{flex:auto;min-width:0}
+.parcel-bars svg{width:100%;height:25px;display:block}
+.parcel-result{min-height:79px;justify-content:start;border-top:1px dashed #7a776c}
+.parcel-label .parcel-stamp{font-size:clamp(15px,2.2cqw,20px)}
+.parcel-status{font:480 clamp(14px,1.92cqw,17px)/1.3 Geist,sans-serif;letter-spacing:-.016em;text-wrap:balance}
+[data-status=pass] :is(.parcel-stamp,.parcel-size b){color:#12643b}
+.parcel-actions{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:8px;font:500 1rem/1.3 var(--bw-sans)}
+.parcel-actions .control-mount{display:grid;min-width:0}
+.parcel-actions [data-undo]{min-width:74px}
+.parcel-label .parcel-stamp{animation:parcel-ink .19s cubic-bezier(.22,.85,.23,1)}
+[data-status=pass] .parcel-label .parcel-stamp{animation-name:parcel-accepted}
+.sample .parcel-explain{font:410 15px/1.45 Geist,sans-serif;letter-spacing:-.015em;margin-top:12px;color:var(--ink)}
+@keyframes parcel-ink{from{opacity:.45;transform:scale(1.15) rotate(-9deg)}}
+@keyframes parcel-accepted{from{opacity:.45;transform:scale(1.15) rotate(-2deg)}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ body:not([data-motion=still]) .art-parcel:hover .slip{transform:translate(1.6cqw,-2.2cqw) rotate(4deg)}
+}
+@container (max-width:660px){
+ .parcel-stage{grid-template-columns:100%;justify-items:center;gap:18px;padding:clamp(16px,4.8cqw,27px) clamp(12px,4.3cqw,24px) 25px}
+ .parcel-copy{display:grid;grid-template-columns:minmax(0,29%) 1fr;align-items:center;column-gap:11px;width:min(100%,475px)}
+ .parcel-copy .box-shot{grid-row:1/3;width:120%;margin:0 0 0 -12%}
+ .parcel-copy h3{font-size:clamp(23px,6cqw,30px)}
+ .parcel-stage .parcel-copy p{margin-top:5px;font-size:15px;line-height:1.32;max-width:40ch}
+ .parcel-label{width:min(100%,475px);padding:17px}
+ .parcel-file{padding-bottom:8px;margin-bottom:11px}
+ .parcel-size{margin:12px 0}
+ .parcel-result{min-height:68px}
+}
+@container (max-width:385px){
+ .parcel-copy{grid-template-columns:29% 1fr;column-gap:12px;row-gap:4px}
+ .parcel-stage .parcel-copy p{grid-column:1/-1}
+ .parcel-copy .box-shot{grid-row:auto}
+ .parcel-label textarea{min-height:8.25em}
+ .parcel-actions{font-size:15px}
+ .parcel-label{padding:14px}
+ .parcel-label .parcel-stamp{font-size:14px}
+ .parcel-result{gap:9px}
+ .parcel-size{gap:8px}
+}

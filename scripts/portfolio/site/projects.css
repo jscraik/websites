@@ -1,0 +1,42 @@
+/* The same frame as the Brand guide. Each piece owns what is inside it. */
+.example{min-width:0;display:flex;flex-direction:column}
+.example .summary{display:flex;flex:auto;flex-direction:column;align-items:start}
+.project-links{display:flex;gap:0 clamp(14px,2vw,27px);flex-wrap:wrap;margin-top:auto;align-items:center}
+.project-links .link{display:inline-flex;align-items:center;gap:.25em}
+.project-links a.link{color:var(--subtext);font-weight:435}
+.project-links a.link:focus-visible{color:var(--tint)}
+@media(hover:hover) and (pointer:fine){.project-links a.link:hover{color:var(--tint)}}
+.work-art:not(.art-cube){display:block;position:relative;overflow:hidden;isolation:isolate;color-scheme:light;container-type:inline-size}
+.work-art:not(.art-cube)>span{position:absolute;inset:0;display:block;text-align:left;pointer-events:none}
+#panel[data-example]{width:min(94vw,894px);max-height:94svh;padding:0 clamp(18px,3.5vw,34px) 28px;scroll-padding-top:86px;scroll-padding-bottom:18px;border-radius:10px}
+#panel[data-example] #panel-type{display:none}
+#panel[data-example] #panel-heading{z-index:6;padding:15px 0;border:0;gap:clamp(12px,2.4vw,27px)}
+#panel[data-example] #panel-title{font-size:clamp(27px,3.25vw,35px);margin:0 auto 0 0;letter-spacing:-.052em;line-height:1.12}
+.case-link .link{font-size:16px;white-space:nowrap}
+.sample{container-type:inline-size;isolation:isolate;position:relative;color-scheme:only light;line-height:1.35;letter-spacing:-.018em}
+.sample p,.sample h3{color:inherit;font:inherit;letter-spacing:inherit;margin:0;max-width:none}
+.sample [hidden]{display:none!important}
+.sample-notes{padding-top:19px;margin-top:22px;border-top:1px solid var(--rule)}
+#panel .sample-notes h3{margin:0}
+#panel .sample-notes p{max-width:68ch;margin:.45em 0}
+#panel .sample-notes+.links{margin-top:13px}
+@media(max-width:650px){
+ #panel[data-example]{padding:0 12px 20px;max-height:95svh;width:96vw;scroll-padding-top:66px}
+ #panel[data-example] #panel-heading{padding:9px 0;gap:12px}
+ #panel[data-example] #panel-title{font-size:clamp(21px,5.7vw,28px)}
+ .case-link .link{font-size:14px;gap:2px}
+ .sample-notes{margin-top:15px;padding-top:15px}
+ #panel .sample-notes p{font-size:16px}
+}
+@media(max-width:365px){
+ .project-links{gap:0 11px}
+ .project-links .link{font-size:13px}
+ #panel[data-example] #panel-heading{gap:7px}
+ .case-link .link{font-size:13px}
+}
+body[data-motion=still] :is(.sample,.work-art) *{transition:none!important;animation:none!important}
+
+@media(prefers-reduced-motion:reduce){
+ .sample *,.work-art *{transition:none!important;animation:none!important}
+
+}

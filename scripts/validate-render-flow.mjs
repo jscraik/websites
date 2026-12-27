@@ -114,10 +114,8 @@ function measureRoute() {
     const body = document.body;
     const doc = document.documentElement;
     const main = document.querySelector("main");
-    const shellHeader = body.classList.contains("skillsbar-demo")
-      ? document.querySelector("header.demo-nav")
-      : document.querySelector("header.site-header, header.block-header");
-    const shellFooter = document.querySelector("footer.site-footer, footer.block-footer");
+    const shellHeader = document.querySelector('header[data-slot="site-header"]');
+    const shellFooter = document.querySelector('footer[data-slot="site-footer"]');
     const linksAndButtons = [...document.querySelectorAll("a, button")].map((element) => {
       const rect = element.getBoundingClientRect();
       return {
@@ -127,7 +125,10 @@ function measureRoute() {
         height: rect.height
       };
     });
-    const images = [...document.images].map((image) => {
+    // Enhanced case studies replace the no-script still with a live example.
+    const images = [...document.images].filter((image) =>
+      !image.closest("body.enhanced .static-sample")
+    ).map((image) => {
       const rect = image.getBoundingClientRect();
       return { src: image.currentSrc || image.src, width: rect.width, height: rect.height, complete: image.complete };
     });

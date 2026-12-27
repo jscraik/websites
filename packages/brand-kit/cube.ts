@@ -176,6 +176,7 @@ export function makeCube(canvas: HTMLCanvasElement, tiles: TexImageSource, style
         gl.uniform3fv(spot.at, moving ? move3(part, at) : at);
         gl.drawArrays(gl.TRIANGLES, i * 36, 36);
       });
+      return fit;
     },
     glass(from: HTMLCanvasElement) {
       gl.activeTexture(gl.TEXTURE2);

@@ -1,0 +1,113 @@
+/* The 4392 composition, using the existing heading, footer and action components.
+   Keep the site frame's semantics and the active section. */
+.mast-frame{display:flex;align-items:center;border-bottom:1px solid var(--rule);min-height:98px;gap:clamp(12px,1.7vw,32px)}
+#mast .compact-heading{flex:1;border:0;container-type:normal}
+#mast .compact-heading>div{display:flex;align-items:center;justify-content:space-between;gap:16px}
+#mast .compact-heading li{border:0;flex:none}
+#mast .compact-heading ul{gap:clamp(6px,1.1vw,22px)}
+#mast .compact-heading a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:8px 12px;font:505 1rem/1.35 var(--bw-sans);letter-spacing:-.02em;border:0;border-radius:var(--bw-radius-control)}
+#mast .compact-heading [data-home]{gap:12px;padding-inline:0 4px;font-size:1.375rem;font-weight:640;letter-spacing:-.052em}
+#mast .compact-heading [data-home]::before{content:"";width:62px;height:34px;background:url("../brand/jsc-charcoal.png") center/128% auto no-repeat;flex:none}
+[data-tone=bold] #mast .compact-heading [data-home]::before{background-image:url("../brand/jsc-off-white.png")}
+#mast .compact-heading [data-home]:hover{background:none}
+/* The compact header and footer put the ring on the page, outside each link. */
+#mast .compact-heading a:focus-visible{outline-color:var(--bw-focus);outline-offset:2px}
+#end .compact-bottom a:focus-visible{outline-color:var(--bw-focus)}
+.mast-tool{display:flex;align-items:center;gap:12px;margin-right:0}
+.mast-tool::before{content:"";height:22px;border-left:1px solid var(--rule)}
+.key-picture{width:36px;display:block;transform:rotate(-5deg);filter:drop-shadow(0 3px 2px var(--bw-ink-12))}
+.opening{gap:5.2vw;padding-block:clamp(24px,4.5vw,70px) clamp(46px,6vw,92px)}
+.opening h1{font-size:clamp(48px,5.18vw,88px);line-height:1.015;margin:.39em 0 .36em;letter-spacing:-.068em}
+.opening h1 em{letter-spacing:-.058em;line-height:1.005}
+.opening .face{height:clamp(410px,36vw,555px);object-fit:cover;object-position:47% 26%}
+.opening .copy p{max-width:41ch}
+.opening .copy p,.example p,.past p,.reach p{font-size:clamp(1.0625rem,1.32vw,1.4375rem);line-height:1.52;letter-spacing:-.018em}
+.opening .links{margin-top:30px}
+.kicker{gap:10px;font:500 .75rem/1.5 var(--bw-mono);letter-spacing:.096em}
+.kicker .chapter{font-size:.7rem}
+a.link:not([data-slot]){font-size:1rem;font-weight:525;letter-spacing:-.017em;text-decoration:none;gap:4px}
+@media(hover:hover) and (pointer:fine){
+ a.link:not([data-slot]):hover{text-decoration:underline}
+}
+.section-heading h2,.reach h2,.past h2{font-size:clamp(2rem,3.5vw,3.5rem);font-weight:500;letter-spacing:-.052em}
+.selected,.past,.reach{border-top:1px solid var(--rule);padding-block:clamp(36px,4vw,72px) clamp(48px,6vw,80px)}
+.examples{gap:clamp(38px,4vw,62px) clamp(24px,3vw,48px);margin:0}
+.example h3{font-size:clamp(1.5625rem,2.3vw,2.4375rem);letter-spacing:-.046em;font-weight:540;margin:.66em 0 0}
+.example p{margin:.4em 0;max-width:48ch}
+.reach>section{flex:1 1 46%}
+#end .compact-bottom{container-type:normal;background:none;color:inherit}
+#end .compact-bottom img,#end .compact-bottom ul:empty{display:none}
+#end .compact-bottom>div{padding:0}
+#end .compact-bottom nav ul{gap:4px 24px}
+#end .compact-bottom a{gap:5px;font-size:1rem;font-weight:520;letter-spacing:-.02em}
+#end .compact-bottom a::after{content:"↗" / ""}
+.reach p{max-width:55ch}
+.home-opening__now strong{color:var(--ink);margin-right:.2em}
+@media(max-width:64rem){
+ #mast .compact-heading a{padding:6px 8px}
+ #mast .compact-heading [data-home]{font-size:1.125rem;gap:8px}
+ #mast .compact-heading [data-home]::before{width:49px}
+ .mast-frame{min-height:78px;gap:12px}
+ .opening{gap:4vw;grid-template-columns:1.04fr minmax(0,1fr)}
+ .opening h1{font-size:5.32vw}
+ .opening .links{column-gap:16px}
+ .opening .face{height:clamp(350px,41vw,430px)}
+}
+@media(max-width:56.24rem) and (min-width:46.3125rem){
+ .examples{grid-template-columns:minmax(0,1fr);row-gap:48px}
+ .example{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:center}
+ .example .summary{min-width:0}
+ .example h3{margin-block-start:0}
+ .example p{margin-block:12px}
+ .past{grid-template-columns:min(40%,399px) minmax(0,1fr)}
+ .past>div{grid-row:auto}
+}
+@media(max-width:46.25rem){
+ #mast .compact-heading a{font-size:.9rem;padding:6px 4px}
+ #mast .compact-heading [data-home]{font-size:1.0625rem}
+ #mast .compact-heading [data-home]::before{width:39px}
+ .mast-tool::before{display:none}
+ .opening{grid-template-columns:100%;padding:44px 0 42px;gap:32px}
+ .opening h1{font-size:clamp(2.125rem,9.65vw,3.75rem)}
+ .opening .face{height:auto;aspect-ratio:1.1}
+ .section-heading{gap:10px;margin-bottom:18px}
+ .section-heading h2{font-size:clamp(1.5rem,6vw,2.67rem)}
+ .reach{flex-direction:column;align-items:start;gap:12px}
+ .reach>section{flex:auto}
+ .reach h2,.past h2{font-size:clamp(1.75rem,7.5vw,2.5rem)}
+ .selected,.past,.reach{padding-block:36px}
+ .army-story img.about-portrait{margin-inline:auto}
+}
+@media(max-width:40rem){
+ .mast-frame{position:relative;display:block;padding-top:6px}
+ #mast .compact-heading>div{align-items:start;flex-direction:column;gap:0}
+ #mast .compact-heading [data-home]{min-height:52px;font-size:1rem;gap:7px;width:calc(100% - 137px)}
+ #mast .compact-heading ul{gap:16px}
+ #mast .compact-heading li:first-child{margin-left:-4px}
+ .mast-tool{position:absolute;right:0;top:6px;margin-right:0}
+ .opening{padding:32px 0 38px;gap:24px}
+ .opening h1{font-size:clamp(1.875rem,9.65vw,3.5rem)}
+ .opening .links{gap:6px 14px;margin-top:18px}
+ .opening a.link,.section-heading a.link{font-size:.875rem}
+ .opening .face{aspect-ratio:1.075}
+ .example p{margin-bottom:8px}
+}
+@media(max-width:23rem){
+ body{--margin:16px}
+ #mast .compact-heading [data-home]{font-size:.9375rem;width:calc(100% - 56px)}
+ .mast-tool button>span:last-child{display:none}
+ .mast-tool button{min-width:44px}
+ #mast .compact-heading [data-home]::before{width:33px}
+ .opening .links,.project-links{gap:2px 10px}
+ #end .compact-bottom ul{column-gap:16px}
+}
+
+#panel[data-profile]{width:min(840px,94vw)}
+.profile{display:grid;grid-template-columns:40% minmax(0,1fr);align-items:center;gap:32px}
+.profile .portrait img{margin:0;aspect-ratio:1;object-fit:contain}
+.profile p:first-child{margin-top:0}
+.profile p:last-child{margin-bottom:0}
+@media(max-width:42rem){.profile{grid-template-columns:100%;gap:20px}.profile .portrait{max-width:320px;justify-self:center}}
+
+.past h2 em{display:block;line-height:1.08}
+.past h2 em span{white-space:nowrap}

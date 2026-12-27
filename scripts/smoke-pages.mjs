@@ -5,27 +5,27 @@ const pages = [
   {
     route: "/",
     file: "index.html",
-    includes: ["Jamie Scott Craik", "I find why developer tools fail and prove it, then check", "SkillsProof", "Skills SDK", "/work/skillsbar/", "/work/skills-sdk/", "/personal/jamie-developer.webp", "Read the SkillsProof case study", "Brand guide"]
+    includes: ["Jamie Scott Craik", "I find why developer tools fail and prove it, then check", "SkillsProof", "Skills SDK", "/work/skillsbar/", "/work/skills-sdk/", "/personal/jamie-developer.webp", 'aria-label="SkillsProof case study"', "Brand guide"]
   },
   {
     route: "/404",
     file: "404.html",
-    includes: ["Page not found", "See my work", "Go to the home page", "block-header", "noindex, nofollow"]
+    includes: ["Page not found", "See my work", 'href="/" data-key="0"', 'aria-label="404 shortcuts"', "noindex, nofollow"]
   },
   {
     route: "/proof/",
     file: "proof/index.html",
-    includes: ["Work you can check", "Skills SDK", "SkillsProof", "What you can check", "Not yet", "A smaller project", "CLI Tools"]
+    includes: ["Work you can <em>check</em>", "Skills SDK", "SkillsProof", "What you can check", "Not yet", "A smaller project", "CLI Tools"]
   },
   {
     route: "/now/",
     file: "now/index.html",
-    includes: ["Looking for", "22 years in the British Army", "Squadron sergeant major", "Warrant Officer Class 1", "University Campus North Lincolnshire", "June 2027"]
+    includes: ["Looking for", "22 years in the British Army", "Squadron sergeant major", "Warrant Officer Class One", "University Campus North Lincolnshire", "June 2027"]
   },
   {
     route: "/demos/skillsbar/",
     file: "demos/skillsbar/index.html",
-    includes: ["SkillsProof", "Every step. Every fault. One glance.", "Installed copy found", "Publication", "Runtime"]
+    includes: ["SkillsProof", "Every step. Every fault. <em>One glance.</em>", "Installed copy found", "Publication", "Runtime"]
   },
   {
     route: "/work/skillsbar/",
