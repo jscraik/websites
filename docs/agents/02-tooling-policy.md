@@ -66,6 +66,17 @@ Use the narrowest npm script that proves the change, then widen by risk:
 
 ## Browser/CDP boundary
 
+For agent testing, follow the [repository browser rules](../../AGENTS.md#browser-testing-and-playwright).
+Start with the built-in browser. If Playwright is needed, use
+`chromium.connect()` with a working server address supplied by the user
+in the current session. Keep the address out of files and reports. If a
+check requires local browser launch or CDP, record it as blocked for agent
+execution and run the closest permitted static or build check.
+
+### Runtime owner checks
+
+The following CDP and installed Chrome procedures are for the runtime owner.
+
 Keep source, build, static, and HTML checks inside the managed runtime. When
 Chromium reports `bootstrap_check_in` or `Permission denied (1100)`, use the
 approved external route documented in
@@ -98,6 +109,8 @@ context, and CDP runs use one worker to preserve keyboard-focus ownership.
 Without `CHROME_CDP_URL`, the same fixture launches installed Chrome through
 the shared sandbox and browser-version checks. It honors Playwright's
 `headless` option for local debugging.
+
+## Pre-push and environment setup
 
 The pre-push hook is deliberately limited to the portfolio contract: operator
 validation, Git worktree authority, `validate:fast`, `check`, and `build`.

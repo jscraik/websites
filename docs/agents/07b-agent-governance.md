@@ -153,10 +153,10 @@ built-in browser first, then a Playwright server the user starts, reached with
 candidate artifact first; the app HTTP port and the browser connection are
 separate evidence lanes.
 
-The homepage and case-study routes use `src/components/WorkCarousel.astro` for
-the same centred work-card interaction. The SkillsProof demo uses the portfolio
-shell around an isolated native-style inspector. Its stage selections and
-example refreshes must preserve fixture evidence, and copying a command must
+Check the home page and Work page project lists separately from the
+`WorkCarousel.astro` interaction in the shared case study template. The
+SkillsProof demo has its own navigation and an isolated inspector.
+Its stage selections and example refreshes must preserve fixture evidence, and copying a command must
 never execute it. Native captures and browser fixtures retain their explicit
 synthetic-data and integration limitations.
 

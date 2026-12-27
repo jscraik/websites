@@ -1,68 +1,88 @@
 # Portfolio workflow
 
-This document is the repository-owned workflow for the `portfolio` checkout.
-`brainwav.io` is the public site and deployment identity; it is not a separate
-checkout or a substitute for Git branch and worktree state.
+Use this checklist for a change to the [public portfolio](README.md) or the
+[private brand guide](apps/brand/README.md). The portfolio uses `jscraik.com`.
+The npm package still has the name `brainwav-io`. Run commands from the root
+of the checkout you intend to change.
 
 ## 1. Establish a task worktree
 
-Keep the primary checkout untouched when it has unclassified changes.
-Create one worktree per task with a lower-case slug.
+Check `git status --short --branch` and `git worktree list` first. If your
+task already has a worktree, confirm the branch and continue there. Preserve
+changes you do not own.
+
+For a new task, replace `task-slug` with a short lower-case name. The helper
+fetches the base, creates a branch and worktree, then runs setup. Setup can
+install dependencies and configure hooks.
 
 ```sh
 bash scripts/new-task.sh --prepare task-slug
 ```
 
-`--bootstrap` remains a compatible alias. The helper fetches the base,
-creates the branch and worktree, and bootstraps the checkout. Link a relevant
-Linear issue when one exists.
+Enter the worktree printed by the helper. Confirm the branch with
+`git status --short --branch`. The older `--bootstrap` flag also works.
 
-Before switching, merging, or fast-forwarding a checkout, inspect collisions:
+Before switching, merging or fast-forwarding, check the intended target.
+This example checks the locally available `origin/main`.
 
 ```sh
 bash scripts/preflight-branch-transition.sh --target origin/main --format json
 ```
 
-`blocked` means an untracked path would be overwritten. Preserve it and resolve
-its ownership explicitly; this preflight never deletes, stashes, or overwrites
-files.
+A `blocked` result identifies untracked paths at risk of being overwritten.
+Preserve the files and resolve ownership before continuing. A pass covers
+those collisions only. The check does not fetch the target or move the branch.
 
 ## 2. Prove the changed behaviour locally
 
-Choose the narrowest repository-owned command that exercises the change, then
-widen only when the changed surface requires it:
+Start with the row that matches your change. Combine rows when a change
+affects more than one area.
 
-```sh
-npm run validate:operator-contract
-npm run validate:fast
-npm run check
-ASTRO_TELEMETRY_DISABLED=1 npm run build
-npm run test:smoke
-```
+| Change | First checks | What to verify next |
+| --- | --- | --- |
+| Documentation | Check links and command names. Run Vale on the edited files. | Follow the changed steps. The staged docs hook checks only selected paths. |
+| Portfolio copy | `npm run validate:portfolio-content` and `npm run validate:content-source-boundary` | Check the [listing and case study](docs/implementation-notes/content-source-boundary.md#where-to-edit-content) together. |
+| Astro, TypeScript or CSS | `npm run validate:fast` and `npm run check` | Use `npm run test:smoke` for generated routes and `npm run validate:source` for built output. |
+| Layout or interaction | `npm run validate:page-surfaces` and `npm run validate:astro-anti-patterns` | Check affected pages and viewports. Follow the [browser rules](AGENTS.md#browser-testing-and-playwright) for rendered validation. |
+| Brand preview or kit | `npm run brand:check` then `npm run test:brand` | Inspect the changed study. For workspace or lockfile changes, also run `npm run build:all`. |
+| Delivery scripts, hooks or CircleCI | `npm run validate:operator-contract` then `npm run test:operators` | Check the affected hook or job and the [CircleCI rules](CONTRIBUTING.md#native-circleci-governance). |
+| Dependencies | Run both [dependency audits](docs/agents/06-security-and-governance.md#dependency-checks). | Check built output and record production and tooling results separately. |
 
-Use focused validators for content, page surfaces, Jose claim wording,
-and worktree authority. Browser-rendered
-proof remains a separate lane: a build or smoke pass does not prove visual
-parity, accessibility, hosted CI, review completion, or merge readiness.
+For a standalone portfolio build, run `ASTRO_TELEMETRY_DISABLED=1 npm run build`.
+Only the root `dist/` belongs in the portfolio release. A successful build
+leaves visual quality, accessibility and hosted behaviour unverified.
 
 ## 3. Prepare a pull request
 
-Before creating or updating a pull request, create a repository-relative scope
-file and run the current-head readiness receipt required by the active Codex
-instructions. The receipt separately checks remote ancestry, PR head, scope,
-dirty worktree, required checks, reviews, and approval state.
+1. Review the diff against the intended base. Prepare the [PR body](.github/PULL_REQUEST_TEMPLATE.md)
+   with the changes, evidence, outstanding risks and Linear decision.
+2. Create a temporary [JSON scope manifest](docs/implementation-notes/pr-readiness-gate.md#scope-manifest)
+   listing the intended repository-relative paths. Keep runtime files out of scope.
+3. Before creation, run the strict check below. Replace `scope.json` with
+   the path to the manifest. For a stacked change, use the actual parent branch.
 
-For a solo-developer merge waiver, record the waiver as an explicit policy
-exception. It does not become an independent review approval.
+```sh
+npm run validate:pr-readiness -- --phase pre-pr --base origin/main --scope-file scope.json
+```
+
+Resolve each blocker before proceeding. The pre-PR check covers ancestry,
+scope and local changes. After publication, verify the saved PR body and head,
+collect [independent review evidence](CONTRIBUTING.md#review-artifacts-requirement)
+and refresh the current-head update receipt. The global receipt takes a
+newline-separated list of exact paths. Keep it separate from the local JSON
+manifest. See the [receipt requirements](docs/implementation-notes/pr-readiness-gate.md#proof-lanes). Follow the
+[hosted merge check](docs/implementation-notes/pr-readiness-gate.md#hosted-command)
+before requesting a merge. A new commit requires fresh evidence.
 
 ## 4. Close safely
 
-Report each evidence lane independently using:
+Record each result separately for local checks, browser tests, hosted CI,
+reviews and publication. Use this format for commands.
 
 ```text
 Command: <exact command> -> pass|fail|blocked (<reason>)
 ```
 
-Generated receipts and build outputs remain local runtime state unless a
-repository contract explicitly promotes a stable schema or fixture. Do not use
-cleanup, force-push, or broad staging to make a readiness report look clean.
+Keep receipts and generated output local unless the repository explicitly
+tracks them. Preserve unrelated changes. Only remove a task worktree after
+merge, with authority to do so and after checking for work still in it.

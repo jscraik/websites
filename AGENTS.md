@@ -51,9 +51,10 @@ GitHub override: CONTRIBUTING.md | Defines portfolio branch naming, Harness chec
   In both,
   keep product demo interfaces isolated. Map artwork by content identity rather
   than overridable destination URLs, and normalise route keys used by CSS.
-  `src/components/WorkCarousel.astro` owns the shared homepage and case-study
-  carousel. The SkillsBar browser demo uses the portfolio shell while its
-  inspector keeps native-style typography and explicitly labelled fixture data.
+  The home page uses `HomeProjects.astro` and the Work page uses
+  `WorkProjects.astro`. The shared case study template uses
+  `WorkCarousel.astro`. The SkillsProof browser demo keeps the portfolio
+  footer and has its own navigation. Its inspector keeps native-style typography and explicitly labelled fixture data.
 - Portfolio navigation uses native route links and a static background. Keep
   navigation validation aligned with that behaviour; do not restore the retired
   moving/reparented highlight when adjusting the shared shell.

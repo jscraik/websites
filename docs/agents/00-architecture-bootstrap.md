@@ -66,9 +66,12 @@ and qs 6.17.2. Only the older chrome-launcher ^0.13.4 request uses 0.15.2
 to remove the rimraf 3 and glob 7 chain. Lighthouse retains its 1.x launcher.
 Retire each pin once upstream resolves a patched version and both audits pass.
 
-`src/components/WorkCarousel.astro` owns the All work card markup, pointer
-feedback and controls used by both the homepage and case studies. Both callers
-pass the complete ordered project list; keep their rendered treatment shared.
+The home page uses `HomeProjects.astro` and the Work page at `/proof/` uses
+`WorkProjects.astro`. Both use `HomeIndex.astro` for additional projects.
+The shared case study template uses `WorkCarousel.astro` for All work.
+Skills SDK and SkillsProof have dedicated pages. Check the
+[content guide](../implementation-notes/content-source-boundary.md#where-to-edit-content)
+for the source of each listing and case study.
 
 Use the narrowest deterministic test first. For operator-contract changes, run the relevant `test:*` script, `npm run validate:operator-contract`, and the hook path that the change affects. Local results establish only local behavior; hosted checks, reviews, and merge readiness remain separate lanes.
 

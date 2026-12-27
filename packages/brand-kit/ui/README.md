@@ -1,8 +1,8 @@
 # Shared components (shadcn/ui)
 
-React components for jscraik.com, brainwav.io and the brand guide, in the brand colours and fonts.
+The [private brand guide](../../../apps/brand/README.md) uses these React components. The root Astro portfolio uses its own components and styles.
 
-A site needs React and Tailwind CSS 4: add `@astrojs/react` and `@tailwindcss/vite`, then import the theme once.
+The guide already configures React and Tailwind CSS 4 with `@astrojs/react` and `@tailwindcss/vite`. Load the theme once in the shared layout and import each control where you use it.
 
 ```tsx
 import "@brainwav/brand-kit/theme.css"
