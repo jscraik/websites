@@ -37,7 +37,7 @@ test("Art Direction keeps the evidence and the limits in the print", () => {
 });
 
 const guide = readFileSync(new URL("../../../packages/brand-kit/BRAND-GUIDE.md", import.meta.url), "utf8");
-const words = (text) => text.replace(/\\$|^> |`/gm, "").replace(/[“”]|&quot;/g, '"').replace(/<\/?code>/g, "").replace(/<!--[\s\S]*?-->|<[^>]+>|\*\*/g, " ").replace(/&#39;|[’‘]/g, "'").replace(/\s+/g, " ");
+const words = (text) => text.replace(/\\$|^> |`/gm, "").replace(/[“”]|&quot;/g, '"').replaceAll('<span class="bw-ai">AI</span>', "AI").replace(/<\/?code>/g, "").replace(/<!--[\s\S]*?-->|<[^>]+>|\*\*/g, " ").replace(/&#39;|[’‘]/g, "'").replace(/\s+/g, " ");
 
 test("Purpose quotes the chapter and reserves space for Start here in both states", () => {
   const tile = html.match(/<a [^>]*href="\/purpose\/"[^>]*>\s*<span class="t">Purpose[\s\S]*?<\/a>/)?.[0];
@@ -231,6 +231,17 @@ test("late content holds its space: pictures by shape, words by skeleton", () =>
   }
 });
 
+test("every Messaging product signature keeps the orange AI and the full name", () => {
+  const messaging = readFileSync(new URL("messaging/index.html", output), "utf8");
+  const listings = messaging.match(/<ul class="ch-listings">([\s\S]*?)<\/ul>/)[1];
+  const signatures = [...listings.matchAll(/<li>\s*<strong>(.*?)<\/strong>\s*<span>(.*?)<\/span>\s*<p/g)];
+  assert.deepEqual(signatures.map(([, product]) => product), ["Skills SDK", "SkillsProof", "rSearch", "wSearch"]);
+  for (const [, product, byline] of signatures) {
+    assert.equal(byline, 'by br<span class="bw-ai">AI</span>nwav');
+    assert.ok(messaging.includes("<strong>" + product + " " + byline + "</strong>"));
+  }
+});
+
 test("every guide route starts with one native page title before scripts run", () => {
   const routes = readdirSync(output, { recursive: true }).filter((path) => path.endsWith("index.html"));
   assert.ok(routes.length >= 18);
@@ -243,4 +254,11 @@ test("every guide route starts with one native page title before scripts run", (
     assert.ok(levels.every((level, i) => !i || level <= levels[i - 1] + 1), route + " skips a heading level");
   }
   assert.equal((html.match(/<h2 id="\d+--[^>]*>[^<]*<\/h2>\s*<h3 /g) ?? []).length, 11);
+});
+
+test("the homepage picks out AI in the tagline, introduction and Purpose copy", () => {
+  const ai = '<span class="bw-ai">AI</span>';
+  assert.ok(html.includes('<h1 id="build-with-ai-know-what-worked">Build with ' + ai + '.'));
+  assert.ok(html.includes("and the br" + ai + "nwav studio."));
+  assert.ok(html.includes("the name br" + ai + "nwav,"));
 });

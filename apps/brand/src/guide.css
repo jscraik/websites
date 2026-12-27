@@ -10,6 +10,8 @@ body { padding-left: 3.5rem; }
 :where(body) > header a { display: inline-flex; align-items: center; min-height: 44px; color: var(--fg); font-size: var(--bw-text-h3); text-decoration: none; }
 :where(body) > header > span { font-size: var(--bw-text-label); color: var(--body); }
 .bw-ai { color: var(--bw-ai-orange); }
+.lead .bw-ai, .ch-listings .bw-ai, .ch-details .bw-ai { color: var(--bw-accent-text); }
+:root:not([data-theme="dark"]) .lead h1 .bw-ai { color: var(--bw-orange-800); }
 .rail { position: fixed; inset: 0 auto 0 0; z-index: 3; width: 3.5rem; display: flex; align-items: center; justify-content: center; background: var(--bg); border-right: 1px solid var(--line); }
 .rail button { width: 44px; padding: 1rem 0; border: 0; border-radius: var(--bw-radius-control); background: var(--fg); color: var(--bg); font: inherit; writing-mode: vertical-rl; rotate: 180deg; cursor: pointer; }
 #toc { position: fixed; inset: 0 auto 0 3.5rem; margin: 0; height: 100%; max-height: none; width: min(18rem, calc(100vw - 3.5rem)); padding: 1rem; overflow: auto; border: 0; box-shadow: var(--bw-shadow-floating); background: var(--tile-2); color: var(--fg); }

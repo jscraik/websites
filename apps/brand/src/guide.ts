@@ -68,6 +68,8 @@ export function promise(body: string) {
   return found[1];
 }
 
+export const wordmark = 'br<span class="bw-ai">AI</span>nwav';
+
 // The home page: the opening of each chapter, and a link to its page.
 export const taglineId = getHeadings()[0].slug;
 export const home = chapters.map(({ name, href }) => {
@@ -79,7 +81,7 @@ export const home = chapters.map(({ name, href }) => {
       : title;
     return '<h3' + attributes + '>' + text + '</h3>';
   });
-  return { html, name, href, about: about[name] };
+  return { html, name, href, about: about[name].replaceAll("brAInwav", wordmark) };
 });
 
 // Cuts out a part that DESIGN.md generates, by the comments around it.

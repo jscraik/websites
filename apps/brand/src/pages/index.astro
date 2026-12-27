@@ -73,8 +73,8 @@ const tiles = [
   <main id="top">
     <nav class="mosaic" aria-label="Guide chapters" style={`--ripple:url(${ripple})`}>
       <div class="lead">
-        <h1 id={taglineId}>Build with AI.<br />Know what worked.</h1>
-        <p>Explore the type, colour and voice that connect Jamie’s portfolio and the brAInwav studio.</p>
+        <h1 id={taglineId}>Build with <span class="bw-ai">AI</span>.<br />Know what worked.</h1>
+        <p>Explore the type, colour and voice that connect Jamie’s portfolio and the br<span class="bw-ai">AI</span>nwav studio.</p>
       </div>
       <div class="art" aria-hidden="true"><div class="pending-name"><span>br<span class="bw-ai">AI</span>nwav</span></div><img fetchpriority="high" src={neuron} width="1024" height="1024" loading="lazy" alt="" /></div>
       {tiles.map(({ href, name, kind }) => {
@@ -102,7 +102,7 @@ const tiles = [
           <section class={`band paint ${bands[name]}`}>
             <div>
               <Fragment set:html={html} />
-              <p>{about}</p>
+              <p set:html={about} />
               <a href={href}>Open {name}<ArrowRight aria-hidden="true" size={24} /></a>
             </div>
             <div class="picture" aria-hidden={["Voice", "Purpose", "Art Direction"].includes(name) ? undefined : "true"}>

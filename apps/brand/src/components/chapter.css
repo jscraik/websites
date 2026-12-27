@@ -168,7 +168,7 @@
 .ch-listings { display: grid; gap: 1rem; overflow-wrap: anywhere; container: listings / inline-size; }
 .ch-listings li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 2rem; align-items: start; padding: 1.75rem; border-radius: var(--bw-radius-card); background: var(--tile); box-shadow: var(--bw-shadow-raised); }
 .ch-listings strong { font: var(--bw-heading-weight) var(--bw-text-h2) / 1.15 var(--bw-heading); }
-.ch-listings span { color: var(--body); font: var(--bw-text-label) var(--bw-mono); }
+.ch-listings li > span { color: var(--body); font: var(--bw-text-label) var(--bw-mono); }
 .ch-listings p { grid-column: 1 / -1; max-width: 52ch; }
 @media (max-width: 48rem) { .ch-core { padding-block: 4rem; } .ch-listings li { grid-template-columns: minmax(0, 1fr); } }
 @container listings (inline-size < 24rem) {

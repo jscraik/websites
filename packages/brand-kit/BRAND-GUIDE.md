@@ -67,7 +67,7 @@ Use the supplied 1024 × 1024 PNG intact on a cover, About page or launch graphi
 On screen, use it at 160 px wide or more. On a sharp screen, such as most phones, it can go down to 96 px. In tests, the main branches stayed clear at those sizes and faded below them. In print, keep it at 50 mm or wider until a smaller proof has been checked.
 
 ### Narrow placements
-Below those sizes, or where a dark square does not fit, set **brAInwav** as live text. Use Geist SemiBold at 18 px or larger on screen with half an em clear. **AI** in the wordmark is always AI orange. The other letters are Paper on Ink, or Ink on Paper. Never set the wordmark on orange. In a sentence, the name takes the colour of the words around it.
+Below those sizes, or where a dark square does not fit, set **brAInwav** as live text. Use Geist SemiBold at 18 px or larger on screen with half an em clear. **AI** in the wordmark is always AI orange. The other letters are Paper on Ink, or Ink on Paper. Never set the wordmark on orange. In the guide opening, Purpose introduction and product bylines, pick out AI in orange too. Use the readable orange for text on light backgrounds. Keep other running text in the surrounding colour.
 
 ### At icon size
 ![brAInwav icon: a blue ring around an orange centre, with a faint neuron behind it](assets/brainwav-icon.svg)
