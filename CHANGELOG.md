@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Give each case study one main button, move the not-found page to the light design and make the hobby pictures on About smaller.
 - Cut the fonts most pages download from 356 KB to 72 KB, matched the stand-in fonts so less text moves while a page loads, and gave headings a little more line spacing.
 - Match keyboard focus outlines on the light pages to the brand blue, and give selected text and the skip link clearer colours.
+- Make every link on the light pages respond when pressed, with a gentler version for people who ask for less motion.
 - Give the SkillsProof app picture a soft shadow and corners that match its own.
 - Move the home page, Work, About and the Skills SDK, SkillsProof and CLI Tools case studies to the light design, in plain words.
 - Make article pullquote sharing actionable, clarify homepage entry motion, and promote SkillsBar as the first portfolio route.

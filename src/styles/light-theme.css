@@ -8,6 +8,7 @@ html.editorial-theme.light-theme {
   --light-blue: #2da8ff;
   --light-hover: #f0f0ed;
   --light-line: rgb(20 20 20 / 0.12);
+  --light-press: cubic-bezier(0.25, 0.46, 0.45, 0.94);
   --light-raised: 0 0 0 1px rgb(0 0 0 / 0.05), 0 2px 4px rgb(0 0 0 / 0.06), 0 12px 24px -8px rgb(0 0 0 / 0.14);
 
   color-scheme: light;
@@ -25,6 +26,15 @@ html.editorial-theme.light-theme {
 
 html.light-theme ::selection { background: var(--light-blue); color: var(--light-ink); }
 html.light-theme .skip-link { background: var(--light-ink); color: var(--light-paper); }
+
+/* The skip link is a keyboard action, so it jumps instead of gliding. */
+html.light-theme { scroll-behavior: auto; -webkit-tap-highlight-color: transparent; }
+
+/* Every link answers a press the same way. Menu links fill with colour instead. */
+html.light-theme body :is(.main-button, .text-link, .home-index h3 a, .block-header__home, .block-footer li a) {
+  transition: transform 150ms var(--light-press), background-color 150ms ease;
+}
+html.light-theme body :is(.main-button, .text-link, .home-index h3 a, .block-header__home, .block-footer li a):active { transform: scale(0.97); }
 
 /* Header: the name starts on the page's left column and the menu on its right one.
    The page you are on keeps the solid orange block. */
@@ -92,7 +102,8 @@ html.light-theme body .block-header li a[aria-current="page"]:focus-visible { ou
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .block-header a { transition: none; }
+  html.light-theme body :is(.block-header a, .main-button, .text-link, .home-index h3 a, .block-footer li a) { transition: none; }
+  html.light-theme body :is(.main-button, .text-link, .home-index h3 a, .block-header__home, .block-footer li a):active { transform: none; opacity: 0.7; }
 }
 
 /* Blocks footer */

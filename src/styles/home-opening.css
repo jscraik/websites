@@ -77,9 +77,6 @@ html.light-theme #main-content .main-button {
   font-weight: 500;
   text-decoration: none;
   touch-action: manipulation;
-  transition: transform 150ms cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 150ms ease;
-
-  &:active { transform: scale(0.97); }
 }
 
 html.light-theme #main-content .text-link {
@@ -110,8 +107,4 @@ html.light-theme #main-content .app-picture {
   html.light-theme #main-content .home-page { --home-columns: minmax(0, 1fr); font-size: 1.0625rem; }
   html.light-theme #main-content .home-opening { row-gap: 40px; }
   html.light-theme #main-content .home-opening__portrait { height: auto; aspect-ratio: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html.light-theme #main-content .main-button { transition: none; }
 }
