@@ -52,6 +52,14 @@ test("Artwork keeps the two JSC marks and a real tab-size specimen together", ()
   assert.match(marks, /<img[^>]+width="16" height="16"[^>]+alt="JSC"/)
 })
 
+test("the motion study is linked from Type and has a readable first frame before hydration", () => {
+  assert.ok(type.includes('href="#kinetic-type"'))
+  const study = type.split('id="kinetic-type"')[1].split("</section>")[0]
+  assert.ok(study.includes('role="img" aria-label="Know what worked."'))
+  assert.ok(study.includes('href="#type-curve"'))
+  assert.ok(!home.includes('id="kinetic-type"'))
+})
+
 test("icon construction offers the size proofs and starts with the full icon and guides", () => {
   const study = artwork.split('id="app-icon-construction"')[1].split("</section>")[0]
   assert.equal(study.match(/name="icon-width"/g)?.length, 10)

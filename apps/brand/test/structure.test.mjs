@@ -17,8 +17,9 @@ for (const file of ["../src/components/PortraitLab.tsx", "../src/components/Pape
   "../src/components/screen-contrast.ts", "../../../packages/brand-kit/lib/contrast.ts",
   "../src/components/ArtStudy.tsx", "../src/components/release-evidence.ts",
   "../src/components/SculptureStudy.tsx", "../src/components/sculpture-study.ts", "../src/components/sculpture.ts",
-  "../src/components/brain.ts", "../src/components/ring-print.ts", "../src/components/ascii-screen.ts",
-  "../src/components/dither.ts", "sculpture.test.mjs",
+  "../src/components/TypeInMotion.tsx", "../src/components/TypePrint.tsx", "../src/components/kinetic-type.ts",
+  "../src/components/study-playback.ts", "../src/components/brain.ts", "../src/components/ring-print.ts", "../src/components/ascii-screen.ts",
+  "../src/components/dither.ts", "sculpture.test.mjs", "kinetic-type.test.mjs",
   "portrait.test.mjs", "structure.test.mjs", "comparison.test.mjs", "art-direction.test.mjs", "guide-rules.test.mjs"]) {
   test(`Codestyle checks ${file}`, () => {
     const text = readFileSync(new URL(file, import.meta.url), "utf8")
