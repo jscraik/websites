@@ -55,10 +55,12 @@ export function chapter(name: string) {
   const start = html.indexOf(`<h2 id="${chapters[at].slug}"`);
   const next = chapters[at + 1];
   const end = next ? html.indexOf(`<h2 id="${next.slug}"`) : html.length;
-  const titleEnd = html.indexOf("</h1>", start) + "</h1>".length;
-  if (start < 0 || end < titleEnd) throw new Error(`Cannot find the start and end of ${name}`);
-  const opening = html.slice(start, titleEnd);
-  return { ...chapters[at], next, opening, title: opening.match(/<h1[^>]*>(.*)<\/h1>/s)![1], body: html.slice(titleEnd, end) };
+  if (start < 0 || end <= start) throw new Error(`Cannot find the start and end of ${name}`);
+  const section = html.slice(start, end);
+  const heading = /<h1\b[^>]*>(.*?)<\/h1>/s.exec(section);
+  if (!heading || !heading[1].trim()) throw new Error(`Missing title for the ${name} chapter`);
+  const titleEnd = heading.index + heading[0].length;
+  return { ...chapters[at], next, opening: section.slice(0, titleEnd), title: heading[1], body: section.slice(titleEnd) };
 }
 
 // The core message. The home page shows it for Messaging, because the tagline is already at the top of that page.

@@ -79,7 +79,7 @@ test("exports keep the chosen inks and typed changes, including zero opacity los
   assert.match(markdown(recipe), /Floyd–Steinberg/)
   const changed = sculptureSettings({ ...view, clear: true }, inks)
   assert.equal(changed.Background, "Transparent")
-  assert.doesNotMatch(markdown(changed), new RegExp(printInks.magenta))
+  assert.ok(!markdown(changed).includes(printInks.magenta))
   const theme = readFileSync(new URL("../../../packages/brand-kit/tokens.css", import.meta.url), "utf8")
   for (const ink of Object.values(printInks)) assert.ok(!theme.includes(ink))
 })
