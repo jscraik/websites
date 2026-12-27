@@ -1,8 +1,5 @@
 /* Warm feature framing; product interface and blue actions stay independent. */
 html.editorial-theme body:not(.skillsbar-demo) .site-header { padding-bottom: 48px; }
-html.editorial-theme #main-content :is(.plain-page) {
-  padding-top: 32px;
-}
 html.editorial-theme #main-content :is(.input-label, .eyebrow, .keep-weight p) { font-size: 12px; line-height: 1.5; }
 html.editorial-theme body:not(.skillsbar-demo) .nav-link:focus-visible {
   border-radius: 6px;

@@ -47,8 +47,8 @@ GitHub override: CONTRIBUTING.md | Defines portfolio branch naming, Harness chec
 ## Project Pointers
 - `src/styles/editorial-theme.css` owns the charcoal portfolio theme and
   `src/styles/light-theme.css` the approved light one, set with
-  `<BaseLayout theme="light">`. Only the not-found page and the SkillsProof
-  demo footer still use the charcoal theme.
+  `<BaseLayout theme="light">`. Only the SkillsProof demo page
+  still uses the charcoal theme.
   In both,
   keep product demo interfaces isolated. Map artwork by content identity rather
   than overridable destination URLs, and normalise route keys used by CSS.

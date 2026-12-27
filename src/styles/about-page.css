@@ -21,7 +21,8 @@ html.light-theme #main-content .about-pictures {
   margin-top: 16px;
 
   & figure { display: grid; align-content: start; gap: 16px; min-width: 0; margin: 0; }
-  & img { width: 100%; aspect-ratio: 1; border-radius: 16px; object-fit: cover; }
+  /* Smaller than the portrait and the helmet, which carry the story. */
+  & img { width: min(100%, 320px); aspect-ratio: 1; border-radius: 16px; object-fit: cover; }
   & figcaption { max-width: 32em; color: inherit; font: 400 1.125rem / 1.5 var(--bds-font-sans); }
   & strong { display: block; font-weight: 500; }
 }

@@ -55,6 +55,7 @@ html.light-theme #main-content .home-opening__portrait {
   height: clamp(440px, calc(100svh - 160px), 620px);
   object-fit: cover;
   object-position: 47% 30%;
+  border-radius: 16px;
 }
 
 html.light-theme #main-content .home-opening__actions {
@@ -73,10 +74,11 @@ html.light-theme #main-content .home-opening__button {
   border-radius: 8px;
   background: var(--light-orange);
   color: var(--light-ink);
+  font-size: 1rem;
   font-weight: 500;
   text-decoration: none;
   touch-action: manipulation;
-  transition: transform 150ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition: transform 150ms cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 150ms ease;
 
   &:active { transform: scale(0.97); }
 }
@@ -94,6 +96,7 @@ html.light-theme #main-content .home-link {
 
 @media (hover: hover) and (pointer: fine) {
   html.light-theme #main-content .home-link:hover { text-decoration-thickness: 0.14em; }
+  html.light-theme #main-content .home-opening__button:hover { background: color-mix(in oklch, var(--light-orange) 88%, white); }
 }
 
 @media (max-width: 719px) {

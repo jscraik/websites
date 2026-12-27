@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Give each case study one main button, move the not-found page to the light design and make the hobby pictures on About smaller.
 - Move the home page, Work, About and the Skills SDK, SkillsProof and CLI Tools case studies to the light design, in plain words.
 - Make article pullquote sharing actionable, clarify homepage entry motion, and promote SkillsBar as the first portfolio route.
 - Simplify the public Blog, Proof, brAInwav, and mobile featured-work presentation while preserving the Jose-derived layout system.

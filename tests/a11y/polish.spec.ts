@@ -76,7 +76,7 @@ test.describe("UI polish contracts", () => {
   test("footer targets do not overlap at mobile, intermediate, or desktop widths", async ({ page }) => {
     for (const width of [320, 1024, 1440]) {
       await page.setViewportSize({ width, height: 1000 });
-      await preparePage(page, "/404/");
+      await preparePage(page, "/demos/skillsbar/");
       const overlaps = await page.locator("footer a").evaluateAll((links) => {
         const rectangles = links.map((link) => ({ label: link.getAttribute("aria-label") || link.textContent, rect: link.getBoundingClientRect() }));
         return rectangles.flatMap((left, index) => rectangles.slice(index + 1).filter((right) =>
@@ -140,7 +140,7 @@ test.describe("UI polish contracts", () => {
   });
 
   test("shared shell keeps portfolio and technical surface themes", async ({ page }) => {
-    await preparePage(page, "/404/");
+    await preparePage(page, "/demos/skillsbar/");
 
     const portfolioShell = await page.evaluate(() => ({
       homeIcon: getComputedStyle(document.querySelector('.site-header .icon-box')!).color,
@@ -173,9 +173,9 @@ test.describe("UI polish contracts", () => {
     await expect(page.locator(".demo-nav")).toBeVisible();
   });
 
-  test("The not-found page keeps the charcoal shell and page canvas", async ({ page }) => {
+  test("The demo keeps the charcoal shell and page canvas", async ({ page }) => {
     await page.setViewportSize({ width: 645, height: 964 });
-    await preparePage(page, "/404/");
+    await preparePage(page, "/demos/skillsbar/");
 
     const shell = await page.evaluate(() => {
       const viewportProbe = document.createElement("div");
@@ -192,19 +192,19 @@ test.describe("UI polish contracts", () => {
         mainWidth: main.getBoundingClientRect().width,
         headerBackground: getComputedStyle(document.querySelector(".site-header")!).backgroundImage,
         mainBackground: mainStyle.backgroundImage,
-        mainBackgroundColor: mainStyle.backgroundColor
+        pageBackgroundColor: getComputedStyle(document.body).backgroundColor
       };
     });
 
     expect(shell.mainWidth).toBe(shell.viewportWidth);
     expect(shell.headerBackground).toBe("none");
     expect(shell.mainBackground).toBe("none");
-    expect(shell.mainBackgroundColor).toBe((await editorialPalette(page)).canvas);
+    expect(shell.pageBackgroundColor).toBe((await editorialPalette(page)).canvas);
   });
 
-  test("portfolio routes share charcoal navigation and footer surfaces", async ({ page }) => {
+  test("demo routes share charcoal navigation and footer surfaces", async ({ page }) => {
     const routes = [
-      "/404/"
+      "/demos/skillsbar/"
     ];
     let reference:
       | {
@@ -253,9 +253,9 @@ test.describe("UI polish contracts", () => {
     }
   });
 
-  test("portfolio route canvases stay neutral beneath the shared shell", async ({ page }) => {
+  test("demo route canvases stay neutral beneath the shared shell", async ({ page }) => {
     const routes = [
-      "/404/"
+      "/demos/skillsbar/"
     ];
 
     for (const route of routes) {

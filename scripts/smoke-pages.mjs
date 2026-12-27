@@ -10,7 +10,7 @@ const pages = [
   {
     route: "/404",
     file: "404.html",
-    includes: ["Page not found", "Return to the homepage", "See all work", "noindex, nofollow"]
+    includes: ["Page not found", "See my work", "Go to the home page", "block-header", "noindex, nofollow"]
   },
   {
     route: "/proof/",

@@ -241,7 +241,6 @@ main { min-height: 70vh; }
 }
 
 .nav-link:focus-visible,
-.large-link:focus-visible,
 .icon-box:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 4px;
@@ -286,31 +285,8 @@ main { min-height: 70vh; }
 
 .nav-link:active,
 .icon-box:active,
-.large-link:active,
 .site-footer a:active {
   transform: scale(0.96);
-}
-
-.plain-page {
-  padding: 132px 0 96px;
-}
-
-.plain-page h1 {
-  margin: 0;
-  font-weight: 400;
-  line-height: 0.95;
-  letter-spacing: 0;
-}
-
-.plain-page h2 {
-  margin: 56px 0 18px;
-  font-family: var(--body-sans);
-  font-size: 22px;
-  line-height: 1.2;
-}
-
-.plain-page p {
-  margin: 0 0 22px;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -319,16 +295,6 @@ main { min-height: 70vh; }
   .site-footer a:hover {
     color: var(--blue);
   }
-}
-
-.plain-page {
-  display: grid;
-}
-
-.large-link {
-  display: inline-block;
-  margin: 22px 0 38px;
-  color: rgba(47, 128, 255, 0.82);
 }
 
 .site-footer {
@@ -485,25 +451,6 @@ body {
   margin-bottom: 16px;
 }
 
-.large-link {
-  transition: transform 150ms var(--ease-out), color 180ms ease;
-}
-
-.plain-page h1 {
-  font-size: clamp(50px, 7vw, 66px);
-}
-
-.large-link {
-  font-size: 26px;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .large-link:hover {
-    transform: translateX(3px);
-    color: var(--blue);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -561,10 +508,6 @@ body {
   .eyebrow {
     margin-bottom: 24px;
   }
-
-  .plain-page {
-    padding-bottom: 96px;
-  }
 }
 
 /* Measured Jose mapping: CDP-captured shell, type, and navigation geometry. */
@@ -608,22 +551,6 @@ body {
   margin-bottom: 0;
 }
 
-.plain-page {
-  padding-top: 200px;
-}
-
-.plain-page {
-  grid-template-columns: 550px 206px;
-  gap: 139px;
-}
-
-@media (max-width: 920px) {
-  .plain-page {
-    grid-template-columns: 1fr;
-    gap: 38px;
-  }
-}
-
 @media (max-width: 640px) {
   :root {
     --shell: min(332px, calc(100% - 62px));
@@ -639,10 +566,6 @@ body {
 
   .profile-row {
     margin-bottom: 72px;
-  }
-
-  .plain-page {
-    padding-top: 115px;
   }
 }
 
@@ -942,13 +865,6 @@ body.skillsbar-demo img {
 /* Route composition correction.
    Keep this after the Jose transfer so older page experiments cannot override
    the shared typography, spacing, and motion system. */
-@media (min-width: 57.5625rem) {
-
-  .large-link {
-    font-size: clamp(23px, 2vw, 29px);
-    line-height: 1.25;
-  }
-}
 
 /* Jose parity loop phase 1: scoped nav + homepage hero alignment. */
 :root {

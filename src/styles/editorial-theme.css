@@ -77,21 +77,6 @@ html.editorial-theme body :is(.icon-box.cc-social-link):hover {
 }
 
 /* Editorial pages share the palette; product artwork remains isolated. */
-html.editorial-theme #main-content :is(.plain-page) {
-  color: var(--editorial-body);
-}
-html.editorial-theme #main-content :is(.plain-page) :is(h1, h2, h3) {
-  color: var(--editorial-title);
-}
-html.editorial-theme #main-content :is(.plain-page) :is(p, li, dd, figcaption) {
-  color: var(--editorial-body);
-}
-html.editorial-theme #main-content :is(.plain-page) :is(.eyebrow, .input-label, dt) {
-  color: var(--editorial-muted);
-}
-html.editorial-theme #main-content :is(.plain-page) h1 {
-  font-weight: 300;
-}
 html.editorial-theme #main-content :is(.large-link, .keep-weight .keep-weight p) {
   color: var(--editorial-blue);
 }

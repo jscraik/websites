@@ -68,3 +68,4 @@ html.light-theme #main-content .case-results {
 }
 
 html.light-theme #main-content .case-links { display: grid; justify-items: start; gap: 4px; }
+html.light-theme #main-content .case-links .home-opening__button { margin-bottom: 8px; }
