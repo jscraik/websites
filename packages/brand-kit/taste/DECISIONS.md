@@ -1,12 +1,12 @@
 # Taste decisions
 
-What Jamie chose or turned down while building the brand guide. [DIRECTION.md](DIRECTION.md) explains the thinking; this file records the answers. [DESIGN.md](../DESIGN.md) holds the exact values and rules. Newest first.
+What Jamie chose, where it applies and what remains open. [DIRECTION.md](DIRECTION.md) explains the thinking. [DESIGN.md](../DESIGN.md) holds the current kit values and rules. Newest first.
 
 Open [style-at-a-glance.png](style-at-a-glance.png) first. It captures an earlier view of the guide. Check the working pages for later changes.
 
 ## Layout scope
 
-**27 December 2026 · Jamie’s clarification.** The brand guide layout is one option Jamie chose for the guide. No agent should copy it across websites by default. The split opening, Contents rail, mosaic and chapter bands solve a particular browsing task. Carry the brand identity into a new brief and [choose the structure for its reader](DIRECTION.md#choose-the-layout-for-the-reader).
+**27 December 2026 · Jamie’s clarification.** The brand guide layout is one option Jamie chose for the guide. No agent should copy it across websites by default. The split opening, Contents rail, mosaic and chapter bands solve a particular browsing task. Use the identity the brief calls for and [choose the structure for its reader](DIRECTION.md#choose-the-layout-for-the-reader).
 
 Jamie asked to explore the guide’s opening in one portfolio prototype. That request applies to that study alone. The earlier Blocks choice concerns the header and footer. Neither choice sets a whole site layout. No final layout has been selected for brainwav.io.
 
@@ -21,12 +21,35 @@ Jamie asked to explore the guide’s opening in one portfolio prototype. That re
 
 Jamie confirmed the contrast between a calm editorial interface and a visually complex, computationally expressive object. Keep the surrounding layout easy to read and give the subject room to reward a closer look. See the [creative brief](DIRECTION.md#my-creative-direction).
 
-When Jamie compares two versions, record what was being designed, which version won, what was rejected, the reason Jamie gave and where the choice applies. Leave an unknown reason open. Keep interpretations and untested alternatives in [controlled comparisons](DIRECTION.md#controlled-comparisons).
+Record what Jamie compared, chose or explicitly rejected, why and where the choice applies. Link the [source and observation](README.md#how-to-add-a-reference). Leave unknown reasons and unselected options open. If a choice changes, date the new entry and say which earlier decision it replaces. Keep interpretations and untested alternatives in [controlled comparisons](DIRECTION.md#controlled-comparisons).
 
 ## Chosen
 
 | Date | Decision |
 | --- | --- |
+| 27 December 2026 | **Design system.** “So my brand guidelines is also my design system.” Start every project with the [UI and UX decisions](../DESIGN.md#how-agents-use-the-design-system). Check the examples of what works and what fails. Reuse compatible components, tokens and integrations. Follow the client, platform or course requirements where they differ. |
+| 27 December 2026 | **Private projects.** “Start with the project’s purpose and audience. Use my taste to explore distinct directions. Bring in the brand kit when it fits.” |
+| 27 December 2026 | **Paid work.** “Follow the client’s brief, identity and design system. Use my taste where the brief leaves room, and show bigger departures separately for approval.” |
+| 27 December 2026 | **University work.** “Explore freely wherever the brief permits, with a check against every assessment requirement.” |
+| 27 December 2026 | **Reuse.** Share components, behaviour, accessibility work, tests and integrations where permitted. Jamie is open to carrying a few visual signatures across projects. “Leave the choice of signatures open for each project.” Use the [fill-in checklist](PROJECT-BRIEF.md) to compare directions and record decisions. |
+| 27 December 2026 | **Keyboard for the portfolio.** Introduce Jamie and his work first. The keyboard plays a supporting role. Jamie likes [the Codex Micro and all its interactions](DIRECTION.md#91--codex-micro) and wants to compare [Story, Tools and Projects](DIRECTION.md#88--naresh-khatri) in private. Keep every project accessible without it. “Make a private, interactive concept I can try. Keep the portfolio unchanged.” |
+| 27 December 2026 | **Type in the opening.** Jamie likes the effect and modern look of [the headline that changes face](DIRECTION.md#the-portfolio-headline). Keep this example of Geist with Newsreader for emphasis. The precise weights belong to the prototype. |
+| 27 December 2026 | **Hardware in future concepts.** “All three together. The object should look, move and respond like real hardware.” Use [Codex Micro](DIRECTION.md#91--codex-micro) to check the relationship between material, movement and response. Choose an object that belongs to the project. |
+| 27 December 2026 | **What to keep from the hardware.** Jamie chose [Work Louder](DIRECTION.md#90--work-louder) for “the combination of hardware, movement and art direction”. Keep the compact square shape, separate dial and joystick, frosted keys and all the interactions from the [Codex Micro study](DIRECTION.md#91--codex-micro). Use Jamie’s brand for the case details, symbols, lighting and markings. The exact finishes and the keyboard’s job remain open. |
+| 27 December 2026 | **One object, several jobs.** Jamie chose [Naresh’s keyboard](DIRECTION.md#88--naresh-khatri) for the whole combination. “One useful object gives the site its identity and keeps changing roles.” Keep the keys clear of the words and project cards. |
+| 27 December 2026 | **Surprise after the work.** Jamie chose [Will Newton’s sequence](DIRECTION.md#89--will-newton). “Colour draws me in, the work is easy to browse and there’s a surprise at the end.” Leave out the passcode step for this kind of optional discovery. |
+| 27 December 2026 | **New concepts for both sites.** The guide is one example of Jamie’s taste. New concepts for jscraik.com and brainwav.io can explore other fonts, colours and layouts. The choices made on 22 December still govern the current brand. Production stays as it is. |
+| 27 December 2026 | **Compare each concept.** “Try both restrained and bold versions. The subject decides.” For motion, “Compare still, ambient and interactive versions each time. I don’t want a default yet.” Use the [same subject](DIRECTION.md#how-to-compare-a-new-concept) throughout. |
+| 27 December 2026 | **Content becomes artwork.** Jamie chose the slow curve and colour-changing lettering in [the ribbon](DIRECTION.md#74--the-portfolio-ribbon) and the realistic, turnable [CD case](DIRECTION.md#75--the-cd-case) printed with names. The appeal in both is the cleverness of using the work itself. |
+| 27 December 2026 | **Discovery.** Jamie chose the small surprise in [jojowawa](DIRECTION.md#76--jojowawa) and the complete introduction, overlapping icons, colour and preview in [Sean Chin’s portfolio](DIRECTION.md#77--sean-chin). “It feels simple at first and rewards exploring.” |
+| 27 December 2026 | **Change of pace.** From [YASLY](DIRECTION.md#78--yasly), Jamie chose only the contrast between the playful opening and simpler work page. In [Matt Modrowski’s portfolio](DIRECTION.md#81--matt-modrowski) the appeal runs the other way. “A quiet charcoal introduction gives way to a wall of colour.” |
+| 27 December 2026 | **A whole scene can work.** Jamie chose [Nived’s personal desktop](DIRECTION.md#79--nived) because the portrait gives it character and opening work is fun. [Shailesh’s scroll](DIRECTION.md#80--shailesh-singh) feels like moving through a story. “Go as far as the idea needs, with a direct way to reach the work as well.” |
+| 27 December 2026 | **Several movements in one page.** Jamie’s [Sarah Oh recording](DIRECTION.md#82--sarah-oh) settled the earlier open question. Jamie likes the moving collage, individual project previews, changing bar patterns and small character loops together. “Different kinds of movement can live together inside a simple page.” The current home page keeps its single moving cube. |
+| 27 December 2026 | **Two ways to organise work.** Jamie chose [Shirley Wang’s layout](DIRECTION.md#83--shirley-wang) because her details stay in place as the work scrolls and [Ding’s cards](DIRECTION.md#84--ding) because they form a personal dashboard. Neither choice changes the portfolio layout. |
+| 27 December 2026 | **Grouping the work.** Jamie chose [Elvin Hu’s structure](DIRECTION.md#85--elvin-hu) because research, professional work and a side project each have their place. |
+| 27 December 2026 | **Type in motion.** In [Seyi’s portfolio](DIRECTION.md#87--seyi) the scale of the letters, expanding gap, oversized titles and orange emphasis work together. “It reads like a moving poster.” |
+| 27 December 2026 | **A place to find more examples.** Jamie chose the [engineering directory](DIRECTION.md#86--engineering-directory) for its range. Assess individual examples separately when Jamie sends them. |
+| 27 December 2026 | **Future references.** Ask Jamie [multiple-choice questions](README.md#how-to-add-a-reference) about the details of each link, recording or picture. Keep observations separate from confirmed preferences. |
 | 27 December 2026 | The two sites have separate jobs. jscraik.com shows employers how Jamie finds and proves faults, through short case studies. brainwav.io will be the product website for each project: features, install steps, commands and releases. They link to each other. Until brainwav.io has product pages, case studies link to the code. |
 | 27 December 2026 | AI-native DevRel is no longer published. Jamie asked to remove it. Its file stays as a draft. |
 | 27 December 2026 | About moved to the light design. It opens with the Army photograph and the job goal, then tells one story: Army jobs, the helmet, how Jamie works now. The skills list, capability tags and GitHub activity chart were removed because they claim ability without proof an employer can check. |
@@ -65,9 +88,14 @@ These were chosen while building, without a recorded date:
 
 ## Turned down
 
+<!-- 2026-12-27: “A generic layout with decoration that could belong to any project.” -->
+
+- “A generic layout with decoration that could belong to any project.” Jamie chose this as the thing to avoid on 27 December 2026. Use a detail that identifies the work.
+- Crowding the words and project cards with [Naresh’s keyboard](DIRECTION.md#88--naresh-khatri), 27 December 2026. The changing role of the object is still a positive reference.
+- Interrupting a visual surprise with a passcode prompt, as in [Will’s playground](DIRECTION.md#89--will-newton), 27 December 2026. This concerns a public portfolio interaction.
 - The earlier X and LinkedIn banners, removed on 24 December 2026.
 - Generic node-and-branch diagrams, line-icon drawings and large punctuation symbols. The 26 December exception applies only to the named paths in the Art Direction evidence study.
-- Colours that are not in the brand, including teal.
+- Outside colours, including teal, for the existing brand kit. The 27 December decision leaves colour open in new site concepts.
 - A dark panel behind the colour variants.
 - Words that cut into a drawing, with a hard box or a soft one. Fade the drawing in its own shape, or move it.
 - The Ledger and Workbench layouts.

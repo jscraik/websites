@@ -8,7 +8,7 @@ Open [style-at-a-glance.png](style-at-a-glance.png) first. Use the picture to un
 
 **The guide is one application of the identity.** Jamie chose its layout for browsing the guide. Treat the split opening, Contents rail, ruled mosaic and numbered bands as options. Never start a new website by cloning those sections. The [decision and its limits](DECISIONS.md#layout-scope) apply even when the guide is the only visual reference supplied.
 
-Write one sentence about who is here and what they need to do first. Lay out the real content, then decide where an illustration earns its space. Keep the type, colour roles and voice recognisable. Try the simplest credible structure alongside a borrowed pattern and explain which helps the reader more.
+Write one sentence about who is here and what they need to do first. Lay out the real content, then decide where an illustration earns its space. Keep the type, colour roles and voice consistent with the project’s identity. Try the simplest credible structure alongside a borrowed pattern and explain which helps the reader more.
 
 | Reader’s question | A structure to try | What would get in the way? |
 | --- | --- | --- |
@@ -27,7 +27,42 @@ I want to know where to look straight away, then find a detail worth staying for
 
 When I’m browsing, give me room to be curious. When I’m working, keep my place and show me exactly what changed. Let the work demonstrate the technical skill.
 
+**In Jamie’s words, 27 December 2026.** “The cleverness. The content itself becomes the artwork.” The portfolios form the ribbon. The names in the guide make up the print on the disc.
+
+A small discovery can fit inside a word. A story can fill the screen. Jamie puts a practical limit on both. “Go as far as the idea needs, with a direct way to reach the work as well.” See [the examples Jamie picked](#what-jamie-picked-and-why).
+<!-- 2026-12-27: “The little discovery. Something comes alive when I explore it.” “All of those together. It feels simple at first and rewards exploring.” -->
+
+**A change of pace can work in either direction.** [YASLY](#78--yasly) starts playfully and quietens down for the work. [Matt Modrowski](#81--matt-modrowski) starts quietly and gives the work a wall of colour. Jamie likes both. What should the reader notice next?
+
+**Give a detail room to change roles.** [Naresh’s keyboard](#88--naresh-khatri) is a favourite for Jamie’s own portfolio. It introduces the person, explains tools and returns at the end. [Work Louder](#90--work-louder) shows how the keys themselves can change jobs. Move the object aside before it covers the text or project cards. [Will’s playground](#89--will-newton) offers another way to surprise someone after they have seen the work.
+
 This brief interprets the [recorded choices](DECISIONS.md). Use the [reference catalogue](README.md#how-much-weight-to-give-a-reference) for evidence and [DESIGN.md](../DESIGN.md) for implementation. The studies below explore possibilities. A saved site alone never changes a brand rule.
+
+### One component, three projects
+
+Suppose someone needs to find a record. Start with the [design system](../DESIGN.md#how-agents-use-the-design-system). Put a visible label above the search field. The placeholder disappears when someone types. Keep the search term and explain any error beside the field. A toast can disappear before the reader has time to correct it.
+
+Press Enter, try a query with no matches and correct an invalid entry. Run the same checks whether you use the kit’s field, the client’s component or a native control. Reuse the tests and the connection to the search service where permitted. Decide how the results should look by asking what the person needs to recognise.
+
+- **Private collection.** If the owner remembers a record by its cover, compare a shelf of covers with a list of titles. Try the same search in both.
+- **Paid work.** If staff find records by account number, use the client’s table and show the number where staff can scan it. Put a proposed change to the table in a separate example for the client to approve.
+- **University assignment.** If the marking criteria include input validation, show the invalid search, the error and the corrected result. Point to that evidence against the criterion. Repeat for every requirement in the actual brief.
+
+These examples are proposals. Use the [project checklist](PROJECT-BRIEF.md) to name the parts worth keeping. A visual detail earns its place when it helps this audience. Jamie wants the choice of signatures left open on every project.
+
+### How to compare a new concept
+
+For each new concept on either site, show Jamie the same work with two colour treatments and three ways to experience movement. Change one thing at a time. Let the subject guide the colour and leave the motion open.
+
+**Example for a SkillsProof concept.** Take a real check and the lines that explain its result. Use those lines to draw the shape of the item being checked. A reader can recognise the item from a distance and read the evidence up close. Keep a direct link to the case study in every version. This is a proposal.
+
+1. **Restrained or bold colour.** Keep the still, words and type fixed. Put colour on the decisive line alone. Then let the same colour fill the picture. Which makes the result easier to find?
+2. **Still, ambient or interactive.** Use the same image, colour and result. Show the completed picture. Try one slow pass of light over the relevant line. Then let the reader select that line to reveal the same detail. Which version rewards a second look?
+3. **Type when it affects the idea.** Compare two faces at the same width and visual emphasis. Check the longest project name and the smallest line. The kit pair is available for comparison.
+
+Keep the result legible at rest, with reduced motion and without hover. Set timings for each control. A slow gallery can still have a quick menu.
+
+Use the [reference questions](README.md#how-to-add-a-reference) to record which detail Jamie would keep, change or leave behind. Leave unselected alternatives open unless Jamie rejects them.
 
 ### Where the name comes from
 
@@ -39,7 +74,7 @@ Keep this account in the private guide. Ask Jamie about wording and audience bef
 
 Jamie approved these boundaries on 26 December 2026. The [decision log](DECISIONS.md#chosen) records the choices. [DESIGN.md](../DESIGN.md#how-to-compare-two-designs) sets the dimensions and implementation rules.
 
-**Portfolio opening.** Review the navigation, the opening composition and the first illustrated projects in one view. Cover the brAInwav wordmark. Can someone name Jamie Scott Craik, recognise a project from its picture and say where the link goes? Try 390, 975 and 1440 px at the same scroll position. The studio supplies the visual language. Leave the rest of the homepage and the SkillsProof case study alone until this view works. Neither portrait prototype has been selected.
+**Portfolio opening.** On 27 December Jamie chose Person, with the real photograph, one plain sentence and the work. This ended the earlier pause. Review the navigation, opening and first illustrated projects in one view. Cover the brAInwav wordmark. Can someone name Jamie Scott Craik, recognise a project from its picture and say where the link goes? Try 390, 975 and 1440 px at the same scroll position.
 
 **Like for like.** Use equal widths for comparable colour cells and the same minimum height for the eleven chapter introductions. Let text grow, especially at 200%. The illustrated index can vary the space it gives each subject. When comparing light with dark, hold both reference samples still and move the Current marker. Switch back again. Live examples should change with the rest of the page.
 
@@ -78,7 +113,7 @@ These are proposed checks. Start with the reader’s task and keep the words and
 
 ## What makes my work recognisable
 
-Give the reader one thing to notice first and a second detail that helps explain it. Keep the surrounding type, controls and spacing steady. Start with one expressive treatment per composition. A second treatment earns its place when comparing the two is the subject, as in the butterfly study.
+Give the reader something to notice first and a detail worth finding next. A single object can do both, as in the [butterfly study](#37--butterfly). A simple page can also hold several independent movements, as in [Sarah Oh’s archive](#82--sarah-oh). The current home page’s one moving cube is a decision for that page.
 
 **Confirmed preferences.** Newsreader and Geist, the ruled mosaic in the guide, original subjects drawn with solid dots, printed dots, words or ASCII. The editorial page uses Paper and Ink. The dark guide page uses Grey 400. Keep these choices scoped to their [recorded uses](DECISIONS.md#chosen).
 
@@ -175,11 +210,11 @@ These are design examples, not claims about shipped behaviour.
 
 ## What makes it feel right
 
-**Type carries the personality.** Jamie chose Newsreader for headings and Geist for text on both sites, on 22 December 2026. Use Newsreader for a personal statement and Geist for controls and dense lists. Give the title room before adding weight: regular on editorial pages, 650 on technical ones. The local notes group seven examples under one sans family and six under a serif or flared display paired with sans, but those counts cannot tell us how quickly readers scan a list. Compare six names in a 304 px column, changing only the typeface.
+**Type carries the personality.** On 22 December 2026 Jamie chose Newsreader and Geist for the current brand on both sites. Use Newsreader for a personal statement and Geist for controls and dense lists in that treatment. New concepts can take a different approach. The local notes group seven examples under one sans family and six under a serif or flared display paired with sans. Counts cannot tell us how quickly readers scan a list. Compare six names in a 304 px column, changing only the typeface.
 
 **Space changes pace.** Put the generous gap between the introduction and the work. Keep the project name close to its description. Let neighbouring rows share an edge. Add a fine rule where the eye needs help tracking across a row. Remove it if the alignment already does the job.
 
-**Colour around the work.** Start the editorial study on the kit’s paper and ink. If the work is colourful, leave the surrounding page quiet. If the work is mostly text, try a single large field of colour at a chapter break. Inside a tool, reserve emphasis for action and state. Pair status colour with words or a symbol. Keep orange and blue from competing with the selected object.
+**Colour around the work.** Paper and Ink give the current editorial design a quiet surround. In a new concept, try giving that same space a strong colour drawn from the project. Inside a tool, reserve emphasis for action and state. Pair status colour with words or a symbol.
 
 **A surprise earns its place by explaining something.** A diagram that changes when you select an input can be the whole visual identity of a technical page. A decorative glow behind every example soon becomes wallpaper. For repeated actions, favour immediate feedback. Ensure the result is understandable with motion reduced and without hover.
 
@@ -248,7 +283,8 @@ Use [NewForm’s guidance on visual weight](https://app.newform.community/blog/i
 | Recorded rejection | What to do instead |
 |---|---|
 | Generic branching diagrams, line drawings and oversized punctuation as illustrations | Start with a project result, a person or a real object. Only the Art Direction evidence study can use the named paths above. |
-| Teal or other colours outside the kit | Borrow the reference’s composition and redraw it in the approved palette. |
+| A generic layout decorated with a picture that could belong to any project | Cover the title. If the picture gives no clue, build it from a recognisable part of the work. |
+| Teal or other outside colours in a current brand asset | Use the approved palette for that asset. New site concepts can explore other colours. |
 | A dark panel behind colour variants | Judge the colours on their intended surface. |
 | A box cutting words into an illustration | Move the words or fade the drawing within its own outline. |
 | Edition and name lines under the opening | Let the opening words and ripple carry the introduction. |
@@ -789,7 +825,7 @@ Jamie sent these eight on 27 December 2026 as inspiration for jscraik.com, witho
 
 What they share: a name and a plain sentence come first, at most one thing keeps moving, and phones get the same content in one column with nothing hidden. “Now” is only believable when something shows it is fresh.
 
-What jscraik.com takes from them: one thing that moves (the puzzle cube), a “Now” line with a real date in it, and projects as a name and one line. What it leaves: the gallery to drag, which needs more than a handful of projects, and the clock, weather and music, which say little to someone hiring.
+On the current jscraik.com home page the puzzle cube is the only thing that moves by itself. Keep the “Now” line and a direct route to each project. A draggable gallery needs more than a handful of projects here. That judgement applies to this opening. [The ribbon](#74--the-portfolio-ribbon) shows why a different collection might earn one.
 
 ## How the references work together
 
@@ -840,6 +876,167 @@ The name and role are easy to find before the eye moves into a fine network of c
 
 **Compare the openings.** Use the same project in a linked sentence and an illustrated entry. Ask a reader what Jamie did and which link opens the project. Change the composition if both designs leave either answer unclear. Keep both existing portfolio studies intact.
 
+## What Jamie picked and why
+
+Jamie reviewed these examples on 27 December 2026. Each study records what Jamie picked. The [catalogue](README.md#portfolio-studies) links the studies to the original pages or points to the relevant moments in the recordings. See [the decision log](DECISIONS.md#chosen) for the scope of each choice.
+
+### 74 · The portfolio ribbon
+
+In Jamie’s recording of [portfolios.here](https://portfolios.here/), real homepages form a slow curve. Those at the edges turn away. Around 00:04, 00:10 and 00:15 the centre changes from Teki to Deepak Gangwar to Eli Serrano. The name changes in place below the work. The lettering above it takes on different colours.
+
+**Jamie picked the combination.** The portfolios form the curved strip. Keep the slow movement and changing colour together here. The next concept can move differently or stay still.
+
+### 75 · The CD case
+
+In Zihan Huang’s [Developer Portfolio Examples](https://portfolios.here/guides/developer-portfolio-examples), the names in the collection form concentric rings on a disc. Drag the clear case and it turns nearly edge-on. It carries on turning briefly after release. The article below stays put.
+
+**Jamie picked the whole object.** You can turn a realistic case and read the names on the disc. The link to [the ribbon](#74--the-portfolio-ribbon) is the cleverness of making the content itself the artwork. A stock disc next to a list would lose that connection.
+
+### 76 · jojowawa
+
+Read [jojowawa](https://jojowawa.app/) once as a name. Look at the two o’s again. One is a round bed. A cat wakes, stretches and crosses to the other letter. At phone width the name breaks over two lines and the objects remain part of the lettering.
+
+**Jamie picked the little discovery.** “Something comes alive when I explore it.” A new project can offer a different surprise. The cat, materials and hand lettering belong to this example.
+
+### 77 · Sean Chin
+
+[Sean Chin](https://seanch.in/) introduces himself in one sentence. A portrait and overlapping project icons carry most of the colour. On hover, the Figma icon comes forward and the sentence ends with Sean’s contribution. Move away and the introduction returns. Choose the icon to reach that work.
+
+**Jamie picked the combination.** The short introduction, turned objects, colour and useful preview work together. “It feels simple at first and rewards exploring.” Compare this with [jojowawa](#76--jojowawa). One discovery changes how a word reads. The other helps someone choose what to open.
+
+### 78 · YASLY
+
+On [Danny Jones’s opening page](https://yasly.com/), images of the work cross an oversized lime introduction. The overlapping letters change colour. [View Work](https://yasly.com/work) leads to a much simpler arrangement of large project images.
+
+**Jamie picked only the change of pace.** The playful opening gives way to a quieter page where the reader can study the work. The lime type, overlap and sideways narrow layout are observations only.
+
+### 79 · Nived
+
+[Nived’s desktop](https://nivedhere.framer.website/) has a smiling three-dimensional portrait behind scattered project icons. Drag a thumbnail to move it. Select Photography and a window of pictures opens over the same portrait. At 390 px the icons form two columns above a dock.
+
+**Jamie picked the whole scene.** “The portrait gives the desktop a personality and the work is fun to open.” The portrait stays in view as each project opens. Jamie’s current portfolio still opens with a real photograph.
+
+### 80 · Shailesh Singh
+
+On [Shailesh Singh’s portfolio](https://www.shaileshportfolio.in/), choosing Interaction changes the portrait. Scrolling brings a dotted hand towards a solid one. A shelf appears. Hover over a project sleeve and a record emerges. The view pulls back into a room, then out into the sky where the work history appears.
+
+**Jamie picked the whole journey.** “Scrolling feels like moving through a story.” As the view widens, the shelf becomes part of the room. Keep a direct way to reach the projects too. Compare [Sean’s compact introduction](#77--sean-chin) when the same story might fit in one interaction.
+
+### 81 · Matt Modrowski
+
+[Matt Modrowski](https://mattmodrowski.com/) keeps the introduction and navigation on charcoal. Daylight fills the width with yellow behind a row of phones. Monzo gets coral red, Ithaca College blue and Bread Finance violet. The product images change scale, but the project name and short explanation give each section a familiar order.
+
+**Jamie picked the change of pace.** “A quiet charcoal introduction gives way to a wall of colour.” The change comes with the first project. The hues and number of phones remain open.
+
+### 82 · Sarah Oh
+
+[Sarah Oh](https://sarahoh.info/) opens with one sentence, a small lime menu and a collage of colourful objects. The [November desktop still](https://htmlinspiration.com/sarah-oh-website-design/) shows the composition. Jamie’s 09:56:23 recording shows how the artwork moves.
+
+- **00:00–00:05.** A striped shell bobs, a purple bird turns and light moves across a pink surface. The collage stays between the introduction and the first pair of projects.
+- **00:20–00:28.** A coloured field resolves into a small mark while lines frame a photograph in the next preview. The project names stay above the moving pictures.
+- **00:43–00:47.** In the [archive](https://sarahoh.info/misc), groups of black bars narrow to a line and spread into butterfly shapes. Compare the still in [study 37](#37--butterfly).
+- **00:50–00:56.** Several small character loops and stickers play at once. The grid and links keep their positions while the pictures change.
+
+**Jamie picked the artwork and all four kinds of movement.** “Different kinds of movement can live together inside a simple page.” The clips belong to the work. Keep this option available alongside the still and interactive comparisons.
+<!-- 2026-12-27: “All of those. Different kinds of movement can live together inside a simple page.” -->
+
+### 83 · Shirley Wang
+
+[Shirley Wang](https://shirley-wang.com/) keeps a narrow biography and client list on the left. Project credits in small monospaced type scroll beside a wider column of moving images on warm cream. In the McLaren sequence, a dark orange-lit portrait gives way to large white numbers on black.
+
+**Jamie picked the layout.** “Her details stay in place while the project notes and pictures scroll beside them.” At phone width the columns stack. Keep the relationship between a credit and its project in view when comparing layouts.
+
+### 84 · Ding
+
+[Ding](https://ding.one/) sets a grid of rounded tiles on deep green. Each tile has its own pool of colour. Hovering brightens the GitHub tile. Open the command menu and the numbered destinations from the sidebar appear over the blurred page. At 390 px the navigation becomes a row of icons above a single column.
+
+**Jamie picked the layout.** “The cards feel like parts of a personal dashboard.” Compare the map and activity tiles with the [grid turned down for the portfolio](DECISIONS.md#turned-down). Different pieces of personal information make sense as separate tiles. Transplanting the guide’s sample boxes into a career story felt wrong. The green and glow are observations.
+
+### 85 · Elvin Hu
+
+[Elvin Hu](https://elvinhu.com/) opens with a small portrait, two short paragraphs and three links. In the research section a square preview of Ito plays beside the title, credits and explanation. The video was already playing before the pointer arrived. Hover adds a pale background across the row. The [project page](https://elvinhu.com/ito/) gives the paper and its authors more room.
+
+**Jamie picked the structure.** “Research, professional work and a side project each have their place.” The sections tell readers what kind of work they are about to see. The small video and hover treatment remain observations.
+
+### 86 · Engineering directory
+
+The [engineering collection](https://portfolios.here/in/engineering) first sets out what its editors look for in a developer portfolio. The directory below pairs a long list of names with a large preview. Moving from Eli to Charles to Aadit changes the preview in place. Each entry offers a profile and a direct link to the site. At 390 px the preview sits above the list.
+
+**Jamie picked the range of examples.** “It’s a source of future references for me.” Save an individual portfolio as its own study when Jamie picks it. Jamie hasn’t chosen the editors’ checklist or the directory layout.
+
+### 87 · Seyi
+
+[Seyi](https://www.seyi.dev/) sets a job title in tall, condensed grey letters on near-black. A short introduction fits beside the last line. As the page scrolls, the gap between FRONT and END expands. The project titles extend beyond the screen. Moving the pointer between Danfo and Pith Africa shifts the orange emphasis from one row to the other.
+
+**Jamie picked the combination.** “It reads like a moving poster.” Here the words do the work of a picture. Compare the [ribbon](#74--the-portfolio-ribbon), where the pictures form the moving shape. At 390 px the final word breaks across two lines. That wrap is an observation.
+
+### 88 · Naresh Khatri
+
+In Jamie’s 10:07:13 recording, colourful keys sit on a dark board. At 00:02 the angled label beside it reads Expo. Around 00:16 the pointer reaches the red key and the label reads Git. By 00:23 the same keyboard sits beside Naresh’s name. At 00:28 a cat peeks over it behind the projects. From 00:35 the board turns beside the contact form and individual keys lift away from it.
+
+**Jamie picked the combination.** “One useful object gives the site its identity and keeps changing roles.” Compare the [CD case](#75--the-cd-case). The keys also let someone explore what each tool does.
+
+**Leave out the crowding.** Compare 00:23, when the name has space beside the keyboard, with 00:26 and 00:33, when cards and lettering cross it. Jamie wants to avoid “the crowded moments when the keyboard competes with the text and project cards”. Try the object smaller or beside the copy at those points.
+<!-- 2026-12-27: “The crowded moments when the keyboard competes with the text and project cards.” -->
+
+**For jscraik.com.** Jamie wants to try a keyboard interaction on the portfolio. “Let me compare those ideas before deciding.” Keep the comparison private. Hold the keyboard design steady and change what it does.
+
+- **Story.** Introduce Jamie, explore the work and finish with contact. Does the keyboard help visitors follow that sequence as they scroll?
+- **Tools.** Press a key to see what Jamie used and where. Can the reader reach a project that shows it in use?
+- **Projects.** Choose a key for a project. Can the reader recognise the work and open its story directly?
+
+Keep the work available through ordinary links in every version. Study the response of the [Codex Micro controls](#91--codex-micro). Compare [Work Louder’s changing key faces](#90--work-louder) with the moments in the recording when the whole board moves.
+
+### 89 · Will Newton
+
+Jamie’s 10:08:24 recording opens with large white type over a grainy field of blue, green and magenta. A curved edge leads into a quiet career list. At 00:03 screenshots of different sizes fill the page. Side projects follow around 00:10. The small navigation stays at the top and marks the current section.
+
+Around 00:17 a dark circle sits below the links. At 00:20 rings light up around the pointer and green characters fall past an invitation to explore. By 00:24 a band of coloured points moves across black behind a passcode prompt.
+
+**Jamie picked the sequence.** “Colour draws me in, the work is easy to browse and there’s a surprise at the end.” Let visitors explore the surprise directly. Jamie would leave out the passcode interruption. Compare [jojowawa](#76--jojowawa), where the surprise lives inside the name.
+<!-- 2026-12-27: “Borrow the visual surprise, but leave out the passcode interruption.” -->
+
+### 90 · Work Louder
+
+[Work Louder](https://www.worklouder.cc/) opens with two compact controllers floating against a blue sky. Light shines through the translucent keys. As the page scrolls, silver keyboards appear in a stack, a black board sits against deep blue and a smaller keyboard separates into keys, case and screws. Yellow links stay easy to spot as the setting changes.
+
+Choosing Black opens the [Creator Micro](https://www.worklouder.cc/creator-micro-2). In Agent mode, coloured keys correspond to states in a legend below. Switch to Creator mode and the same positions show dark keys with white symbols. Switch back and the lights and legend return. The housing stays in place.
+
+**Jamie picked the combination.** “The combination of hardware, movement and art direction.” Compare [Naresh’s keyboard](#88--naresh-khatri). The whole keyboard moves between sections in the recording. On the product page the keys change while the board stays put.
+
+### 91 · Codex Micro
+
+**What changed.** The first private comparison missed the physical detail Jamie wanted. Jamie supplied a front view and a walkthrough of the Codex Micro. A later design stretched the case and combined the dial and joystick. Jamie chose the compact arrangement again.
+
+**Jamie’s brief for this study.** “Keep the compact square shape, separate dial and joystick, frosted keys and all the interactions. Design the case details, key symbols, lighting and markings around my brand.”
+
+**Jamie picked all three qualities.** “The object should look, move and respond like real hardware.” A convincing key has a particular shape and finish. It travels into its own switch, returns when released and changes the thing it controls. Turn the dial one step and check which item changes. With less motion, keep the selection and result clear.
+
+**Look at it at rest.** In Jamie’s picture a frosted square encloses a pale plate with four dark screws. A white dial and a black joystick flank two translucent keys. Four more sit underneath. Four white keys carry small black symbols. The last row has a black touch sensor, a wide microphone key and a terminal key. Compare the [product view](https://www.worklouder.cc/codex-micro) and [close-ups of the controls](https://openai.com/supply/co-lab/work-louder/).
+
+**Watch what changes.** At [00:28](https://www.youtube.com/watch?v=3-2OH6ReiPM&t=28s) light comes through the caps. At [01:14](https://www.youtube.com/watch?v=3-2OH6ReiPM&t=74s) the on-screen layout shows the keys in the same positions. The [dial chapter](https://www.youtube.com/watch?v=3-2OH6ReiPM&t=110s) shows how to move through choices and confirm one. The [joystick chapter](https://www.youtube.com/watch?v=3-2OH6ReiPM&t=122s) shows a different shortcut for each direction.
+
+**Where it belongs.** Jamie likes the Codex Micro and all its interactions. “I also want it to be a part of my portfolio not the main item”. Start with Jamie and the work. Let someone open the keyboard, play with it and put it away. The projects, background and contact details must be easy to find without touching it.
+
+**Private proposal for Jamie’s portfolio.** A small keyboard beside the navigation opens the controls. Four frosted letter keys match four choices on the page. Turn the dial to browse and press it to open the selection. Flick the joystick and check the destination before letting go. Tap JSC to lift the caps. The orange key opens Contact. Put the keyboard away to return to the portfolio.
+
+**Still open.** Cover the mark and check whether the symbols, colours and actions belong to Jamie’s work. Compare the [three roles](#88--naresh-khatri) with the same content. The finishes are proposals for this one study. Keep a note of the sources and check rights separately before public use.
+
+### The portfolio headline
+
+“I find why developer tools fail *and prove it.*”
+
+Jamie singled out the opening and said “I like what it does and the modern look”. The first words are closely spaced Geist. The change to Newsreader makes you hear the promise at the end. The next sentence returns to Geist and explains how Jamie checks a fix.
+
+| Part of the private example | Type |
+|---|---|
+| Software development / 01 | Geist Mono 500, in capitals |
+| I find why developer tools fail | Geist 540 |
+| *and prove it.* | Newsreader 430, with the browser adding the slant |
+| Then I check the fix works. | Geist 410 |
+
+These weights describe the study. Try the same words in one face as well. If the change helps a reader hear the point of the sentence, keep it. Check where the last phrase falls on a phone. Leave the live type settings alone.
+
 ## How to review a design
 
 1. Read only the project names and first lines. Can you tell the projects apart?
@@ -852,7 +1049,7 @@ The name and role are easy to find before the eye moves into a fine network of c
 
 ### The next comparison worth making
 
-The font pair is settled. What remains open is which face sets project names in a list. Use six adjacent rows with real names and sentences. Set the names in Newsreader, then in Geist, keeping the sentences in Geist. Keep whichever lets you tell the projects apart faster.
+For a list using the current brand, which face should set project names? Use six adjacent rows with real names and sentences. Set the names in Newsreader, then in Geist, keeping the sentences in Geist. Keep whichever lets you tell the projects apart faster.
 
 ## Controlled comparisons
 
@@ -879,6 +1076,9 @@ For each comparison, record the context, the choice, what lost, Jamie’s reason
 
 ## Evidence and limits
 
+- Studies 74, 82, 88 and 89 use Jamie’s desktop recordings from 27 December 2026, about 16, 56, 48 and 38 seconds long respectively. Times are approximate offsets. Frames show changes in appearance. They do not establish triggers, easing curves or implementation. Studies 88 and 89 rely on the recordings alone.
+- Studies 75–87 and 90 use live pages at 1440 and 390 CSS pixels that day. The interactions described were tried with a desktop pointer. These widths do not establish touch or physical-device behaviour. Studies 75 and 86 cover the guide and directory themselves. In study 82 some live media failed, so the motion evidence comes from Jamie’s recording. In study 83 the McLaren clip played, while several other embeds were unavailable.
+
 - Studies 62–66 use supplied Markdown exports only. Six other exports supplement studies 55–57 and 59–61. Type values come from the files. Scene descriptions are reconstruction suggestions. No runtime behaviour was tested from these exports.
 
 - Studies 48–54 use sampled frames from Jamie’s seven desktop recordings on 23 December 2026, plus the Northline process screenshot. Times are approximate offsets within each clip. The frames show changes in appearance. They do not establish exact timing curves, input handling or mobile behaviour. Jamie confirmed the Northline wording. The other takeaways are interpretations.
@@ -892,4 +1092,4 @@ For each comparison, record the context, the choice, what lost, Jamie’s reason
 - Studies 28 and 29 use Jamie’s desktop screenshots and accompanying page text. The approximate panel width compares visible proportions in the lesson screenshot. The described playback controls were not tested.
 - Both portfolios and 20 site homepages were sampled directly in Safari on 22 December 2026 using page structure, computed styles and element positions. Live versions can differ from the saved editions. The links labelled Mobbin lead to public examples matched by name. The exact originally saved frames are unknown.
 - The Mobbin connector returned internal errors. The public Runner and app pages exposed labels but their preview areas were blank in the captured views. Runner’s visual treatment therefore comes from the [earlier notes](README.md). App studies use those notes, Jamie’s visible Mobbin interface, public listings and linked product guides. Guide typography has not been attributed to app screens.
-- The reference review did not verify timed motion, touch behaviour or mobile layouts on those sites. The interaction comparisons are proposals. This study does not change the portfolio theme, brand assets or stored visual baseline.
+- The original Safari samples did not verify timed motion, touch behaviour or mobile layout. Proposed comparisons leave the portfolio theme, brand assets and stored visual baseline unchanged.

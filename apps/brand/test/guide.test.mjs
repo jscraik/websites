@@ -148,6 +148,20 @@ test("links between the design and taste files work inside the guide", () => {
   assert.equal(new Set(ids).size, ids.length, "Two parts of the page share an id");
 });
 
+test("DESIGN.md links into taste files without treating ui/README.md as the catalogue", () => {
+  const page = readFileSync(new URL("foundations/index.html", output), "utf8");
+  const design = page.split('id="design-file"')[1].split("</details>")[0];
+  for (const target of ["taste-decisions", "taste-direction--approved-comparison-rules", "taste-library--how-to-add-a-reference", "taste-brief"]) {
+    assert.ok(design.includes(`href="#${target}"`), `Missing link from DESIGN.md to ${target}`);
+    assert.ok(page.includes(`id="${target}"`), `Missing destination for ${target}`);
+  }
+  assert.ok(design.includes("<code>ui/</code> (a file in the repository)"));
+  const ids = new Set([...page.matchAll(/ id="([^"]+)"/g)].map(([, id]) => id));
+  for (const [, id] of page.matchAll(/href="#((?:taste-|design-file)[^"]*)"/g)) {
+    assert.ok(ids.has(id), `No destination for #${id} in Foundations`);
+  }
+});
+
 test("the tagline opens the home page and is not a second heading in Messaging", () => {
   const opening = html.slice(html.indexOf('id="07--messaging"'), html.indexOf('id="08--digital"'));
   assert.match(opening.replace(/<\/?span>/g, ""), /<h3[^>]*>You can pick up an AI-assisted change/);
