@@ -14,6 +14,18 @@ When Jamie compares two versions, record what was being designed, which version 
 
 | Date | Decision |
 | --- | --- |
+| 27 December 2026 | The two sites have separate jobs. jscraik.com shows employers how Jamie finds and proves faults, through short case studies. brainwav.io will be the product website for each project: features, install steps, commands and releases. They link to each other. Until brainwav.io has product pages, case studies link to the code. |
+| 27 December 2026 | AI-native DevRel is no longer published. Jamie asked to remove it. Its file stays as a draft. |
+| 27 December 2026 | About moved to the light design. It opens with the Army photograph and the job goal, then tells one story: Army jobs, the helmet, how Jamie works now. The skills list, capability tags and GitHub activity chart were removed because they claim ability without proof an employer can check. |
+| 27 December 2026 | The portfolio has no Contact page. The menu link opens an email, About has the email button and the footer has the profiles. The old address redirects to About. |
+| 27 December 2026 | The Work page uses the light design and the home page’s two columns. Each main project says “My part”, “What you can check” and “Not yet”, because employers need evidence they can check. Smaller projects are a short list. This replaced cards with internal labels such as “Proof surface”. |
+| 27 December 2026 | The portfolio has one idea, in Jamie’s words: “I find why developer tools fail and prove it.” It opens the home page and speaks to any software employer. A project earns a large row by supporting it, so CLI Tools moved to “More work”. The brand guide keeps its row because Jamie asked for it as proof. |
+| 27 December 2026 | Skills SDK comes first on the portfolio home page, above SkillsProof, because the “Now” line says Jamie is building it. |
+| 27 December 2026 | No blog on jscraik.com. Jamie: “I don’t want a blog.” The Blog page, both articles, the drafts and the feed are gone. The menu is Work, About and Contact. |
+| 27 December 2026 | The puzzle cube turns on the portfolio home page, and a “Now” line says what Jamie is doing. It is the only thing on that page that moves by itself. It has a stop button, and stays still for anyone who asks for less motion. |
+| 27 December 2026 | The box grid belongs to the brand guide, not to the portfolio. Jamie asked why the portfolio copied it, and said the first version looked “dumped”. The guide is a set of samples; a site borrows its colours, type and voice, and gets a layout made for its own content. |
+| 27 December 2026 | Person for the opening of jscraik.com, chosen over the page as it was, Refresh and Showcase: Jamie’s photo, one plain sentence, then the work. The reason is open. This ends the 26 December pause on the opening. |
+| 27 December 2026 | Eight personal sites Jamie likes, kept as [inspiration for the portfolio](DIRECTION.md#personal-sites-jamie-likes). Borrow the thinking, never the look. |
 | 26 December 2026 | Review the navigation, opening artwork and illustrated project grid as one view of Jamie Scott Craik’s portfolio. Keep later homepage work and the case study paused until the opening works. Neither prototype is a chosen design. |
 | 26 December 2026 | Allow a labelled, source-backed trace in Art Direction. A sample must be identified as a sample. Decorative dots and fine lines stay outside the trace. |
 | 26 December 2026 | Keep the same desktop minimum across all eleven chapter introductions and natural heights on mobile. Match the sizes of comparable samples. Keep the illustrated index varied. |
@@ -27,7 +39,7 @@ When Jamie compares two versions, record what was being designed, which version 
 | 23 December 2026 | The dark page is Grey 400 (#292929). Ink felt too dark as a background. |
 | 23 December 2026 | A ripple pattern behind the guide's opening words. It must be plain to see in both themes. |
 | 23 December 2026 | No edition line or name under the opening. |
-| 22 December 2026 | Mosaic layout: ruled grid, large tiles, square corners, left Contents rail. |
+| 22 December 2026 | Mosaic layout for the brand guide: ruled grid, large tiles, square corners, left Contents rail. |
 | 22 December 2026 | Tiles show real brand material: swatches, type, wording and mock-ups. |
 | 22 December 2026 | Newsreader for headings and Geist for text, on both sites. |
 | 22 December 2026 | The editorial theme stays light: Paper page, Ink type, faint grid lines. |
@@ -46,9 +58,13 @@ These were chosen while building, without a recorded date:
 - A dark panel behind the colour variants.
 - Words that cut into a drawing, with a hard box or a soft one. Fade the drawing in its own shape, or move it.
 - The Ledger and Workbench layouts.
+- A cut-out of Jamie’s photo on a flat blue block, 27 December 2026. Use the real photo with its room.
+- A grid of coloured boxes on the portfolio, 27 December 2026.
+- For the portfolio opening: Refresh, which restyled the old layout, and Showcase, which showed one large project at a time. The reasons are open.
 
 ## Proposed, waiting for Jamie
 
+- The portfolio home page as rebuilt on 27 December 2026: Paper throughout, one text column and one picture column shared by every section, and orange kept for the main button. The header drops the lines between its blocks; the current page keeps its orange block.
 - Chapter pages: Colour opens with the ring in dots, Type and imagery with dot lettering drawn from the real fonts, and Voice with Jamie’s portrait on a puzzle cube that keeps turning slowly by itself, mixing up and solving as it goes, with a Stop button. Each side is cut into nine squares and shows the same portrait in its own style: tiles, ASCII, reeded glass, words, printed dots and lights. Messaging opens with the orange “AI”, and Digital with a screen in printed dots around one orange button. Home tiles show the same pictures. The layout is a trial for the other five.
 - The exact pictures: an orange “AI”, a ball slowing to a stop, and a tick.
 - The ripple appears on the opening only. Repeated on every chapter, it would become wallpaper.

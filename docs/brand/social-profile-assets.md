@@ -7,4 +7,4 @@
 
 X and LinkedIn add the round crop. If a new banner is made, never put a portrait in it, and keep its lower-left corner free of important words.
 
-There is no current banner. The earlier X and LinkedIn banners, their previews and the script that drew them were removed at Jamie's request on 24 December 2026. The live profiles were not changed.
+There is no current banner. Jamie requested removal of the earlier X and LinkedIn banners on 24 December 2026. That work left the live profiles unchanged. The repository still contains [earlier banner exports](jsc-brand-guidelines-social-safe.md) in the public asset folders. Their presence does not indicate approval for reuse.

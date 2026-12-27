@@ -107,7 +107,7 @@ async function draw(folder) {
     text(column * third + 32, rules + 58, 38, [[title, on]], { font: "Heading", tight: -0.015 });
     lines.forEach((line, i) => text(column * third + 32, rules + 104 + i * 34, 21, Array.isArray(line) ? line : [[line, on]]));
   };
-  list(0, paper, ink, "Always", ["A calm page with one thing to explore", "Square blocks on a ruled grid", "Neighbours in different colours", "Newsreader headings, Geist text", "Real brand work in the pictures", [["The AI in br", ink], ["AI", orange], ["nwav is orange", ink]]]);
+  list(0, paper, ink, "Always", ["A calm page with one thing to explore", "A layout made for its content", "Neighbours in different colours", "Newsreader headings, Geist text", "Real brand work in the pictures", [["The AI in br", ink], ["AI", orange], ["nwav is orange", ink]]]);
   list(1, blue, ink, "Never", ["Generic branching diagrams", "Line-icon drawings", "Giant punctuation marks", "Colours from outside the brand", "Words cutting into a picture"]);
   list(2, dark, paper, "On a dark page", [`The page is dark grey (${dark}), not black.`, "Orange fills the main button."]);
   box(words, 2 * third + 32, rules + 162, 228, 52, orange, parseInt(design.radius.control));

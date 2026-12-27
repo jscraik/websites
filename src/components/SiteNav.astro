@@ -1,12 +1,5 @@
 ---
-import { publicProfile } from "../lib/public-profile";
-
-const navItems = [
-  { href: "/proof/", label: "Work" },
-  { href: "/now/", label: "About" },
-  { href: "/blog/", label: "Blog" },
-  { href: publicProfile.links.email, label: "Contact" }
-];
+import { navItems } from "../lib/navigation";
 
 const normalizePath = (path: string) => (path === "/" ? path : path.replace(/\/$/, ""));
 const currentPath = normalizePath(Astro.url.pathname);

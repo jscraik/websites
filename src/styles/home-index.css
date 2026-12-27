@@ -1,0 +1,25 @@
+/* Short lists that share the page's two columns: background, more work and writing. */
+html.light-theme #main-content .home-index {
+  display: grid;
+  grid-template-columns: var(--home-columns);
+  gap: 32px var(--home-column-gap);
+  margin-top: clamp(96px, 13vw, 176px);
+
+  & h3 { font-size: 1.5rem; line-height: 1.25; }
+  & ul, & ol { display: grid; gap: 36px; }
+  & li p { margin-top: 4px; }
+  & li span { color: var(--editorial-muted); font-size: 1rem; }
+  /* The padding makes a 44px target without moving the text. */
+  & h3 a { display: inline-block; margin-block: -7px; padding-block: 7px; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--light-line); text-underline-offset: 0.2em; }
+}
+
+html.light-theme #main-content .home-index__intro {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 8px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.light-theme #main-content .home-index h3 a:hover { text-decoration-color: currentColor; }
+}

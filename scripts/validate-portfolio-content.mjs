@@ -5,7 +5,6 @@ const failures = [];
 
 const collectionDirs = {
   work: "src/content/work",
-  blog: "src/content/blog",
   proof: "src/content/proof"
 };
 
@@ -149,59 +148,6 @@ if (!firstPublishedFeatured?.file.endsWith("/skillsbar.md")) {
   failures.push(collectionDirs.work + ": SkillsProof must be the first published featured work entry.");
 }
 
-const skillsBarEntry = workEntries.find((entry) => entry.file.endsWith("/skillsbar.md"));
-if (skillsBarEntry) {
-  requirePattern(skillsBarEntry.file, skillsBarEntry.frontmatter, /^caseStudy:\n\s+problem:\n\s+title:\s+/m, "flagship case-study problem");
-  requirePattern(skillsBarEntry.file, skillsBarEntry.frontmatter, /^\s+roleBoundary:\n\s+jamie:\s+/m, "flagship Jamie role boundary");
-  requirePattern(skillsBarEntry.file, skillsBarEntry.frontmatter, /^\s+links:\n(?:\s+-\s+label:\s+.+\n?)+/m, "flagship evidence links");
-  const primaryEvidenceLinks = skillsBarEntry.frontmatter.match(/^\s+primary:\s+true$/gm) ?? [];
-  if (primaryEvidenceLinks.length !== 1) {
-    failures.push(skillsBarEntry.file + ": flagship case study must contain exactly one primary evidence link.");
-  }
-}
-
-const blogEntries = [];
-for (const fileName of contentFiles(collectionDirs.blog)) {
-  const file = join(collectionDirs.blog, fileName);
-  const frontmatter = readFrontmatter(file);
-  blogEntries.push({ file, frontmatter });
-  requirePublicationState(file, frontmatter);
-  for (const key of ["title", "date", "order", "publicationState", "category", "summary", "proofLink", "featured"]) {
-    requirePattern(file, frontmatter, new RegExp("^" + key + ":", "m"), key);
-  }
-
-  requirePattern(file, frontmatter, /^proof:\n\s+claim:\s+/m, "proof claim");
-  requirePattern(file, frontmatter, /^\s+evidence:\s+/m, "proof evidence");
-  requirePattern(file, frontmatter, /^\s+caveat:\s+/m, "proof caveat");
-
-  const state = scalarValue(frontmatter, "publicationState");
-  const href = stringValue(frontmatter, "href");
-  if (state === "draft" && href) {
-    failures.push(file + ": draft entries must not advertise an unbuilt href.");
-  }
-  if (state !== "draft" && !href) {
-    failures.push(file + ": published and unlisted entries require href.");
-  }
-  const hrefPath = localHrefToPath(href);
-  if (hrefPath && !existsSync(hrefPath)) {
-    failures.push(file + ": href " + href + " does not resolve to " + hrefPath + ".");
-  }
-
-  const proofLink = stringValue(frontmatter, "proofLink");
-  const proofPath = localHrefToPath(proofLink);
-  if (proofPath && !existsSync(proofPath)) {
-    failures.push(file + ": proofLink " + proofLink + " does not resolve to " + proofPath + ".");
-  }
-}
-
-requireUniqueOrders("blog", blogEntries);
-const publishedFeaturedBlogEntries = blogEntries
-  .filter((entry) => scalarValue(entry.frontmatter, "publicationState") === "published")
-  .filter((entry) => scalarValue(entry.frontmatter, "featured") === "true");
-if (publishedFeaturedBlogEntries.length !== 1) {
-  failures.push(collectionDirs.blog + ": collection must include exactly one published featured blog entry.");
-}
-
 const proofEntries = [];
 for (const fileName of contentFiles(collectionDirs.proof)) {
   const file = join(collectionDirs.proof, fileName);
@@ -231,7 +177,6 @@ if (!existsSync("src/content.config.ts")) {
   const schema = readFileSync("src/content.config.ts", "utf8");
   const requiredSchemaPatterns = [
     { pattern: /const\s+work\s*=\s*defineCollection/, label: "work collection" },
-    { pattern: /const\s+blog\s*=\s*defineCollection/, label: "blog collection" },
     { pattern: /const\s+proof\s*=\s*defineCollection/, label: "proof collection" },
     { pattern: /glob\(\s*\{\s*pattern:\s*["']\*\*\/\*\.md["']/, label: "markdown glob loader" },
     { pattern: /proof:\s*z\.object/, label: "proof schema object" },

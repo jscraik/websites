@@ -1,5 +1,10 @@
 # JSC Brand Package — Social-safe Banner Update
 
+**Historical artwork.** The files below record an earlier export. For current
+photos and banner guidance, see [social profile assets](social-profile-assets.md).
+The earlier role line and palette belong to this export. Use the
+[portfolio guidelines](../../BRAND_GUIDELINES.md) for current public copy.
+
 ## What changed
 
 The X/Twitter and LinkedIn banner assets now include the personal name and role line inside the safe content zone:

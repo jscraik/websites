@@ -1,6 +1,8 @@
 ---
+import { publishedStudy } from "../../lib/published-study";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { stageNames, securityNextStage, securitySummary, securityStageStates, stageSymbol } from "../../lib/skillsbar-demo-fixtures";
+const studyLink = await publishedStudy("skillsbar");
 const stages = [
   "The exact source package is known and bound to its package ID, source revision and content digest, with provenance and ownership recorded.",
   "The plugin and its skills meet the applicable structural, metadata, resource, reference and presentation requirements.",
@@ -14,7 +16,7 @@ const stages = [
 ].map((description, index) => [stageNames[index], description]);
 ---
 <BaseLayout title="SkillsProof | Interactive demo" description="Explore SkillsProof’s current nine-stage inspector with labelled example data." bodyClass="skillsbar-demo-page">
-  <header class="demo-nav section-shell"><a href="/work/skillsbar/">← SkillsProof case study</a><span>Interactive example</span></header>
+  <header class="demo-nav section-shell"><a href={studyLink ?? "/proof/"}>{studyLink ? "← SkillsProof case study" : "← Work"}</a><span>Interactive example</span></header>
   <section class="demo-intro section-shell" aria-labelledby="demo-title">
     <p class="demo-kicker">SkillsProof · Interactive demo</p>
     <h1 id="demo-title">Every step. Every fault. One glance.</h1>
@@ -33,7 +35,7 @@ const stages = [
       <details class="registry-details"><summary>Tessl Registry <span id="registry-state">Unavailable</span></summary><p id="registry-description">No cached registry evidence in this fixture.</p><p>Registry evidence stays separate from local checks. A registry score cannot pass a local gate.</p></details>
       <button id="refresh-demo" class="refresh-button" type="button">↻ Refresh example</button><p id="scenario-status" class="u-visually-hidden" role="status" aria-live="polite"></p>
     </div>
-    <aside class="demo-reading"><p class="demo-kicker">EXPLORE THE INSPECTOR</p><h2>Keep the next check in view.</h2><dl><div><dt>Select any stage</dt><dd>Amber marks the next required stage. Blue marks another stage you’re inspecting. Selection never advances a gate.</dd></div><div><dt>Use the keyboard</dt><dd>Focus a stage and use the arrow keys. Home and End move to the first and last stages.</dd></div><div><dt>Inspect before copying</dt><dd>Choose Identity missing and expand Show command. Copy command only copies the text.</dd></div><div><dt>Refresh the same example</dt><dd>Your selection stays in place. Changing the scenario returns to its next required stage.</dd></div></dl><p>The native app also offers a skill chooser in its ellipsis menu. This focused demo does not simulate filesystem access.</p><a href="/work/skillsbar/">Read the SkillsProof case study ↗</a></aside>
+    <aside class="demo-reading"><p class="demo-kicker">EXPLORE THE INSPECTOR</p><h2>Keep the next check in view.</h2><dl><div><dt>Select any stage</dt><dd>Amber marks the next required stage. Blue marks another stage you’re inspecting. Selection never advances a gate.</dd></div><div><dt>Use the keyboard</dt><dd>Focus a stage and use the arrow keys. Home and End move to the first and last stages.</dd></div><div><dt>Inspect before copying</dt><dd>Choose Identity missing and expand Show command. Copy command only copies the text.</dd></div><div><dt>Refresh the same example</dt><dd>Your selection stays in place. Changing the scenario returns to its next required stage.</dd></div></dl><p>The native app also offers a skill chooser in its ellipsis menu. This focused demo does not simulate filesystem access.</p>{studyLink && <a href={studyLink}>Read the SkillsProof case study ↗</a>}</aside>
   </section>
   <section class="lifecycle section-shell" aria-labelledby="lifecycle-title"><h2 id="lifecycle-title">What each gate should prove</h2><p>These are target evidence requirements, not a claim that every route is executable end to end.</p><ol>{stages.map(([name, description]) => <li><h3>{name}</h3><p>{description}</p></li>)}</ol><p>Security remains active throughout, including a final scoped check at Staging. A changed candidate invalidates affected evidence and dependent stages; independently valid upstream evidence can remain. Publication and Runtime require readback and behaviour evidence from the registry and host adapters.</p></section>
   <script>

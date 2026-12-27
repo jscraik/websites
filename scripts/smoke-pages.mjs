@@ -5,52 +5,27 @@ const pages = [
   {
     route: "/",
     file: "index.html",
-    includes: ["Jamie Scott Craik", "Career-switching into professional software development", "SkillsProof", "Skills SDK", "/work/skillsbar/", "/work/skills-sdk/", "/editorial/when-evidence-goes-stale-v1.webp", "Evidence belongs to Candidate A"]
+    includes: ["Jamie Scott Craik", "Career-switching into professional software development", "SkillsProof", "Skills SDK", "/work/skillsbar/", "/work/skills-sdk/", "/personal/jamie-developer.webp", "Read the SkillsProof case study", "Brand guide"]
   },
   {
     route: "/404",
     file: "404.html",
-    includes: ["Page not found", "Return to the homepage", "Browse the proof index", "noindex, nofollow"]
-  },
-  {
-    route: "/blog/",
-    file: "blog/index.html",
-    includes: ["Blog", "When Evidence Goes Stale", "Capability Is Not Trust", "RSS feed", "/editorial/when-evidence-goes-stale-v1.webp", "Evidence belongs to Candidate A"]
+    includes: ["Page not found", "Return to the homepage", "See all work", "noindex, nofollow"]
   },
   {
     route: "/proof/",
     file: "proof/index.html",
-    includes: ["Proof surface", "All work", "SkillsProof", "Skills SDK", "Writing and proof notes"]
+    includes: ["Work you can check", "Skills SDK", "SkillsProof", "What you can check", "Not yet", "Smaller projects"]
   },
   {
     route: "/now/",
     file: "now/index.html",
-    includes: ["About", "22 years in the British Army", "Warrant Officer Class 1", "University Campus North Lincolnshire", "June 2027"]
-  },
-  {
-    route: "/contact/",
-    file: "contact/index.html",
-    includes: ["Contact", "Jamie"]
+    includes: ["Looking for", "22 years in the British Army", "Squadron sergeant major", "Warrant Officer Class 1", "University Campus North Lincolnshire", "June 2027"]
   },
   {
     route: "/demos/skillsbar/",
     file: "demos/skillsbar/index.html",
     includes: ["SkillsProof", "Every step. Every fault. One glance.", "Installed copy found", "Publication", "Runtime"]
-  },
-  {
-    route: "/articles/why-ai-native-devrel/",
-    file: "articles/why-ai-native-devrel/index.html",
-    includes: ["Capability Is Not Trust", "trustworthy adoption"]
-  },
-  {
-    route: "/articles/when-evidence-goes-stale/",
-    file: "articles/when-evidence-goes-stale/index.html",
-    includes: ["When Evidence Goes Stale", "Identity before readiness", "Inspect the work behind the article"]
-  },
-  {
-    route: "/work/ai-native-devrel/",
-    file: "work/ai-native-devrel/index.html",
-    includes: ["AI-native DevRel", "Building trust surfaces"]
   },
   {
     route: "/work/brainwav-io/",
@@ -60,21 +35,28 @@ const pages = [
   {
     route: "/work/skillsbar/",
     file: "work/skillsbar/index.html",
-    includes: ["SkillsProof", "How the delivery unfolded", "Read the current native app documentation"]
+    includes: ["SkillsProof", "My part", "How the fix was checked", "What isn’t finished", "Runtime: Stale", "/demos/skillsbar/"]
   },
   {
     route: "/work/skills-sdk/",
     file: "work/skills-sdk/index.html",
-    includes: ["Skills SDK", "How the delivery unfolded", "Portable contracts for inspectable AI skill packages"]
+    includes: ["Skills SDK", "My part", "How the fix was checked", "What isn’t finished", "skill name has 65 characters"]
   },
   {
     route: "/work/cli-proof-series/",
     file: "work/cli-proof-series/index.html",
-    includes: ["CLI Tools", "wSearch queries Wikidata", "wiki.entity.get.v1", "arxiv.download.dryrun.v1", "planning-output evidence"]
+    includes: ["CLI Tools", "My part", "How the fix was checked", "What isn’t finished", "Would download 0, skip 0, fail 1"]
   }
 ];
 
-const absentPages = [];
+// Jamie removed Contact, the blog and the AI-native DevRel project on 27 December 2026.
+const absentPages = [
+  { route: "/contact/", file: "contact/index.html" },
+  { route: "/blog/", file: "blog/index.html" },
+  { route: "/blog/rss.xml", file: "blog/rss.xml" },
+  { route: "/articles/", file: "articles" },
+  { route: "/work/ai-native-devrel/", file: "work/ai-native-devrel" }
+];
 
 const failures = [];
 
@@ -97,29 +79,13 @@ for (const page of pages) {
 for (const page of absentPages) {
   const path = join("dist", page.file);
   if (existsSync(path)) {
-    failures.push(`${page.route}: unpublished or externally routed work must not generate ${path}`);
+    failures.push(`${page.route}: removed, unpublished or externally routed pages must not generate ${path}`);
   }
 }
 
-const rssPath = join("dist", "blog", "rss.xml");
-if (!existsSync(rssPath)) {
-  failures.push("/blog/rss.xml: missing generated RSS artifact " + rssPath);
-} else {
-  const rss = readFileSync(rssPath, "utf8");
-  for (const expected of ["When Evidence Goes Stale", "Capability Is Not Trust", "https://jscraik.com/articles/when-evidence-goes-stale/"]) {
-    if (!rss.includes(expected)) {
-      failures.push(`/blog/rss.xml: expected text not found: ${expected}`);
-    }
-  }
-  for (const excluded of ["How I Direct Codex Without Outsourcing Judgment", "The Army-to-AI Delivery Bridge"]) {
-    if (rss.includes(excluded)) {
-      failures.push(`/blog/rss.xml: draft title must not appear in feed: ${excluded}`);
-    }
-  }
-  const itemCount = (rss.match(/<item>/g) ?? []).length;
-  if (itemCount !== 2) {
-    failures.push(`/blog/rss.xml: expected 2 published items, found ${itemCount}`);
-  }
+const redirects = existsSync("dist/_redirects") ? readFileSync("dist/_redirects", "utf8").split("\n") : [];
+for (const from of ["/contact", "/contact/"]) {
+  if (!redirects.includes(`${from} /now/ 301`)) failures.push(`${from}: the old address must redirect to About.`);
 }
 
 const sitemap = readFileSync(join("dist", "sitemap.xml"), "utf8");

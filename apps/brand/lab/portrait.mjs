@@ -140,7 +140,7 @@ await page.setContent(`<style>@font-face{font-family:GM;src:url(data:font/woff2;
 await page.evaluate(() => document.fonts.load("700 16px GM"));
 const { grid, styles } = await page.evaluate(`(${draw})(${JSON.stringify({ grey, N, C: colors, S: scales, words })})`);
 // The still picture is the moving cube's own first frame, so the page can swap one for the other without a jump.
-const code = stripTypeScriptTypes(readFileSync(new URL("../src/components/cube.ts", import.meta.url), "utf8"));
+const code = stripTypeScriptTypes(readFileSync(new URL("../../../packages/brand-kit/cube.ts", import.meta.url), "utf8"));
 await page.setContent(`<script type="module">${code}; window.ready = { makeCube, home };</script>`);
 await page.waitForFunction("window.ready");
 const still = await page.evaluate(async ({ grid, styles, hex }) => {

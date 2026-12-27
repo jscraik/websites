@@ -1,0 +1,89 @@
+---
+import { publishedStudy } from "../../lib/published-study";
+import "../../styles/home-opening.css";
+import "../../styles/case-page.css";
+import CaseResults from "../../components/CaseResults.astro";
+import CaseSection from "../../components/CaseSection.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const studyLink = await publishedStudy("skills-sdk");
+const source = "https://github.com/jscraik/skillsproof";
+const fix = `${source}/pull/39`;
+
+// The same test run on 27 December 2026 at 8bb15e8 (before) and 507722f (after).
+const results = [
+  { title: "Before the fix", detail: "The mixed-up result counts as proof.", code: "Step 9, Runtime: Passed" },
+  { title: "After the fix", detail: "The mixed-up result no longer counts.", code: "Step 9, Runtime: Stale" }
+];
+---
+
+<BaseLayout
+  title="SkillsProof case study | Jamie Scott Craik"
+  description="How Jamie Scott Craik designed SkillsProof to stop old results counting as proof, with one real fault shown before and after its fix."
+  theme="light"
+>
+  <article class="home-page case-page">
+    <header class="case-opening">
+      <div class="case-opening__words">
+        <a class="home-link" href="/proof/">All work</a>
+        <h1>SkillsProof</h1>
+        <p>SkillsProof is a Mac menu-bar app. It shows which checks an AI skill has passed, which need attention, and what the Tessl Registry says about it.</p>
+        <dl>
+          <div><dt>My part</dt><dd>I found the problem, chose the nine steps, directed the design and looked into what failed.</dd></div>
+          <div><dt>Made with</dt><dd>Swift. Codex, an AI coding tool, wrote code under my direction.</dd></div>
+          <div><dt>Status</dt><dd>Working prototype, started in July 2026.</dd></div>
+        </dl>
+        <a class="home-link" href="/demos/skillsbar/">Try the demo</a>
+      </div>
+      <img class="case-opening__app" src="/products/skillsbar/focus-navigator-20261020.png" alt="The SkillsProof app with sample data: two checks passed and Security needs attention" width="460" height="586" decoding="async" />
+    </header>
+
+    <CaseSection id="problem">
+      <h2 slot="heading" id="problem-title">The problem</h2>
+      <p>A skill goes through many checks before it’s ready to share. If someone changes the skill, the old results can still make it look safe.</p>
+      <p>You need to know which results still count for the skill you have now.</p>
+    </CaseSection>
+
+    <CaseSection id="decisions">
+      <h2 slot="heading" id="decisions-title">What I decided</h2>
+      <ul>
+        <li><h3>Show nine steps, not one score</h3><p>One score can hide a missing check. Nine steps show exactly where the proof stops.</p></li>
+        <li><h3>Match every result to the skill</h3><p>A result only counts if it belongs to the exact version you’re looking at.</p></li>
+        <li><h3>Make looking safe</h3><p>Opening the app never publishes or installs anything. Copying a command doesn’t run it.</p></li>
+      </ul>
+    </CaseSection>
+
+    <CaseSection id="fault">
+      <h2 slot="heading" id="fault-title">A fault, and proof it’s fixed</h2>
+      <p>The app broke its own rule. One saved result named two different versions of a skill, and the app still showed “Passed”.</p>
+      <p>Here is the same mixed-up result, tested before and after the fix. “Stale” means the result doesn’t match this version of the skill.</p>
+      <CaseResults slot="wide" results={results} />
+    </CaseSection>
+
+    <CaseSection id="checks">
+      <h2 slot="heading" id="checks-title">How the fix was checked</h2>
+      <ul>
+        <li><h3>Test the old version</h3><p>The new test fails on the old code, so it does catch the fault.</p></li>
+        <li><h3>Look at the other steps</h3><p>The other eight steps still passed. Only the mixed-up one changed.</p></li>
+        <li><h3>Try to fool it another way</h3><p>A result from a different version is refused. So are results collected while the skill is being changed.</p></li>
+        <li><h3>Run it again</h3><p>The before and after test was repeated on 27 December 2026. Those are the results above.</p></li>
+      </ul>
+      <a class="home-link" href={fix}>Read the fix on GitHub</a>
+    </CaseSection>
+
+    <CaseSection id="unfinished">
+      <h2 slot="heading" id="unfinished-title">What isn’t finished</h2>
+      <p>There’s no finished release to download yet, and some of the nine steps still need to be connected to live results. The picture and the demo use sample data.</p>
+      <p>No one outside the project has reported using it yet.</p>
+    </CaseSection>
+
+    <CaseSection id="links">
+      <h2 slot="heading" id="links-title">Look for yourself</h2>
+      <div class="case-links">
+        <a class="home-link" href="/demos/skillsbar/">Try the demo in your browser</a>
+        <a class="home-link" href={source}>See the code and how to run it</a>
+        {studyLink && <a class="home-link" href={studyLink}>Next case study: Skills SDK</a>}
+      </div>
+    </CaseSection>
+  </article>
+</BaseLayout>

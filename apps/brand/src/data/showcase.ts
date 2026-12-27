@@ -22,7 +22,7 @@ export const demo: ShowcaseData = {
     ["Which fonts do both sites use?", "Newsreader for headings and Geist for text."],
     ["When does something get a shadow?", "Only when it sits on top: a card, a menu or a dialog. Layout tiles stay flat."],
   ],
-  sections: ["Work", "About", "Blog"],
+  sections: ["Work", "About", "Contact"],
   links: [["#04--colour", "Pick a colour", "Scales and pairs"], ["#05--type-and-imagery", "Set the type", "Newsreader and Geist"]],
   toast: { title: "Draft deleted", undo: "Undo" },
   statuses: { passed: "Passed: local checks", failed: "Failed: installed build", untested: "Untested: Safari" },

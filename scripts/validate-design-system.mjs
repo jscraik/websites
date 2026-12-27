@@ -11,7 +11,7 @@ import {
 } from "./lib/design-system-expectations.mjs";
 import fs from "node:fs";
 import path from "node:path";
-import { hasPrimarySkillsBarLink } from "./lib/design-system-contract.mjs";
+import { homeProjects } from "../src/lib/home-opening.ts";
 import { checkDesignSurfaces } from "./lib/design-system-surface-checks.mjs";
 
 const repoRoot = process.cwd();
@@ -26,22 +26,18 @@ const addCheck = (name, passed, detail) => {
 let tokensCss,
   tokensJson,
   globalCss,
-  blogPage,
   brandGuide,
   readme,
   astroConfig,
-  homepage,
-  startLinks;
+  homepage;
 try {
   tokensCss = read("src/styles/brand-tokens.css");
   tokensJson = JSON.parse(read("src/styles/brand-tokens.json"));
   globalCss = read("src/styles/global.css");
-  blogPage = read("src/pages/blog/index.astro") + "\n" + read("src/components/BlogArchive.astro");
   brandGuide = read("BRAND_GUIDELINES.md");
   readme = read("README.md");
   astroConfig = read("astro.config.mjs");
   homepage = read("src/pages/index.astro");
-  startLinks = read("src/components/StartLinks.astro");
 } catch (error) {
   console.error(`Design system validation failed to read inputs: ${error.message}`);
   process.exit(1);
@@ -104,10 +100,13 @@ addCheck(
 );
 
 addCheck(
-  "homepage exposes SkillsProof as the primary starting point",
-  /<StartLinks(?:\s[^>]*)?\s*\/>/.test(homepage) &&
-    hasPrimarySkillsBarLink(startLinks),
-  "expected the homepage start links to make SkillsProof the primary route"
+  "homepage shows Skills SDK as the first project",
+  homepage.includes("<HomeOpening />") &&
+    homepage.includes("visibleProjects(homeProjects, entries)") &&
+    homepage.includes("<HomeProjects projects={projects} />") &&
+    homeProjects[0].title === "Skills SDK" &&
+    homeProjects[0].href === "/work/skills-sdk/",
+  "expected the homepage opening to list Skills SDK first, linked to its case study"
 );
 
 addCheck(
@@ -369,7 +368,7 @@ for (const [foregroundKey, backgroundKey] of [
   );
 }
 
-checkDesignSurfaces({ tokensJson, brandGuide, readme, globalCss, blogPage }, addCheck);
+checkDesignSurfaces({ tokensJson, brandGuide, readme, globalCss }, addCheck);
 
 const pageFiles = fs
   .readdirSync(path.join(repoRoot, "src/pages"), { recursive: true })

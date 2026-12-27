@@ -1,0 +1,61 @@
+---
+import "../styles/home-projects.css";
+import HomeCube from "./HomeCube.astro";
+import type { HomeProject } from "../lib/home-opening";
+
+interface Props { projects: HomeProject[] }
+const { projects } = Astro.props;
+
+type Picture = { src: string; width: number; height: number; alt: string; isCutout?: boolean };
+
+const pictures: Record<HomeProject["id"], Picture> = {
+  skillsproof: {
+    src: "/products/skillsbar/focus-navigator-20261020.png",
+    width: 460,
+    height: 586,
+    alt: "The SkillsProof app with sample data: two checks passed and Security needs attention"
+  },
+  "skills-sdk": {
+    src: "/products/skills-sdk-parcel.webp",
+    width: 960,
+    height: 672,
+    alt: "A sealed parcel labelled Skills SDK by brAInwav",
+    isCutout: true
+  },
+  "brand-guide": {
+    src: "/products/brand-guide.webp",
+    width: 960,
+    height: 908,
+    alt: "A puzzle cube from the brand guide, with Jamie’s portrait across its sides",
+    isCutout: true
+  }
+};
+---
+
+<section class="home-projects" aria-label="Projects">
+  {projects.map(({ id, title, summary, href }) => {
+    const picture = pictures[id];
+    return (
+      <article class:list={["home-project", `home-project--${id}`]}>
+        <div class="home-project__words">
+          <h2>{title}</h2>
+          <p>{summary}</p>
+          {href && <a class="home-link" href={href}>Read the {title} case study</a>}
+        </div>
+        {id === "brand-guide" ? (
+          <HomeCube src={picture.src} alt={picture.alt} width={picture.width} height={picture.height} />
+        ) : (
+          <img
+            src={picture.src}
+            alt={picture.alt}
+            width={picture.width}
+            height={picture.height}
+            data-cutout={picture.isCutout}
+            loading="lazy"
+            decoding="async"
+          />
+        )}
+      </article>
+    );
+  })}
+</section>
