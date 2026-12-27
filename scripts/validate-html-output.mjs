@@ -109,8 +109,8 @@ function validatePortrait(file, line, attrs, page) {
   if (attrs.src === "/jamie-profile-480.webp") validateResponsiveSources(file, line, attrs);
   if (file === "dist/now/index.html" && (attrs.class ?? "").split(/\s+/).includes("about-portrait")) {
     page.aboutPortraitFound = true;
-    if (attrs.src !== "/personal/jamie-army.webp" || attrs.width !== "800" || attrs.height !== "1000") {
-      fail(file, line, "About portrait must use the approved 800x1000 Army source and matching dimensions.");
+    if (attrs.src !== "/personal/jamie-army.webp" || attrs.width !== "608" || attrs.height !== "760") {
+      fail(file, line, "About portrait must use the approved 608x760 Army source and matching dimensions.");
     }
   }
 }
