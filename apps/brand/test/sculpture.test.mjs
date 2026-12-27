@@ -29,8 +29,9 @@ test("both stills are the first transparent canvas frame, including before hydra
 test("a browser without a drawing context keeps the still and its caption", () => {
   assert.equal(paint({ getContext: () => null }, inks, initial), false)
   const study = html.split('id="coded-brain"')[1].split("</section>")[0]
-  assert.match(study, /In this still, dots of ink bring out the folds/)
-  assert.doesNotMatch(study, /Turn the model/)
+  assert.ok(study.includes('href="/purpose/#why-i-called-it-brainwav">Why br<span class="bw-ai">AI</span>nwav?'))
+  assert.match(study, /See how dots and letters give a flat image depth\./)
+  assert.doesNotMatch(study, /Turn (the|either) model/)
 })
 
 test("a turn starts and ends at the chosen angle, even after a delayed frame", () => {
@@ -68,6 +69,32 @@ test("each treatment respects transparency without fading the comparison model",
     assert.equal(width, plate.width * (print === "ASCII" ? grid.scale : 1))
     assert.deepEqual(split.pixels.slice(-width), pixels.slice(-width))
   }
+})
+
+test("the ASCII print keeps the stem visible as the brain turns edge-on", () => {
+  const view = { ...initial, print: "ASCII", dark: true }
+  const { Columns, Rows } = sculptureSettings(view, inks)
+  assert.deepEqual([Columns, Rows], [96, 54])
+  for (const angle of [75, 90, 91, 105, 270]) {
+    const { pixels, width, height } = render({ ...view, angle }, inks)
+    assert.equal(width, Columns * grid.cellWidth)
+    assert.equal(height, Rows * grid.cellHeight)
+    const stride = width * 4 * grid.cellHeight
+    for (let row = Math.floor(Rows * .75); row < Math.floor(Rows * .92); row++) {
+      const band = pixels.subarray(row * stride, (row + 1) * stride)
+      assert.ok(band.some((alpha, i) => i % 4 === 3 && alpha >= 82), `gap at ${angle}° row ${row}`)
+    }
+  }
+})
+
+test("duotone pixels keep the two specified ink colours in RGBA order", () => {
+  const { pixels } = render({ ...initial, print: "Duotone", transparency: 0 }, inks)
+  const used = new Set()
+  for (let i = 0; i < pixels.length; i += 4) {
+    if (pixels[i + 3]) used.add(Buffer.from(pixels.subarray(i, i + 4)).toString("hex"))
+  }
+  const expected = [printInks.plum, printInks.cyan].map(colour => colour.slice(1).toLowerCase() + "ff")
+  assert.deepEqual(used, new Set(expected))
 })
 
 test("exports keep the chosen inks and typed changes, including zero opacity loss", () => {

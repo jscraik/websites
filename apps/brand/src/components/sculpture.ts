@@ -7,13 +7,13 @@ import { ditherInPlace } from "./dither.ts"
 export const plate = { width: 384, height: 288 }
 export const experiments = {
   Ink: { ground: "paper", dark: "ink", light: "paper", method: "Error diffusion",
-    note: "Floyd–Steinberg spreads ink between pixels. Look for the soft shadow below." },
+    note: "Floyd–Steinberg dots soften the shadow under the model." },
   Mist: { ground: "paper", dark: "ink", light: "paper", method: "Bayer",
-    note: "A grid of dots fades with distance. Turn the model to bring the far edge forward." },
+    note: "The dots fade with distance. Turn the model to see the far edge." },
   Duotone: { ground: "magenta", dark: "plum", light: "cyan", method: "Error diffusion",
-    note: "Floyd–Steinberg mixes cyan and plum. Switch the background to see what pink changes." },
+    note: "Cyan and plum dots mix in shadow. Try them against pink." },
   ASCII: { ground: "deep", dark: "deep", light: "phosphor", method: "Characters",
-    note: "Look for # and @ in the light. A dark background gives the letters a green glow." },
+    note: "Look for # and @ in the light and dots in the shadows." },
 } as const
 export type Print = keyof typeof experiments
 type Ink = (typeof experiments)[Print]["ground" | "dark" | "light"]
@@ -33,8 +33,12 @@ function shadow(i: number) {
   return 1 - .31 * Math.exp(-x * x - y * y)
 }
 
+// The contact shadow stays fixed on the paper as the model turns.
+const paperTone = new Float32Array(width * height)
+for (let i = 0; i < paperTone.length; i++) paperTone[i] = shadow(i)
+
 function value(view: View, tone: number, z: number, i: number) {
-  if (!tone) return view.print === "Ink" ? shadow(i) : 1
+  if (!tone) return view.print === "Ink" ? paperTone[i] : 1
   const light = view.dark && view.clear && view.print !== "Duotone" ? 1 - grey(tone) : grey(tone)
   if (view.print === "Mist") {
     const closeness = clamp(.02 + 2.05 * z / height + .65 * (i / (width * height) - .32))
@@ -51,19 +55,26 @@ export function palette(view: View, colours: Inks) {
   return { paper, shadow: colours[view.dark ? light : dark], highlight: null }
 }
 
+// Pack the four bytes once per ink. The two views share the same byte order.
+function pigment(colour: string | null, alpha: number) {
+  if (!colour) return 0
+  return new Uint32Array(new Uint8ClampedArray([...channels(colour), alpha]).buffer)[0]
+}
+
 function finish(tones: Float32Array, depth: Float32Array, view: View, colours: Inks) {
-  const { print } = view
-  const { method } = experiments[print]
+  const { method } = experiments[view.print]
   const { highlight, shadow } = palette(view, colours)
   const alpha = Math.round(255 * (1 - view.transparency / 100))
   if (method === "Characters") return ascii(tones, width, channels(highlight!), alpha)
-  const pixels = new Uint8ClampedArray(tones.length * 4)
-  const inks = [shadow, highlight].map(key => key ? [...channels(key), alpha] : [0, 0, 0, 0])
-  const mask = ditherInPlace(tones.map((t, i) => value(view, t, depth[i], i)), width, method)
+  const inks = [pigment(shadow, alpha), pigment(highlight, alpha)]
+  const mask = new Float32Array(tones.length)
+  for (let i = 0; i < tones.length; i++) mask[i] = value(view, tones[i], depth[i], i)
+  ditherInPlace(mask, width, method)
+  const pixels = new Uint32Array(tones.length)
   for (let i = 0; i < tones.length; i++) {
-    if (tones[i] || (print === "Ink" && !mask[i])) pixels.set(inks[mask[i]], 4 * i)
+    if (tones[i] || (view.print === "Ink" && !mask[i])) pixels[i] = inks[mask[i]]
   }
-  return pixels
+  return new Uint8ClampedArray(pixels.buffer)
 }
 
 function shadeModel(pixels: Uint8ClampedArray, tones: Float32Array, scale: number) {
@@ -82,7 +93,9 @@ function shadeModel(pixels: Uint8ClampedArray, tones: Float32Array, scale: numbe
 export function render(view: View, colours: Inks) {
   const { tones, depth, reverse } = subjects[view.subject](view.angle, width)
   const fraction = view.transparency / 200
-  const mixed = tones.map((tone, i) => Math.abs(tone) * (1 - fraction) + Math.abs(reverse[i]) * fraction)
+  // The back is no longer needed after mixing. Keep the front intact for split view.
+  const mixed = reverse
+  for (let i = 0; i < tones.length; i++) mixed[i] = Math.abs(tones[i]) * (1 - fraction) + Math.abs(reverse[i]) * fraction
   const pixels = finish(mixed, depth, view, colours)
   const scale = view.print === "ASCII" ? grid.scale : 1
   if (view.split) shadeModel(pixels, tones, scale)

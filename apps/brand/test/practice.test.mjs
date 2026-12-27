@@ -28,6 +28,38 @@ test("example shortcuts reach unique targets and the size study starts at 24 px"
   assert.match(html, /<input(?=[^>]*name="icon-size")(?=[^>]*value="24")[^>]*checked/)
 })
 
+test("the homepage swatches name the same four inks as the kit", () => {
+  const palette = home.split('class="mosaic"')[1].split('href="/colour/"')[1].split("</a>")[0]
+  for (const name of ["ai-orange", "blue", "paper", "ink"]) {
+    const value = tokens.match(new RegExp("--bw-" + name + ":\\s*(#[0-9a-f]+)", "i"))[1]
+    assert.ok(palette.includes(value.toUpperCase()), name)
+  }
+})
+
+test("the Positioning tile reuses the smallest preview and has an independent original", () => {
+  const tile = home.split('class="sign-tile"')[1].split("</a>")[0]
+  const preview = tile.match(/<img src="([^"]+)"/)[1]
+  const original = tile.match(/data-fallback-src="([^"]+)"/)[1]
+  assert.notEqual(original, preview)
+  assert.ok(home.includes('srcset="' + preview + " 480w,"))
+  for (const asset of [preview, original]) assert.ok(readFileSync(new URL("../dist" + asset, import.meta.url)).length)
+})
+
+test("Artwork keeps the two JSC marks and a real tab-size specimen together", () => {
+  const marks = artwork.split('id="jsc-mark"')[1].split("</section>")[0]
+  assert.match(marks, /<img[^>]+alt="Joined JSC initials in charcoal"/)
+  assert.match(marks, /<img[^>]+alt="Joined JSC initials in off-white"/)
+  assert.match(marks, /<img[^>]+width="16" height="16"[^>]+alt="JSC"/)
+})
+
+test("the motion study is linked from Type and has a readable first frame before hydration", () => {
+  assert.ok(type.includes('href="#kinetic-type"'))
+  const study = type.split('id="kinetic-type"')[1].split("</section>")[0]
+  assert.ok(study.includes('role="img" aria-label="Know what worked."'))
+  assert.ok(study.includes('href="#type-curve"'))
+  assert.ok(!home.includes('id="kinetic-type"'))
+})
+
 test("icon construction offers the size proofs and starts with the full icon and guides", () => {
   const study = artwork.split('id="app-icon-construction"')[1].split("</section>")[0]
   assert.equal(study.match(/name="icon-width"/g)?.length, 10)

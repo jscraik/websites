@@ -9,33 +9,13 @@ import { StudyChoice } from "./StudyChoice"
 import { StudySettings } from "./StudySettings"
 import { angleAt, paint, sculptureSettings, turnMs } from "./sculpture-study"
 import { experiments, initial, palette, subjects, type Inks, type Print, type Subject, type View } from "./sculpture"
+import { playOnce, watchStudy } from "./study-playback"
 import "./sculpture-study.css"
 
 type Controls = ReturnType<typeof useSculpture>
 
 function turn(start: number, show: (angle: number) => void, stop: () => void) {
-  const began = performance.now()
-  const tick = (now: number) => {
-    const elapsed = Math.max(0, now - began)
-    show(angleAt(start, elapsed))
-    if (elapsed >= turnMs) stop()
-    else id = requestAnimationFrame(tick)
-  }
-  let id = requestAnimationFrame(tick)
-  return () => cancelAnimationFrame(id)
-}
-
-function watch(canvas: HTMLCanvasElement, stop: () => void) {
-  const quiet = matchMedia("(prefers-reduced-motion: reduce)")
-  const seen = new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) stop() })
-  seen.observe(canvas)
-  quiet.addEventListener("change", stop)
-  document.addEventListener("visibilitychange", stop)
-  return () => {
-    quiet.removeEventListener("change", stop)
-    document.removeEventListener("visibilitychange", stop)
-    seen.disconnect()
-  }
+  return playOnce(turnMs, elapsed => show(angleAt(start, elapsed)), stop)
 }
 
 function useDarkPage() {
@@ -59,7 +39,7 @@ function useSculpture(colours: Inks) {
   const dark = useDarkPage()
   const stop = () => play(null)
   const update = (next: Partial<View>) => { stop(); set(current => ({ ...current, ...next })) }
-  useEffect(() => watch(canvas.current!, stop), [])
+  useEffect(() => watchStudy(canvas.current!, stop), [])
   useEffect(() => start === null ? undefined : turn(start, angle => set(v => v.angle === angle ? v : { ...v, angle }), stop), [start])
   useLayoutEffect(() => setReady(paint(canvas.current!, colours, { ...settings, dark })), [settings, dark, colours])
   return { canvas, ready, update, play, stop, playing: start !== null, colours, view: { ...settings, dark } }
@@ -80,15 +60,15 @@ function Finish({ view, update }: Controls) {
 function Dials({ update, stop, view }: Controls) {
   const rotation = view.angle + (view.angle === 1 ? " degree" : " degrees")
   return <div className="sculpture-dials">
-    <div>
-      <strong>Rotation · {rotation}</strong>
+    <div className="study-dial">
+      <div><strong>Rotation</strong><span>{view.angle}°</span></div>
       <Slider aria-label="Rotation" aria-valuetext={rotation} min={0} max={360}
         value={[view.angle]} onValueChange={([angle]) => update({ angle })} onPointerDown={stop} />
     </div>
-    <div>
-      <strong>Transparency · {view.transparency}%</strong>
+    <div className="study-dial">
+      <div><strong>Transparency</strong><span>{view.transparency}%</span></div>
       <Slider aria-label="Transparency" aria-valuetext={view.transparency + "%"} min={0} max={80} step={5}
-        value={[view.transparency]} onValueChange={([transparency]) => update({ transparency })} onPointerDown={stop} />
+        value={[view.transparency]} onValueChange={([transparency]) => update({ transparency })} />
     </div>
   </div>
 }
@@ -143,10 +123,8 @@ export default function SculptureStudy({ colours, children }: { colours: Inks; c
   return <section id="coded-brain" aria-labelledby="sculpture-title" className="sculpture-study">
     <div className="sculpture-intro">
       <h2 id="sculpture-title">A {state.view.subject.toLowerCase()} in code</h2>
-      <p>{state.view.subject === "Brain"
-        ? <>The first part of <a href="/purpose/#why-i-called-it-brainwav">the name brAInwav</a> gives us the shape.</>
-        : <>A quarter turn hides the sphere behind the rim.</>}{" "}
-        {state.ready ? "Turn the model, then hold the angle and switch prints." : "In this still, dots of ink bring out the folds."}</p>
+      <p>See how dots and letters give a flat image depth.{" "}
+        <a href="/purpose/#why-i-called-it-brainwav">Why br<span className="bw-ai">AI</span>nwav?</a></p>
     </div>
     <Artwork state={state}>{children}</Artwork>
     {state.ready !== false && <Panel state={state} />}

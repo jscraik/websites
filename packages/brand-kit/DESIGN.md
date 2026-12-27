@@ -190,18 +190,65 @@ If you cannot view pictures, this is what it shows: a calm page of square blocks
 
 ## How to use this file
 
-- Build from the decisions under **Decided**.
-- **Proposed** lines are drafts. Use them, and say in your report that you did.
-- If this file does not cover a choice, ask Jamie. Do not invent a brand decision.
-- If nobody can answer, take the plainest option, keep going and list it in your report. Never guess a fact or an ownership claim: leave it out.
-- Proposed: where another file in this repository disagrees, this file wins for new pages. The live portfolio changes only when Jamie asks.
+**Maintaining the guide or implementing the current brand.** Use **Decided** and the exact values at the top of this file. Keep existing production choices in place. Identify any **Proposed** detail you use. Ask Jamie about missing brand decisions. If an answer is unavailable, use the plainest option and flag it. Leave unverified facts and ownership claims out.
+
+**Exploring a new concept for jscraik.com or brainwav.io.** Let what the visitor came to see guide the layout, lettering and colour. Both sites can explore other typefaces and palettes. Keep the experiment separate from the kit, its tokens and production until Jamie explicitly approves a change.
+<!-- 2026-12-27: “Let new concepts for both sites explore other fonts and colours too. Keep current production unchanged.” -->
+
+**Reviewing a reference.** Use [the taste library](taste/README.md#how-to-add-a-reference) to separate what the source shows from what Jamie chose. A saved example can be useful for just one detail.
+
+**Starting another project.** Read [how agents use the design system](#how-agents-use-the-design-system) and copy the [project checklist](taste/PROJECT-BRIEF.md). The kit values above describe brAInwav. Start with the purpose, audience and constraints of the project in front of you.
 
 ## Decided
+
+### What carries across projects
+
+| Work | What sets the direction |
+| --- | --- |
+| Private | Start with the audience and what they need to do. Explore distinct ways to show the subject. Use the brand kit where it fits. |
+| Paid | Follow the brief, client identity and design system. Use Jamie’s taste where the brief leaves room. Show larger departures separately for client approval. |
+| University | Explore wherever the brief permits. Check every assessment requirement against the work and record where the assessor can find the evidence. |
+
+Reuse components, interaction behaviour, tests and integrations where the project permits. Choose any visual signatures afresh. [The same form](taste/DIRECTION.md#one-component-three-projects) can serve three audiences without giving all three projects the same look.
+
+### How agents use the design system
+
+Jamie’s brand guide is also the design system. Consult it on every project. Start with the task, the project’s own rules and any existing components. Read the [component examples](ui/components.yaml) for when to use each control, when it fails and what to use instead.
+
+Reuse the [shared components](ui/README.md), [tokens](tokens.css), behaviour and integrations where the project allows. If the client supplies a component or the platform requires a native control, use it. Map the same states and checks to that control. Record what changed and why in the [brief](taste/PROJECT-BRIEF.md). Keep proposals labelled when you try them.
+
+| Check | What to look for in the working screen |
+| --- | --- |
+| [Typography](#type) | Can you tell a heading, a command and its result apart? Try the longest real title at a narrow width. Use the project’s faces for those roles. |
+| [Iconography](#surface-corners-icons-and-size) | Match the set, grid, stroke and optical weight. Pair the icon with words. Check the smallest size beside its label. A product needs its own symbol. Reserve the [brAInwav mark](BRAND-GUIDE.md#at-icon-size) for brAInwav. |
+| [Colour](#colour) | Map text, action, focus and status to the project’s colours. [Check contrast](BRAND-GUIDE.md#pair-by-contrast). A failed check should still make sense without the red. |
+| [Spacing](#layout-1) | Keep a label closer to its value than to the next group. The guide’s Spacing example tries 4 px inside a pair and 24 px between pairs. Those figures are proposed. |
+| [Shading](#surface-corners-icons-and-size) | A menu needs to stand clear of the page. A row in a list can stay flat. Check the field edge and focus ring against the actual background in each theme. |
+| [Controls](#component-rules) | Try the action by keyboard and touch. Show loading, empty, error and success states where they apply. Keep the error beside the field and preserve what the person typed. |
+| [Motion](#motion-rules) | Try again before the first movement finishes. The control should respond straight away. Check that the same task works with reduced motion and without hover. |
+
+Find one detail that belongs to this subject. Try it alongside a simpler version and explain what each helps the reader do. Leave it out if it gets in the way. [Jamie’s choices](taste/DECISIONS.md#chosen) give examples of how far to take an idea.
+
+### Comparing new concepts
+
+For the two sites, use the same real subject and wording throughout. Elsewhere, compare what the brief leaves open. [The worked example](taste/DIRECTION.md#how-to-compare-a-new-concept) shows how to vary one thing at a time.
+
+- **Subject.** Make the work part of the artwork. If you could swap projects by changing the title, choose a detail unique to the work. Give visitors who know what they want a direct link.
+- **Physical objects.** “The object should look, move and respond like real hardware.” Check its proportions and materials at rest. Then press, turn or release a control. Does the right part move and does the result follow? See [the Codex Micro comparison](taste/DIRECTION.md#91--codex-micro).
+- **Colour.** Show a restrained treatment and a bold one. Ask which brings out this subject. Jamie likes [a change of pace in either direction](taste/DIRECTION.md#my-creative-direction).
+- **Motion.** Show the same opening still, moving gently on its own and under the visitor’s control. Ask Jamie each time. [Several moving pieces](taste/DIRECTION.md#82--sarah-oh) can share a simple page. Keep the [timings for controls](#motion-rules) and a usable reduced-motion version.
+<!-- 2026-12-27: “The cleverness. The content itself becomes the artwork.” “Go as far as the idea needs, with a direct way to reach the work as well.” -->
+<!-- 2026-12-27: “Try both restrained and bold versions. The subject decides.” -->
+<!-- 2026-12-27: “Compare still, ambient and interactive versions each time. I don’t want a default yet.” -->
+
+**Portfolio keyboard.** Introduce Jamie and his work first. The keyboard is an optional way to explore. Jamie likes [Naresh’s changing keyboard](taste/DIRECTION.md#88--naresh-khatri), [Work Louder’s art direction](taste/DIRECTION.md#90--work-louder) and [Codex Micro and its interactions](taste/DIRECTION.md#91--codex-micro). Keep the compact square, separate dial and joystick, frosted keys and interactions. Use Jamie’s brand for the case details, symbols, lighting and markings. Compare three jobs for it in private. Follow the story, explain tools through real work or open projects directly. Can a visitor ignore the keyboard and still find every project?
+
+**Type in the private opening.** Jamie likes the modern look of the [mixed headline](taste/DIRECTION.md#the-portfolio-headline). Geist starts the sentence. Newsreader changes the emphasis on “and prove it.” Geist Mono sets the small section label. Try the change of voice on another sentence only if the words warrant it. The current brand settings stay in place.
 
 ### Layout
 
 - The box grid (Mosaic) is the layout of the brand guide only. Jamie confirmed this on 27 December 2026.
-- On jscraik.com and brainwav.io, start from the content: what the visitor needs first, and the real picture that shows it. Take the colours, type and voice from here, never the guide’s arrangement.
+- On both sites, arrange the page around what the visitor needs first and the real picture that shows it. The site and type choices below describe the current brand.
 - Use the real photo of Jamie. Do not cut it out of its background.
 
 ### Two sites
@@ -453,7 +500,7 @@ To change a colour, size, radius, shadow, font or type level, edit the settings 
 
 ## Before you hand over
 
-1. No colour, font or library that is not in this file.
+1. For branded implementation, check colours, fonts and libraries against this file. For a concept, name the type and colour alternatives, what they show and what remains open. Existing library rules still apply.
 2. Every control works by keyboard and touch.
 3. The page works at 375 px wide with no sideways scrolling.
 4. List every Proposed line you relied on and every question you had to ask.

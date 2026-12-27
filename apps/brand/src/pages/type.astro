@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { chapter, pages } from "../guide";
 import Page from "../components/Page.astro";
 import { TypeStudies } from "../components/Practice";
+import TypeInMotion from "../components/TypeInMotion";
 import Measurements from "../components/Measurements.astro";
 import "../components/chapter.css";
 
@@ -48,7 +49,10 @@ const words = "Check the installed copy.";
       <div>
         <h2 id="sizes-title">Six sizes</h2>
         <p>The first four sizes adapt to the screen. The measurements show how each sample looks at your current width.</p>
-        <a class="inline-flex min-h-11 items-center underline" href="#type-lab">Try the typography examples</a>
+        <div class="flex flex-wrap gap-x-6">
+          <a class="inline-flex min-h-11 items-center underline" href="#type-lab">Try the typography examples</a>
+          <a class="inline-flex min-h-11 items-center underline" href="#kinetic-type">Try type in motion</a>
+        </div>
       </div>
       <ul class="ch-sizes">
         {sizes.map(({ name, size, family, use, range }) => (
@@ -92,6 +96,7 @@ const words = "Check the installed copy.";
     </section>
 
     <TypeStudies client:seen />
+    <TypeInMotion client:seen />
 
     <section class="ch-part" aria-labelledby="work-title">
       <div>
