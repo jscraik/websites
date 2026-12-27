@@ -19,7 +19,7 @@ html.light-theme #main-content .home-project__words {
 }
 
 html.light-theme #main-content .home-project--skillsproof img { border-radius: 16px; }
-html.light-theme #main-content .home-project:not(.home-project--skillsproof) img { width: min(100%, 460px); }
+html.light-theme #main-content .home-project:not(.home-project--skillsproof) > img { width: min(100%, 460px); }
 
 /* The still picture holds the space, so nothing moves when the turning cube takes over. */
 html.light-theme #main-content .home-cube {

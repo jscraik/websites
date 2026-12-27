@@ -1,4 +1,7 @@
 ---
+import CliTools from "../../components/work/CliTools.astro";
+import SkillsSdk from "../../components/work/SkillsSdk.astro";
+import SkillsProof from "../../components/work/SkillsProof.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import WorkCarousel from "../../components/WorkCarousel.astro";
 import { getCollection } from "astro:content";
@@ -8,10 +11,8 @@ type Study = WorkEntry["data"] & { slug: string; route: string };
 type CaseStudyLink = NonNullable<WorkEntry["data"]["caseStudy"]>["links"][number];
 
 export async function getStaticPaths() {
-  // These have their own page in the light design. The others move over one at a time.
-  const pagesInLightDesign = ["skills-sdk", "skillsbar", "cli-proof-series"];
   const caseStudies: WorkEntry[] = (await getCollection("work"))
-    .filter((entry: WorkEntry) => entry.data.publicationState !== "draft" && !entry.data.href && !pagesInLightDesign.includes(entry.id))
+    .filter((entry: WorkEntry) => entry.data.publicationState !== "draft" && !entry.data.href)
     .sort(byOrder);
   return caseStudies.map((entry) => ({
     params: { slug: entry.id },
@@ -20,11 +21,18 @@ export async function getStaticPaths() {
 }
 
 const { study } = Astro.props as { study: Study };
+const dedicatedPages = new Map([
+  ["skills-sdk", SkillsSdk],
+  ["skillsbar", SkillsProof],
+  ["cli-proof-series", CliTools]
+]);
+const DedicatedPage = dedicatedPages.get(study.slug);
 const workEntries: WorkEntry[] = (await getCollection("work")).sort(byOrder);
 const proofEntries: ProofEntry[] = (await getCollection("proof")).sort(byOrder);
 const workCards = proofWorkCards(workEntries, proofEntries);
 ---
 
+{DedicatedPage ? <DedicatedPage /> : (
 <BaseLayout title={`${study.title} | Jamie Scott Craik`} description={study.subtitle}>
   <article class="case-study" data-case={study.slug} aria-labelledby="case-title">
     <header class="case-work-header section-shell">
@@ -177,6 +185,7 @@ const workCards = proofWorkCards(workEntries, proofEntries);
     <WorkCarousel cards={workCards} />
   </article>
 </BaseLayout>
+)}
 
 <style>
   @media (max-width: 47.9375rem) {

@@ -30,7 +30,7 @@ Use **CircleCI-controlled Cloudflare Pages Direct Upload**:
   `CLOUDFLARE_PAGES_PROJECT`; values are never stored in source or echoed.
 - Wrangler is invoked at the repository-pinned version (`4.69.0`) and receives
   `--branch=main` plus the checked-out Git SHA as `--commit-hash` metadata.
-- The publish job stamps four HTML routes with the checked-out SHA and
+- The publish job stamps three HTML routes (`/`, `/proof/` and `/now/`) with the checked-out SHA and
   verifies the Pages project's production branch before uploading. It runs
   the smoke check on the immutable preview deployment URL. A failed preview
   stops publication.
@@ -73,7 +73,7 @@ account, DNS, or hosted-state setup.
 
 - If the production smoke fails after upload, verify the current deployment
   and select an earlier successful production deployment with a
-  `deployment-revision` marker on all four smoke routes. Roll back by
+  `deployment-revision` marker on all three smoke routes. Roll back by
   deployment ID, then run
   `node scripts/release-smoke.mjs verify <restored-sha> https://jscraik.com 5`
   using the restored deployment's full Git SHA. Deployments published before

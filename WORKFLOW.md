@@ -43,7 +43,7 @@ affects more than one area.
 | Documentation | Check links and command names. Run Vale on the edited files. | Follow the changed steps. The staged docs hook checks only selected paths. |
 | Portfolio copy | `npm run validate:portfolio-content` and `npm run validate:content-source-boundary` | Check the [listing and case study](docs/implementation-notes/content-source-boundary.md#where-to-edit-content) together. |
 | Astro, TypeScript or CSS | `npm run validate:fast` and `npm run check` | Use `npm run test:smoke` for generated routes and `npm run validate:source` for built output. |
-| Layout or interaction | `npm run validate:page-surfaces` and `npm run validate:astro-anti-patterns` | Check affected pages and viewports. Follow the [browser rules](AGENTS.md#browser-testing-and-playwright) for rendered validation. |
+| Layout or interaction | `npm run validate:page-surfaces`, `npm run validate:astro-anti-patterns` and `npm run validate:rendered` | Check affected pages and viewports. Follow the [browser rules](AGENTS.md#browser-testing-and-playwright) for rendered validation. |
 | Brand preview or kit | `npm run brand:check` then `npm run test:brand` | Inspect the changed study. For workspace or lockfile changes, also run `npm run build:all`. |
 | Delivery scripts, hooks or CircleCI | `npm run validate:operator-contract` then `npm run test:operators` | Check the affected hook or job and the [CircleCI rules](CONTRIBUTING.md#native-circleci-governance). |
 | Dependencies | Run both [dependency audits](docs/agents/06-security-and-governance.md#dependency-checks). | Check built output and record production and tooling results separately. |
