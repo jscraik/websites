@@ -10,6 +10,18 @@ For each project, help a reader answer three questions.
 - Which version did Jamie check, and what did that check show?
 - What can I inspect next, and what remains untested?
 
+## Using the visual reference
+
+[Style at a glance](packages/brand-kit/taste/style-at-a-glance.png) shows the current identity of Jamie Scott Craik and brAInwav. Its “Always” and “Never” panels apply within that identity. On client work, keep the client’s approved type, palette and components. Check readability and access on every project.
+
+## UI critique and cleanup
+
+Before presenting a screen, try the reader’s first task. Remove anything that competes with it. Keep the detail that makes the work recognisable and give readers a direct route to the project.
+
+For example, remove a “Verified” badge if the report already says which checks passed. Keep the version, the environment and any outstanding check beside the result. A reader should be able to judge the claim without opening a tooltip.
+
+Use the [critique and cleanup pass](packages/brand-kit/DESIGN.md#ui-critique-and-cleanup) and [compare the result](packages/brand-kit/taste/DIRECTION.md#what-to-keep-during-cleanup) before handing over.
+
 ## Canonical System
 
 This public contract covers version 1.1.0 of the brAInwav Design System. It records the `jamie-brain-brand-system/v1` decision of 15 July 2026. The private decision record explains the intent.
@@ -18,7 +30,7 @@ This public contract covers version 1.1.0 of the brAInwav Design System. It reco
 - [`brand-tokens.css`](src/styles/brand-tokens.css) makes them available on the web and keeps temporary aliases for the portfolio.
 - This document explains how to use the values and what the evidence supports. Check the page source for the current layout.
 
-The system offers a light editorial treatment for Jamie’s story and case studies, and a dark technical treatment for product detail and evidence. A product can use either or both. Use the shared palette, fonts, spacing and icons in products that adopt this version. The [private guide](packages/brand-kit/DESIGN.md#how-to-use-this-file) has its own settings. Record a difference before changing a shared value.
+The system offers a light editorial treatment for Jamie’s story and case studies, and a dark technical treatment for product detail and evidence. A product can use either or both. Use the shared palette, fonts, spacing and icons in products that adopt this version. The [private kit](packages/brand-kit/DESIGN.md#decision-scope) owns its examples and experiments. A guide study cannot change a versioned value. Check the route and record any difference before changing the contract.
 
 ### Consumer contract
 
@@ -163,14 +175,14 @@ Do not change these colour values or their roles without a separate system decis
 | Meaning | Dark-surface value | Light-surface ink value | Rule |
 | --- | --- | --- | --- |
 | Current or verified technical evidence and navigation | `#2DA8FF` | `#005F99` | Blue marks current/verified technical evidence and navigation |
-| AI, inspection, attention, stale evidence, and required action | `#FF7A00` | `#8F3A00` | Orange marks `AI`, inspection, attention, stale evidence, or required action |
+| AI and action | `#FF7A00` | `#8F3A00` | Orange marks `AI`, inspection, attention, stale evidence, required action or one focal mark on a product cover |
 | Passed | `#35D07F` | `#0D6638` | Use with a check and a visible label |
 | Review | `#F8C84E` | `#6F5200` | Use with a review symbol and a visible label |
 | Blocked or failed | `#F25B5B` | `#AA2727` | Use with a blocked/error symbol and a visible label |
 
 The bright blue and orange meet text contrast on the technical canvas. Their darker ink variants meet text contrast on the editorial canvas. Bright accents are not body text on light surfaces. Status colours never become a product's identity colour, and colour never communicates state on its own.
 
-Blue is the normal accent for current or verified technical evidence and navigation. Orange is rarer: reserve it for the `AI` in brAInwav, inspection, attention, stale evidence, required action, or the single focal mark in a product cover. Do not add a new dominant product colour or turn blue and orange into the whole interface.
+Blue is the normal accent for current or verified technical evidence and navigation. Use the darker blue for technical evidence links on light surfaces. The [Blocks header](#navigation) has a site-specific current-page fill. Keep that fill separate from link text, keyboard focus and status. Keep each product recognisable by its name and mark within the shared palette.
 
 ## Typography
 
@@ -240,6 +252,8 @@ Product marks use no more than two brand colours, retain a recognisable monochro
 ## Layout System
 
 ### Navigation
+
+On jscraik.com the current navigation block is Orange. The home name can carry `aria-current="page"` without a block fill. Keep a visible focus outline as the keyboard moves between links, including the current link. See the [light theme](src/styles/light-theme.css) and the [studio header example](packages/brand-kit/DESIGN.md#header-footer-and-detail) for the two contexts.
 
 Check [BaseLayout](src/layouts/BaseLayout.astro) and the route you are editing. [Home](src/pages/index.astro), [Work](src/pages/proof/index.astro) and [About](src/pages/now.astro) use the light theme. They share the [Blocks header](src/components/BlockHeader.astro) and [footer](src/components/BlockFooter.astro). The [SkillsProof demo](src/pages/demos/skillsbar.astro) keeps the charcoal layout, its own navigation and the portfolio footer.
 

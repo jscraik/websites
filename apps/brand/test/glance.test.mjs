@@ -1,7 +1,19 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { fingerprint, five, four, savedFingerprint, sitePages } from "../lab/glance.mjs";
+import { fingerprint, five, four, identity, picture, savedFingerprint, scope, sitePages } from "../lab/glance.mjs";
+
+test("the identity and client boundary have a dedicated band above the rule panels", async () => {
+  assert.equal(identity, "Jamie Scott Craik and brAInwav");
+  assert.match(scope, /current identity.*client’s own brief/);
+  const { default: sharp } = await import("sharp");
+  const { width, height } = await sharp(picture).metadata();
+  for (const [left, right] of [[0, 530], [530, width]]) {
+    const strip = await sharp(picture).extract({ left, top: height - 392, width: right - left, height: 76 }).greyscale().raw().toBuffer();
+    const light = strip.filter(value => value > 180).length;
+    assert.ok(light > 500 && light < strip.length / 3, "expected readable light lettering on a dark band");
+  }
+});
 
 test("the style picture matches the colours, fonts and page photographs it was made from", async () => {
   assert.equal(await savedFingerprint(), fingerprint(), "Run node apps/brand/lab/glance.mjs, then look at the new picture");

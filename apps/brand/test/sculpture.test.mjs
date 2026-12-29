@@ -4,6 +4,7 @@ import { test } from "node:test"
 import { PNG } from "pngjs"
 import { readDesign } from "../../../packages/brand-kit/scripts/theme.mjs"
 import { grid } from "../src/components/ascii-screen.ts"
+import { dither, ditherInPlace } from "../src/components/dither.ts"
 import { angleAt, paint, sculptureSettings, turnMs } from "../src/components/sculpture-study.ts"
 import { experiments, initial, plate, render, subjects } from "../src/components/sculpture.ts"
 import { markdown } from "../src/components/study-record.ts"
@@ -56,6 +57,17 @@ for (const [subject, project] of Object.entries(subjects)) {
     }
   })
 }
+
+test("the sculpture reuses its temporary buffer and matches both portrait dithers", () => {
+  const tones = Float32Array.from([.25, .4, .3, .5, .75, .6])
+  for (const method of ["Bayer", "Error diffusion"]) {
+    const work = tones.slice()
+    const expected = dither(tones, 3, method)
+    assert.deepEqual(tones, work)
+    assert.equal(ditherInPlace(work, 3, method), work)
+    assert.deepEqual(work, expected)
+  }
+})
 
 test("each treatment respects transparency without fading the comparison model", () => {
   for (const print of Object.keys(experiments)) {

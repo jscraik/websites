@@ -82,7 +82,7 @@ For brAInwav itself, use a blue ring around an AI orange centre on Ink, with the
 ![Cover: build with AI, know what worked, with a large ribbed ring on Paper](assets/covers/cover-ring-paper.webp)
 ![Cover: see what still needs a check, with a thin ribbed ring on Ink](assets/covers/cover-ribbed-ink.webp)
 
-Covers are one series, drawn with characters in Geist Mono. Keep the label top left, the Newsreader title bottom left, one large shape to the right and one touch of orange. Use an Ink or Paper background. Shade with characters only, never a gradient or glow. Any readable words must be real. These four are samples to choose from.
+Covers are one series, drawn with characters in Geist Mono. Keep the label top left, the Newsreader title bottom left, one large shape to the right and one touch of orange. Use an Ink or Paper background. For these four cover studies, shade with characters only. Leave out gradients and glows. Any readable words must be real.
 
 ## 04 / Colour
 # Orange carries the emphasis.
@@ -106,7 +106,7 @@ Keep the four core colours first. Reserve the 2023 orange (#f5793b) for archived
 
 See [every text colour on every surface](#colour-lab), measured in both themes.
 
-[Compare four gradients for web and app](#gradients). Blue silk carries a fold of light below the headline. Ember glow keeps the warmest grain near one corner. Prism splits the two inks through glass. Print tide uses dots that grow in place. Keep the words over Deep and check the brightest frame at phone size. These are backgrounds to try in the guide.
+[Compare four gradients for web and app](#gradients). Blue silk carries a fold of light below the headline. Ember glow keeps the warmest grain near one corner. Prism splits the two inks through glass. Print tide uses dots that grow in place. Keep the words over Deep and check the brightest frame at phone size. These gradients are experiments in the private guide. Leave control fills and status colours unchanged.
 
 ### What the colour asks you to do
 
@@ -337,9 +337,9 @@ Use 16:9. Give the cover a square artwork area and a separate title. Set titles 
 ### Files and decisions
 Jamie Scott Craik owns brand decisions. Send questions to Jamie through the existing project review channel with the placement, draft and decision needed.
 
-Start in the brand kit. The three design files answer different questions.
+Start with the project brief. The three design files answer different questions.
 
-- **DESIGN.md** — Colours, type and sizes.
+- **DESIGN.md** — Which rules apply, the kit values and how to check a screen.
 - **taste/DIRECTION.md** — How to choose a layout, image or interaction for the reader.
 - **taste/DECISIONS.md** — What Jamie chose, turned down or left open.
 - **tokens.css** — Values generated from DESIGN.md.
