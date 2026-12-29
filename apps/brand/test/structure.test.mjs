@@ -18,6 +18,7 @@ for (const file of ["../src/components/PortraitLab.tsx", "../src/components/Pape
   "../src/components/ArtStudy.tsx", "../src/components/release-evidence.ts",
   "../src/components/SculptureStudy.tsx", "../src/components/sculpture-study.ts", "../src/components/sculpture.ts",
   "../src/components/TypeInMotion.tsx", "../src/components/TypePrint.tsx", "../src/components/kinetic-type.ts",
+  "../src/components/StudyTimeline.tsx", "study-playback.test.mjs",
   "../src/components/study-playback.ts", "../src/components/brain.ts", "../src/components/ring-print.ts", "../src/components/ascii-screen.ts",
   "../src/components/dither.ts", "sculpture.test.mjs", "kinetic-type.test.mjs",
   "../src/components/gradients/brush.ts", "../src/components/gradients/playback.ts",

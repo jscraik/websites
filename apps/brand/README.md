@@ -42,6 +42,16 @@ release print, the coded brain, type in motion and portraits.
 Each study keeps its controls when you switch. The links also work with
 JavaScript off, when the page shows all five studies in reading order.
 
+Open **Type in motion** at `/art-direction/#kinetic-type`. Press **Play**,
+pause and switch between the two versions of a treatment. The timeline
+holds the frame so you can compare them. Use the arrow keys on the slider
+to move by one frame. With reduced motion, **Step** advances nine frames.
+Switching tabs pauses the study. Press **Replay** at the end to start over.
+
+[StudyTimeline](src/components/StudyTimeline.tsx) owns the controls.
+[Study playback](src/components/study-playback.ts) converts elapsed time
+to frames and stops the demonstration when it leaves the view.
+
 **Studies** has eight sets of six examples. Start with
 **Signal**. Move over Brain waves to preview the light, then tap or click to
 set it. The slider does the same job with the arrow keys. **Play** runs one

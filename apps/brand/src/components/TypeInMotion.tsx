@@ -1,48 +1,10 @@
-import { memo, useEffect, useRef, useState } from "react"
-import { Pause, Play, RotateCcw, StepForward } from "lucide-react"
-import { Button } from "@brainwav/brand-kit/ui/button"
-import { Slider } from "@brainwav/brand-kit/ui/slider"
+import { memo, useState } from "react"
 import { StudyChoice } from "./StudyChoice"
 import { StudySettings } from "./StudySettings"
 import { TypePrint } from "./TypePrint"
-import { frameAt, lastFrame, milliseconds, seconds, treatments, typeRecord, type Treatment } from "./kinetic-type"
-import { playOnce, watchStudy } from "./study-playback"
+import { typeTiming, treatments, typeRecord, type Treatment } from "./kinetic-type"
+import { Transport, useTimeline, type Timeline } from "./StudyTimeline"
 import "./type-in-motion.css"
-
-function useTimeline() {
-  const print = useRef<HTMLDivElement>(null)
-  const [frame, show] = useState(0)
-  const [start, run] = useState<number | null>(null)
-  const [quiet, reduce] = useState(false)
-  const pause = () => run(null)
-  const seek = (next: number) => { pause(); show(next) }
-  useEffect(() => watchStudy(print.current!, pause, reduce), [])
-  useEffect(() => {
-    if (start === null) return
-    return playOnce(milliseconds(lastFrame - start), ms => show(frameAt(start, ms)), pause)
-  }, [start])
-  return { print, frame, playing: start !== null, quiet, pause, seek, run }
-}
-
-type Timeline = ReturnType<typeof useTimeline>
-
-function playAction({ frame, playing, quiet, seek, run, pause }: Timeline) {
-  if (playing) return { label: "Pause", Icon: Pause, act: pause }
-  if (quiet) return { label: "Step", Icon: StepForward, act: () => seek(frame === lastFrame ? 0 : Math.min(lastFrame, frame + 9)) }
-  if (frame === lastFrame) return { label: "Replay", Icon: RotateCcw, act: () => { seek(0); run(0) } }
-  return { label: "Play", Icon: Play, act: () => run(frame) }
-}
-
-function Transport({ clock }: { clock: Timeline }) {
-  const { frame, seek } = clock
-  const { label, Icon, act } = playAction(clock)
-  return <div className="type-transport">
-    <Button onClick={act}><Icon aria-hidden="true" />{label}</Button>
-    <Slider min={0} max={lastFrame} step={1} value={[frame]} onValueChange={([next]) => seek(next)}
-      aria-label="Playback position" aria-valuetext={seconds(frame) + " seconds of " + seconds(lastFrame)} />
-    <span>{seconds(frame)} / {seconds(lastFrame)} s</span>
-  </div>
-}
 
 type Settings = { mode: Treatment; weaker: boolean }
 
@@ -72,7 +34,7 @@ function Player({ clock, mode, weaker }: Settings & { clock: Timeline }) {
 
 export default function TypeInMotion() {
   const [settings, set] = useState<Settings>({ mode: "Path", weaker: false })
-  const clock = useTimeline()
+  const clock = useTimeline(typeTiming, 9)
   return <section className="ch-part kinetic" id="kinetic-type" aria-labelledby="motion-type-title">
     <div className="kinetic-intro"><h2 id="motion-type-title">Type in motion</h2>
       <p className="type-instructions">Pause on a frame and switch versions to compare the same three words.</p>
