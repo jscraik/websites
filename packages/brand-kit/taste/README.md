@@ -44,7 +44,7 @@ One opening heading may reach 88 px. The much larger examples below illustrate p
 
 ## Animation and video
 
-Jamie added these references on 28 December 2026. In **Art Direction → Animation and video**, try Screen print for studio identity, Paper cutout for a process and Blue hour for Jamie’s personal story. See [what Jamie chose](DECISIONS.md#chosen) for the scope of the decision.
+Jamie added these references on 28 December 2026. In **Art Direction → Animation and video**, try Screen print for studio identity, Paper cutout for a process and Blue hour for Jamie’s personal story. See [what Jamie chose](DECISIONS.md#chosen) for the scope of the decision. On the development server, [Pass the signal](DIRECTION.md#pass-the-signal) compares six original treatments with a seventh experiment, Colour field.
 
 | Study | What to compare |
 | --- | --- |

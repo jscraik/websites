@@ -1,0 +1,83 @@
+---
+import { ArrowLeft, ChevronLeft, ChevronRight, ChevronsLeftRight, Columns2, Copy, Pause, Play, RotateCcw, StepForward } from "lucide-react"
+import Page from "../../src/components/Page.astro"
+import Picker from "./Picker.astro"
+import { looks, contactSheet } from "./treatments"
+import "./picker.css"
+import "./relay.css"
+---
+<Page title="Pass the signal | brAInwav brand guide" here="/art-direction/">
+  <main id="top" class="relay">
+    <div class="relay-heading">
+      <div class="study-links">
+        <a href="/art-direction/#animation-and-video"><ArrowLeft size={18} aria-hidden="true" /> Art Direction</a>
+        <button id="compare" type="button" aria-pressed="false" aria-controls="stage">
+          <Columns2 size={18} aria-hidden="true" /> Compare
+        </button>
+      </div>
+      <h1>Pass the signal.</h1>
+    </div>
+    <section class="screen" aria-label="Animation preview">
+      <div id="stage">
+        <canvas id="picture" role="img" width="800" height="450"></canvas>
+        <canvas id="reference" aria-hidden="true" width="800" height="450" hidden></canvas>
+        <input id="split" type="range" min="0" max="100" value="50" aria-label="Comparison divider" hidden />
+        <span id="divider" aria-hidden="true" hidden><ChevronsLeftRight size={20} /></span>
+      </div>
+      <div class="transport">
+        <button id="play" type="button" data-action="play">
+          <Play data-kind="play" size={16} fill="currentColor" aria-hidden="true" />
+          <Pause data-kind="pause" size={16} fill="currentColor" aria-hidden="true" />
+          <RotateCcw data-kind="replay" size={16} aria-hidden="true" />
+          <StepForward data-kind="step" size={16} aria-hidden="true" />
+          <span>Play</span>
+        </button>
+        <input type="range" aria-label="Animation position" id="seek" min="0" max="96" value="48" />
+        <output id="clock" for="seek" aria-live="off">2.00 / 4.0s</output>
+      </div>
+    </section>
+    <section class="caption" aria-live="polite" aria-atomic="true">
+      <div><h2 id="look"></h2><span id="fps"></span></div>
+      <p id="use"></p>
+    </section>
+    <section class="sheet" aria-label="Treatments">
+      <div class="sheet-title">
+        <h2 id="choice">Choose a treatment</h2>
+        <div class="browse">
+          <button type="button" id="previous" aria-label="Previous treatment"><ChevronLeft size={18} aria-hidden="true" /></button>
+          <span id="number"></span>
+          <button type="button" id="next" aria-label="Next treatment"><ChevronRight size={18} aria-hidden="true" /></button>
+        </div>
+      </div>
+      <div id="medium" role="group" aria-labelledby="choice">
+        {contactSheet.map(i => (
+          <button type="button" data-look={i} aria-pressed="false">
+            <canvas aria-hidden="true" width="320" height="180"></canvas>
+            <span>{looks[i].name}</span>
+          </button>
+        ))}
+      </div>
+    </section>
+    <section class="adjust" aria-label="Playback settings">
+      <div class="picker-space"><Picker /></div>
+      <div class="timing">
+        <label for="duration">Duration</label>
+        <input id="duration" type="range" min="1" max="8" step=".5" value="4" />
+        <output for="duration" id="length">4s</output>
+      </div>
+      <label id="speed">Speed
+        <select id="rate"><option value="1">1×</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select>
+      </label>
+    </section>
+    <details class="notes">
+      <summary>Video prompt and notes</summary>
+      <div>
+        <p id="cost"></p>
+        <p id="prompt"></p>
+        <button type="button" id="copy"><Copy size={16} aria-hidden="true" /><span aria-live="polite">Copy prompt</span></button>
+      </div>
+    </details>
+    <p id="keys"></p>
+  </main>
+</Page>
+<script src="./player.ts"></script>

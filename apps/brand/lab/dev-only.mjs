@@ -1,4 +1,4 @@
-// The cover tool exists only under `astro dev`. A build never sees this route or the save address.
+// The cover lab, its save address and the animation comparison belong to `astro dev`.
 import { readFile, writeFile } from "node:fs/promises";
 
 const saved = new URL("./saved-covers.json", import.meta.url);
@@ -10,6 +10,7 @@ export default function coverLab() {
     hooks: {
       "astro:config:setup": ({ command, injectRoute }) => {
         if (command === "dev") injectRoute({ pattern: "/lab/covers", entrypoint: "./lab/covers.astro" });
+        if (command === "dev") injectRoute({ pattern: "/proto/animation", entrypoint: "./lab/relay/Relay.astro" });
       },
       "astro:server:setup": ({ server }) => {
         server.middlewares.use("/lab-saved-covers", async (request, response) => {

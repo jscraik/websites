@@ -38,6 +38,7 @@ const Notes = memo(function Notes({ role, weaker, compare }: Comparison) {
 const Recipe = memo(function Recipe({ role, weaker }: Settings) {
   return <div className="story-recipe">
     <StudySettings title="Shot notes and video prompt" fields={storyRecord(role, weaker)} />
+    {import.meta.env.DEV && <a className="portrait-jump" href="/proto/animation/">Compare animation treatments <ArrowRight size={18} aria-hidden="true" /></a>}
   </div>
 })
 

@@ -1083,6 +1083,28 @@ Jamie chose three [storytelling roles](../DESIGN.md#storytelling-roles) after ex
 
 The roles are the [decision](DECISIONS.md#chosen). The specific shots, timings and comparisons are examples. Keep them separate from product status, routine controls and the layout of a new site.
 
+### Pass the signal
+
+On the development server, select **Compare animation treatments** under **Animation and video**. Six drawings show an orange signal crossing four ridges between fixed masts. The seventh, Colour field, follows the same arc with light alone. The working shot lasts four seconds. The signal sets off at 10% and lands at 86%, leaving a short hold. These timings apply only to the illustration.
+
+Choose **Compare** to keep the first treatment on the left. Choose a different one for the right and drag the divider across the frame. Both sides use the slower frame rate so the signal crosses the split in one piece. Return to a single treatment to judge its own pace. With reduced motion, use **Step** or the timeline to inspect stills.
+
+**Editorial study.** Jamie picked two details from the OpenAI Academy *90-Day AI transformation starter kit* as references. Try setting the title alongside a wide illustration and letting soft areas of orange and blue carry the movement. Keep the grain still and the reading surface clear. This layout and Colour field are experiments. The three storytelling roles above are unchanged.
+
+| Family | Try it for | Compare in the study | Watch for |
+| --- | --- | --- | --- |
+| Photographic and cinematic | A reflective introduction or documentary interview | Film / Blue hour, 24 fps. Study backlight, haze and a slow camera move. | Keep faces and important edges clear. The sketch tests lighting, not photographic realism. |
+| 3D and CGI | An object or spatial explanation | Film / Faceted 3D, 30 fps. Compare the lit planes with an isometric or dark-stage product shot. | The canvas approximates depth. Use actual geometry to check a camera orbit. |
+| Anime and manga | A decisive beat | Ink / Cel animation, 12 poses a second. Try flat shadows and short speed marks. | Hold the landing long enough to recognise it. |
+| Painterly and graphic | A title sequence or explanatory diagram | Ink / Screen print, 8 poses a second. Compare fixed halftones with a gouache edge or a wash. | Keep type outside the texture. Inspect small crops for shimmer. |
+| Tactile and stop motion | A step-by-step handover | Craft / Paper cutout, 8 poses a second. Compare layered paper with clay, felt or a miniature set. | Preserve contact shadows and continuity between poses. |
+| Retro and genre | A short technical interlude | Craft / Pixel art, 10 poses a second. Compare stepped pixels with a separate film-grain or VHS study. | Keep scanlines and noise away from text and avoid flicker. |
+| Abstract light | An opening with room for a title | Light / Colour field, 24 fps. Follow a small bright centre through broad washes of orange, paper and blue. | If the viewer loses the handover, bring back the landmarks or use a smaller wash. |
+
+**Brief the shot.** Describe one action, the starting and finishing poses, lens or viewpoint, direction of light, material, palette and hold. Use the same subject sheet and framing for every take. If the viewer cannot tell which mast received the signal, simplify the background before adding another effect.
+
+The sketches are original browser drawings. The reading list supplies visual vocabulary. Judge the timing of any generated footage from the clip itself.
+
 ## App creation and testing
 
 Watch what moves and what stays within reach. Pick one interaction, describe the task it should help with and compare it with a simpler version. Jamie saved these examples for [design taste, app creation and testing](DECISIONS.md#app-references). Each project still needs its own layout and visual choices.
