@@ -105,6 +105,16 @@ motion, **Step** advances through stills. Under **Compare**, change one setting.
 Open **Shot notes and video prompt** to copy the selected settings and the
 difference between the two versions as Markdown or JSON.
 
+On the development server, **Compare animation treatments** opens **Pass the
+signal** at `/proto/animation/`. Play one crossing in seven styles. Select
+**Compare** to pin the current treatment on the left, then pick another for
+the right. Drag the divider or focus it and use the arrow keys. Choosing the
+pinned thumbnail swaps sides. **Escape** leaves the comparison. The two
+sides share the slower frame rate. The video prompt describes the selected
+treatment at its own frame rate. [Development routes](lab/dev-only.mjs) register this
+[comparison](lab/relay/Relay.astro) only for `astro dev`. The private guide
+build omits both the page and its link.
+
 ## Inspect motion locally
 
 The guide works without Lapse. To use it, follow the [Lapse setup
