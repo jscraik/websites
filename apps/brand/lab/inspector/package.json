@@ -4,6 +4,6 @@
   "private": true,
   "type": "module",
   "devDependencies": {
-    "@aiforui/lapse": "^0.19.0"
+    "@aiforui/lapse": "0.19.0"
   }
 }

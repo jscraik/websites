@@ -452,6 +452,17 @@ check("required agent governance surfaces describe portfolio operations", () => 
   assert.match(read(requiredDocs[2]), /PR readiness/i);
 });
 
+check("OSV declares every npm and uv lockfile visible to Git", () => {
+  const { lockfiles } = JSON.parse(read(".osv-audit.json"));
+  const files = command("git", [
+    "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--",
+    ":(glob)**/package-lock.json", ":(glob)**/uv.lock",
+  ]);
+  assert.deepEqual(files.split("\0").filter(Boolean).sort(), lockfiles.sort());
+  const localLock = "apps/brand/lab/inspector/package-lock.json";
+  assert.equal(command("git", ["check-ignore", "--", localLock]).trim(), localLock);
+});
+
 check("CircleCI retains check labels and success-only Astro dependency", () => {
   const config = parse(circleciConfig);
   const jobs = config.workflows["pr-pipeline"].jobs;

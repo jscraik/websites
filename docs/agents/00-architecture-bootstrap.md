@@ -178,7 +178,8 @@ metadata must not require private development tooling or unauthenticated
 registries.
 The guide loads Motion when the reader opens the handover comparison.
 The optional [Lapse inspector](../../apps/brand/README.md#inspect-motion-locally)
-has a separate npm manifest and lockfile under `apps/brand/lab/inspector`.
+has an exact version in `apps/brand/lab/inspector/package.json`. Its private
+install generates a local lockfile outside the audited workspace dependencies.
 Astro loads the inspector only on the guide development server when installed.
 Operator checks reject private registry credentials in CI.
 Portfolio artwork is keyed by work

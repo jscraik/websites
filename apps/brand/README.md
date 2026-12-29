@@ -99,6 +99,11 @@ npm install --prefix apps/brand/lab/inspector --globalconfig "$PWD/.npmrc" --inc
 npm run dev:brand
 ```
 
+The inspector manifest pins the Lapse version. npm writes its lockfile to
+`apps/brand/lab/inspector/package-lock.json`. Keep that file local. The
+shared OSV audit checks every tracked npm lockfile against the public
+registry and cannot verify private packages.
+
 Look for the panel at the bottom left or where you last dragged it. Click
 outside the search field and press **Shift+S** to cycle playback speed.
 Use **Shift+R** to record a transition. For canvas drawings, use **Shift+V**

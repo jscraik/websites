@@ -28,7 +28,7 @@ test("only a development server with the private inspector installed loads its e
 
 test("Lapse stays in its own development install and out of the production page", () => {
   const manifest = JSON.parse(read("../lab/inspector/package.json"))
-  assert.ok(manifest.devDependencies["@aiforui/lapse"].startsWith("^"))
+  assert.match(manifest.devDependencies["@aiforui/lapse"], /^\d+\.\d+\.\d+$/, "Pin the local inspector to an exact release")
   assert.doesNotMatch(read("../../../package-lock.json"), /@aiforui\/lapse|aiforui\.dev\/npm/)
   assert.doesNotMatch(read("../dist/art-direction/index.html"), /@aiforui\/lapse|lab\/inspector|mountLapse/)
 })
