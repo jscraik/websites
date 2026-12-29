@@ -8,18 +8,15 @@ import { provider, sets, type StudyId } from "./studies"
 
 const views = ["kept", ...sets.map(name => name.toLowerCase())]
 
-function changesSet({ oldURL, newURL }: HashChangeEvent) {
-  const from = new URL(oldURL).hash.slice(1)
-  return [...views, "textures", "top", ""].includes(from) && views.includes(new URL(newURL).hash.slice(1))
-}
-
 export function useSearch(catalogue: Catalogue) {
   const [query, change] = useState("")
   const active = Boolean(query.trim())
   const { rows, found } = active ? matching(catalogue, query) : { rows: catalogue, found: [] }
   const clear = () => { change(""); document.getElementById("print-search")?.focus() }
   useEffect(() => {
-    const reset = (event: HashChangeEvent) => { if (changesSet(event)) change("") }
+    const reset = ({ newURL }: HashChangeEvent) => {
+      if (views.includes(new URL(newURL).hash.slice(1))) change("")
+    }
     window.addEventListener("hashchange", reset)
     return () => window.removeEventListener("hashchange", reset)
   }, [])

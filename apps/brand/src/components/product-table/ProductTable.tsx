@@ -141,7 +141,7 @@ function StockTable({ shop }: { shop: Shop }) {
   return <div className="stock-sheet">
     <div className="stock-line" id="stock-results" tabIndex={-1}>
       <span role="status">{visible.length} of {shelf.items.length} products. {shelf.status}</span>
-      {shelf.before && <Button variant="link" onClick={() => dispatch({ type: "undo" })}><Undo2Icon />Undo</Button>}
+      {shelf.before && <Button variant="link" onClick={() => { dispatch({ type: "undo" }); requestAnimationFrame(focusResults) }}><Undo2Icon />Undo</Button>}
     </div>
     {visible.length ? <Table label="Print shop products, scroll for more columns">
       <Heading {...shop} /><TableBody>{visible.map(item => <ProductRow key={item.id} item={item} shop={shop} />)}</TableBody>
@@ -153,15 +153,15 @@ function StockTable({ shop }: { shop: Shop }) {
 export default function ProductTable() {
   const [shelf, dispatch] = useReducer(update, start)
   const [filter, set] = useState<Filter>(initial)
+  const [resetKey, nextReset] = useReducer((key: number) => key + 1, 0)
   const change = (next: Filter) => { set(next); dispatch({ type: "select", ids: [] }) }
-  const visible = shelf.items.filter(item => matches(item, filter))
   return <section className="stock-study" aria-labelledby="product-table">
     <div className="stock-line"><h2 id="product-table">Product table</h2><span className="tag new">New</span></div>
     <p>Find prints with fewer than 10 left and save that view. Open a product to see its editions, or select several to change their price.</p>
     <ProductViews items={shelf.items} filter={filter} change={change} />
     <p className="note">Edit stock or price in place. Enter saves and Escape cancels. <span className="stock-swipe">Scroll across for supplier and material.</span></p>
-    <StockTable shop={{ shelf, dispatch, filter, visible }} />
-    <div className="stock-line"><Button variant="outline" onClick={() => { set(initial); dispatch({ type: "reset" }) }}>Reset sample</Button>
+    <StockTable key={resetKey} shop={{ shelf, dispatch, filter, visible: shelf.items.filter(item => matches(item, filter)) }} />
+    <div className="stock-line"><Button variant="outline" onClick={() => { set(initial); dispatch({ type: "reset" }); nextReset() }}>Reset sample</Button>
       <span className="note">Sample data resets on reload. Saved views stay on this device.</span></div>
   </section>
 }

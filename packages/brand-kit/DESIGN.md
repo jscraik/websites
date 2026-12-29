@@ -405,8 +405,14 @@ Jamie supplied these rules on 22 December 2026. They replace the earlier 400 ms 
 | Tooltips, dropdowns, other standard UI | 150-250 ms |
 | Modals and drawers | 200-300 ms |
 
-- Keep control transitions at or below 300 ms. `npm run brand:check` flags longer CSS transitions in the guide. A 350 ms menu transition exceeds the limit.
-- An illustration or easing demonstration can run longer. The four-second [light, grain and ripple studies](taste/DIRECTION.md#105--scroll-shaders) have their own timelines. Their controls still follow the table above.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:d230cd95dbd75a54530800b0ed9f10dc386abce320471fd37d5f027892d4df92 -->
+
+- Keep CSS transitions at or below 300 ms throughout the guide, including in illustrations and easing demonstrations. `npm run brand:check` flags longer transitions. A 350 ms menu transition exceeds the limit.
+- Illustrations and easing demonstrations may use longer timelines through CSS keyframe animations or a dedicated timeline, like the four-second [light, grain and ripple studies](taste/DIRECTION.md#105--scroll-shaders). Their controls still follow the table above, regardless of how they animate.
+
+<!-- /coderabbit-ai-generated:v1 -->
 - Larger elements and longer distances take longer. Exits are about 20% faster than entrances.
 
 **Practical fixes.**
