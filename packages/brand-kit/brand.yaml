@@ -39,11 +39,14 @@ artwork:
   small_app_icon: product_specific_symbol
   preserve_original_background: true
   approved_alternate_marks: []
+  # Proposed sizes from BRAND-GUIDE.md#large-placements and #narrow-placements.
   measurements_status: proposed
   minimum_logo_size:
-    square_px: 320
+    square_px: 160
+    square_high_density_px: 96
     text_css_px: 18
     square_mm: 50
+  # Clear-space example only. A 320 px square needs 20 px outside each edge.
   clear_space: square 1/16 width outside, text 0.5em
 visual:
   palette_status: editorial paper and ink chosen 2026-12-22; orange and blue from the owner; supporting neutrals from 2023 references
@@ -55,8 +58,10 @@ visual:
   accent_role: emphasis_or_diagram
   typography_status: chosen by Jamie on 2026-12-22
   verify_contrast_on_render: true
+  # Check the studio icon against BRAND-GUIDE.md#at-icon-size.
   icon_review_sizes_px:
   - 24
+  - 32
   - 48
   use_colour_as_only_signal: false
   supporting_neutrals:

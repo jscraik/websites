@@ -8,6 +8,7 @@ import DotRing from "../components/DotRing.astro";
 import ColourTable from "../components/System";
 import ColourModes from "../components/ColourModes.astro";
 import ColourEmphasis from "../components/ColourEmphasis";
+import Gradients from "../components/gradients/Gradients";
 import ColourPrint from "../components/ColourPrint.astro";
 import { ColourRelationships, ColourStudies } from "../components/Practice";
 import "../components/chapter.css";
@@ -62,6 +63,7 @@ const relationships = pairs.filter(({ field }) => field === "blue" || field === 
         <h2 id="relationships-title">Colour relationships</h2>
         <p>Orange and Blue catch the eye together. They’re almost equally bright, so the words nearly disappear when you switch to greyscale.</p>
         <p>Try Ink on either colour. Can you still read the words in greyscale?</p>
+        <a href="#gradients">Try the four gradients</a>
         <details class="colour-notes">
           <summary>How the comparison works</summary>
           <p>Each grey matches the relative luminance of the original colour. The ratio compares the text with its background. We use 4.5:1 as the minimum for body text.</p>
@@ -86,6 +88,11 @@ const relationships = pairs.filter(({ field }) => field === "blue" || field === 
         </details>
       </div>
       <ColourEmphasis client:seen><ColourPrint /></ColourEmphasis>
+    </section>
+
+    <section class="ch-part stacked" id="gradients" aria-labelledby="gradients-title">
+      <h2 id="gradients-title">Gradients for web and app</h2>
+      <Gradients client:seen />
     </section>
 
     <section class="ch-part" aria-labelledby="pairs-title">

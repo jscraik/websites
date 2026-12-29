@@ -8,7 +8,7 @@ This repository is an Astro portfolio site. Canonical implementation lives in `s
 
 The root dev dependencies include `@shadcn/lint` and Oxlint for the private guide. `npm run brand:check` runs the React rules and the repository checks for Astro, CSS and shared controls. `npm run test:brand` includes both checks in the CircleCI brand job.
 
-The repository root owns the portfolio and the single npm lockfile. The private Astro preview in `apps/brand` consumes `@brainwav/brand-kit` from `packages/brand-kit`. Run `npm run test:brand` for its built output. Only root `dist/` belongs to the portfolio release.
+The repository root owns the portfolio and the npm workspace lockfile. The private Astro preview in `apps/brand` consumes `@brainwav/brand-kit` from `packages/brand-kit`. Run `npm run test:brand` for its built output. Only root `dist/` belongs to the portfolio release.
 
 The public renderer in `scripts/portfolio/site/build.mjs` compiles the shared theme and uses `scripts/portfolio/site/kit-server.tsx` for the static header, footer and buttons. `scripts/portfolio/site/kit-live.tsx` mounts interactive controls from the same `packages/brand-kit/ui` components. Share those inputs without copying the private guide build, lab captures or taste library into the release. Check the rendered shell through its `site-header` and `site-footer` data slots.
 
@@ -176,8 +176,13 @@ Browser motion belongs to shared, testable helpers such as
 `src/scripts/cube-turn.ts`. Production output and committed dependency
 metadata must not require private development tooling or unauthenticated
 registries.
-The removed Lapse inspector has no remaining CI credential setup; operator
-contracts reject its private token wiring. Portfolio artwork is keyed by work
+The guide loads Motion when the reader opens the handover comparison.
+The optional [Lapse inspector](../../apps/brand/README.md#inspect-motion-locally)
+has an exact version in `apps/brand/lab/inspector/package.json`. Its private
+install generates a local lockfile outside the audited workspace dependencies.
+Astro loads the inspector only on the guide development server when installed.
+Operator checks reject private registry credentials in CI.
+Portfolio artwork is keyed by work
 entry identity with a fallback for new entries, independently of link overrides.
 `BaseLayout.astro` normalises the route key consumed by editorial CSS so both
 slashless and trailing-slash article requests select the same artwork.

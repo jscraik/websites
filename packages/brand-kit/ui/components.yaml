@@ -351,3 +351,29 @@ skeleton:
       instead: an img with its width and height
   example: |
     <code>{value || <Skeleton>0000000</Skeleton>}</code>
+
+table:
+  use: Compare the same fields across products, results or versions. Give the scroll area a name and each row a header.
+  not:
+    - when: Each entry has a different set of details
+      why: The empty cells make it hard to compare entries.
+      instead: item
+  example: |
+    <Table label="Print stock">
+      <TableHeader><TableRow><TableHead scope="col">Print</TableHead><TableHead scope="col">Stock</TableHead></TableRow></TableHeader>
+      <TableBody><TableRow><TableHead scope="row">Tide</TableHead><TableCell>18</TableCell></TableRow></TableBody>
+    </Table>
+dropdown-menu:
+  use: Put related actions for one item behind a named button. Give each action a verb.
+  not:
+    - when: There is only one action
+      why: A menu would hide the action and cost a second tap.
+      instead: button
+  example: |
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild><Button variant="outline">Proof options</Button></DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuItem onSelect={rename}>Rename</DropdownMenuItem>
+        <DropdownMenuItem onSelect={duplicate}>Duplicate</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>

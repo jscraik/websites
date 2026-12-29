@@ -7,13 +7,13 @@ description: Apply brAInwav naming, visual styling and voice when asked to brand
 
 ## Start here
 
-For any visual work, open [style-at-a-glance.png](taste/style-at-a-glance.png) first and look at it. Check [what Jamie chose and turned down](taste/DECISIONS.md) before suggesting a direction.
+Start with the reader, their task and where the work will appear. For visual work, open [style-at-a-glance.png](taste/style-at-a-glance.png) first. It shows the guide at one point in time.
 
-Read [brand.yaml](brand.yaml) in this skill folder. Use it as the source for spelling, naming, asset references and voice. Colours, fonts and sizes are in the settings at the top of [DESIGN.md](DESIGN.md). Read [BRAND-GUIDE.md](BRAND-GUIDE.md) only for decision context or worked examples; never copy the founder story by default.
+- **Public portfolio.** Check the [portfolio contract](../../BRAND_GUIDELINES.md), its [versioned values](../../src/styles/brand-tokens.json) and the page you are changing. Check [BaseLayout](../../src/layouts/BaseLayout.astro) for the source pages and the [portfolio renderer](../../scripts/portfolio/site/kit-server.tsx) for the published header and footer.
+- **brAInwav kit.** Use [DESIGN.md](DESIGN.md) for colours, type, sizes and component rules. Use [brand.yaml](brand.yaml) for names, assets and voice. See [BRAND-GUIDE.md](BRAND-GUIDE.md) for examples. Ask Jamie before reusing the founder story.
+- **New project.** Start with the brief and the project’s own components. Follow client, platform or course requirements. The guide’s mosaic belongs to the guide.
 
-For any web page, app screen or component, read [DESIGN.md](DESIGN.md) as well. It records the chosen colours, fonts, libraries and layout rules, and wins where another file disagrees. For other work, its paper, ink and fonts still apply.
-
-Identify the requested output, owner and place of use. If a setting or asset is missing, report it, use unbranded text or keep the existing treatment where safe, and do not invent an approved replacement. Working defaults are not locked standards.
+Check [DECISIONS.md](taste/DECISIONS.md) for what Jamie chose or declined and where it applies. Use [DIRECTION.md](taste/DIRECTION.md) to compare ideas. If sources disagree, record the difference before changing a shared rule. If an asset or decision is missing, flag the gap and keep the existing treatment where safe. Use plain text if needed.
 
 ## Apply
 

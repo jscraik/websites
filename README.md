@@ -46,7 +46,7 @@ Version 1.1.0 of the brAInwav Design System projects the accepted `jamie-brain-b
 - `src/styles/brand-tokens.json` is the canonical machine-readable consumer contract.
 - `BRAND_GUIDELINES.md` is the human usage and claims-boundary contract.
 - `scripts/validate-design-system.mjs` rejects drift in positioning, identity, site roles, product covers, provenance, evidence maturity, accessibility, and stress-test acceptance.
-- `jscraik.com` is the accepted single front door. brAInwav is Jamie's identity and shared presentation system, not a second website. Technical depth routes to public ChatGPT Sites, GitBooks, GitHub repositories, READMEs, documentation, diagrams, tests, implementation excerpts, and bounded evidence receipts when each project is ready to make its own public claims.
+- `jscraik.com` is Jamie’s only public portfolio. brAInwav is the identity behind the work. Jamie plans to use `brainwav.io` for product pages. Until those pages are available, link to [verified public project material](BRAND_GUIDELINES.md#product-links) such as a repository, README, test report or published guide.
 - The SkillsProof vertical slice is the first implementation target. The generator, covers, rendered acceptance, deployment, usability, and adoption are not proved by the contract alone.
 
 ## Contributor setup

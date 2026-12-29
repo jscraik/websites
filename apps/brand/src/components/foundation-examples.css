@@ -69,4 +69,12 @@
   .fd-cell { padding: 24px 4vw; }
   .icons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .depth .release { padding: 16px; }
+  /* Keep all three columns in view and let longer text take the spare width. */
+  .source table:has(th:nth-child(3):last-child) {
+    container-type: inline-size;
+    & :is(th, td) {
+      min-inline-size: min(8rem, 30cqi);
+      padding-inline: clamp(4px, 2cqi, 12px);
+    }
+  }
 }

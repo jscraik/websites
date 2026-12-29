@@ -2,29 +2,43 @@
 
 Open [style-at-a-glance.png](style-at-a-glance.png) before designing. The sheet shows all 18 guide pages with Technology selected in light mode. [Choose the layout for the reader](DIRECTION.md#choose-the-layout-for-the-reader) on each new project.
 
-Jamie’s selections · 91 studies, including five based on exports alone
+This library holds 96 reference studies, including five based on exports alone. Check [what Jamie chose](DECISIONS.md#chosen) before borrowing a detail.
 
-**Starting a project?** Point the agent at [Jamie’s design system](../DESIGN.md#how-agents-use-the-design-system). Copy the [project checklist](PROJECT-BRIEF.md) into the project. Check [what sets the direction](../DESIGN.md#what-carries-across-projects) for private, paid and university work. See how [one search form](DIRECTION.md#one-component-three-projects) can serve three different audiences.
+## Start a project
 
-**Start with the subject.** Jamie likes a calm editorial page with an intricate object and can also enjoy a story that fills the screen. Read the [creative brief](DIRECTION.md#my-creative-direction), [recent examples](#portfolio-studies) and [what Jamie chose and turned down](DECISIONS.md) before carrying a detail into a design.
+Name the reader and the task. Copy the [project checklist](PROJECT-BRIEF.md) into the project and check [which requirements apply](../DESIGN.md#what-carries-across-projects). See how [one search form](DIRECTION.md#one-component-three-projects) serves three audiences.
 
-Jamie likes ASCII art, large dots, printed halftones and pictures built from words. See [Images built from the work](DIRECTION.md#images-built-from-the-work) for proposed uses and the limits on where to use them.
+- [DECISIONS.md](DECISIONS.md) records what Jamie chose, turned down or left open.
+- [DIRECTION.md](DIRECTION.md) shows how to compare ideas for a page or tool.
+- [DESIGN.md](../DESIGN.md#how-agents-use-the-design-system) gives the kit values and rules. See the [brand guide](../BRAND-GUIDE.md) for examples and [CSS tokens](../tokens.css) for the values used in code.
 
-Use this catalogue to find a reference and check what the evidence supports. [DIRECTION.md](DIRECTION.md) explains how to apply the studies to a page or tool. The [design decisions](../DESIGN.md) record Jamie’s choices and proposals. The [brand guide](../BRAND-GUIDE.md) and [CSS tokens](../tokens.css) describe the kit.
+**Start with the subject.** Jamie likes a quiet editorial page with an intricate object. A story can also fill the screen. Read the [creative brief](DIRECTION.md#my-creative-direction) and [portfolio studies](#portfolio-studies). See [Images built from the work](DIRECTION.md#images-built-from-the-work) for examples of ASCII art, large dots, printed halftones and pictures made of words.
 
 ## What Jamie has chosen
 
-These are the current brand choices. [New concepts for either site](../DESIGN.md#comparing-new-concepts) can explore different typefaces, palettes and layouts. The guide’s Mosaic grid belongs to the guide.
+These are the current brand choices. [New concepts for either site](../DESIGN.md#comparing-new-concepts) can explore different typefaces, palettes and layouts. The guide’s [mosaic](DECISIONS.md#layout-scope) helps readers find chapters.
 
 | Context | Direction | Type |
 | --- | --- | --- |
 | jscraik.com | Light editorial portfolio and career story, restrained and personal | Newsreader 400 for headings |
 | brainwav.io | Technical studio and business, with more colour, play and interaction | Newsreader 650 for headings |
-| Shared kit | Square blocks, 8px control corners, labelled Lucide icons | Geist for text, navigation, controls and dense lists. Geist Mono for code, commands, versions and status |
+| Shared kit | Square blocks, 8 px control corners, labelled Lucide icons | Geist for text, navigation, controls and dense lists. Geist Mono for code, commands, versions and status |
 
-One opening heading may reach 88px. The much larger examples below illustrate proportion. Roboto Slab and Montserrat have been retired. Jamie also rejected the branching node diagram. FLORA remains useful for studying how to explain a process with actual inputs and outputs.
+One opening heading may reach 88 px. The much larger examples below illustrate proportion. Roboto Slab and Montserrat have been retired. Jamie also rejected the branching node diagram. FLORA remains useful for studying how to explain a process with actual inputs and outputs.
 
-**Colour and scope.** The Mosaic prototype established the light editorial direction. The design draft records editorial paper `#fafaf8` and ink `#141414`. The shared CSS and brand settings use the same pair. The existing charcoal portfolio is a separate implementation. The dark technical theme and accent assignments remain proposals. Jamie supplied the motion timings in DESIGN.md. The guide treats 300 ms as the inclusive upper limit for drawers and modals.
+**Portfolio.** Home, Work and About use the light theme. The SkillsProof demo keeps charcoal. Check the route, [source layout](../../../src/layouts/BaseLayout.astro) and [rendered site](../../../scripts/portfolio/site/build.mjs) before changing either.
+
+**Guide.** The Mosaic prototype established Paper `#fafaf8` and Ink `#141414` for Editorial. The [Technology view](../DESIGN.md#two-sites) previews the studio. Its final theme and accent choices remain open. Jamie’s [motion rules](../DESIGN.md#motion-rules) set a 300 ms maximum for guide controls, including drawers and modals.
+
+## Textures and interaction
+
+| Study | What to compare |
+| --- | --- |
+| 102 · [HorizonX](https://horizonx.so/textures) | 28 December 2026. [Explore 84 presets in 30 families](DIRECTION.md#102--horizonx-textures). What makes the same wing read as ink or glass? |
+| 103 · [Interaction lab](https://aiforui.dev/learn/workflows/how-i-work/interaction-lab) | 28 December 2026. [Try a set, keep a few and name the detail to carry forward](DIRECTION.md#103--interaction-lab). |
+| 104 · Rive diagrams | 28 December 2026. Jamie’s services recording, 0–11 seconds. [Watch how separate layers explain a drawing](DIRECTION.md#104--rive-diagrams). |
+| 105 · Scroll Shaders | 28 December 2026. Jamie’s screenshots of the home page, Components and Stills. [Try light, grain and ripples in pairs](DIRECTION.md#105--scroll-shaders). |
+| 106 · AffectUI | 28 December 2026. Jamie shared the repository. [Try a sample cover review](DIRECTION.md#106--affectui) from the first blocked job to the decision. |
 
 ## How to add a reference
 
@@ -73,7 +87,7 @@ When a new save challenges an earlier choice, keep both and say where each works
 
 ## Reference catalogue
 
-Each study links to its source and offers a possible application. The numbers follow the [detailed studies](DIRECTION.md#reference-library) and carry no ranking.
+Follow the links to study notes or public sources. For private material, use the filenames or recording times in the notes. The numbers match the [detailed studies](DIRECTION.md#reference-library) and carry no ranking. Treat each suggested use as an idea to test.
 
 ### Personal portfolios
 

@@ -1,6 +1,6 @@
 # Taste decisions
 
-What Jamie chose, where it applies and what remains open. [DIRECTION.md](DIRECTION.md) explains the thinking. [DESIGN.md](../DESIGN.md) holds the current kit values and rules. Newest first.
+Decisions are grouped by topic. The [Chosen table](#chosen) lists the newest first. Check where each choice applies and what remains open. [DIRECTION.md](DIRECTION.md) explains the thinking. [DESIGN.md](../DESIGN.md) holds the current kit values and rules.
 
 Open [style-at-a-glance.png](style-at-a-glance.png) first. The sheet shows all 18 guide pages with Technology selected in light mode.
 
@@ -27,6 +27,10 @@ Record what Jamie compared, chose or explicitly rejected, why and where the choi
 
 | Date | Decision |
 | --- | --- |
+| 28 December 2026 | **Agent interactions.** Jamie asked to try original examples in Art Direction and record [AffectUI](DIRECTION.md#106--affectui) as a reference. The fictional review explores what a reader can check and change. The choice of library remains open. |
+| 28 December 2026 | **Light, grain and ripples.** Jamie chose to try original studies and record the [Scroll Shaders references](DIRECTION.md#105--scroll-shaders). Compare the six drawings in Art Direction before choosing a treatment for a project. |
+| 28 December 2026 | **Motion diagrams.** Jamie said “I also like the rive animations” about the [services recording](DIRECTION.md#104--rive-diagrams). Keep this as a motion reference. The details Jamie prefers and the choice of software remain open. |
+| 28 December 2026 | **Texture references.** Jamie said “I think these would all be good” about the [HorizonX range](DIRECTION.md#102--horizonx-textures) and asked for an [interaction lab](DIRECTION.md#103--interaction-lab) in the guide. Jamie chose Art Direction as the home for the lab. Keep all 30 families available for exploration. A saved print is a starting point for another round. The palette, artwork and layout rules stay in place. |
 | 27 December 2026 | **Design system.** “So my brand guidelines is also my design system.” Start every project with the [UI and UX decisions](../DESIGN.md#how-agents-use-the-design-system). Check the examples of what works and what fails. Reuse compatible components, tokens and integrations. Follow the client, platform or course requirements where they differ. |
 | 27 December 2026 | **Private projects.** “Start with the project’s purpose and audience. Use my taste to explore distinct directions. Bring in the brand kit when it fits.” |
 | 27 December 2026 | **Paid work.** “Follow the client’s brief, identity and design system. Use my taste where the brief leaves room, and show bigger departures separately for approval.” |
@@ -51,7 +55,7 @@ Record what Jamie compared, chose or explicitly rejected, why and where the choi
 | 27 December 2026 | **A place to find more examples.** Jamie chose the [engineering directory](DIRECTION.md#86--engineering-directory) for its range. Assess individual examples separately when Jamie sends them. |
 | 27 December 2026 | **Future references.** Ask Jamie [multiple-choice questions](README.md#how-to-add-a-reference) about the details of each link, recording or picture. Keep observations separate from confirmed preferences. |
 | 27 December 2026 | The two sites have separate jobs. jscraik.com shows employers how Jamie finds and proves faults, through short case studies. brainwav.io will be the product website for each project: features, install steps, commands and releases. They link to each other. Until brainwav.io has product pages, case studies link to the code. |
-| 27 December 2026 | AI-native DevRel is no longer published. Jamie asked to remove it. Its file stays as a draft. |
+| 27 December 2026 | Jamie withdrew “AI-native DevRel” from the portfolio. Keep it as a draft in [`src/content/work/ai-native-devrel.md`](../../../src/content/work/ai-native-devrel.md). The [public contract](../../../BRAND_GUIDELINES.md#positioning) still records the role “AI-native DevRel builder”. Changing that role needs a separate decision. |
 | 27 December 2026 | About moved to the light design. It opens with the Army photograph and the job goal, then tells one story: Army jobs, the helmet, how Jamie works now. The skills list, capability tags and GitHub activity chart were removed because they claim ability without proof an employer can check. |
 | 27 December 2026 | The portfolio has no Contact page. The menu link opens an email, About has the email button and the footer has the profiles. The old address redirects to About. |
 | 27 December 2026 | The Work page uses the light design and the home page’s two columns. Each main project says “My part”, “What you can check” and “Not yet”, because employers need evidence they can check. Smaller projects are a short list. This replaced cards with internal labels such as “Proof surface”. |
@@ -83,7 +87,7 @@ Record what Jamie compared, chose or explicitly rejected, why and where the choi
 These were chosen while building, without a recorded date:
 
 - The six colours are Orange, Blue, Ink, Deep, Slate and Paper. Green, red and yellow carry messages only.
-- The tab icon is a glowing blue ring with an orange centre.
+- Use the blue ring with an orange centre for the brAInwav tab. Use JSC for the portfolio tab. Check both versions of JSC and the 16 px tab example in Artwork. Each product needs its own symbol.
 - Neighbouring tiles in the guide mosaic never share a colour.
 
 ## Turned down
@@ -105,8 +109,12 @@ These were chosen while building, without a recorded date:
 
 ## Proposed, waiting for Jamie
 
-- The portfolio home page as rebuilt on 27 December 2026: Paper throughout, one text column and one picture column shared by every section, and orange kept for the main button. The header drops the lines between its blocks; the current page keeps its orange block.
-- Chapter pages: Colour opens with the ring in dots, Type and imagery with dot lettering drawn from the real fonts, and Voice with Jamie’s portrait on a puzzle cube that keeps turning slowly by itself, mixing up and solving as it goes, with a Stop button. Each side is cut into nine squares and shows the same portrait in its own style: tiles, ASCII, reeded glass, words, printed dots and lights. Messaging opens with the orange “AI”, and Digital with a screen in printed dots around one orange button. Home tiles show the same pictures. The layout is a trial for the other five.
+- **Portfolio layout.** Jamie chose the Person opening. The 27 December proposal uses Paper throughout, one column for words and one for pictures, and orange for the main button. Dropping the dividers between header blocks remains open. Keep the orange block for the current page.
+- **Guide illustrations.** Try the ring in dots for Colour, dot lettering drawn from the real fonts for Type and imagery, and Jamie’s portrait cube for Voice. Try an orange “AI” for Messaging and a screen in printed dots with one orange button for Digital.
+- **Guide index.** Try each of those five illustrations on its matching home tile.
+- **Voice cube.** Divide each face into nine squares. Show the same portrait in tiles, ASCII, reeded glass, words, printed dots and lights.
+- **Voice playback.** Try a slow turn as the cube mixes and solves itself. Provide a Stop button and keep the portrait still with reduced motion.
+- **Layout trial.** Try the chapter layout in Purpose, Positioning, Artwork, Print and presentations, and Handover. Review each opening separately. The Art Direction comparison has its own proposal below.
 - The exact pictures: an orange “AI”, a ball slowing to a stop, and a tick.
 - The ripple appears on the opening only. Repeated on every chapter, it would become wallpaper.
 - The ripple is drawn in Blue with one Orange point, to match the covers and the tab icon.

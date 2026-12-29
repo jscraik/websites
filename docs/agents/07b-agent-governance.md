@@ -207,7 +207,12 @@ The native docs pilot checks companion documents, metadata, lifecycle and policy
 ## Brand workspace dependencies
 
 The guide and portfolio share React, Tailwind CSS and shadcn/ui controls.
-Keep guide pages and lab captures out of the portfolio release. After changing these packages or the
+The guide loads Motion for the handover comparison. The optional
+`@aiforui/lapse` development dependency uses an exact version under
+`apps/brand/lab/inspector`. Keep its generated lockfile local because the
+shared OSV runner accepts only public npm sources. The workspace install
+and CI need no credentials for it. Keep guide pages, the inspector and lab captures out of
+the portfolio release. After changing the workspace packages or the
 SVGO override pins, run `npm run test:brand`, `npm run build` and both
 dependency audits. When the lockfile changes, also run `npm run build:all`,
 as described in "Local brand preview".
@@ -216,7 +221,9 @@ as described in "Local brand preview".
 
 The `osv-audit` CircleCI job is advisory and runs on pull requests. It reads the
 lockfiles listed in `.osv-audit.json` with a runner pinned from `jscraik/.github`
-and stores its evidence as a CircleCI artifact. No required check or production
-release job depends on it. The runner is pinned to the draft commit from
+and stores its evidence as a CircleCI artifact. The command
+`npm run test:operator-workflow-contract` compares that list with the npm
+and uv lockfiles Git tracks or reports as untracked. No required check or
+production release job depends on the audit. The runner is pinned to the draft commit from
 jscraik/.github#42, which reads npm workspace entries; repin to the merged commit
 once that pull request lands.

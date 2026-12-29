@@ -2,28 +2,23 @@
 
 ## Purpose
 
-`jscraik.com` is Jamie Scott Craik's single public portfolio front door. brAInwav is the identity and shared presentation system behind the work: it connects Jamie's human perspective, AI tools, and technical exploration as they become public products, writing, and proof. It should feel like inspectable technical proof with an editorial human layer, not an AI dashboard, SaaS landing page, or speculative product shell.
+`jscraik.com` is Jamie Scott Craik’s public portfolio. Show what Jamie did, what someone can check and what still needs testing. brAInwav gives the work a shared name, voice and visual identity.
 
-The site exists to help a reader understand:
+For each project, help a reader answer three questions.
 
-- what Jamie is making inspectable
-- what the product or case study claims
-- what proof exists for the exact current source
-- what the proof does not establish
-- what a developer should inspect next
-
-The brand should make the work feel inspectable, human-owned, and quietly credible.
+- What did Jamie build or change?
+- Which version did Jamie check, and what did that check show?
+- What can I inspect next, and what remains untested?
 
 ## Canonical System
 
-The reusable visual foundation is version 1.1.0 of the brAInwav Design System. It projects the accepted `jamie-brain-brand-system/v1` decision dated 2026-07-15; the private decision record governs intent, while this repository governs the machine-readable web and product contract.
+This public contract covers version 1.1.0 of the brAInwav Design System. It records the `jamie-brain-brand-system/v1` decision of 15 July 2026. The private decision record explains the intent.
 
-- `src/styles/brand-tokens.json` is the canonical machine-readable source.
-- `src/styles/brand-tokens.css` is the web projection and keeps temporary compatibility aliases for the current portfolio.
-- This document owns usage decisions and examples.
-- Product repositories consume these values; they do not create their own fonts, spacing scales, icon grammar, or dominant colours.
+- [`brand-tokens.json`](src/styles/brand-tokens.json) holds the versioned values for the web and products.
+- [`brand-tokens.css`](src/styles/brand-tokens.css) makes them available on the web and keeps temporary aliases for the portfolio.
+- This document explains how to use the values and what the evidence supports. Check the page source for the current layout.
 
-The system is deliberately dual-surface within one portfolio front door. The light editorial surface carries Jamie's personal story and concise case studies; the dark technical surface carries evidence, product detail, and the neuron/wave motif. A product may use either surface or combine them, but both come from the same tokens.
+The system offers a light editorial treatment for Jamie’s story and case studies, and a dark technical treatment for product detail and evidence. A product can use either or both. Use the shared palette, fonts, spacing and icons in products that adopt this version. The [private guide](packages/brand-kit/DESIGN.md#how-to-use-this-file) has its own settings. Record a difference before changing a shared value.
 
 ### Consumer contract
 
@@ -33,26 +28,15 @@ Until the system has a published package, copy the versioned JSON with its sourc
 
 ## Positioning
 
-Primary name:
+**Portfolio.** Lead with Jamie Scott Craik. The [current opening](src/components/HomeOpening.astro) pairs Jamie’s photograph with “I find why developer tools fail and prove it.”
 
-- Jamie Scott Craik
+**Role in version 1.1.0.** The [contract](src/styles/brand-tokens.json) records “AI-native DevRel builder”. Jamie withdrew the [piece about that role](src/content/work/ai-native-devrel.md) and kept it as a draft. A change to the role needs its own decision.
 
-Role:
+**First association.** Making AI-assisted developer work inspectable.
 
-- AI-native DevRel builder
+**Benefit.** Help developers adopt emerging AI tools with confidence.
 
-First association:
-
-- Making AI-assisted developer work inspectable.
-
-Ultimate benefit:
-
-- Help developers adopt emerging AI tools with confidence.
-
-Site roles:
-
-- This portfolio is the single public front door for Jamie's personal and professional narrative, concise case studies, speaking, contact routes, and bounded technical proof.
-- Technical depth routes to public repositories, READMEs, documentation, diagrams, tests, implementation excerpts, and bounded evidence receipts.
+**Where to look.** Use `jscraik.com` for Jamie’s background, case studies, contact details and any confirmed speaking engagements. Link to verified public repositories, documentation, diagrams, tests or reports for the technical detail.
 
 OpenAI and Tessl are relevant audiences and career bridges. They are not affiliations or the headline identity.
 
@@ -88,14 +72,14 @@ The visual language should support reading, trust, and inspection. Avoid dashboa
 
 ## Visual Direction
 
-The design direction is a Jose Ocando-inspired editorial portfolio adapted for Jamie's AI-native DevRel trajectory.
+Use the editorial spacing in the Jose Ocando reference to make Jamie’s words and work easy to scan. Follow the current portfolio layout for navigation and project order.
 
 Use:
 
 - warm off-white or paper-like backgrounds
 - large editorial serif typography
 - compact uppercase metadata
-- centred pill navigation
+- the header and footer for the page’s theme
 - sparse two-column hero layouts
 - small profile chips
 - narrow, deliberate proof cards
@@ -257,76 +241,41 @@ Product marks use no more than two brand colours, retain a recognisable monochro
 
 ### Navigation
 
-The live site has a centred pill with a small home icon and compact text links. On 23 December 2026 Jamie chose a new header and footer, called Blocks, for both sites. Until the live site is rebuilt with it, keep the pill as it is. The rules for Blocks are in [`packages/brand-kit/DESIGN.md`](packages/brand-kit/DESIGN.md).
+Check [BaseLayout](src/layouts/BaseLayout.astro) and the route you are editing. [Home](src/pages/index.astro), [Work](src/pages/proof/index.astro) and [About](src/pages/now.astro) use the light theme. They share the [Blocks header](src/components/BlockHeader.astro) and [footer](src/components/BlockFooter.astro). The [SkillsProof demo](src/pages/demos/skillsbar.astro) keeps the charcoal layout, its own navigation and the portfolio footer.
 
-Current navigation language:
-
-- Work
-- About
-- Contact
-
-The nav should feel light, quiet, and stable. Avoid large headers, logo-heavy bars, or product-style navigation.
+Keep the [main links](src/lib/navigation.ts) in order. Work opens `/proof/`, About opens `/now/` and Contact opens an email. Check the [keyboard and focus rules](#interaction-rules) on each route.
 
 ### Homepage
 
-The jscraik.com homepage sequence is Jamie's promise and developer benefit, flagship SkillsProof, brAInwav origin, method, then writing and technical notes. brAInwav is not a separate website: use it to make the reason behind Jamie's developments legible. Link to an individual project's public ChatGPT Site, GitBook, or GitHub repository only when that project has a public-safe, current destination.
+Start with Jamie’s photograph and sentence, then show [the projects](src/lib/home-opening.ts) in this order.
 
-The homepage is Jamie's public portfolio, led by technical proof and work rather than a conventional CV.
+1. Skills SDK comes first because Jamie is building it now.
+2. The flagship SkillsProof case study comes second. Flagship status describes the product’s role in the contract.
+3. The Brand guide row shows the type, colours and artwork. Keep the private guide unlinked.
 
-### Article Pages
+[More work](src/pages/index.astro) follows the main projects. Ask Jamie to approve the wording and audience before using the personal account of the brAInwav name in a new place.
 
-Article pages should read like editorial essays:
+### Product links
 
-- title and date on the left
-- article body on the right
-- optional thread list only when it helps navigation
-- generous vertical spacing
-- no decorative sidebars
+Jamie’s portfolio stays at `jscraik.com`. Jamie plans to use `brainwav.io` for product features, installation, commands and releases. Its layout remains open. Until a product page is available, link to verified public project material such as the repository, its README or a published guide. Check that any public ChatGPT Site, GitBook or GitHub link is current and safe to share.
 
-### Proof Index
+### Articles
 
-The proof index should stay honest and small.
+The current portfolio has no blog. For an article commissioned separately, keep the date and title easy to find, give the body room to breathe and include related links only when they help the reader.
 
-Each proof card should include:
+### Work
 
-- status
-- title
-- claim
-- evidence
-- caveat
-- next state
+The [Work page](src/pages/proof/index.astro) at `/proof/` gives each main project three sections. “My part” explains Jamie’s contribution. “What you can check” points to evidence. “Not yet” records what remains open. Keep smaller projects in a short list.
 
-Allowed statuses:
+If you add an evidence index, give each entry a title, status, claim, supporting material, limit and next step. Keep the existing status terms of Article, Build, Planned, Published and Archived. Planned work still needs evidence.
 
-- Article
-- Build
-- Planned
-- Published
-- Archived
+### About
 
-Avoid implying that planned work is already proof.
+The [About page](src/pages/now.astro) at `/now/` opens with Jamie’s Army photograph and the move into software development. It describes his background and how he works. The home page’s “Now” line gives the current focus.
 
-### Now Page
+### Contact
 
-The now page should show current focus and direction. It should not become a backlog dump.
-
-Use it for:
-
-- current build focus
-- proof lanes
-- public-facing learning direction
-- small career trajectory context
-
-### Contact Page
-
-The contact page should be direct and human:
-
-- what Jamie is interested in
-- approved public contact address
-- public links
-- profile image
-
-Do not overload it with forms, qualification lists, or private background detail.
+**Contact** opens a new email to Jamie. Readers can also find the address under **Get in touch** on About. Both use [the public profile](src/lib/public-profile.ts). The [old contact addresses](public/_redirects) `/contact` and `/contact/` redirect to `/now/`. Keep the email link and the redirects.
 
 ## Imagery
 
@@ -366,14 +315,16 @@ The voice should be:
 
 Use first-person `I` for Jamie and neutral direct statements for products. Do not invent corporate `we`. Near the start of each AI-assisted case study, state the role boundary: Jamie frames the problem, directs the work, makes product and taste decisions, inspects the result, validates the evidence, and owns the claims; Codex implements within Jamie's direction, proposes options, generates bounded artifacts, and supports inspection and validation.
 
-End every case study with one primary evidence-seeking call to action that helps the reader inspect evidence or provide public technical feedback. Attach public technical feedback to the artifact or evidence surface, and route private hiring or contact through an approved private contact surface. Keep public technical feedback separate from private hiring or contact routes.
+End every case study with one primary evidence-seeking call to action. Name the item and the check. For example, “Open the report and compare the version numbers.”
+
+Invite technical feedback where the reader can inspect the work. Send hiring enquiries to Jamie by email. Keep public technical feedback separate from private hiring or contact routes.
 
 For SkillsProof, lead with the Skill maintainer's trust decision, use the hook `When evidence goes stale.`, and make the core sentence visible: `A changed Skill candidate should not inherit proof that no longer belongs to it.` Use the product tagline `Every step. Every fault. One glance.` Reserve OpenAI and Tessl relevance for a short closing bridge.
 
 Good phrases:
 
 - visible proof
-- trust surface
+- test report
 - public record
 - evidence
 - caveat
@@ -434,15 +385,9 @@ A case study may publish at Level 1 when clearly versioned and bounded. It canno
 
 ## Interaction Rules
 
-Interactions should be quiet and useful.
+Keep the navigation background still. Show the current page and keyboard focus clearly. Check both as you tab through the links.
 
-Allowed:
-
-- subtle hover states
-- clear focus states
-- small nav highlight movement
-- restrained card motion
-- reduced-motion fallbacks
+Use subtle hover feedback and restrained card motion. On the current home page, only the [Brand guide cube](src/components/HomeCube.astro) turns by itself. Keep its stop control and show the still portrait with reduced motion.
 
 Avoid:
 
@@ -452,7 +397,7 @@ Avoid:
 - motion that hides state changes
 - interactions that only work with a mouse
 
-WCAG 2.2 AA is the baseline. Require predictable navigation, generous spacing, cognitive clarity, full keyboard operation, visible focus, reduced motion, high contrast, captions, alt text, static routes, narrow-mobile support, zoom, and increased-text support. Prohibit scroll hijacking, auto-advance, flashing, hover-only evidence, and continuous decorative motion.
+WCAG 2.2 AA is the baseline. Keep navigation predictable, spacing generous and the text clear. Check keyboard access, visible focus, contrast, captions, alt text, static routes, reduced motion, narrow screens, zoom and larger text. Never hijack scrolling, advance content automatically, flash or hide evidence behind hover. Keep other decoration still on the portfolio.
 
 ## Deterministic Stress Test
 
@@ -470,13 +415,13 @@ The platform supplies the profile photo. Never put Jamie's portrait in a banner,
 
 Before adding a new page or section:
 
-- Does it strengthen Jamie's public AI-native DevRel trajectory?
+- Can readers tell what Jamie did and check the result?
 - Does it have a real reader and reason to exist?
 - Is the evidence public-safe?
 - Is the page calmer than a dashboard?
 - Is the claim bounded by what the artifact proves?
 - Does the page reuse the current palette?
-- Does it preserve the centred pill nav, editorial spacing, and serif-led hierarchy?
+- Does it use the right header and footer for the route, with a still navigation background, clear focus and legible headings?
 - Is there a clear route back to Work, About or Contact?
 
 ## Current Brand Guardrails
@@ -484,17 +429,17 @@ Before adding a new page or section:
 Keep:
 
 - Jamie Scott Craik as the personal identity
-- AI-native DevRel builder as the accepted role
+- AI-native DevRel builder as the role recorded in version 1.1.0
 - `Making AI-assisted developer work inspectable.` as the first association
-- one portfolio front door at jscraik.com, with brAInwav as Jamie's identity and shared presentation system
-- SkillsProof as the first complete vertical slice
-- public-inspectable proof and provenance as the credibility mechanism
-- editorial plus technical dual-surface composition as the visual reference
+- one portfolio at jscraik.com, with brAInwav as the identity behind Jamie’s work
+- SkillsProof as the first product selected to demonstrate the system
+- public evidence that readers can trace back to its source
+- light editorial pages and dark technical examples where they help the reader
 
 Do not drift into:
 
 - brAInwav as the main personal name
-- a separate technical-companion site or split portfolio front door
+- a second portfolio or a separate site just for technical evidence
 - an AI product company homepage
 - a dashboard demo above the fold
 - a generic developer portfolio

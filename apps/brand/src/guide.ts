@@ -22,7 +22,7 @@ const about: Record<string, string> = {
   Messaging: "The tagline, the promise behind it, and how to describe a product.",
   Digital: "Websites, social posts and email, and the words to use when you ask for a change.",
   "Print and presentations": "Cards, letters and slides to scale, and how large the artwork can print.",
-  "Art Direction": "Follow the checks on a sample release. See why the next step is to compare versions.",
+  "Art Direction": "Try a texture, follow an agent’s work or turn the coded brain. Keep your favourite prints to compare.",
   Handover: "How to finish a piece of work: what changed, what passed and what comes next.",
 };
 
@@ -32,10 +32,10 @@ const movedExamples = Object.entries({
   "spacing": "spacing-lab spacing-title scale-title",
   "motion": "motion compare-easing menu-origin press-feedback tap-area motion-groups",
   "small-details": "details reach quick-flick steady-numbers keyboard-speed change-direction phone-height",
-  "components": "components families result-study release-states input-examples button-states sample-version sample-result",
+  "components": "components families result-study product-table component-examples studio-work studio-controls studio-actions release-states input-examples button-states sample-version sample-result",
   "accessibility": "accessibility access-title",
 }).flatMap(([path, ids]) => ids.split(" ").map(id => ["#" + id, "/" + path + "/#" + id]));
-export const moved = { ...Object.fromEntries(movedExamples), "#colour-lab": "/colour/#colour-lab", "#typography": "/type/#typography" };
+export const moved = { ...Object.fromEntries(movedExamples), "#colour-lab": "/colour/#colour-lab", "#gradients": "/colour/#gradients", "#typography": "/type/#typography" };
 
 const html = await compiledContent();
 

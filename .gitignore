@@ -1,4 +1,6 @@
 node_modules/
+# Optional Lapse install uses a private registry outside the npm workspaces.
+/apps/brand/lab/inspector/package-lock.json
 dist/
 .astro/
 .npm-cache/
