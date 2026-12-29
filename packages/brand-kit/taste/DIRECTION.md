@@ -19,6 +19,32 @@ Write one sentence about who is here and what they need to do first. Lay out the
 
 These are starting points. A request to explore the guide’s layout for a particular prototype ends with that brief. [DESIGN.md](../DESIGN.md#choose-a-layout-for-the-brief) gives the check to run before handing over a screen.
 
+### Compare an effect in context
+
+Hold the subject and copy still. Compare a plain background with one treatment from the [Colour studies](../BRAND-GUIDE.md#what-the-colour-asks-you-to-do). Check the brightest frame at phone size and the still version with reduced motion. Can the reader find the action and read its label in both? Record what the effect reveals about this subject. If it only draws attention away from the task, leave it out.
+
+Keep the [character covers](../BRAND-GUIDE.md#cover-images) in their own series. Compare the density of the marks there. For a working control, check its label, state and focus first. Use the [decision log](DECISIONS.md#recording-scope) to distinguish permission to explore from permission to ship.
+
+## Private keyboard experiment
+
+Jamie and the work come first. Keep the compact square, separate dial and joystick, frosted keys and tactile response. Leave the case finish, lighting and markings open.
+
+Compare Story, Tools and Projects in private. Try Projects on Home to open the named project and Control in a case study to change the example in place. Both mappings are proposals. The keyboard’s job remains open. Keep the live portfolio unchanged.
+
+Put the keyboard away and repeat both tasks with ordinary links and controls. Check that focus and the current example survive. Record the comparison in the [decision log](DECISIONS.md#recording-scope) before proposing adoption.
+
+## What to keep during cleanup
+
+Run the [UI critique and cleanup](../DESIGN.md#ui-critique-and-cleanup) with the real subject in place. Cover the project name. What still tells you whose work this is or what the reader can do? Try removing one competing detail and compare the same task again.
+
+**A result to inspect.** A green “Passed” tile above a report can imply every check ran. Drop the tile. Keep “Local checks passed. The installed copy still needs a test.” beside the version and the next action. Can someone tell which copy to test without hovering?
+
+**A form to complete.** Keep “Choose a folder that contains SKILL.md” beside the folder picker if people need that rule to choose correctly. Cut a second sentence explaining how to click Browse. Try an invalid folder and check that the person can correct it without starting again.
+
+**A project to explore.** In a portfolio study, try removing a decorative frame around the interactive keyboard. Keep the detail that connects a key to Jamie’s work. Can someone open the same project from a direct link? If the keyboard hides that link, change the composition first.
+
+These examples illustrate the review method. A study remains an option until the [decision log](DECISIONS.md#chosen) records a choice and its scope.
+
 ## My creative direction
 
 From across the room you see a face. Up close you can read the words that shade it.
@@ -1046,6 +1072,53 @@ Jamie singled out the opening and said “I like what it does and the modern loo
 | Then I check the fix works. | Geist 410 |
 
 These weights describe the study. Try the same words in one face as well. If the change helps a reader hear the point of the sentence, keep it. Check where the last phrase falls on a phone. Leave the live type settings alone.
+
+## App creation and testing
+
+Watch what moves and what stays within reach. Pick one interaction, describe the task it should help with and compare it with a simpler version. Jamie saved these examples for [design taste, app creation and testing](DECISIONS.md#app-references). Each project still needs its own layout and visual choices.
+
+### 100 · Folders on iPhone
+
+Jamie’s recording lasts about 17 seconds. Watch the folders, then the bottom bar. Times are approximate offsets from the start of the file.
+
+| When | What changes | What stays put |
+| --- | --- | --- |
+| 0–6 s | As the pointer moves across the four folders, each cover lifts in turn. Sheets rise above the edge, a soft shadow appears and the previous folder settles. | The four positions and the task list stay fixed. |
+| 6–8 s | The Folder tab expands to show its name. The chart grid appears, the bars rise in sequence from left to right and rows appear below. | The bottom bar and the add button remain in view. |
+| 9–11 s | The label moves to Calendar. The week appears, one date fills with colour and the day’s tasks follow. | The bottom bar stays at the same height while the new content arrives. |
+
+**A comparison to try.** Give someone a folder to find. Compare a simple change of outline with a cover that lifts to show its contents. Can they identify the active folder and switch to the next one without waiting? The exact trigger and easing are unknown.
+
+### From preview to a tested app
+
+Choose one interaction and a starting state. Try it in the browser preview, make a change and repeat the same action. A preview can show how the design behaves in a browser. Mark each native check **Untested** until you try the installed build in Simulator or on a phone.
+
+**Example for a future prototype.** “Show four folders and a task list. Let me select a folder, switch to Calendar and come back to the same folder. Keep the list in place while the cover lifts.”
+
+| Check | Try this | Look for |
+| --- | --- | --- |
+| Browser preview | Choose two folders quickly, then switch tabs midway through the change. | The latest choice wins. The label and content agree. No stale result covers the new one. |
+| Native app in [Simulator](https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices) | Try larger text, Reduce Motion and VoiceOver. Open an empty folder, then a full one. | Names and selection remain clear. Focus follows the task. The same actions work with movement removed. |
+| Physical iPhone | Reach the dock with one thumb. Start a vertical scroll on a folder, then lift your finger outside it. | The scroll leaves the selection alone. The bottom controls clear the home indicator. |
+
+These are suggested tests. For each run, note the build or preview, device and OS, action, expected result, actual result and any checks still open. Keep preview and native results separate.
+
+### 101 · Neue Academy
+
+Jamie likes how the interactions work in [Neue Academy on Mobbin](https://mobbin.com/sites/neue-academy-d9677b13-95f7-4d00-9f71-8160dfe19d3e). The recording shows six previews playing side by side. Watch one panel at a time. Times run from the start of Jamie’s recording.
+
+| Panel and time | What to notice | A question for a prototype |
+| --- | --- | --- |
+| Hero, top left, 0–6 s and 10–13 s | A red pencil crosses a tilted blue drawing. The view moves in close to a globe. A later view shows the product window face on, with the controls and lesson titles filled in. | Can someone move from an overview to a working detail and find their way back? |
+| Features, top middle, 0–2 s and 7–11 s | Lesson cards gather into a stack, then fan out again. You can still see their edges and the surface beneath them. | Does the fan help someone choose a lesson faster than a short list? |
+| Social proof, top right, 4–8 s | A portrait turns over to reveal a quote. Its neighbour remains visible. | Can someone associate the words with the right person and turn the card back? |
+| Illustrations, bottom left, 1–7 s | As the pencil moves between three drawings, individual parts pick up colour. The captions stay still. | Can someone tell which drawing is active in greyscale? |
+| Work, bottom middle, 1–7 s | One project comes forward from a row. The adjacent projects stay in view as a different one takes centre stage. | When the detail closes, does the same project still have focus? |
+| Pricing, bottom right, 0–7 s | The pencil traces a curve beneath three plans. Prices and buttons keep their alignment. | Can someone compare prices and act before the line finishes? |
+
+**A detail to explore.** Bring one item closer while keeping its neighbours in sight. Compare that with the [folder lift](#100--folders-on-iphone). Try the idea with the app’s own content and a standard pointer before considering a custom cursor or camera move. The blue grid and pencil belong to this example.
+
+**How to test it.** Open a second item before the first settles. Reverse the action and check selection, focus and scroll position. Try a tap and a keyboard as well as a pointer. With reduced motion, show the same detail in place and keep its return action visible. Compare with a plain list using the same titles. Record which version helps someone choose and return.
 
 ## Textures and interaction
 

@@ -201,6 +201,23 @@ If you cannot view pictures, this is what it shows: a calm page of square blocks
 
 **Starting another project.** Read [how agents use the design system](#how-agents-use-the-design-system) and copy the [project checklist](taste/PROJECT-BRIEF.md). The kit values above describe brAInwav. Start with the purpose, audience and constraints of the project in front of you.
 
+## Decision scope
+
+The “Always” and “Never” panels in Style at a glance describe the current identity of Jamie Scott Craik and brAInwav. A Brand standard in the taste catalogue has Brand scope. Keep Foundation for principles that apply across projects.
+
+Start with the brief and the surface being changed. Use the [public contract](../../BRAND_GUIDELINES.md#canonical-system) for the portfolio and its versioned consumers. Use this file for the private kit. On other projects follow the client, platform or assessment requirements. Record any difference in the [project checklist](taste/PROJECT-BRIEF.md#record-which-decisions-carry-over).
+
+| Scope | What it governs | Example |
+| --- | --- | --- |
+| Foundation | A principle to check on every project | Show the result in words so readers can understand it without colour. |
+| Brand | The identity adopted for this work | Keep the spelling brAInwav and use its approved artwork. |
+| Project | A decision for a named surface | The guide uses a mosaic to index its chapters. |
+| Preference | A direction Jamie likes to compare | Give one intricate object room on a quiet page. |
+| Experiment | A treatment being tried | Compare a textured background with a still, plain version. |
+| Rejected | A choice ruled out in the recorded context | Keep the room in Jamie’s photograph on the portfolio. |
+
+The [decision log](taste/DECISIONS.md#recording-scope) records what Jamie chose and where. An approved experiment can still have an undecided outcome. If two instructions disagree, check the named surface and its owner before applying either elsewhere.
+
 ## Decided
 
 ### What carries across projects
@@ -281,7 +298,7 @@ These previews show different uses of the kit. Check each project for its curren
 
 ### Libraries
 
-Chosen by Jamie on 22 December 2026. The guide and the public portfolio share shadcn/ui components built with React and Tailwind. The guide loads Motion when a reader opens the handover comparison. Electron remains a proposal.
+Chosen by Jamie on 22 December 2026. The guide and the public portfolio share shadcn/ui components built with React and Tailwind. Check the [guide manifest](../../apps/brand/package.json) for Motion. The guide loads it when a reader opens the handover comparison. Electron remains a proposal.
 
 | For | Use |
 |---|---|
@@ -493,7 +510,7 @@ Count the words a reader sees when the page opens. Closed details do not count.
 ### Header, footer and detail
 
 - Jamie chose Blocks for the header and footer on 23 December 2026. Try `SiteHeader` and `SiteFooter` from [`ui/site-frame.tsx`](ui/site-frame.tsx) in site proposals. The guide has its own Contents rail. Jamie chose [Person for the portfolio opening](taste/DECISIONS.md#chosen). The studio layout remains open.
-- Header: the name, then one square block for each main page, four at most. The page you are on is filled: Orange on jscraik.com, Blue on brainwav.io. On a phone the blocks sit in a row below the name, so there is no menu button.
+- Header: the name, then one square block for each main page, four at most. The [portfolio header](../../BRAND_GUIDELINES.md#navigation) owns its current-page treatment. In the private studio example the current navigation block is Blue on brainwav.io. Keep keyboard focus visible independently of the fill. On a phone the blocks sit in a row below the name.
 - Footer: Deep, with the name in printed dots, the main pages again, then the places outside the site.
 - Links on jscraik.com: Work, About and Contact. Elsewhere: GitHub, LinkedIn and X.
 - Links on brainwav.io, confirmed by Jamie on 23 December 2026: Skills SDK, SkillsProof and Jamie’s work. Elsewhere: GitHub. Do not add others without asking.
@@ -508,12 +525,36 @@ Count the words a reader sees when the page opens. Closed details do not count.
 - If a screenshot is missing, show text. Never draw a stand-in that could pass for the product's interface. Ask for the image.
 - Keep supplied project text as written, and report spelling that is not British.
 
+## UI critique and cleanup
+
+After building or changing a screen, walk through one real task before presenting it. For a review, report the problem, its effect and the smallest useful change. When editing, make that change and repeat the task. Follow the brief and the project’s existing components.
+
+### What can go?
+
+- **Words.** Name the action on the button. Cut copy that repeats the label or explains an obvious gesture. Keep one clear field label, any hint that prevents a mistake and a recovery step beside an error. Reserve tooltips for optional detail.
+- **Claims.** Remove invented figures, vague assurances and false urgency, including in promotional copy. Label sample data. Keep versions, limitations and the difference between local, installed, hosted and released results visible. Repeat a fact where it saves readers looking back to compare two items.
+- **Clutter.** Question each panel, nested border, coloured stripe, badge, count and icon. Remove any that add no information or structure. Keep field edges, focus outlines and status words. Pair meaningful icons with labels. Give the main action priority without forcing a button onto a reading page.
+- **Layout.** Put related controls and values together. Let tables use the available space and keep body text within 65 characters on branded pages. Reserve room for late content. Keep scrolling discoverable and preserve the platform’s scrollbar behaviour.
+- **Interaction.** Make a whole row actionable only when it has one clear destination. Give separate actions their own controls. Choose how much of a list to show by trying the reader’s comparison or search. Preserve useful filters in shareable views. Avoid stacked dialogs and empty states that flash during loading.
+
+### What earns its place?
+
+Keep a heading, index number, caption or separator when it helps readers find their place. Use the project’s type roles. Choose chart marks that show the comparison accurately, including isolated observations. Keep names legible alongside unfamiliar marks.
+
+Judge the artwork separately from the controls. Try removing a generic effect before simplifying the subject. Colour, texture, light and motion can reveal how the work was made. Keep a direct path past optional interaction. See [what to keep during cleanup](taste/DIRECTION.md#what-to-keep-during-cleanup).
+
+### Check the result
+
+Repeat the task with keyboard and touch, at a narrow width and with reduced motion. Check focus, contrast, long labels and the relevant loading, empty, error, retry and success states. If a shared component changed, check its other uses. Remove code left unused by the edit once you have checked its callers.
+
+Stop when another cut would cost clarity, evidence, access or character. Record what changed, what stayed and what remains untested in the [project checklist](taste/PROJECT-BRIEF.md#critique-and-cleanup).
+
 ## Suggested workflow for a screen
 
 1. **Decide.** [Choose a layout for the brief](#choose-a-layout-for-the-brief). Name one thing to leave out. If the direction is unclear, compare three layouts with the same content. Ask Jamie to choose when the decision affects the brand.
 2. **Build.** Use one or two relevant skills at a time. Start with the shared component for the main task. Inspect the result before changing type, spacing or motion.
 3. **Compare.** Change one variable. Record the task, alternatives, observation and reason to keep, reject or retry the change. Label the recommendation as proposed until Jamie decides.
-4. **Review.** Test the screen with a keyboard, long names, empty data, errors and slow responses. Then check the whole flow in both themes, with reduced motion and on a phone. Record any checks still outstanding.
+4. **Review.** Run the [UI critique and cleanup](#ui-critique-and-cleanup). Try a slow response, then check the whole flow in both themes and on a phone. Record any checks still outstanding.
 5. **Present.** Compare three stills before recording. Pick the one that shows what the reader can do. Open with that benefit, show the result and credit the work accurately. Label sample data.
 
 ### Checking the private guide

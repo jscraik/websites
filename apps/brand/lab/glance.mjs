@@ -26,6 +26,8 @@ const fonts = {
   Medium: ["geist-variable.woff2", { wght: 500 }],
 };
 export const picture = fileURLToPath(new URL("taste/style-at-a-glance.png", kit));
+export const identity = "Jamie Scott Craik and brAInwav";
+export const scope = "These rules apply to the current identity. Follow each client’s own brief.";
 
 // A fingerprint of everything the picture is made from. It is saved inside the picture, so a test can tell when it is out of date.
 export function fingerprint(design = readDesign()) {
@@ -66,7 +68,7 @@ async function draw(folder) {
   const { default: sharp } = await import("sharp");
   const design = readDesign(), { ink, paper, blue, "ai-orange": orange } = design.colors, dark = design.scales.gray[400];
   const width = 1540, large = { w: 385, h: 282 }, small = { w: 308, h: 225 };
-  const colours = 4 * large.h + small.h, rules = colours + 150, height = rules + 316;
+  const colours = 4 * large.h + small.h, banner = colours + 150, rules = banner + 76, height = rules + 316;
   const blocks = [], words = [], pictures = [];
 
   // One line of words. Each run is [words, colour].
@@ -101,6 +103,9 @@ async function draw(folder) {
   });
 
   // The rules in words, from DESIGN.md and DECISIONS.md.
+  box(blocks, 0, banner, width, rules - banner, ink);
+  text(32, banner + 48, 32, [[identity, paper]], { font: "Heading" });
+  text(545, banner + 47, 22, [[scope, paper]]);
   const third = Math.round(width / 3);
   const list = (column, fill, on, title, lines) => {
     box(blocks, column * third, rules, third + 1, height - rules, fill);

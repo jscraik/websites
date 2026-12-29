@@ -4,11 +4,21 @@ Decisions are grouped by topic. The [Chosen table](#chosen) lists the newest fir
 
 Open [style-at-a-glance.png](style-at-a-glance.png) first. The sheet shows all 18 guide pages with Technology selected in light mode.
 
+## Recording scope
+
+For each new entry record the date, decision maker, [scope](../DESIGN.md#decision-scope), affected surface, evidence and any choice it replaces. Keep the original decision when a later one narrows it. Approval to explore a treatment applies only to the comparison. Record adoption separately.
+
+The [portfolio keyboard comparison](DIRECTION.md#private-keyboard-experiment) is an Experiment. Jamie authorised a private trial. Projects on Home and Control in case studies remain proposals. Keep direct access to every project and example.
+
 ## Layout scope
 
 **27 December 2026 · Jamie’s clarification.** The brand guide layout is one option Jamie chose for the guide. No agent should copy it across websites by default. The split opening, Contents rail, mosaic and chapter bands solve a particular browsing task. Use the identity the brief calls for and [choose the structure for its reader](DIRECTION.md#choose-the-layout-for-the-reader).
 
 Jamie asked to explore the guide’s opening in one portfolio prototype. That request applies to that study alone. The earlier Blocks choice concerns the header and footer. Neither choice sets a whole site layout. No final layout has been selected for brainwav.io.
+
+## App references
+
+**28 December 2026.** Jamie chose “Save the motion reference and design notes only” for the [iPhone recording](DIRECTION.md#100--folders-on-iphone) and likes how the [Neue Academy interactions](DIRECTION.md#101--neue-academy) work. Keep both as [references for design taste, app creation and testing](DIRECTION.md#app-creation-and-testing). Decide which details suit each app when its brief is clear.
 
 ## Guide choices on 27 December 2026
 

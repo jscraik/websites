@@ -2,15 +2,27 @@
 
 Open [style-at-a-glance.png](style-at-a-glance.png) before designing. The sheet shows all 18 guide pages with Technology selected in light mode. [Choose the layout for the reader](DIRECTION.md#choose-the-layout-for-the-reader) on each new project.
 
-This library holds 96 reference studies, including five based on exports alone. Check [what Jamie chose](DECISIONS.md#chosen) before borrowing a detail.
+The “Always” and “Never” panels in Style at a glance apply to the current identity of Jamie Scott Craik and brAInwav. On other projects start with the adopted identity.
+
+This library holds 98 reference studies, including five based on exports alone. Check [what Jamie chose](DECISIONS.md#chosen) before borrowing a detail.
 
 ## Start a project
 
 Name the reader and the task. Copy the [project checklist](PROJECT-BRIEF.md) into the project and check [which requirements apply](../DESIGN.md#what-carries-across-projects). See how [one search form](DIRECTION.md#one-component-three-projects) serves three audiences.
 
-- [DECISIONS.md](DECISIONS.md) records what Jamie chose, turned down or left open.
-- [DIRECTION.md](DIRECTION.md) shows how to compare ideas for a page or tool.
-- [DESIGN.md](../DESIGN.md#how-agents-use-the-design-system) gives the kit values and rules. See the [brand guide](../BRAND-GUIDE.md) for examples and [CSS tokens](../tokens.css) for the values used in code.
+## Where to look
+
+| Question | Source |
+| --- | --- |
+| Which rules apply to the public portfolio? | [Portfolio guidelines](../../../BRAND_GUIDELINES.md) and the versioned tokens they name |
+| How do the identity and voice work in practice? | [Brand guide](../BRAND-GUIDE.md) |
+| Which rules and values do I implement? | [Design system](../DESIGN.md#decision-scope) and its [generated CSS](../tokens.css) |
+| What did Jamie choose, reject or leave open? | [Decision log](DECISIONS.md) |
+| Which comparison would help this reader? | [Creative direction](DIRECTION.md#choose-the-layout-for-the-reader) |
+| What did a reference actually show? | [Evidence in this catalogue](#how-to-read-the-evidence) |
+| Where do we record the choice and test result? | [Project checklist](PROJECT-BRIEF.md) |
+
+Before presenting a screen, [compare what to keep](DIRECTION.md#what-to-keep-during-cleanup) and record the [critique and cleanup](PROJECT-BRIEF.md#critique-and-cleanup) in the project checklist.
 
 **Start with the subject.** Jamie likes a quiet editorial page with an intricate object. A story can also fill the screen. Read the [creative brief](DIRECTION.md#my-creative-direction) and [portfolio studies](#portfolio-studies). See [Images built from the work](DIRECTION.md#images-built-from-the-work) for examples of ASCII art, large dots, printed halftones and pictures made of words.
 
@@ -29,6 +41,15 @@ One opening heading may reach 88 px. The much larger examples below illustrate p
 **Portfolio.** Home, Work and About use the light theme. The SkillsProof demo keeps charcoal. Check the route, [source layout](../../../src/layouts/BaseLayout.astro) and [rendered site](../../../scripts/portfolio/site/build.mjs) before changing either.
 
 **Guide.** The Mosaic prototype established Paper `#fafaf8` and Ink `#141414` for Editorial. The [Technology view](../DESIGN.md#two-sites) previews the studio. Its final theme and accent choices remain open. Jamie’s [motion rules](../DESIGN.md#motion-rules) set a 300 ms maximum for guide controls, including drawers and modals.
+
+## App creation and testing
+
+Jamie added these references on 28 December 2026. Use the [design notes and suggested tests](DIRECTION.md#app-creation-and-testing) to plan a comparison. Keep the [scope Jamie chose](DECISIONS.md#app-references) in view.
+
+| Study | What to compare |
+| --- | --- |
+| 100 · [Folders on iPhone](DIRECTION.md#100--folders-on-iphone) | Watch the cover lift and the selected tab expand. Try a lifting cover and an outline around the selected folder. Can you switch folders before the first cover settles? See [what a preview can test](DIRECTION.md#from-preview-to-a-tested-app). |
+| 101 · [Neue Academy on Mobbin](https://mobbin.com/sites/neue-academy-d9677b13-95f7-4d00-9f71-8160dfe19d3e) | Follow the [pencil, fanned cards and project strip](DIRECTION.md#101--neue-academy). Which details help you keep your place? |
 
 ## Textures and interaction
 
@@ -62,12 +83,14 @@ For example, the still in study 37 supports the following distinctions.
 
 ### How much weight to give a reference
 
+Use the classes below to weigh the evidence for a detail. Use [decision scope](../DESIGN.md#decision-scope) separately to decide where it applies. A confirmed signature can be a preference for one audience.
+
 Classify the *detail* worth keeping. The same image can support several judgements.
 
 | Class | How to use it |
 |---|---|
 | Signature | A distinctive combination Jamie has confirmed, such as calm typography beside complex imagery. |
-| Foundation | A choice for the current brand such as the Newsreader and Geist pairing. Check the [kit](../DESIGN.md) for implementation. |
+| Brand standard | An adopted identity choice such as Newsreader and Geist. Record its [decision scope](../DESIGN.md#decision-scope) as Brand. |
 | Influence | Borrow a specific decision, such as the crop in study 39. Leave the rest open. |
 | Experiment | Compare an idea against the current choice on the same content. |
 | Rejected | Record the context and the alternative Jamie chose in [DECISIONS.md](DECISIONS.md). |
