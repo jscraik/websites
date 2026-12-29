@@ -1,4 +1,5 @@
 import { differences, type StudyRecord } from "./study-record.ts"
+import { timing } from "./study-playback.ts"
 
 export const words = ["Know", "what", "worked."]
 export const fps = 30
@@ -22,9 +23,8 @@ export const treatments = {
 } as const
 export type Treatment = keyof typeof treatments
 
-export const milliseconds = (frame: number) => Math.round(frame * 1000 / fps)
-export const seconds = (frame: number) => (frame / fps).toFixed(2)
-export const frameAt = (start: number, ms: number) => Math.min(lastFrame, start + Math.round(ms * fps / 1000))
+export const typeTiming = timing(fps, lastFrame)
+export const { milliseconds, seconds, frameAt } = typeTiming
 
 export function cues(holdMs: number) {
   const end = lastFrame - Math.round(holdMs * fps / 1000)

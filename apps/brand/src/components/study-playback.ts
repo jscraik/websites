@@ -1,4 +1,13 @@
-// Both studies are finite, user-started demonstrations. Losing the view pauses at the current frame.
+// The studies are finite, user-started demonstrations. Losing the view pauses at the current frame.
+export function timing(fps: number, lastFrame: number) {
+  return {
+    lastFrame,
+    milliseconds: (frame: number) => Math.round(frame * 1000 / fps),
+    seconds: (frame: number) => (frame / fps).toFixed(2),
+    frameAt: (start: number, ms: number) => Math.min(lastFrame, start + Math.round(ms * fps / 1000)),
+  }
+}
+
 export function playOnce(duration: number, show: (ms: number) => void, stop: () => void) {
   const began = performance.now()
   const tick = (now: number) => {
