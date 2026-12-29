@@ -1,0 +1,51 @@
+.story-study {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "intro" "frame" "notes" "recipe" "index";
+  border-bottom: 1px solid var(--bw-line);
+}
+.story-intro { grid-area: intro; padding: var(--study-pad); }
+.story-study .lab-choice { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.story-study .lab-choice > div { max-width: 100%; }
+.story-frame { grid-area: frame; align-self: start; min-width: 0; }
+.story-frame > svg { display: block; width: 100%; height: auto; outline: 1px solid var(--bw-outline); outline-offset: -1px; }
+.story-strip { padding: 1rem var(--study-pad); }
+.story-strip .study-transport { margin-block-start: .5rem; }
+.story-notes {
+  grid-area: notes;
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  align-content: start;
+  padding: 1rem var(--study-pad);
+}
+.story-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem; }
+.story-title h3 { font: var(--bw-heading-weight) var(--bw-text-h2)/1.1 var(--bw-heading); margin: 0; }
+.story-title .art-note { margin: 0; }
+.story-notes strong { display: block; }
+.story-notes p { color: var(--bw-muted); text-wrap: pretty; }
+.story-recipe { grid-area: recipe; min-width: 0; padding: 0 var(--study-pad) var(--study-pad); }
+.story-index { grid-area: index; display: none; padding: var(--study-pad); margin: 0; }
+@container artwork (width < 44rem) {
+  .story-intro { padding-block: 1rem; }
+  .story-strip { padding-block: 1rem .5rem; }
+  .story-notes { padding-block-start: .5rem; }
+}
+@container artwork (min-width: 44rem) {
+  .story-study {
+    grid-template-columns: var(--study-columns);
+    grid-template-areas: "frame intro" "frame notes" "frame recipe" "index index";
+    grid-template-rows: auto auto 1fr auto;
+  }
+  .story-frame {
+    position: sticky;
+    top: var(--guide-header-edge);
+    border-inline-end: 1px solid var(--bw-line);
+  }
+  .story-intro { padding-block-end: 0; }
+  .story-strip { padding-block: 1.5rem; }
+}
+@media (scripting: none) {
+  .story-study .lab-choice, .story-recipe, .story-notes { display: none; }
+  .story-index { display: grid; gap: 1rem; }
+}

@@ -4,7 +4,7 @@ Open [style-at-a-glance.png](style-at-a-glance.png) before designing. The sheet 
 
 The “Always” and “Never” panels in Style at a glance apply to the current identity of Jamie Scott Craik and brAInwav. On other projects start with the adopted identity.
 
-This library holds 98 reference studies, including five based on exports alone. Check [what Jamie chose](DECISIONS.md#chosen) before borrowing a detail.
+This library holds 106 reference studies, including five based on exports alone. Check [what Jamie chose](DECISIONS.md#chosen) before borrowing a detail.
 
 ## Start a project
 
@@ -41,6 +41,21 @@ One opening heading may reach 88 px. The much larger examples below illustrate p
 **Portfolio.** Home, Work and About use the light theme. The SkillsProof demo keeps charcoal. Check the route, [source layout](../../../src/layouts/BaseLayout.astro) and [rendered site](../../../scripts/portfolio/site/build.mjs) before changing either.
 
 **Guide.** The Mosaic prototype established Paper `#fafaf8` and Ink `#141414` for Editorial. The [Technology view](../DESIGN.md#two-sites) previews the studio. Its final theme and accent choices remain open. Jamie’s [motion rules](../DESIGN.md#motion-rules) set a 300 ms maximum for guide controls, including drawers and modals.
+
+## Animation and video
+
+Jamie added these references on 28 December 2026. In **Art Direction → Animation and video**, try Screen print for studio identity, Paper cutout for a process and Blue hour for Jamie’s personal story. See [what Jamie chose](DECISIONS.md#chosen) for the scope of the decision.
+
+| Study | What to compare |
+| --- | --- |
+| 92 · [Kling](https://kling.ai/blog/cartoon-styles-for-ai) | Hold the silhouette still and change the contour, cel shading or print finish. |
+| 93 · [Midlibrary](https://midlibrary.io/midguide/animation-in-midjourney-ai) | Compare a silhouette with cut paper and clay. Which material makes the gesture clearer? |
+| 94 · [StudioBinder](https://www.studiobinder.com/blog/types-of-animation-styles/) | Separate how the picture is made from how the subject moves. Compare keyframes with held poses. |
+| 95 · [AI Video School](https://aivideo.school/styles) | Compare documentary light, noir shadows and the warm edge of a low sun. |
+| 96 · [Flick](https://flick.art/blog/animation-styles-for-ai) | Keep the action fixed while changing the drawing, surface and frame cadence. |
+| 97 · [Adori AI](https://adoriai.com/ai-video-styles) | Keep one visual treatment coherent across a sequence. |
+| 98 · [LTX](https://ltx.io/blog/ai-video-styles) | Specify camera position, movement, light and texture before comparing clips. |
+| 99 · [OpenAI Academy](https://academy.openai.com/home/clubs/champions-ecqup/resources/90-day-ai-transformation-starter-kit-2026-07-29) | Jamie’s screenshot pairs an editorial heading with a soft orange image. Try a moving colour field beside the words. The motion is our experiment. |
 
 ## App creation and testing
 

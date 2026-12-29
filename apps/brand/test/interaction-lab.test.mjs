@@ -187,7 +187,7 @@ test("Art Direction hosts every study and its original links in one lab", () => 
   assert.doesNotMatch(page, /(?:src|poster)="https?:\/\//)
   assert.ok(!existsSync(new URL("../src/pages/interaction-lab.astro", import.meta.url)))
   assert.ok(!read("../dist/index.html").includes('href="/interaction-lab/'))
-  for (const id of ["textures", "release-print", "coded-brain", "kinetic-type", "portrait-lab"]) {
+  for (const id of ["textures", "release-print", "coded-brain", "kinetic-type", "animation-and-video", "portrait-lab"]) {
     assert.ok(page.includes('href="#' + id + '"'), id)
     assert.ok(page.includes('data-art-panel="' + id + '"'), id)
     assert.equal(page.split('id="' + id + '"').length, 2, id)

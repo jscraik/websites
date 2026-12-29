@@ -214,7 +214,7 @@ Start with the brief and the surface being changed. Use the [public contract](..
 | Project | A decision for a named surface | The guide uses a mosaic to index its chapters. |
 | Preference | A direction Jamie likes to compare | Give one intricate object room on a quiet page. |
 | Experiment | A treatment being tried | Compare a textured background with a still, plain version. |
-| Rejected | A choice ruled out in the recorded context | Keep the room in Jamie’s photograph on the portfolio. |
+| Rejected | A choice ruled out in the recorded context | A cut-out of Jamie’s photo on a flat blue block. |
 
 The [decision log](taste/DECISIONS.md#recording-scope) records what Jamie chose and where. An approved experiment can still have an undecided outcome. If two instructions disagree, check the named surface and its owner before applying either elsewhere.
 
@@ -349,6 +349,18 @@ Keep the reason close to the decision. In the Colour study, reserve the stronges
 
 - Generic branching-line diagrams, including the one Jamie turned down on 22 December. The narrow Art Direction exception above covers only named evidence paths. Large punctuation remains out.
 - Roboto Slab and Montserrat, replaced by the fonts above.
+
+### Storytelling roles
+
+Choose the treatment by what the audience needs to recognise, follow or hear. Jamie chose these roles on 28 December 2026. See the [story examples](taste/DIRECTION.md#animation-and-video) and [decision log](taste/DECISIONS.md#chosen).
+
+| Story | Why this treatment fits | Avoid |
+| --- | --- | --- |
+| brAInwav identity · Screen print | Blue and Ink dots resolve around one Orange centre. The studio ring reads even in a still. | Printing over the name or replacing the official mark with a poster. |
+| A process · Paper cutout | One piece arrives per step. The reader can follow the order and read the whole handover at the end. | Moving everything at once, covering an earlier result or implying a check passed. |
+| Jamie’s personal story · Blue hour | A steady horizon and a single warm light leave space for the words. | Busy scenery, invented memories or using Jamie’s private account without permission. |
+
+Keep the meaning available without playback. Leave motion optional and use the [control timings](#motion-rules) for the interface. These choices do not prescribe a site layout, autoplay, a new mark or a palette change.
 
 ### Private Art Direction experiments
 
