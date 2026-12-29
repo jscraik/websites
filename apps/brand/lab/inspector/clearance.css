@@ -1,0 +1,8 @@
+/* Leave space for the draggable inspector while using the guide. */
+html:has([data-lapse-panel]) {
+  scroll-padding-bottom: max(5rem, env(safe-area-inset-bottom));
+}
+
+html:has([data-lapse-panel]) .stock-bulk {
+  bottom: max(5rem, env(safe-area-inset-bottom));
+}

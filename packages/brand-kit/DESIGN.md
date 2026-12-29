@@ -142,7 +142,7 @@ radius:
   card: 16px
 type:
   families:
-    # The “fallback” faces are Georgia, Arial and Courier New resized in tokens.css, so nothing moves when the real font arrives.
+    # tokens.css sizes Georgia, Arial and Courier New to reduce layout shifts. Check the longest heading before and after the web font loads.
     heading: 'Newsreader,"Newsreader fallback",Georgia,serif'
     sans: 'Geist,"Geist fallback",system-ui,-apple-system,"Segoe UI",Arial,sans-serif'
     mono: '"Geist Mono","Geist Mono fallback",ui-monospace,SFMono-Regular,Consolas,monospace'
@@ -190,7 +190,9 @@ If you cannot view pictures, this is what it shows: a calm page of square blocks
 
 ## How to use this file
 
-**Maintaining the guide or implementing the current brand.** Use **Decided** and the exact values at the top of this file. Keep existing production choices in place. Identify any **Proposed** detail you use. Ask Jamie about missing brand decisions. If an answer is unavailable, use the plainest option and flag it. Leave unverified facts and ownership claims out.
+**Maintaining the guide or implementing the current brand.** Use [Decided](#decided), the kit values above and the [guide rules](#guide-rules). Label any proposals you try. Ask Jamie about missing brand decisions. If an answer is unavailable, use the plainest option and flag it. Leave unverified facts and ownership claims out.
+
+**Editing the public portfolio.** Check the [portfolio contract](../../BRAND_GUIDELINES.md), its [versioned values](../../src/styles/brand-tokens.json) and the route you are changing. Record any conflict before changing shared values.
 
 **Exploring a new concept for jscraik.com or brainwav.io.** Let what the visitor came to see guide the layout, lettering and colour. Both sites can explore other typefaces and palettes. Keep the experiment separate from the kit, its tokens and production until Jamie explicitly approves a change.
 <!-- 2026-12-27: “Let new concepts for both sites explore other fonts and colours too. Keep current production unchanged.” -->
@@ -253,11 +255,13 @@ For the two sites, use the same real subject and wording throughout. Elsewhere, 
 
 ### Two sites
 
-These are the starting points in the guide. Check the project itself for the current navigation, layout and theme. The Technology preview leaves the design of brainwav.io open.
+On a first visit without a saved choice, the guide follows the device’s light or dark setting. Selecting a view sets its starting theme. Readers can then switch either view to light or dark. The guide remembers the choice when storage is available.
+
+These previews show different uses of the kit. Check each project for its current navigation, layout and theme. The design of brainwav.io remains open.
 
 | | jscraik.com | brainwav.io |
 |---|---|---|
-| Guide view | Editorial, light by default | Technology, dark by default |
+| When selected in the guide | Editorial switches to light | Technology switches to dark |
 | Job | Portfolio and career story | Technical studio and business |
 | Feel | Restrained, human | Vibrant, quirky, interactive |
 
@@ -277,7 +281,7 @@ These are the starting points in the guide. Check the project itself for the cur
 
 ### Libraries
 
-Chosen by Jamie on 22 December 2026. The brand kit and guide already use shared shadcn/ui copies with React and Tailwind. Motion and Electron are not installed, and the portfolio uses none of these copies.
+Chosen by Jamie on 22 December 2026. The guide and the public portfolio share shadcn/ui components built with React and Tailwind. The guide loads Motion when a reader opens the handover comparison. Electron remains a proposal.
 
 | For | Use |
 |---|---|
@@ -303,7 +307,7 @@ Chosen by Jamie on 22 December 2026.
 - Depth: only things that sit on top (a card object, menu or dialog) get a shadow: `--bw-shadow-raised`, or `--bw-shadow-floating` for menus and dialogs. Layout tiles stay flat, and dividers stay lines. Form fields keep a visible border.
 - On dark surfaces (`.bw-dark`) the shadow tokens become a thin light ring.
 - Images get a 1 px outline with `--bw-outline`.
-- The brand website has a Dark mode switch. It follows the device until the reader picks, then remembers the choice. Its dark page is Grey 400, chosen by Jamie in place of Ink. Raised and sunken shades are proposed, not yet judged.
+- The guide’s dark page uses Grey 400, which Jamie chose in place of Ink. The raised and sunken shades remain proposals. See [how the theme switch works](#two-sites).
 - A rounded shape inside another, with their corners close: outer radius = inner radius + the gap between them. A control inside a card keeps 8 px, so the card takes the larger radius.
 - Icons are [Lucide](https://lucide.dev), with a text label.
 - One opening heading per page may run up to 88 px. Other headings follow the `type.sizes` above.
@@ -322,7 +326,7 @@ Jamie chose these five boundaries on 26 December 2026. See the [decision log](ta
 
 Keep the reason close to the decision. In the Colour study, reserve the strongest orange for the next action. Show both results in words with distinct symbols. In greyscale the Orange and Blue pair has almost no brightness contrast. A reassuring colour alone cannot tell a reader what passed.
 
-Keyboard opening must expose the first action immediately. With reduced motion, show the final height on the first frame. Keep focus on the trigger until the reader moves it. A hidden action can otherwise be skipped by a quick Tab. Keep settings through an error and offer a retry in place.
+**Options that expand inline.** When someone opens a control with the keyboard, make the first action available straight away. Keep focus on the trigger until they move it. Press Tab immediately and check that it reaches the first action. With reduced motion, show the final height on the first frame. Keep settings through an error and offer a retry in place.
 
 ### Rejected
 
@@ -335,7 +339,11 @@ Use the [coded brain](taste/DIRECTION.md#the-coded-brain) and the ring to compar
 
 Begin with a still. Turn the model only on request, stop it off screen and leave the angle control available with reduced motion. Print settings belong to the experiment. Never apply its turn duration to a control or use the brain as a replacement for the neuron.
 
-## Proposed
+Art Direction is the private guide’s [interaction lab](taste/DIRECTION.md#103--interaction-lab). Jamie can compare textures, [moving diagrams](taste/DIRECTION.md#104--rive-diagrams), [loops](taste/DIRECTION.md#105--scroll-shaders) and [sample agent decisions](taste/DIRECTION.md#106--affectui), then keep drawings for a later round. Treat the [references](taste/DIRECTION.md#102--horizonx-textures) and the saved settings as options. Check the project brief before using a treatment elsewhere.
+
+## Proposed guide styles
+
+The colour roles, layout details and icon sizes below are proposals for the guide. The [motion and component rules](#guide-rules) apply now.
 
 ### Colour
 
@@ -356,7 +364,7 @@ Components use roles, never palette names or raw values. Each role is a CSS vari
 | ok, bad, warn | Passed, failed and warning messages | Colour alone. Add an icon and words. |
 
 - Tailwind class names from shadcn/ui differ in one place: `bg-accent` is the quiet hover fill (`surface-2`). The orange action fill is `bg-primary`.
-- In the guide, choosing Technology sets `data-site="technical"` and starts in dark mode. Editorial starts in light mode. The reader can then switch either view to the other theme. The final theme for brainwav.io remains open.
+- In the guide, `data-site="technical"` identifies the Technology view. Check [both views](#two-sites) in light and dark mode.
 
 ### Layout
 
@@ -372,6 +380,8 @@ Components use roles, never palette names or raw values. Each role is a CSS vari
 ### Icons
 
 - Lucide, 2 px line on a 24 px grid. 16 px in buttons, 18 px in links, 24 px on a row of its own.
+
+## Guide rules
 
 ### Motion rules
 
@@ -395,7 +405,8 @@ Jamie supplied these rules on 22 December 2026. They replace the earlier 400 ms 
 | Tooltips, dropdowns, other standard UI | 150-250 ms |
 | Modals and drawers | 200-300 ms |
 
-- UI animation lasts up to and including 300 ms. A demonstration that exists to show a curve may run longer.
+- Keep control transitions at or below 300 ms. `npm run brand:check` flags longer CSS transitions in the guide. A 350 ms menu transition exceeds the limit.
+- An illustration or easing demonstration can run longer. The four-second [light, grain and ripple studies](taste/DIRECTION.md#105--scroll-shaders) have their own timelines. Their controls still follow the table above.
 - Larger elements and longer distances take longer. Exits are about 20% faster than entrances.
 
 **Practical fixes.**
@@ -411,14 +422,15 @@ Jamie supplied these rules on 22 December 2026. They replace the earlier 400 ms 
 | Tooltips in a row feel slow | No delay or animation after the first, until 300 ms after the last closes |
 | A spinner blinks on a quick reply | Show it after 150 ms, then keep it for at least 300 ms |
 | A small button is hard to tap | 44 px hit area, with a pseudo-element if needed |
-| It still feels off | A blur under 20 px to mask the change |
+
+Pause a transition halfway through. If a label jumps or disappears, fix its position or the space around it. Repeat the action with reduced motion.
 
 - Keep titles still on hover. Move the content inside the frame.
 - With reduced motion, remove movement. Everything must work without hover.
 
 ### Component rules
 
-- Use a shared shadcn/ui component from [`ui/`](ui/README.md) first. [`components.yaml`](ui/components.yaml) says which one to choose and when not to use it. For anything interactive they do not cover, add the shadcn/ui component there. Use a plain `a` for a link. In an `.astro` file the shared components work without a `client:` directive; find them from a script by a `data-` attribute.
+- In the private guide, start with a shared shadcn/ui component from [`ui/`](ui/README.md). [`components.yaml`](ui/components.yaml) explains which one to choose. If none covers an interaction, add the matching shadcn/ui component there. Use a plain `a` for a link. In an `.astro` file the shared components work without a `client:` directive. Find them from a script by a `data-` attribute.
 - Only draw your own `button` when the shared one cannot do the job, such as a menu row or a grid cell. Say why in `data-plain="…"`, or the check stops it.
 - On a screen, classes on a shared component only place it: margin, width, flex or grid. To change how one looks, use a variant, or change the component in `ui/` so every screen gets it.
 - `npm run brand:check` runs the shadcn lint rules and the kit’s style checks. They catch selected component overrides, literal colour values and typed font sizes. Review semantic roles, spacing and the rendered controls separately. The spacing list above is a proposal.
@@ -435,12 +447,16 @@ Jamie supplied these on 22 December 2026.
 - Uppercase labels get looser letter spacing.
 - Headings of 40 px and up tighten by about 0.02em; body text is not tracked.
 - Large surfaces such as tiles shrink to 99% on press, not 97%.
-- Follow the device's light or dark setting until the reader picks one.
+- Check the [first visit and both view selections](#two-sites) with a light and a dark device setting.
 - When the device asks for more contrast, strengthen lines and muted text.
-- Give each font a fallback with a similar x-height and weight, so loading does not shift the layout. The current fallbacks have not been measured.
+- Choose fallbacks with a similar x-height and weight. The current fallbacks are unmeasured. At a narrow width, compare the longest heading before and after the web font loads. Check where the words wrap and whether the content below moves.
 - Hold the exact space for anything that arrives late: `skeleton` for words, a width and height for pictures. Never cover content that is already there.
 - Underline links only. Emphasise other text with weight or colour.
 - Use bold for emphasis in the interface. Keep italic for citations and stress in prose.
+
+## Page details
+
+Treat these as proposals except where a [recorded choice](taste/DECISIONS.md#chosen) applies.
 
 ### Lines, focus and width
 
@@ -466,14 +482,16 @@ Count the words a reader sees when the page opens. Closed details do not count.
 - Put the rest in an accordion on the same page. Keep the full text there, as supplied.
 - Never hide a limit, a warning or a fact that changes what the page claims.
 
+## Site examples
+
 ### Header, footer and detail
 
-- Jamie chose Blocks as a header and footer reference on 23 December 2026. Try `SiteHeader` and `SiteFooter` from `ui/site-frame.tsx` in site proposals. The guide has its own Contents rail. The portfolio opening is under review and the studio layout is open.
+- Jamie chose Blocks for the header and footer on 23 December 2026. Try `SiteHeader` and `SiteFooter` from [`ui/site-frame.tsx`](ui/site-frame.tsx) in site proposals. The guide has its own Contents rail. Jamie chose [Person for the portfolio opening](taste/DECISIONS.md#chosen). The studio layout remains open.
 - Header: the name, then one square block for each main page, four at most. The page you are on is filled: Orange on jscraik.com, Blue on brainwav.io. On a phone the blocks sit in a row below the name, so there is no menu button.
 - Footer: Deep, with the name in printed dots, the main pages again, then the places outside the site.
 - Links on jscraik.com: Work, About and Contact. Elsewhere: GitHub, LinkedIn and X.
 - Links on brainwav.io, confirmed by Jamie on 23 December 2026: Skills SDK, SkillsProof and Jamie’s work. Elsewhere: GitHub. Do not add others without asking.
-- The jscraik.com home page uses Blocks, chosen on 27 December 2026. It is built as a plain Astro component, `src/components/BlockHeader.astro`, without the lines between the blocks (proposed). The other pages keep the pill menu until each one moves to the light theme.
+- Home, Work and About use the light theme. Check each route and [BaseLayout](../../src/layouts/BaseLayout.astro) for the current choice. Light pages share the Blocks header and footer. The SkillsProof demo has its own navigation and keeps the charcoal layout. Removing the dividers between header blocks remains a [proposal](taste/DECISIONS.md#proposed-waiting-for-jamie).
 - Show more detail about an item in place, with an accordion. Several may be open.
 - For a project, the panel is a short summary of about 100 words: what it is, what Jamie did, one piece of evidence and one limit. Use only supplied facts.
 - End the panel with a "Read the full case study" link. Never put the whole case study in the panel. Until the brainwav.io page exists, link to the current jscraik.com case study.
@@ -503,4 +521,4 @@ To change a colour, size, radius, shadow, font or type level, edit the settings 
 1. For branded implementation, check colours, fonts and libraries against this file. For a concept, name the type and colour alternatives, what they show and what remains open. Existing library rules still apply.
 2. Every control works by keyboard and touch.
 3. The page works at 375 px wide with no sideways scrolling.
-4. List every Proposed line you relied on and every question you had to ask.
+4. List the proposals you used and any questions that still need an answer.

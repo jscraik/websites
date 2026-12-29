@@ -1,6 +1,6 @@
 # Project design checklist
 
-Make a copy for each project. Fill in the blanks and repeat rows as needed. Keep the completed copy with that project. Give the agent Jamie’s design system, the current brief and the project’s own component library if it has one.
+Copy this checklist into the project. Give the agent the current brief, the project’s own component library if it has one, and [Jamie’s design system](../DESIGN.md#how-agents-use-the-design-system). Keep the completed copy with the project.
 
 ## What matters here
 
@@ -23,7 +23,7 @@ Keep the lines that fit this work.
 
 ## Apply the design system
 
-Start with Jamie’s UI and UX decisions. Check the examples of what works and what fails. Use the project’s own requirements wherever they differ. Mark anything still proposed.
+Start with the project’s requirements and existing components. Check Jamie’s UI and UX examples for what works, what fails and why. Label proposals and record any differences.
 
 - [ ] Design system and project sources checked, with versions or links — ___
 - [ ] Shared components and tokens we can use as they are — ___
@@ -37,7 +37,7 @@ Start with Jamie’s UI and UX decisions. Check the examples of what works and w
 | Colour roles, contrast and status without colour | ___ | ___ |
 | Spacing inside a group and between groups | ___ | ___ |
 | Flat surfaces, raised objects, field edges and focus | ___ | ___ |
-| Keyboard, touch, loading, empty, error and success states | ___ | ___ |
+| Control, input method and state | ___ | ___ |
 | Motion, interruption and reduced motion | ___ | ___ |
 
 - [ ] A detail that belongs to this subject, what it adds and what to leave behind — ___
@@ -45,7 +45,17 @@ Start with Jamie’s UI and UX decisions. Check the examples of what works and w
 
 ## Compare two directions
 
-Use the same content and task. Compare only what the brief leaves open. If useful, try restrained and bold colour, then still, ambient and interactive versions. Change one thing at a time.
+Use the same task, subject and wording. Change one thing at a time. For [new concepts for jscraik.com or brainwav.io](../DESIGN.md#comparing-new-concepts), run all three comparisons with Jamie. For other projects, compare only what the brief leaves open.
+
+| Round | Direction A | Direction B |
+| --- | --- | --- |
+| Colour | Restrained still | Bold version of the same still |
+| Ambient motion | Still in the selected colour treatment | Same subject moving gently on its own |
+| Interactive motion | Same still and colour treatment | Same subject under the visitor’s control |
+
+For each round, record the answers below. Ask the named decision maker which version to keep. If the brief leaves colour open, choose it first. Keep the chosen colours fixed for both motion rounds.
+
+- [ ] Round, versions compared and decision — ___
 
 | Question | Direction A | Direction B |
 | --- | --- | --- |
@@ -54,7 +64,21 @@ Use the same content and task. Compare only what the brief leaves open. If usefu
 | Which detail belongs to this project? | ___ | ___ |
 | What works, and what gets in the way? | ___ | ___ |
 
-- [ ] Check each direction against the requirements. Where relevant, try a narrow screen, keyboard, touch and reduced motion. Record the results — ___
+## Record each test
+
+Copy the table for each combination of input, state and environment you need to check. Cover keyboard and touch, loading, empty results, errors, retry and success where relevant. Check a narrow screen, interrupted motion and reduced motion separately.
+
+| Test | Record |
+| --- | --- |
+| Version or build and direction | ___ |
+| Environment, device, OS and browser if relevant | ___ |
+| Starting state, input and action | ___ |
+| Expected result | ___ |
+| Actual result and evidence | ___ |
+| Status | Untested |
+| Failure or remaining gap and next check | ___ |
+
+For example, choose a second item before the first settles. Check which item stays selected and where focus and scroll position end up. Record the result, then repeat with reduced motion.
 
 ## Record the decision
 

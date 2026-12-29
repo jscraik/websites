@@ -1,0 +1,18 @@
+---
+import Widgets from "./Widgets"
+import { sections } from "./catalogue"
+import "./widgets.css"
+---
+<section class="widget-examples" aria-labelledby="component-examples">
+  <div class="widget-intro">
+    <h2 id="component-examples">18 interactions</h2>
+    <p>Try each control with sample data. Files, accounts and messages stay in this page.</p>
+    <nav aria-label="Interaction groups">
+      {sections.map(section => <a href={"#" + section.id}>{section.name}</a>)}
+    </nav>
+  </div>
+  {sections.map((section, i) => <section aria-labelledby={section.id}>
+    <div class="widget-group"><h2 id={section.id}>{section.name}</h2><a href="#component-examples">All groups ↑</a></div>
+    <Widgets group={i} client:seen />
+  </section>)}
+</section>

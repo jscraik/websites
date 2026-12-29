@@ -13,10 +13,102 @@ and [brand guidelines](../../BRAND_GUIDELINES.md).
 2. Run `npm run dev:brand`. Open the URL Astro prints, normally
    <http://localhost:4322/>. If you see Jamie’s portfolio, check that you
    started the `dev:brand` script and opened its URL.
-3. Open **Contents** and choose **Art Direction**. Select **Try the portrait
-   laboratory** to jump to the study at `/art-direction/#portrait-lab`.
+3. In **Contents**, choose **Art Direction** to open the [interaction lab](#interaction-lab).
+   Start with **Studies** or open [Portraits](#check-the-portrait-laboratory).
 
-## Checking a study
+## Component and colour examples
+
+Open `/components/#product-table` to edit stock, check editions, change prices
+in bulk or save a filter. The six table interactions came from the December
+screen recording. Reload to restore the sample products. Saved views stay
+in this browser.
+
+Open `/components/#component-examples` for the 18 interactions suggested by
+the Lumen collection. These examples use the guide’s own controls, sample
+print orders and pictures. The D3 Motion reference informed the choice to
+show a clear starting state and let the reader start each change. The guide
+does not load either archive. File transfers and code checks are simulations.
+
+Open `/colour/#gradients` to compare four backgrounds on a website and an app.
+Choose **Adjust** on any pair and change the colours, shape or surface.
+**Sample text** shows where the headline sits. Use **Colour stops and settings**
+to keep the recipe. With reduced motion on, step through the loop one second
+at a time.
+
+## Interaction lab
+
+Open `/art-direction/`. Use the study links to switch between studies, the
+release print, the coded brain, type in motion and portraits.
+Each study keeps its controls when you switch. The links also work with
+JavaScript off, when the page shows all five studies in reading order.
+
+**Studies** has eight sets of six examples. Start with
+**Signal**. Move over Brain waves to preview the light, then tap or click to
+set it. The slider does the same job with the arrow keys. **Play** runs one
+pass. With reduced motion, **Step** changes the still.
+
+Search all sets by name. **Warm Press** finds the Riso Glow study and its
+source. **Rive** finds the six [diagrams](../../packages/brand-kit/taste/DIRECTION.md#104--rive-diagrams)
+at `/art-direction/#diagrams`. We drew them with the same canvas tools as
+the prints. No recording, third-party animation file or player ships with them.
+
+Open **Loops** at `/art-direction/#loops`. Search **Scroll Shaders** to see
+the six [references](../../packages/brand-kit/taste/DIRECTION.md#105--scroll-shaders).
+Compare two studies each of light, grain and ripples. **Play** travels once
+around the loop in four seconds. Compare 0% and 100% for the same frame.
+With reduced motion, **Step** advances by a tenth of a turn.
+
+Open **Agents** at `/art-direction/#agents`. Search **AffectUI** to see the
+[six starting points](../../packages/brand-kit/taste/DIRECTION.md#106--affectui).
+Each drawing tells a separate part of a fictional review for the Tide cover.
+In **Check the cut**, compare **Result** and **Reframe**. In **What went missing?**,
+pass the proof and add the missing note. Try both decisions in **Make the call**
+and reset the choice. No tool runs and no decision affects a real job.
+Kept prints remember the sample state by name in the copied brief.
+
+Open **Compare easing with Motion** under **What went missing?**. Drag the
+time slider to 80 ms. Both covers travel the same distance in 320 ms, but
+the spring moves further in the first quarter. Use **Replay** to watch
+both together. With reduced motion, **Step** advances by 40 ms.
+
+Press **Keep** on two prints. Open **Kept → Compare two prints**. Drag
+the divider or use the arrow keys. Swap the two sides or use the arrows
+beside each name to try another saved print. The divider leaves both
+settings alone. Add a note and copy a brief as Markdown or JSON. This browser remembers the kept prints
+and their settings when local storage is available. Notes last until you leave
+the page. Press **Kept** on a print to remove it from the selection. The
+original stays in its set.
+
+The [reference index](../../packages/brand-kit/taste/DIRECTION.md#102--horizonx-textures)
+links to the source examples. The [lab](src/pages/art-direction.astro) draws
+its own prints locally. To check a change, try touch, keyboard, both themes
+and reduced motion. Reload after keeping a print and compare the value with
+the copied brief.
+
+## Inspect motion locally
+
+The guide works without Lapse. To use it, follow the [Lapse setup
+lesson](https://aiforui.dev/learn/workflows/reviewing-animations/setting-up-lapse)
+to store your token in your user-level `~/.npmrc`. The root `.npmrc` maps
+the `@aiforui` scope to the private registry. Keep credentials out of the
+project. From the repository root, install the inspector separately and
+start or restart the guide.
+
+```sh
+npm install --prefix apps/brand/lab/inspector --globalconfig "$PWD/.npmrc" --include=dev --ignore-scripts --no-audit --no-fund
+npm run dev:brand
+```
+
+Look for the panel at the bottom left or where you last dragged it. Click
+outside the search field and press **Shift+S** to cycle playback speed.
+Use **Shift+R** to record a transition. For canvas drawings, use **Shift+V**
+to record video. The inspector runs only on the guide’s development server.
+The portfolio and the built guide ship without it.
+
+## Check the portrait laboratory
+
+Return to **Art Direction → Portraits** at
+`/art-direction/#portrait-lab`.
 
 1. Select **Compare prints**. The caption should read **50 / 50**.
 2. Choose different treatments for **Left print** and **Right print**.

@@ -106,6 +106,8 @@ Keep the four core colours first. Reserve the 2023 orange (#f5793b) for archived
 
 See [every text colour on every surface](#colour-lab), measured in both themes.
 
+[Compare four gradients for web and app](#gradients). Blue silk carries a fold of light below the headline. Ember glow keeps the warmest grain near one corner. Prism splits the two inks through glass. Print tide uses dots that grow in place. Keep the words over Deep and check the brightest frame at phone size. These are backgrounds to try in the guide.
+
 ### What the colour asks you to do
 
 On a release screen, give Orange one job. Try it on the action, then the picture, then all three elements including the title. Keep the words, sizes and positions still. Ask which copy passed and what the reader would do next. Repeat in greyscale. Pair every status with words and a distinct shape. An untested build has no result yet.
@@ -244,7 +246,7 @@ Use the bylines only for confirmed owned products. Verify each capability agains
 
 <div class="demo"><strong>br<span>AI</span>nwav</strong>　 /　 Skills SDK<h2>Check a skill before you run it.</h2><p>Validate the package structure locally. The files stay unchanged.</p><b>Read the quick start</b></div>
 
-**Website.** Use the same header and footer on every page. The name comes first, then one block for each main page, with the current page filled. The footer ends the page with the name in dots. Put one action beside the benefit. Use Ink on Orange, underline secondary links and keep keyboard focus visible. On mobile, stack the action below the copy.
+**Website.** Keep the header and footer consistent within each site. Jamie chose [Blocks for the header and footer](/foundations/#taste-decisions--layout-scope). In this example the name comes first. Each main page has a block, with a solid fill for the current page. The footer shows the name in dots. Put one action beside the benefit. Use Ink on Orange, underline secondary links and keep keyboard focus visible. On mobile, stack the action below the copy.
 
 **Social.** Use a product symbol for a product account. For a parent account, preview the full square under the platform mask and use a text profile name if it clips. Pair one cropped example with a short caption and useful alt text.
 
@@ -347,6 +349,6 @@ Start in the brand kit. The three design files answer different questions.
 The original JPEG remains in **assets/brainwav-original.jpg**. Record changes with the owner, date and a proof. This edition proposes working defaults.
 
 ## 11 / Art Direction
-# One ring, two answers.
+# Interaction lab
 
-Which copy passed? Compare the same release with and without its connections. Trace each result back to the copy it describes.
+Try a texture, play a loop or follow an agent through a sample review. Keep two prints and open **Kept** to compare them.

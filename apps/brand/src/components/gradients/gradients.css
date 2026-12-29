@@ -1,0 +1,67 @@
+.gradients { display: grid; grid-template-columns: minmax(0,1fr); gap: 1rem; }
+.gradient-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem 2rem; }
+.gradient-options, .gradient-tools, .gradients figcaption, .gradients figcaption > span {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem;
+}
+.gradient-options, .gradients figcaption { justify-content: space-between; }
+.gradients figcaption > span { align-items: baseline; gap: .75rem; }
+.gradients figure { display: grid; align-content: start; margin: 0; min-width: 0; gap: .5rem; }
+.gradients figure p { font-size: var(--bw-text-label); }
+.gradients :is(figcaption strong,h3) { font: var(--bw-heading-weight) var(--bw-text-h3)/1.2 var(--bw-heading); }
+.gradients code { font: var(--bw-text-label) var(--bw-mono); color: var(--body); }
+.gradients h3 { margin: 1rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--line); scroll-margin-top: 5rem; }
+.gradients h3:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+.gradient-pair { display: grid; grid-template-columns: 1280fr 333fr; gap: .5rem; }
+.gradient-print {
+  container-type: inline-size; position: relative; overflow: hidden; background: var(--bw-deep);
+  width: 100%; aspect-ratio: 16/9; min-width: 0; align-self: start;
+}
+.gradient-print[data-format="App"] { aspect-ratio: 390/844; border-radius: var(--bw-radius-card); }
+.gradient-print canvas { width: 100%; height: 100%; position: absolute; inset: 0; }
+.gradient-print:has([data-surface="Silk"]) {
+  background: linear-gradient(165deg,var(--bw-deep) 41%,var(--bw-blue-700) 62%,var(--bw-blue-1100) 69%,var(--bw-deep) 81%);
+}
+.gradient-print:has([data-surface="Grain"]) {
+  background: radial-gradient(ellipse at 85% 95%,var(--bw-orange-1100),var(--bw-ai-orange) 24%,var(--bw-deep) 62%);
+}
+.gradient-print:has([data-surface="Ribbed glass"]) {
+  background: linear-gradient(145deg,var(--bw-deep) 38%,var(--bw-blue) 54%,var(--bw-paper) 58%,var(--bw-ai-orange) 64%,var(--bw-deep) 80%);
+}
+.gradient-print:has([data-surface="Halftone"]) {
+  background: radial-gradient(ellipse at 100% 95% in oklab,var(--bw-yellow-1100),var(--bw-ai-orange) 20%,var(--bw-red-900) 40%,var(--bw-deep) 73%);
+}
+.gradient-title { display: none; position: absolute; left: 7%; top: 10%; color: var(--bw-paper);
+  font: var(--bw-heading-weight) 5.6cqw/1 var(--bw-heading); letter-spacing: -.035em; }
+.gradients[data-text="true"] .gradient-title { display: block; }
+.gradient-title b { color: var(--bw-ai-orange); font-weight: inherit; }
+.gradient-print[data-format="App"] .gradient-title { top: 9%; left: 9%; width: 80%; font-size: 10cqw; }
+.gradient-mixer { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 2rem; align-items: start; }
+.gradient-proof { position: sticky; top: 5rem; }
+.gradient-proof [data-format="App"] { width: min(100%, 19rem, 33svh); margin-inline: auto; }
+.gradient-inputs, .gradient-edits { display: grid; grid-template-columns: minmax(0,1fr); gap: 1.25rem; }
+.gradients .lab-choice { display: grid; gap: .5rem; min-width: 0; }
+.gradients .lab-choice strong { font-size: var(--bw-text-label); }
+.gradients[data-failed="true"] canvas { display: none; }
+.gradients[data-failed="true"] .gradient-mixer, .gradients[data-failed="true"] #gradient-mixer { display: none; }
+@container colour-page (max-width: 56rem) {
+  .gradient-mixer { grid-template-columns: minmax(0,1fr); gap: 1rem; }
+  .gradient-grid { gap: 1rem; }
+  .gradient-proof {
+    position: sticky; top: var(--guide-header-edge,4rem); z-index: 1;
+    display: grid; justify-items: center; padding-block: .5rem; background: var(--bg);
+  }
+  .gradient-proof [data-format="Website"] { width: min(100%,55svh); }
+  .gradient-proof [data-format="App"] { width: min(100%,15svh); }
+  .gradient-edits { isolation: isolate; }
+  .gradient-edits :is(button,summary) { scroll-margin-block-start: calc(33svh + var(--guide-header-edge,4rem) + 1.5rem); }
+}
+@media (max-height: 32rem) {
+  .gradient-mixer .gradient-proof { position: static; }
+  .gradient-proof [data-format="App"] { width: min(100%,30svh); }
+  .gradient-proof [data-format="Website"] { width: 100%; }
+}
+@container colour-page (max-width: 44rem) {
+  .gradient-grid { grid-template-columns: minmax(0,1fr); }
+  .gradient-pair { gap: .25rem; }
+  .gradient-tools { gap: .5rem; }
+}

@@ -207,7 +207,11 @@ The native docs pilot checks companion documents, metadata, lifecycle and policy
 ## Brand workspace dependencies
 
 The guide and portfolio share React, Tailwind CSS and shadcn/ui controls.
-Keep guide pages and lab captures out of the portfolio release. After changing these packages or the
+The guide loads Motion for the handover comparison. The optional
+`@aiforui/lapse` development dependency has a separate install and lockfile
+under `apps/brand/lab/inspector`. The workspace install and CI need no
+credentials for it. Keep guide pages, the inspector and lab captures out of
+the portfolio release. After changing the workspace packages or the
 SVGO override pins, run `npm run test:brand`, `npm run build` and both
 dependency audits. When the lockfile changes, also run `npm run build:all`,
 as described in "Local brand preview".

@@ -21,9 +21,13 @@ These are starting points. A request to explore the guide’s layout for a parti
 
 ## My creative direction
 
-**Confirmed by Jamie.** I like the contrast between a calm, editorial interface and a visually complex, computationally expressive object within it.
+From across the room you see a face. Up close you can read the words that shade it.
 
-I want to know where to look straight away, then find a detail worth staying for. From across the room I might see a face. Up close I can read the words that make its shadows. I like the moment I understand how someone made it.
+**Confirmed by Jamie.** Jamie likes the [contrast](DECISIONS.md#creative-direction) between a calm editorial page and one intricate object built with code.
+
+**Interpretation of [Jamie’s choices](DECISIONS.md), written in the first person**
+
+I want to know where to look straight away, then find a detail worth staying for. I like the moment I understand how someone made it.
 
 When I’m browsing, give me room to be curious. When I’m working, keep my place and show me exactly what changed. Let the work demonstrate the technical skill.
 
@@ -36,7 +40,7 @@ A small discovery can fit inside a word. A story can fill the screen. Jamie puts
 
 **Give a detail room to change roles.** [Naresh’s keyboard](#88--naresh-khatri) is a favourite for Jamie’s own portfolio. It introduces the person, explains tools and returns at the end. [Work Louder](#90--work-louder) shows how the keys themselves can change jobs. Move the object aside before it covers the text or project cards. [Will’s playground](#89--will-newton) offers another way to surprise someone after they have seen the work.
 
-This brief interprets the [recorded choices](DECISIONS.md). Use the [reference catalogue](README.md#how-much-weight-to-give-a-reference) for evidence and [DESIGN.md](../DESIGN.md) for implementation. The studies below explore possibilities. A saved site alone never changes a brand rule.
+Check the [reference catalogue](README.md#how-much-weight-to-give-a-reference) for evidence and [DESIGN.md](../DESIGN.md) for implementation. The studies below explore possibilities. A saved site alone never changes a brand rule.
 
 ### One component, three projects
 
@@ -123,7 +127,7 @@ Give the reader something to notice first and a detail worth finding next. A sin
 
 | Surface | First | Supporting detail | Keep quiet | Aim for |
 |---|---|---|---|---|
-| Portfolio opening | A personal statement or one project | A route into the work | Dates and categories | Curiosity |
+| Current portfolio opening | Jamie’s photograph and “I find why developer tools fail and prove it.” | The work, starting with Skills SDK | Dates and categories | Curiosity |
 | Case study | The result | Jamie’s contribution | Project metadata | Confidence |
 | Guide | A specimen | The reason for the choice | Chapter navigation | Discovery |
 | Tool | The selected object | What can change next | Global controls | Control |
@@ -131,6 +135,8 @@ Give the reader something to notice first and a detail worth finding next. A sin
 | Error | What failed | A safe way to retry with the input intact | Technical detail until requested | Reassurance |
 | Documentation | The task | A working example | Related topics | Orientation |
 | Social cover or experiment | One striking image | A short line explaining it | Attribution and branding | Surprise |
+
+Jamie chose [Person](DECISIONS.md#chosen) for this opening and [turned down Showcase](DECISIONS.md#turned-down). A future brief could test leading with one project.
 
 Use the [interaction studies](#how-it-might-feel-in-the-hand) for repeated actions and the [controlled comparisons](#controlled-comparisons) for unsettled choices.
 
@@ -200,9 +206,11 @@ The ASCII option uses a fourth print at the same angle. Compare the letters in t
 
 Use all three within one product if the job changes. A project page can open like a gallery, read like an essay and contain a working tool.
 
-### A worked example · SkillsBar
+### A worked example · SkillsProof
 
-- **In the index** — “SkillsBar · Inspect installed skills from the menu bar.” Put the name and sentence on one link. Omit the thumbnail if it would only show an illegible menu.
+Use **SkillsProof** for new copy. The earlier index example used **SkillsBar**. Preserve the original quotations, the filename [`skillsbar.md`](../../../src/content/work/skillsbar.md) and the route `/work/skillsbar/`.
+
+- **In the index** — The earlier line read “SkillsBar · Inspect installed skills from the menu bar.” Put SkillsProof and the task on one link. Omit a thumbnail if the menu would be too small to read.
 - **On the project page** — Open with the menu expanded and a skill selected. Crop tightly enough to read its name. Caption the decision behind the visible detail. Follow with a short account of what Jamie built and what remains unresolved.
 - **In the demo** — Let someone choose another skill and see the inspector update in place. Keep the selected row visible, label fixture data and preserve keyboard focus. On a phone, let the detail view open separately with a clear way back to the same row.
 
@@ -306,13 +314,13 @@ Picture a line naming three projects. Run the pointer across the sentence on the
 
 ### Browsing · A row of work
 
-Compare a whole tile lifting on hover with a still title and a small change inside the image crop. Move slowly along the edge, then quickly across three projects. Does the effect flicker, leave a trail or make the title harder to follow?
+Compare a whole tile lifting on hover with a still title and a small change inside the image crop. Move slowly along the edge, then quickly across three projects. Does the effect flicker, leave a trail or make the title harder to follow? Can a visitor tell which project they are about to open?
 
 **Portfolio study.** Keep the title still. Give the artwork room to move within its frame. Keep the link easy to identify by keyboard and touch, even if the image stays completely still. The same idea works with the portfolio’s static navigation.
 
-### Working · A SkillsBar selection
+### Working · A SkillsProof selection
 
-Open the inspector and choose three skills quickly, then return to the first. Compare a fresh panel entrance on every selection with a fixed panel whose contents change in place. Watch the skill name, selected row and keyboard focus together.
+Open the inspector and choose three skills quickly, then return to the first. Compare a fresh panel entrance on every selection with a fixed panel whose contents change in place. After the second choice, check the selected row, keyboard focus and scroll position. Does the inspector show the skill you just chose?
 
 **Demo study.** Show where the inspector opens. Once it’s open, let each selection take effect immediately. With the pointer parked over another row, can you still move by keyboard without losing the selection? On a phone, can you scroll past a row without opening it?
 
@@ -342,7 +350,7 @@ Studies 01 and 02 are the original portfolio references. Studies 03 to 67 follow
 
 **How it unfolds.** Links sit inside the biography. Projects and writing follow as named entries with compact descriptions. The short rules in the notes mark a change of subject. The range of things made, from a type specimen to a lamp, supplies the variety. The same textual treatment lets small experiments sit comfortably beside substantial work.
 
-**For Jamie.** Try a Now or experiments page with a single readable measure. Give each project a precise noun and an active verb. “SkillsBar · Inspect installed skills from the menu bar” tells enough of the story to earn a click. If two descriptions remain interchangeable, rewrite them before introducing images.
+**For Jamie.** Try a Now or experiments page with a single readable measure. Give each project a precise noun and an active verb. The older example, “SkillsBar · Inspect installed skills from the menu bar”, tells readers what they can do before they click. Use [SkillsProof in new copy](#a-worked-example--skillsproof). If two descriptions still fit either project, rewrite them before adding images.
 
 ## The 21 saved sites
 
@@ -484,7 +492,7 @@ A set of 847 × 477 slide images shares the same position, inset about 88px on a
 
 The Mobbin dashboard entry identifies navigation, creation and resource choices. The notes describe compact tables, a named create menu and blue emphasis. In a separate view, the [classic editor](https://docs.retool.com/classic-apps/concepts/ide) arranges components in frames on a grid with a right panel for creating and editing them. A dashboard helps someone choose a starting point. The editor keeps the object and its properties in view together.
 
-**What to carry over.** For SkillsBar, keep names in a stable list, distinguish the selected item and align repeated inspector values. Put the action that affects the selection beside it. Keep a broader create command outside that local group. A new selection should never leave the old item’s controls looking active.
+**What to carry over.** For SkillsProof, keep names in a stable list, distinguish the selected item and align repeated inspector values. Put the action that affects the selection beside it. Keep a broader create command outside that local group. A new selection should never leave the old item’s controls looking active.
 
 ### 26 · [ElevenLabs](https://mobbin.com/explore/screens/7ff9a377-ad1a-4f30-b589-6bd7aa41fb24) — Give the preview priority
 
@@ -518,7 +526,7 @@ The linked Mobbin example concerns feedback. The earlier notes describe warm off
 
 **Give the drawings a verb.** A cracked panel, a hammer over a button and a loose list row each suggest a different way an interface might fail. The lesson describes hover or tap playback. Further down, a single monospace prompt sits above two equal comparison panes with subdued labels. The page text also identifies pause and slow-motion controls. Those choices let the reader inspect a small difference at their own pace.
 
-**For a SkillsBar case study.** Show the same long skill name in two equal inspectors. Change only how the name wraps, keeping the data, type size and panel width constant. Let someone see where the version label lands in each example. If movement adds useful information, offer replay by keyboard and touch and keep the final states legible when motion is reduced.
+**For a SkillsProof case study.** Show the same long skill name in two equal inspectors. Change only how the name wraps, keeping the data, type size and panel width constant. Let someone see where the version label lands in each example. If movement adds useful information, offer replay by keyboard and touch and keep the final states legible when motion is reduced.
 
 **What connects the two pages.** The catalogue gives each idea its own screen because each leads somewhere different. The lesson puts five ideas on one screen because the reader is comparing them. That distinction is useful even on a light page with no glow.
 
@@ -540,7 +548,7 @@ The linked Mobbin example concerns feedback. The earlier notes describe warm off
 
 [Eagle](https://en.eagle.cool/) makes a search for blue architecture concrete. The folder, query, photographs and selected file’s tags and dimensions tell one story. The detail view explains why that result belongs in the set.
 
-**For SkillsBar.** Keep the chosen skill visible alongside its installed version and location. Let the reader choose another row and see exactly which fields change. Label sample data and keep the long name readable.
+**For SkillsProof.** Keep the chosen skill visible alongside its installed version and location. Let the reader choose another row and see exactly which fields change. Label sample data and keep the long name readable.
 
 ### 33 · Shots
 
@@ -610,7 +618,7 @@ Take the six project names from the type comparison. Ask which two are easiest t
 
 [William Ryan](https://amwill.dev/) introduces himself with a shell prompt and a portrait, then offers numbered routes to projects, activity, writing and demos. The prompt makes sense because his work concerns coding agents.
 
-For SkillsBar, put a selected skill’s name and installed version beside the first sentence. A reader can see what the tool inspects before launching the demo. Leave terminal styling to an example that someone can actually run.
+For SkillsProof, put a selected skill’s name and installed version beside the first sentence. A reader can see what the tool inspects before launching the demo. Leave terminal styling to an example that someone can actually run.
 
 ### 44 · How to Design an Animation
 
@@ -652,7 +660,7 @@ Let artwork cross display lettering only when the words remain recognisable. Giv
 
 ### 50 · Northline Creative
 
-**Jamie’s wording preference.** “A calm route through complex work.” is [Northline’s](https://northline-creative-17.aura.build/) process heading. Jamie singled out the line in the supplied screenshot. Keep it attributed as a writing reference. The brand tagline and palette stay as chosen.
+**Jamie’s wording preference.** Jamie liked [Northline’s](https://northline-creative-17.aura.build/) process heading, “A calm route through complex work.” Credit Northline when using that line as a writing reference. Keep the palette unchanged. The brAInwav tagline remains a proposal in [`brand.yaml`](../brand.yaml).
 
 At 00:21 the promise has a visible structure. Three adjoining columns give each step a short verb phrase and a named output. A subtle tint distinguishes the middle column without moving its neighbours. The useful combination is a reassuring sentence followed immediately by evidence.
 
@@ -758,7 +766,7 @@ For a live result, reserve an empty centre and allow particles to brighten only 
 
 Compare the two large headings in this export and Dispersal. Their specified sizes are almost identical. What changes is the job of the surrounding text. A technical reader may need to locate a version or compare two values before reading the introduction.
 
-**Proposed comparison for SkillsBar.** Put the same skill name, installed version and check result on a project cover and in the inspector. On the cover, let the name lead. In the inspector, keep the version and result aligned while the selection changes. Remove the background grid. If finding a changed value becomes harder, bring back only the lines that help the eye track the row.
+**Proposed comparison for SkillsProof.** Put the same skill name, installed version and check result on a project cover and in the inspector. On the cover, let the name lead. In the inspector, keep the version and result aligned while the selection changes. Remove the background grid. If finding a changed value becomes harder, bring back only the lines that help the eye track the row.
 
 ## Four ways to frame the work
 
@@ -768,7 +776,7 @@ These comparisons use [design exports](README.md#design-exports) only. The value
 
 The travel showcase lists one family, Poppins, with a 48 px display, 12 px body and 14 px labels. The labels are larger and heavier than the supporting copy. The export also describes translucent framing.
 
-Try a SkillsBar preview with one clearly labelled action outside the product image. At phone width, check whether someone can distinguish the button they can press from a button pictured inside the screenshot. Start with spacing and alignment. Add a frame only if the boundary is still unclear.
+Try a SkillsProof preview with one clearly labelled action outside the product image. At phone width, check whether someone can distinguish the button they can press from a button pictured inside the screenshot. Start with spacing and alignment. Add a frame only if the boundary is still unclear.
 
 ### 64 · Gable and Reed
 
@@ -806,7 +814,7 @@ Around 00:09 the pointer is over the studio. A blue outline encloses its buildin
 
 **Proposed direction.** Give a reader room to explore without losing the passage they are reading. Let a temporary highlight answer “Where is this?” Reserve a deliberate selection for changing the explanation. Repeat the name in both places and use an outline so colour carries only part of the work.
 
-For a SkillsBar case study, follow one skill from its installed folder to its inspector result. Keep the same name visible as the reader moves between the result and its source. If a map cannot help someone locate a real step or understand a dependency, keep the labelled sequence. The [decision against generic diagrams](DECISIONS.md#turned-down) still applies.
+For a SkillsProof case study, follow one skill from its installed folder to its inspector result. Keep the same name visible as the reader moves between the result and its source. If a map cannot help someone locate a real step or understand a dependency, keep the labelled sequence. The [decision against generic diagrams](DECISIONS.md#turned-down) still applies.
 
 ## Personal sites Jamie likes
 
@@ -823,9 +831,11 @@ Jamie sent these eight on 27 December 2026 as inspiration for jscraik.com, witho
 | [Justin Jay Wang](https://justinjay.wang/) | One large picture that changes, and a separate Now page marked with its season | One picture. The clock ticks |
 | [Raphael Schaad](https://raphaelschaad.com/) | Old sentences crossed out, with the new one after them | One word in the first sentence turns like a block between “objects” and “software” |
 
-What they share: a name and a plain sentence come first, at most one thing keeps moving, and phones get the same content in one column with nothing hidden. “Now” is only believable when something shows it is fresh.
+Look at how quickly the name and opening sentence introduce the person. On a phone, check that the same work stays within reach in a single column. A “Now” line needs a sign that it’s current.
 
-On the current jscraik.com home page the puzzle cube is the only thing that moves by itself. Keep the “Now” line and a direct route to each project. A draggable gallery needs more than a handful of projects here. That judgement applies to this opening. [The ribbon](#74--the-portfolio-ribbon) shows why a different collection might earn one.
+Movement varies. Justin Jay Wang’s picture changes while the clock ticks. [Sarah Oh’s archive](#82--sarah-oh) combines several movements on one simple page. Either approach could suit a different brief.
+
+On the current jscraik.com home page, only the puzzle cube in the Brand guide row moves by itself. Keep the “Now” line and a direct way to reach the work. A draggable gallery needs more than a handful of projects here. That judgement applies to this opening. [The ribbon](#74--the-portfolio-ribbon) shows why a different collection might earn one.
 
 ## How the references work together
 
@@ -1037,6 +1047,107 @@ Jamie singled out the opening and said “I like what it does and the modern loo
 
 These weights describe the study. Try the same words in one face as well. If the change helps a reader hear the point of the sentence, keep it. Check where the last phrase falls on a phone. Leave the live type settings alone.
 
+## Textures and interaction
+
+### 102 · HorizonX textures
+
+**28 December 2026.** Jamie looked at the range in [HorizonX](https://horizonx.so/textures) and said “I think these would all be good”. Keep the range available. We opened the gallery, compared the previews and inspected the separate controls for spacing, angle and wave height in Wave Lines. The links below cover all 84 presets in the 30 families we found that day.
+
+In the private guide, open **Contents → Art Direction → Studies**. Search for a preset such as Warm Press to try the drawing for its family. Open the links under a drawing to compare the source examples. Jamie can choose a different detail from any of the references.
+
+#### Signal studies
+
+- **Line Screen.** See how the lines bend over a cheek in Wave Lines. Try that bend across the folds of the [coded brain](#the-coded-brain). [Engraving](https://horizonx.so/textures/engraving), [Linocut](https://horizonx.so/textures/linocut), [Wave Lines](https://horizonx.so/textures/wave-lines).
+- **Riso Glow.** Look at the space between the two impressions in Riso Offset. Try pulling apart the two inks in Screen print. [Warm Press](https://horizonx.so/textures/riso-glow-default-look), [Satin Dots](https://horizonx.so/textures/satin-dots), [Fading Blur](https://horizonx.so/textures/fading-blur), [Echo Blur](https://horizonx.so/textures/echo-blur), [Riso Offset](https://horizonx.so/textures/riso-offset), [Screen Print](https://horizonx.so/textures/screen-print).
+- **ASCII.** In Zero Bloom letters pick out the thin edge of a jellyfish. Try spelling the studio name along a crest. [Tulip Study](https://horizonx.so/textures/tulip-study), [Glyph Study](https://horizonx.so/textures/ascii-art-generator), [Arena Glyph](https://horizonx.so/textures/arena-glyph), [Nectar Scan](https://horizonx.so/textures/nectar-scan), [Winged Reverie](https://horizonx.so/textures/winged-reverie), [Code Mist](https://horizonx.so/textures/code-mist), [Grid Signal](https://horizonx.so/textures/grid-signal), [Halftone Field](https://horizonx.so/textures/halftone-generator), [Zero Bloom](https://horizonx.so/textures/zero-bloom), [Lantern Grid](https://horizonx.so/textures/lantern-grid), [Braille Gradient](https://horizonx.so/textures/braille-gradient), [Cross Stitch](https://horizonx.so/textures/cross-stitch).
+- **Trace Motion.** Use a short trail to show where a point has travelled. Leave enough space to find the point itself. [Chromatic Echo](https://horizonx.so/textures/trace-motion-default-look).
+- **CRT Screen.** Change the tilt of a luminous wave while the screen grid stays still. [Phosphor Bloom](https://horizonx.so/textures/crt-filter).
+- **Drift Lines.** Part a set of ink lines around a disc and keep the disc whole. [Ink Current](https://horizonx.so/textures/drift-lines-default-look).
+
+#### Print studies
+
+- **Dither Text.** Look for the veins in the wings in Cyanotype Grain. Try the [butterfly comparison](#37--butterfly) at phone size. [Marble Signal](https://horizonx.so/textures/image-dithering), [Sky Lattice](https://horizonx.so/textures/sky-lattice), [Silver Hound](https://horizonx.so/textures/silver-hound), [Newsprint Type](https://horizonx.so/textures/newsprint-type), [Marquee](https://horizonx.so/textures/marquee), [Bit Plate](https://horizonx.so/textures/bit-plate), [Ember Stipple](https://horizonx.so/textures/film-grain-effect), [Press Screen](https://horizonx.so/textures/press-screen), [Numeral Field](https://horizonx.so/textures/numeral-field), [Stardust Rim](https://horizonx.so/textures/stardust-rim), [Graphite Plate](https://horizonx.so/textures/graphite-plate), [Flare Stipple](https://horizonx.so/textures/flare-stipple), [Cyanotype Grain](https://horizonx.so/textures/cyanotype-grain), [Silt Grain](https://horizonx.so/textures/silt-grain), [Grain Gradient](https://horizonx.so/textures/grain-gradient), [Mezzotint](https://horizonx.so/textures/mezzotint), [Xerox](https://horizonx.so/textures/xerox).
+- **Press Print.** Notice the broken ink at the edge of the balloon. Try it on one sheet of Paper cutout. [Letterpress](https://horizonx.so/textures/letterpress).
+- **Ink Sketch.** Compare the hatching on a face with the fine edges of a building. Use the edges to explain how a dial fits together. [Ink Crosshatch](https://horizonx.so/textures/ink-crosshatch), [Blueprint](https://horizonx.so/textures/blueprint).
+- **Contour Type.** Draw the same word with a few outlines and with many. Watch the spaces inside the letters. [Ghost Script](https://horizonx.so/textures/contour-type-default-look).
+- **Retro Matrix.** Let the unlit bulbs hold the last letter in view. [Jumbotron](https://horizonx.so/textures/jumbotron), [Midnight Terminal](https://horizonx.so/textures/retro-matrix-default-look).
+- **Pixel Poster.** Keep the headland recognisable as the squares get larger. [True Mosaic](https://horizonx.so/textures/pixel-art-converter).
+
+#### Material studies
+
+- **Relief.** Let a small shadow show the depth of a paper impression. Compare it with ink on the same sheet. [Emboss](https://horizonx.so/textures/emboss).
+- **Stitch.** Build the wave a row at a time so someone can follow the thread. [Knit](https://horizonx.so/textures/knit).
+- **Cells.** Try the same wing as a field of dots and as pieces of glass. [Stained Glass](https://horizonx.so/textures/stained-glass).
+- **Contour Map.** Change the water level to see when one land mass becomes two. [Signal Atlas](https://horizonx.so/textures/contour-map-default-look).
+- **Holo.** Tilt one printed seal. Watch the highlight travel while the surrounding paper stays quiet. [Prism Dust](https://horizonx.so/textures/holo-default-look), [Prismatic Veil](https://horizonx.so/textures/prismatic-veil), [Liquid Code](https://horizonx.so/textures/liquid-code), [Astral Dust](https://horizonx.so/textures/astral-dust), [Prism Strands](https://horizonx.so/textures/prism-strands), [Silver Moiré](https://horizonx.so/textures/silver-moire), [Gilded Weave](https://horizonx.so/textures/gilded-weave), [Luminous Surge](https://horizonx.so/textures/luminous-surge), [Opaline Echo](https://horizonx.so/textures/opaline-echo), [Black Ice](https://horizonx.so/textures/black-ice).
+- **Oil Paint.** Try a broad brush over still water. Keep one warm reflection in sight. [Amber Oil](https://horizonx.so/textures/amber-oil).
+
+#### Light studies
+
+- **Vignette Bloom.** Give one window a pool of light. Check when it starts to obscure the hillside. [Vignette Bloom](https://horizonx.so/textures/vignette-bloom).
+- **Rain Reveal.** Clear a patch of a wet pane to reveal lights on the far shore. [Ivory Rain](https://horizonx.so/textures/rain-reveal-default-look).
+- **Gradient Map.** Hold the skyline steady. Try an early morning sky over the same ridges. [Infrared](https://horizonx.so/textures/infrared), [Thermal](https://horizonx.so/textures/thermal).
+- **Lens FX.** Let light in from one edge. Stop before the horizon disappears. [Chroma Shift](https://horizonx.so/textures/chroma-shift), [Anaglyph 3D](https://horizonx.so/textures/anaglyph-3d), [Light Leak](https://horizonx.so/textures/light-leak).
+- **Darkroom FX.** Reverse the light on a familiar shape. Can you still recognise it? [Solarize](https://horizonx.so/textures/solarize).
+- **Pool Light.** Follow the ripples over one submerged disc. [Shallow End](https://horizonx.so/textures/pool-light-default-look).
+
+#### Glass studies
+
+- **Glass Block.** Try the vertical ribs in Fluted Dusk against a horizontal shoreline. [Fluted Glass](https://horizonx.so/textures/fluted-glass), [Frosted Glass](https://horizonx.so/textures/frosted-glass), [Liquid Glass Strips](https://horizonx.so/textures/liquid-glass-strips), [Pressed Glass](https://horizonx.so/textures/glass-block-default-look), [Fluted Dusk](https://horizonx.so/textures/fluted-dusk).
+- **Glass Drift.** Slide strips across the edge of a printed ring. Leave the centre easy to find. [Chrome Drift](https://horizonx.so/textures/glass-drift-default-look).
+- **Chrome Scales.** Use small mirrors to turn a flat circle into a ball. [Opal Veil](https://horizonx.so/textures/chrome-scales-default-look).
+- **Spectral Split.** Start with a single line. Spread the colours after it reaches the glass. [Veil Signal](https://horizonx.so/textures/spectral-split-default-look).
+- **Wave Smear.** Disturb a band through the word and leave the first and last strokes clear. [Ivory Melt](https://horizonx.so/textures/ivory-melt).
+- **Signal Glitch.** Break up the rows in a print of wav. Keep real labels steady. [Pixel Sort](https://horizonx.so/textures/pixel-sort), [Slit Scan](https://horizonx.so/textures/slit-scan), [VHS Tracking](https://horizonx.so/textures/vhs-tracking).
+
+### 103 · Interaction lab
+
+**28 December 2026.** Jamie asked to bring the HorizonX references into the guide through an interaction lab like [Emil’s](https://aiforui.dev/learn/workflows/how-i-work/interaction-lab). The supplied lesson shows an early diagram alongside later studies. The author kept details he liked and used them to shape the next group. We used the lesson and [lab](https://aiforui.dev/lab) as references for how to choose.
+
+Open **Art Direction** in the private guide. In **Studies**, try Brain waves and Two passes. Pick a position on each print, press **Keep** and open **Kept → Compare two prints**. Slide the divider to cover one print with the other. Which detail would you miss if it went away? Add the answer to the brief and copy it for the next round. Leave unselected ideas open. Keep each earlier set available for comparison.
+
+**For the next round.** Keep the chosen feature and vary one other thing. For example, fix the angle of the brain and try wider line spacing. Inspect the still, play one pass and check the same position with the slider. At phone size, can you see the shape before you notice the marks? Keep the subject recognisable without movement. Use the [decision log](DECISIONS.md#chosen) for choices Jamie explicitly confirms.
+
+### 104 · Rive diagrams
+
+**28 December 2026.** Jamie said “I also like the rive animations” about a 25-second screen recording of a services page. The name comes from Jamie. We could see the movement in the recording but couldn’t identify the software behind it.
+
+**What moves.** Around 0–4 seconds, a mark sits above a second plate and upright panels separate to show a grid. Around 5–11 seconds, the pointer passes over a page, a folded strip and a stack of screens. Fine lines show how the pieces fit. The headings and descriptions stay still. The clip shows the pointer moving alongside the drawings. It leaves the exact triggers open.
+
+**Try it.** Open **Art Direction → Studies → Diagrams**. Lift Three plates, pull the chart forward in Behind the page or follow the orange dot in Over the fold. Play one pass, then step through it with the slider. Does the movement explain something you couldn’t see in the still?
+
+**Compare.** Try the fine outlines on their own, the staggered lift, or both together. Keep the still for comparison. Check a touch drag, a vertical scroll and a change of direction halfway through. With reduced motion, check that each step makes sense by itself.
+
+### 105 · Scroll Shaders
+
+**28 December 2026.** Jamie chose to try original light, grain and ripple studies. The [home page](https://scrollshaders.com/) screenshot shows a warm glow below a headline. In [Stills](https://scrollshaders.com/stills), blue beams meet their reflections and a bright ring surrounds a dark space. The [Components](https://scrollshaders.com/components) screenshot shows colour and grain behind a small block of type. The ripple examples appear by name in the list. The screenshots leave their timing and response to touch open.
+
+**Try it.** Open **Art Direction → Studies → Loops**. Keep one frame of each pair. Play a single turn or step through the stills. Compare the saved frames in **Kept**. Which detail still works when the movement stops?
+
+- **Light beams.** [Cobalt cathedral](https://scrollshaders.com/stills/light-beams/cobalt-cathedral) led to Sound check. Follow the warm beam where it meets the water.
+- **Light ring.** [Eclipse](https://scrollshaders.com/shaders/light-rays/eclipse) led to At the rim. Move one bright point around a dark disc.
+- **Film grain.** [Ember Bloom](https://scrollshaders.com/shaders/grain-gradients/grain-bloom) led to Afterglow. Let the hills cut across the light and keep the grain still.
+- **Paper grain.** [Grain Card](https://scrollshaders.com/components/cards-borders/grain-card) led to Paper sky. Keep the type clear as two colours move under it.
+- **Dot ripple.** [Dot Ripple](https://scrollshaders.com/components/interactive/dot-ripple) suggested Echo field. A single pulse changes the size and spacing of the dots.
+- **Water ripple.** [Ripple Image](https://scrollshaders.com/components/image-effects/ripple-image) suggested Under the arch. Break up the reflection and leave the arch alone.
+
+We drew all six with the guide’s inks. These are options for review. The palette and rules for published work stay in place.
+
+### 106 · AffectUI
+
+**28 December 2026.** Jamie shared [the AffectUI repository](https://github.com/flohoeller/affectui) and asked to try original agent interactions in Art Direction. The [showcase](https://github.com/flohoeller/affectui#showcase) pairs each example with a question about the work. Can you see what needs a decision, what took time or what got left behind?
+
+**Try it.** Open **Art Direction → Studies → Agents**. The Tide cover review is fictional. Each drawing stands on its own, so you can change one example without changing the others. The files, results and times illustrate a design question. No agent runs, receives a message or publishes a file.
+
+- **Task inbox.** [Agent Inbox](https://www.affectui.com/components/agent-inbox) inspired three print formats. Choose Phone to find out why the crop needs attention.
+- **Crop check.** [Tool Call Card](https://www.affectui.com/components/tool-call-card) puts evidence near the result. Compare the input, the cut edge and the revised frame against the same sun.
+- **Run time.** [Trace Waterfall](https://www.affectui.com/components/trace-waterfall) relates each step to the whole run. Move the playhead and find the step that takes five seconds.
+- **Context.** [Context Map](https://www.affectui.com/components/context-map) made us ask what information the reviewer has. Pack the cover with the ink swatches, then add the crop note. What can the reviewer check now?
+- **Handover.** [Agent Handoff](https://www.affectui.com/components/agent-handoff) separates the work that arrived from what stayed behind. Pass the cover, recover the note and go back one step.
+- **Decision.** [Decision Inbox](https://www.affectui.com/components/decision-inbox) keeps the question and the choice together. Try Revise and Accept on the same phone proof. Reset to see the open question again.
+
+**For the next round.** Keep the example that made the next action clearest. In the brief, say which detail helped. A saved choice describes the sample screen. It grants no permission for real work.
+
 ## How to review a design
 
 1. Read only the project names and first lines. Can you tell the projects apart?
@@ -1063,7 +1174,7 @@ Keep the subject, crop, copy, theme and viewport fixed unless one of them is the
 | Composition | Centred or off-centre, then test an edge crop separately | Where the eye lands and what survives on a phone |
 | Surface | Clean, paper, fine grain or coarse grain | Whether the material suits the subject without obscuring it |
 | Motion | Mechanical steps, fluid easing or a spring over the same distance | Whether the change is clear and easy to interrupt |
-| Release | Artwork, action or all three, then repeat in greyscale | What someone saw first, which copy passed and what they would do next |
+| [Release](#what-colour-and-personality-can-tell-us) | Put Orange on the picture alone, then on the action alone, then on the picture, heading and action together. Repeat in greyscale and in the other theme. | What someone saw first, which copy passed and what they would do next |
 | Colour | Monochrome, one accent or a full field | Whether the right detail attracts attention |
 | Particles | Still, orbiting, assembling or dispersing | Whether the subject reads with motion stopped |
 | Project index | A sentence, a crop or a working preview | How easily someone can choose the right project |

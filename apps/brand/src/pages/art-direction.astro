@@ -2,6 +2,11 @@
 import { chapter } from "../guide";
 import Page from "../components/Page.astro";
 import ArtStudy from "../components/ArtStudy";
+import InteractionLab from "../components/interaction-lab/Lab";
+import { catalogue } from "../components/interaction-lab/references";
+import direction from "@brainwav/brand-kit/taste?raw";
+import { ids, studies, linkTo } from "../components/interaction-lab/studies";
+import TypeInMotion from "../components/TypeInMotion";
 import PortraitLab from "../components/PortraitLab";
 import SculptureStudy from "../components/SculptureStudy";
 import { frontmatter as design } from "@brainwav/brand-kit/design";
@@ -10,49 +15,110 @@ import { initial, plate, render, type Inks } from "../components/sculpture";
 import portrait from "../../../../public/jamie-profile-640.webp";
 import ReleasePrint from "../components/ReleasePrint.astro";
 import { evidence } from "../components/release-evidence";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import "../components/chapter.css";
 import "../components/portrait-lab.css";
 const { title, body } = chapter("Art Direction");
 // The still and the first interactive frame use the same geometry and palette.
-const { paper, ink, deep } = design.colors;
+const { paper, ink, deep, blue, "ai-orange": orange } = design.colors;
+const inks = { paper, ink, deep, blue, orange, navy: design.scales.blue[700] };
+const studiesInLab = [
+  ["textures", "Studies"], ["release-print", "Release print"], ["coded-brain", "Brain in code"],
+  ["kinetic-type", "Type in motion"], ["portrait-lab", "Portraits"],
+];
 const colours: Inks = { paper, ink, deep, ...design.printInks };
 function poster(dark: boolean) {
   const data = Buffer.from(render({ ...initial, dark }, colours).pixels);
   return "data:image/png;base64," + PNG.sync.write({ ...plate, data }).toString("base64");
 }
 ---
-<Page title="Art Direction | brAInwav brand guide" here="/art-direction/">
+<Page title="Art Direction · Interaction lab | brAInwav brand guide" here="/art-direction/">
   <main id="top" class="art-page">
     <header>
       <div><strong>11 / Art Direction</strong><h1>{title}</h1></div>
-      <div>
-        <Fragment set:html={body} />
-        <div class="art-links">
-          <a class="portrait-jump" href="#coded-brain">A brain in code <ArrowDown size={18} aria-hidden="true" /></a>
-          <a class="portrait-jump" href="#portrait-lab">Try the portrait laboratory <ArrowDown size={18} aria-hidden="true" /></a>
-        </div>
-      </div>
+      <div><Fragment set:html={body} /></div>
     </header>
-    <ArtStudy client:seen><ReleasePrint /></ArtStudy>
-    <style is:inline set:html={evidence.map(({id}) => `
-      .art-print[data-stop="${id}"] [data-caption="${id}"],
-      .art-print[data-stop="${id}"] [data-owner="${id}"] .trace-halo { visibility: visible; }
-      .art-print[data-stop="${id}"] [data-edge][data-owner="${id}"] { opacity: 1; stroke-width: 8; }
-    `).join("")} />
-    <section class="art-rules" aria-label="Proposed art direction">
-      <div><h2>Start with a silhouette</h2><p>Step back until the words disappear. Can you still recognise the subject by its outline and the space inside it?</p></div>
-      <div><h2>Give the detail a job</h2><p>Use the words from the work itself. Here, “passed” and “untested” belong to different copies. Keep each result beside the thing it describes.</p></div>
-      <div><h2>Test the crop</h2><p>Show the whole ring on a cover. For a small space, crop to one group and put both results in the caption so the limit survives.</p></div>
+    <nav class="art-links" aria-label="Lab studies">
+      {studiesInLab.map(([id, label]) => <a class="portrait-jump" href={"#" + id}>{label}</a>)}
+    </nav>
+    <section data-art-panel="textures" id="textures" class="interaction-lab" aria-label="Studies">
+      <InteractionLab client:seen inks={inks} catalogue={catalogue(direction)} />
+      <noscript>
+        <p>Turn on JavaScript to try the prints and keep your choices. You can still browse the references.</p>
+        <ul>{ids.map(id => <li><a href={linkTo(id)}>{studies[id].family}</a> · {studies[id].action}</li>)}</ul>
+      </noscript>
+      <div class="il-credit">
+        <p>Round 1 · {ids.length} original studies</p>
+        <p>We drew these studies for this guide. Explore the <a href="/foundations/#taste-direction--102--horizonx-textures">HorizonX textures</a>, <a href="/foundations/#taste-direction--104--rive-diagrams">Rive motion notes</a>, <a href="/foundations/#taste-direction--105--scroll-shaders">Scroll Shaders loops</a> and <a href="/foundations/#taste-direction--106--affectui">AffectUI examples</a>.
+          We borrowed the idea of choosing what to try next from <a href="/foundations/#taste-direction--103--interaction-lab">Emil’s interaction lab</a>.</p>
+      </div>
     </section>
-    <SculptureStudy client:seen colours={colours}>
-      <img class="proof-light" src={poster(false)} width={plate.width} height={plate.height} alt="" />
-      <img class="proof-dark" src={poster(true)} width={plate.width} height={plate.height} alt="" />
-    </SculptureStudy>
-    <PortraitLab client:seen src={portrait.src} />
+    <section data-art-panel="release-print" aria-labelledby="release-heading">
+      <div class="art-release">
+        <h2 id="release-heading">One ring, two answers.</h2>
+        <p>Which copy passed? Compare the same release with and without its connections. Trace each result back to the copy it describes.</p>
+      </div>
+      <ArtStudy client:seen><ReleasePrint /></ArtStudy>
+      <style is:inline set:html={evidence.map(({id}) => `
+        .art-print[data-stop="${id}"] [data-caption="${id}"],
+        .art-print[data-stop="${id}"] [data-owner="${id}"] .trace-halo { visibility: visible; }
+        .art-print[data-stop="${id}"] [data-edge][data-owner="${id}"] { opacity: 1; stroke-width: 8; }
+      `).join("")} />
+      <section class="art-rules" aria-label="Proposed art direction">
+        <div><h2>Start with a silhouette</h2><p>Step back until the words disappear. Can you still recognise the subject by its outline and the space inside it?</p></div>
+        <div><h2>Give the detail a job</h2><p>Use the words from the work itself. Here, “passed” and “untested” belong to different copies. Keep each result beside the thing it describes.</p></div>
+        <div><h2>Test the crop</h2><p>Show the whole ring on a cover. For a small space, crop to one group and put both results in the caption so the limit survives.</p></div>
+      </section>
+    </section>
+    <div data-art-panel="coded-brain">
+      <SculptureStudy client:seen colours={colours}>
+        <img class="proof-light" src={poster(false)} width={plate.width} height={plate.height} alt="" />
+        <img class="proof-dark" src={poster(true)} width={plate.width} height={plate.height} alt="" />
+      </SculptureStudy>
+    </div>
+    <div data-art-panel="kinetic-type">
+      <TypeInMotion client:seen />
+    </div>
+    <div data-art-panel="portrait-lab">
+      <PortraitLab client:seen src={portrait.src} />
+    </div>
     <a class="ch-next" href="/foundations/"><span>Interactive examples</span><strong>Foundations <ArrowRight aria-hidden="true" size={32} /></strong></a>
   </main>
 </Page>
+<script>
+  // With no script these are ordinary links to the full set of studies.
+  const navigation = document.querySelector<HTMLElement>(".art-links")!
+  const links = navigation.querySelectorAll<HTMLAnchorElement>("a")
+  const panels = document.querySelectorAll<HTMLElement>("[data-art-panel]")
+  function showStudy() {
+    const target = document.getElementById(location.hash.slice(1))
+    const active = target?.closest<HTMLElement>("[data-art-panel]")?.dataset.artPanel ?? "textures"
+    for (const panel of panels) panel.hidden = panel.dataset.artPanel !== active
+    for (const link of links) {
+      if (link.hash === "#" + active) link.setAttribute("aria-current", "location")
+      else link.removeAttribute("aria-current")
+    }
+  }
+  // A repeat click fires no hashchange. Keep the row in place on every switch.
+  for (const link of links) link.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    if (!link.hasAttribute("aria-current")) history.pushState(history.state, "", link.hash)
+    showStudy()
+    navigation.scrollIntoView({ block: "nearest" })
+    link.focus({ preventScroll: true })
+  })
+  showStudy()
+  // The browser can scroll straight to the fragment after the page script runs.
+  window.addEventListener("pageshow", event => {
+    if (event.persisted || !Array.from(links).some(link => link.hash === location.hash)) return
+    requestAnimationFrame(() => navigation.scrollIntoView({ block: "nearest" }))
+  })
+  window.addEventListener("hashchange", () => {
+    showStudy()
+    if (location.hash && location.hash !== "#top") navigation.scrollIntoView({ block: "start" })
+  })
+</script>
 <style is:global>
   .art-page {
     --study-columns: minmax(0, 3fr) minmax(23rem, 2fr);
@@ -70,7 +136,32 @@ function poster(dark: boolean) {
   .art-page h1, .art-page h2 { text-wrap: balance; }
   .art-rules > div + div { border-block-start: 1px solid var(--bw-line); }
   .art-page header { gap: 16px; align-items: end; }
-  .art-links { display: flex; flex-wrap: wrap; column-gap: 1.5rem; margin-block-start: .5rem; }
+  .art-links {
+    display: flex;
+    gap: .5rem clamp(1rem, 3vw, 3.5rem);
+    flex-wrap: wrap;
+    padding: .5rem var(--study-pad);
+    border-bottom: 1px solid var(--bw-line);
+  }
+  .art-links a {
+    text-decoration: none;
+    font-size: var(--bw-text-label);
+    color: var(--bw-muted);
+    text-align: center;
+    justify-content: center;
+  }
+  .art-links a[aria-current] { color: var(--bw-fg); box-shadow: inset 0 -2px; }
+  @media (hover: hover) and (pointer: fine) {
+    .art-links a:not([aria-current]):hover { color: var(--bw-fg); text-decoration: underline; text-underline-offset: .25em; }
+  }
+  .art-release { padding: var(--study-pad); border-bottom: 1px solid var(--bw-line); }
+  @container artwork (width < 48rem) {
+    .art-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: .25rem 1rem; padding-inline: 1rem; }
+    .art-links a { line-height: 1.25; }
+  }
+  @container artwork (width < 23rem) {
+    .art-links { grid-template-columns: repeat(2, 1fr); }
+  }
   .art-page h1 { margin: 16px 0 0; font: var(--bw-heading-weight) var(--bw-text-h1)/1 var(--bw-heading); letter-spacing: -.02em; }
   .art-page h2 { margin: 0 0 12px; font: var(--bw-heading-weight) var(--bw-text-h2)/1.1 var(--bw-heading); }
   .art-page p { margin: 0; max-width: 45ch; line-height: 1.55; }
@@ -137,7 +228,7 @@ function poster(dark: boolean) {
     .art-page header { gap: 0; padding: 0; align-items: center; }
     .art-page header > div { padding: var(--study-pad); }
     .art-page header > div:first-child { padding-inline-start: clamp(24px, 4vw, 64px); }
-    .art-page h1 { max-inline-size: 13ch; }
+    .art-page h1 { font-size: min(6.25cqi, var(--bw-text-h1)); }
     .art-study { grid-template-rows: auto 1fr; }
     .art-figure { grid-area: 1 / 1 / 3 / 2; align-self: stretch; display: grid; grid-template-rows: auto 1fr; border-inline-end: 1px solid var(--bw-line); }
     .art-tools, .art-controls { grid-template-columns: minmax(0,1fr); padding: var(--study-pad); }
