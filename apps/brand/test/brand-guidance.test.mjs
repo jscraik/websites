@@ -24,6 +24,14 @@ test("the public contract names the consumed token version and keeps the private
   assert.match(section(design, "## Decision scope"), /BRAND_GUIDELINES\.md#canonical-system/)
 })
 
+test("the rejected portrait treatment agrees with the decision log", () => {
+  const rejected = section(design, "## Decision scope").split("\n").find(row => row.startsWith("| Rejected |"))
+  const treatment = "A cut-out of Jamie’s photo on a flat blue block"
+  assert.ok(kit("taste/DECISIONS.md").includes(treatment))
+  assert.equal(rejected?.split("|")[3].trim(), treatment + ".")
+  assert.match(design, /Do not cut it out of its background/)
+})
+
 test("the selected navigation block agrees with each site and keeps independent keyboard focus", () => {
   const css = read("src/styles/light-theme.css")
   const theme = kit("ui/theme.css")

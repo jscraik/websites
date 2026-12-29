@@ -9,6 +9,7 @@ import { ids, studies, linkTo } from "../components/interaction-lab/studies";
 import TypeInMotion from "../components/TypeInMotion";
 import PortraitLab from "../components/PortraitLab";
 import SculptureStudy from "../components/SculptureStudy";
+import StoryStudy from "../components/StoryStudy";
 import { frontmatter as design } from "@brainwav/brand-kit/design";
 import { PNG } from "pngjs";
 import { initial, plate, render, type Inks } from "../components/sculpture";
@@ -24,7 +25,7 @@ const { paper, ink, deep, blue, "ai-orange": orange } = design.colors;
 const inks = { paper, ink, deep, blue, orange, navy: design.scales.blue[700] };
 const studiesInLab = [
   ["textures", "Studies"], ["release-print", "Release print"], ["coded-brain", "Brain in code"],
-  ["kinetic-type", "Type in motion"], ["portrait-lab", "Portraits"],
+  ["kinetic-type", "Type in motion"], ["animation-and-video", "Animation and video"], ["portrait-lab", "Portraits"],
 ];
 const colours: Inks = { paper, ink, deep, ...design.printInks };
 function poster(dark: boolean) {
@@ -78,6 +79,9 @@ function poster(dark: boolean) {
     </div>
     <div data-art-panel="kinetic-type">
       <TypeInMotion client:seen />
+    </div>
+    <div data-art-panel="animation-and-video">
+      <StoryStudy client:seen />
     </div>
     <div data-art-panel="portrait-lab">
       <PortraitLab client:seen src={portrait.src} />

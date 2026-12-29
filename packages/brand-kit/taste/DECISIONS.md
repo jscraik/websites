@@ -37,6 +37,7 @@ Record what Jamie compared, chose or explicitly rejected, why and where the choi
 
 | Date | Decision |
 | --- | --- |
+| 28 December 2026 | **Animation and video.** In the [story studies](DIRECTION.md#animation-and-video), Jamie chose Screen print for brAInwav identity, Paper cutout to explain a process and Blue hour for personal storytelling. The print makes the studio recognisable, separate pieces show the order of work and a quiet shot leaves room for Jamie’s voice. These [storytelling roles](../DESIGN.md#storytelling-roles) apply when a story calls for illustration. The subjects, timings and page layouts remain choices for each brief. Faceted 3D, cel animation and pixel art remain references. |
 | 28 December 2026 | **Agent interactions.** Jamie asked to try original examples in Art Direction and record [AffectUI](DIRECTION.md#106--affectui) as a reference. The fictional review explores what a reader can check and change. The choice of library remains open. |
 | 28 December 2026 | **Light, grain and ripples.** Jamie chose to try original studies and record the [Scroll Shaders references](DIRECTION.md#105--scroll-shaders). Compare the six drawings in Art Direction before choosing a treatment for a project. |
 | 28 December 2026 | **Motion diagrams.** Jamie said “I also like the rive animations” about the [services recording](DIRECTION.md#104--rive-diagrams). Keep this as a motion reference. The details Jamie prefers and the choice of software remain open. |

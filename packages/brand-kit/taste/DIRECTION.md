@@ -1073,6 +1073,16 @@ Jamie singled out the opening and said “I like what it does and the modern loo
 
 These weights describe the study. Try the same words in one face as well. If the change helps a reader hear the point of the sentence, keep it. Check where the last phrase falls on a phone. Leave the live type settings alone.
 
+## Animation and video
+
+Jamie chose three [storytelling roles](../DESIGN.md#storytelling-roles) after exploring [studies 92–98](README.md#animation-and-video). Open **Art Direction → Animation and video** in the private guide. Start with the reader’s question. Play once, then check whether the still answers it too.
+
+- **Whose work is this?** Use Screen print for brAInwav identity. Bring the printed halves of the ring into register around the orange centre. Check it at thumbnail size. Leave the official mark intact.
+- **What happens next?** Use Paper cutout to explain a process. In the sample handover, show the local result, the untested installed build and the next action in that order. Leave all three legible together.
+- **Whose voice am I hearing?** Use Blue hour for Jamie’s personal story. Hold the horizon steady as a window lights up. Let the reader choose whether to open [Jamie’s account](../BRAND-GUIDE.md#why-i-called-it-brainwav). Keep the landscape fictional.
+
+The roles are the [decision](DECISIONS.md#chosen). The specific shots, timings and comparisons are examples. Keep them separate from product status, routine controls and the layout of a new site.
+
 ## App creation and testing
 
 Watch what moves and what stays within reach. Pick one interaction, describe the task it should help with and compare it with a simpler version. Jamie saved these examples for [design taste, app creation and testing](DECISIONS.md#app-references). Each project still needs its own layout and visual choices.

@@ -14,7 +14,8 @@ and [brand guidelines](../../BRAND_GUIDELINES.md).
    <http://localhost:4322/>. If you see Jamie’s portfolio, check that you
    started the `dev:brand` script and opened its URL.
 3. In **Contents**, choose **Art Direction** to open the [interaction lab](#interaction-lab).
-   Start with **Studies** or open [Portraits](#check-the-portrait-laboratory).
+   Start with **Studies**, try [Animation and video](#animation-and-video)
+   or open [Portraits](#check-the-portrait-laboratory).
 
 ## Component and colour examples
 
@@ -38,9 +39,9 @@ at a time.
 ## Interaction lab
 
 Open `/art-direction/`. Use the study links to switch between studies, the
-release print, the coded brain, type in motion and portraits.
+release print, the coded brain, type in motion, animation and video, and portraits.
 Each study keeps its controls when you switch. The links also work with
-JavaScript off, when the page shows all five studies in reading order.
+JavaScript off, when the page shows all six studies in reading order.
 
 Open **Type in motion** at `/art-direction/#kinetic-type`. Press **Play**,
 pause and switch between the two versions of a treatment. The timeline
@@ -94,6 +95,15 @@ links to the source examples. The [lab](src/pages/art-direction.astro) draws
 its own prints locally. To check a change, try touch, keyboard, both themes
 and reduced motion. Reload after keeping a print and compare the value with
 the copied brief.
+
+## Animation and video
+
+Follow **Art Direction → Animation and video** at `/art-direction/#animation-and-video`.
+Select **Identity** for Screen print, **Process** for Paper cutout or **Personal** for Blue hour.
+Each opens on a still. Replay once, pause or scrub the timeline. With reduced
+motion, **Step** advances through stills. Under **Compare**, change one setting.
+Open **Shot notes and video prompt** to copy the selected settings and the
+difference between the two versions as Markdown or JSON.
 
 ## Inspect motion locally
 
