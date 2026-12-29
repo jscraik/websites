@@ -62,6 +62,9 @@ GitHub override: CONTRIBUTING.md | Defines portfolio branch naming, Harness chec
   moving/reparented highlight when adjusting the shared shell.
 - Optional private development inspectors must not enter the site install or
   CI credential contract. Keep their removal and focused operator tests aligned.
+- Motion belongs to the private guide’s handover example. Follow the
+  [Lapse setup](apps/brand/README.md#inspect-motion-locally) for animation
+  review. Keep its optional install and lockfile in `apps/brand/lab/inspector`.
 - package.json is the source of truth for npm scripts. Re-read it before choosing validation commands.
 - Browser security remediation uses `scripts/lib/patched-chrome.mjs` for installed
   Chrome selection, sandboxed local launches and the security-version floor. Run
