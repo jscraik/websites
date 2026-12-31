@@ -372,8 +372,7 @@ test("native summaries require the same live bot comment and a full verified che
   assert.equal(currentCodeRabbitCompletion([entry], head, url), null);
 });
 
-import { combineThreads, liveProof, summarizeReviews } from "./lib/pr-review-evidence.mjs";
-
+import { combineChecks, combineThreads, liveProof, summarizeReviews } from "./lib/pr-review-evidence.mjs";
 const head = "a".repeat(40), base = "b".repeat(40);
 const pr = { headRefOid: head, baseRefOid: base, url: "https://github.com/o/r/pull/2" };
 const state = { commit_sha: head, status: "completed", has_any_findings: null, has_unresolved_findings: null };
@@ -381,13 +380,11 @@ const revision = "**Reviewed commit:** `aaaaaaaaaa`";
 const coverage = { sourceCommitId: head, coveredCommitId: head, kind: "reviewed" };
 const check = { started_at: "2026-12-01T10:00:03Z", completed_at: "2026-12-01T10:00:05Z", id: 8, app: { id: 347564, slug: "coderabbitai" }, name: "CodeRabbit", status: "completed",
   conclusion: "success", head_sha: head, output: { summary: "Result: Success - Review completed\nRun ID: test\nCodeRabbit Review: [Open CodeRabbit Review](https://app.coderabbit.ai/change-stack/o/r/pull/2)" } };
-
 function event(id, body) {
   const time = `2026-12-01T10:00:0${id}Z`;
   return { id, body, created_at: time, updated_at: time, html_url: `${pr.url}#issuecomment-${id}`,
     user: { id: id === 4 ? 2 : 3, type: "Bot", login: id === 4 ? "coderabbitai[bot]" : "chatgpt-codex-connector[bot]" } };
 }
-
 const entries = [
   event(1, `<!-- codex-review-receipt:v1 -->\n\nCodex Review: Didn't find any major issues. Hooray!\n\n${revision}\n\n<details> <summary>ℹ️ About Codex in GitHub</summary>\n<br/>\n\n[Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you\n- Open a pull request for review\n- Mark a draft as ready\n- Comment \"@codex review\".\n\nIf Codex has suggestions, it will comment; otherwise it will react with 👍.\n\n\n</details>`),
   event(2, `<!-- codex-review-receipt:v1 -->\n\n### 🛡️ Codex Security Review · _Automatically triggered_\n\nSecurity review completed. No security issues were found in this pull request.\n\n${revision}\n\n[View security finding report](https://chatgpt.com/codex/cloud/tasks/task_test)\n\n_Only the user who started this review can view the report in Codex._\n\n<details> <summary>ℹ️ About Codex security reviews in GitHub</summary>\n<br/>\n\nThis is an experimental Codex feature. Security reviews are triggered when:\n- You comment \"@codex security review\"\n- A regular code review gets triggered (for example, \"@codex review\" or when a PR is opened), and you’re opted in so security review runs alongside code review\n\nOnce complete, Codex will leave suggestions, or a comment if no findings are found.\n\n\n</details>`),
@@ -490,4 +487,11 @@ test("only authenticated clean submissions during the full check are exempt", ()
   assert.ok(valid({ state: "COMMENTED", body: "No actionable comments were generated in the recent review." }));
   for (const patch of [{ body: "Concern" }, { state: "CHANGES_REQUESTED" }, { commit_id: base }, { id: 93 }])
     assert.equal(valid(patch), false);
+});
+test("native check inventory spans pages and rejects truncation, duplicates and changed totals", () => {
+  const first = { total_count: 101, check_runs: Array.from({ length: 100 }, (_, i) => ({ id: i + 20 })) };
+  const last = { total_count: 101, check_runs: [check] };
+  assert.ok(liveProof(pr, entries, combineChecks([first, last]), () => head).rabbit);
+  for (const pages of [[first], [first, { ...last, total_count: 102 }], [first, { ...last, check_runs: [{ id: 20 }] }]])
+    assert.deepEqual(combineChecks(pages), []);
 });

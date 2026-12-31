@@ -2,7 +2,7 @@
 
 import { existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
-import { combineThreads, liveProof, summarizeReviews } from "./lib/pr-review-evidence.mjs";
+import { combineChecks, combineThreads, liveProof, summarizeReviews } from "./lib/pr-review-evidence.mjs";
 import {
   checkAncestry,
   checkDirty,
@@ -363,8 +363,8 @@ const mergeQuery = `query($owner:String!, $name:String!, $number:Int!, $endCurso
 function snapshot(result, pr) {
   const entries = reviewComments(result, result.repo, pr.number);
   const root = `repos/${result.repo}/commits/`;
-  const data = commandJson(result, GH, ["api", root + pr.headRefOid + "/check-runs?filter=latest&per_page=100"], "Review checks");
-  const runs = Array.isArray(data?.check_runs) && data.total_count === data.check_runs.length ? data.check_runs : [];
+  const data = commandJson(result, GH, ["api", "--paginate", "--slurp", root + pr.headRefOid + "/check-runs?filter=latest&per_page=100"], "Review checks");
+  const runs = combineChecks(data);
   const resolve = id => commandJson(result, GH, ["api", root + id], "Review revision")?.sha;
   return { entries, ...liveProof(pr, entries, runs, resolve) };
 }

@@ -320,3 +320,14 @@ function samePage(pull, last, more) {
     "state", "isDraft", "mergeStateStatus", "reviewDecision"];
   return threads.totalCount === last.reviewThreads.totalCount && keys.every(key => pull[key] === last[key]);
 }
+
+/** A missing page, duplicate ID or changing total invalidates native review proof. */
+export function combineChecks(pages) {
+  if (!Array.isArray(pages) || !pages.length) return [];
+  const total = pages[0]?.total_count;
+  if (!Number.isSafeInteger(total) || total < 1) return [];
+  if (!pages.every(page => page?.total_count === total && Array.isArray(page.check_runs) && page.check_runs.length)) return [];
+  const runs = pages.flatMap(page => page.check_runs);
+  if (runs.length !== total || runs.some(run => !Number.isSafeInteger(run?.id) || run.id < 1)) return [];
+  return new Set(runs.map(run => run.id)).size === total ? runs : [];
+}
