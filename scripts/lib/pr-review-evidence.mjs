@@ -122,6 +122,7 @@ function latestBotEvent(entries, login) {
   if (dated.some(event => !Number.isFinite(event.time))) return null;
   dated.sort((left, right) => right.time - left.time);
   if (!dated.length || (dated[1] && dated[0].time === dated[1].time)) return null;
+  if (login === "chatgpt-codex-connector[bot]") return dated[0].entry;
   const newestCreated = Date.parse(dated[0].entry.created_at);
   if (dated.slice(1).some(event => Date.parse(event.entry.created_at) >= newestCreated)) return null;
   return dated[0].entry;

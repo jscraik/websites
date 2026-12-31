@@ -256,13 +256,19 @@ function checkStackParent(result, repo, pr, defaultBranch) {
 
 function getReviews(result, repo, number) {
   const payload = commandJson(result, GH, ["api", "--paginate", "--slurp", `repos/${repo}/pulls/${number}/reviews`], `PR #${number} reviews`);
-  if (!Array.isArray(payload)) return [];
-  return payload.flatMap((page) => (Array.isArray(page) ? page : [page]));
+  if (Array.isArray(payload) && payload.every(Array.isArray)) return payload.flat();
+  addBlocker(result, "review_inventory_invalid", "Expected pages of formal reviews");
+  return [];
 }
 
 function reviewComments(result, repo, number) {
   const pages = commandJson(result, GH, ["api", "--paginate", "--slurp", `repos/${repo}/issues/${number}/comments`], "Bot completion artifacts");
-  if (Array.isArray(pages) && pages.every(Array.isArray)) return pages.flat();
+  if (Array.isArray(pages) && pages.every(Array.isArray)) {
+    const events = getReviews(result, repo, number).map(({ user, submitted_at }) => ({
+      user, created_at: submitted_at, updated_at: submitted_at,
+    }));
+    return [...pages.flat(), ...events];
+  }
   addBlocker(result, "review_artifacts_invalid", "Bot comment inventory must contain pages of comments");
   return [];
 }

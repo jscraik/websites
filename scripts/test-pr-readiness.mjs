@@ -39,6 +39,12 @@ test("CodeRabbit reply artifacts require exact identity, PR, head and complete s
     created_at: "2026-10-21T11:00:00Z", updated_at: "2026-10-21T11:00:00Z" }];
   assert.equal(cleanBotVerdicts(pr, withConcern, withConcern), false);
   assert.equal(cleanBotVerdicts(pr, both, withConcern), false);
+  const refreshed = [{ ...codex, updated_at: "2026-10-21T12:00:00Z" }, entry, withConcern[2]];
+  assert.equal(cleanBotVerdicts(pr, refreshed, refreshed), true);
+  for (const { user } of both) {
+    const formal = { user, created_at: "2026-10-21T13:00:00Z", updated_at: "2026-10-21T13:00:00Z" };
+    assert.equal(cleanBotVerdicts(pr, refreshed, [...refreshed, formal]), false);
+  }
   for (const changed of [[entry], [codex], [codex, { ...entry, body: "changed" }],
     [entry, { ...codex, updated_at: "2027-01-01T00:00:00Z" }]]) {
     assert.equal(cleanBotVerdicts(pr, both, changed), false);
