@@ -225,7 +225,7 @@ record it as blocked for agent execution and use the nearest safe fallback.
 - Classify delegated validation failures before remediation as introduced by current patch, pre-existing, unrelated dirty worktree, environment/tooling failure, or user-owned config drift requiring explicit approval.
 
 ## Context Ledger
-- Root: Astro portfolio purpose, dirty-worktree preservation, artifact hygiene, codestyle fallback, validation routing, Jose parity claim boundary, and compact subagent coordination rules.
+- Root: Astro portfolio purpose, dirty-worktree preservation, artifact hygiene, CODESTYLE.md and project modules, validation routing, Jose parity claim boundary, and compact subagent coordination rules.
 - Context pointers: package.json, docs/decisions/2026-07-31-freeze-jose-reference-authority.md, docs/implementation-notes/jose-parity-guardrail.md, docs/reference/jose-ocando/README.md, scripts/jose-parity-measurements.mjs, scripts/validate-page-surfaces.mjs, scripts/validate-jose-claim-boundary.mjs, scripts/smoke-pages.mjs, and tests/**.
 - Supplemental: generated screenshots, recordings, runtime cards, Playwright reports, and ad hoc artifacts unless the user explicitly asks to promote them.
 

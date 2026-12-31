@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-
 import {
   checkDirty,
   checkHumanApprovals,
@@ -371,7 +370,6 @@ test("native summaries require the same live bot comment and a full verified che
   }
   assert.equal(currentCodeRabbitCompletion([entry], head, url), null);
 });
-
 import { combineChecks, combineThreads, liveProof, summarizeReviews } from "./lib/pr-review-evidence.mjs";
 const head = "a".repeat(40), base = "b".repeat(40);
 const pr = { headRefOid: head, baseRefOid: base, url: "https://github.com/o/r/pull/2" };
@@ -391,6 +389,13 @@ const entries = [
   event(3, `<!-- codex-pull-request-review-summary -->\n<!-- codex-review-state:v1 ${JSON.stringify({ code_review: state, security_review: state })} -->`),
   event(4, `<!-- coderabbit-ai-generated:v1 -->\nNo actionable comments were generated in the recent review.\n<!-- final_review_risk_coverage:${JSON.stringify(coverage)} -->\nReviewing files that changed from the base of the PR and between ${base} and ${head}.`),
 ];
+test("manual receipts match only explicit clean variants", () => {
+  for (const ending of ["Nice work!", ":rocket:", "What shall we delve into next?", "Nice work! Finding"]) {
+    const items = entries.map(item => ({ ...item, body: item.body.replace("Hooray!", ending).replace(" · _Automatically triggered_", "") }));
+    const candidate = liveProof(pr, items, [check], () => head);
+    assert.equal(cleanBotVerdicts(pr, items, items, candidate, candidate), !ending.includes("Finding"));
+  }
+});
 const proof = liveProof(pr, entries, [check], () => head);
 test("direct verification reaches inventory and final clearance", () => {
   const { summary } = summarizeReviews([], pr, 0, { ...proof, before: entries }, () => entries);
@@ -465,7 +470,6 @@ test("101 review threads must be complete, distinct, stable and resolved", () =>
   first.data.repository.pullRequest.headRefOid = base;
   assert.equal(valid([first, last]), false);
 });
-
 test("a clean prefix cannot conceal trailing findings on either receipt", () => {
   for (const index of [0, 1]) {
     const items = entries.map((entry, i) => i === index ? { ...entry, body: entry.body + "\n\nUnresolved issue" } : entry);
@@ -473,7 +477,6 @@ test("a clean prefix cannot conceal trailing findings on either receipt", () => 
     assert.equal(cleanBotVerdicts(pr, items, items, evidence, evidence), false);
   }
 });
-
 test("only authenticated clean submissions during the full check are exempt", () => {
   const time = "2026-12-01T10:00:03.500Z";
   const review = { ...entries[3], formal: true, id: 92, html_url: pr.url + "#pullrequestreview-92", commit_id: head,

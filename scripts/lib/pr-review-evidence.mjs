@@ -269,9 +269,12 @@ function receiptKind(entry, head, prUrl) {
   const [marker, ...parts] = entry.body.split("\n\n");
   if (marker !== "<!-- codex-review-receipt:v1 -->") return null;
   const revision = "**Reviewed commit:** `" + head.slice(0, 10) + "`";
-  if (parts[0] === "Codex Review: Didn't find any major issues. Hooray!" && parts[1] === revision &&
+  const cleanCode = ["Hooray!", "Nice work!", ":rocket:", "What shall we delve into next?"]
+    .some(ending => parts[0] === "Codex Review: Didn't find any major issues. " + ending);
+  if (cleanCode && parts[1] === revision &&
       parts.slice(2).join("\n\n") === codeHelp) return "code";
-  if (parts[0] === "### 🛡️ Codex Security Review · _Automatically triggered_" && parts[2] === revision &&
+  const securityTitles = ["### 🛡️ Codex Security Review", "### 🛡️ Codex Security Review · _Automatically triggered_"];
+  if (securityTitles.includes(parts[0]) && parts[2] === revision &&
       parts[1] === "Security review completed. No security issues were found in this pull request." &&
       /^\[View security finding report\]\(https:\/\/chatgpt\.com\/codex\/cloud\/tasks\/task_[a-z0-9_]+\)$/.test(parts[3]) &&
       parts.slice(4).join("\n\n") === securityHelp) return "security";
