@@ -34,7 +34,16 @@ blocks clearance. Codex can refresh its summary after a concern. CodeRabbit
 must provide a new explicit clean reply for this commit. Re-run the gate after
 the updated verdict is visible. A missing or ambiguous verdict blocks merge.
 
-For `review_verdict_missing`, compare the authenticated CodeRabbit reply
+For `review_verdict_missing`, check both providers. Look for exactly one
+authenticated Codex summary on this PR for the full current head SHA. Its
+code review must be completed with both finding flags explicitly false.
+Missing, unknown or conflicting results block clearance. Check the latest
+provider comments and formal reviews for later concerns. Resolve any findings,
+obtain a current verdict through the approved process and rerun the merge
+command after updates settle. Both snapshots must agree on the same comments,
+authors, timestamps, URLs and bodies. Passing CI alone cannot supply a verdict.
+
+For CodeRabbit, compare the authenticated reply
 with the [accepted reply fixture](../../scripts/test-pr-readiness.mjs).
 The parser expects the generated reply header, the exact sentence
 `No findings for <full SHA>.` with the current lowercase commit ID, and
