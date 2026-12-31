@@ -102,7 +102,7 @@ function consistentSecurity(security, head, split) {
 /** Locate an authenticated current-head Codex completion artifact, not merge clearance. */
 export function currentCodexCompletion(entries, head, prUrl, proof = null) {
   const summary = codexSummary(entries, head, prUrl);
-  if (!summary) return null;
+  if (!summary || entries.some(item => conflictingReceipt(item, head, prUrl))) return null;
   const { entry, code } = summary;
   const split = Boolean(proof?.code_receipt_url && proof.security_receipt_url);
   if (code.status !== "completed" || !consistentSecurity(summary.security, head, split)) return null;
@@ -275,7 +275,6 @@ function splitProof(pr, entries, resolve) {
   const head = pr.headRefOid, { entry: summary, security } = codexSummary(entries, head, pr.url) ?? {};
   if (!summary || summary !== latestBotEvent(entries, "chatgpt-codex-connector[bot]")) return null;
   if (!security || !consistentSecurity(security, head, true)) return null;
-  if (entries.some(item => conflictingReceipt(item, head, pr.url))) return null;
   const find = kind => entries.filter(item => item.user?.id === summary.user.id && receiptKind(item, head, pr.url) === kind);
   const code = find("code"), scan = find("security");
   if (code.length !== 1 || scan.length !== 1 || resolve(head.slice(0, 10)) !== head) return null;

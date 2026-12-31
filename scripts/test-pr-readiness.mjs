@@ -345,7 +345,7 @@ test("malformed ruleset detail cannot silently remove a human quorum", () => {
 test("Codex split receipts need both authenticated reviews from the live quorum", () => {
   const head = "a".repeat(40), url = "https://github.com/example/site/pull/42";
   const comment = id => ({ id, updated_at: "2026-12-14T12:00:00Z", user: { id: 5, type: "Bot", login: "chatgpt-codex-connector[bot]" },
-    html_url: `${url}#issuecomment-${id}`, body: "<!-- codex-review-receipt:v1 -->\n\nReview" });
+    html_url: `${url}#issuecomment-${id}`, body: entries[id - 1].body });
   const code = comment(1), security = comment(2);
   const proof = { reviewed_head: head, code_findings: "none", security_findings: "no_findings",
     code_receipt_url: code.html_url, security_receipt_url: security.html_url };
@@ -466,6 +466,13 @@ test("concerns during a check and conflicting current receipts block both snapsh
   const reply = { ...event(2, "Concern"), user: entries[3].user, updated_at: "2026-12-01T10:00:03.500Z" };
   const conflict = { ...entries[0], id: 91, html_url: pr.url + "#issuecomment-91",
     body: entries[0].body.replace("Didn't find any major issues. Hooray!", "Found 1 major issue") };
+  const clean = { ...entries[2], body: entries[2].body.replaceAll("null", "false") };
+  const earlier = { ...conflict, body: conflict.body.replace("aaaaaaaaaa", "bbbbbbbbbb") };
+  for (const [receipt, expected] of [[conflict, false], [earlier, true]]) {
+    const items = [entries[0], entries[1], clean, entries[3], receipt];
+    const evidence = liveProof(pr, items, [check], () => head);
+    assert.equal(cleanBotVerdicts(pr, items, items, evidence, evidence), expected);
+  }
   for (const item of [reply, conflict]) {
     const items = [...entries, item];
     const evidence = liveProof(pr, items, [check], () => head);
