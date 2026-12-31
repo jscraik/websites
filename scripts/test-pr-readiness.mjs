@@ -35,6 +35,10 @@ test("CodeRabbit reply artifacts require exact identity, PR, head and complete s
     body: `<!-- codex-pull-request-review-summary -->\n<!-- codex-review-state:v1 ${JSON.stringify({ code_review })} -->` };
   const pr = { headRefOid: head, url: prUrl }, both = [codex, entry];
   assert.equal(cleanBotVerdicts(pr, both, both), true);
+  const withConcern = [...both, { ...codex, id: 126, html_url: `${prUrl}#issuecomment-126`, body: "Blocking concern",
+    created_at: "2026-10-21T11:00:00Z", updated_at: "2026-10-21T11:00:00Z" }];
+  assert.equal(cleanBotVerdicts(pr, withConcern, withConcern), false);
+  assert.equal(cleanBotVerdicts(pr, both, withConcern), false);
   for (const changed of [[entry], [codex], [codex, { ...entry, body: "changed" }],
     [entry, { ...codex, updated_at: "2027-01-01T00:00:00Z" }]]) {
     assert.equal(cleanBotVerdicts(pr, both, changed), false);
@@ -105,6 +109,7 @@ test("merge needs unchanged revisions and a complete, resolved live inventory", 
   const reviewThreads = { totalCount: 1, pageInfo: { hasNextPage: false }, nodes: [{ isResolved: true }] };
   const live = { ...pr, state: "OPEN", isDraft: false, mergeStateStatus: "CLEAN", reviewDecision: null, reviewThreads };
   assert.ok(stablePullRequest(repo, pr, live));
+  assert.ok(stablePullRequest(repo, pr, { ...live, mergeStateStatus: "UNSTABLE" }));
   for (const change of [{ headRefOid: "other" }, { baseRefOid: "other" }, { baseRefName: "other" },
     { url: "other" }, { number: 42 }, { state: "CLOSED" }, { isDraft: true }, { mergeStateStatus: "BLOCKED" },
     { reviewDecision: "CHANGES_REQUESTED" }, { reviewThreads: null },

@@ -61,7 +61,8 @@ lanes.
 Run the repository readiness validator against the open PR. It checks
 authenticated Codex and CodeRabbit completion comments for the current head
 and compares them across two reads. A formal review alone cannot replace a
-clean completion comment. Recheck the base and head, the merge state and all
+clean completion comment. A later provider comment blocks clearance until a fresh verdict.
+Required checks must pass even when optional checks fail. Recheck the base and head, the merge state and all
 review threads before merge. If GitHub returns an incomplete thread list or
 a verdict changes, stop and inspect the live PR. No workstation receipt is
 required.

@@ -21,7 +21,7 @@ export function stablePullRequest(repo, pr, current) {
   if (!current || current.url !== `https://github.com/${repo}/pull/${pr.number}`) return false;
   const keys = ["url", "number", "headRefName", "baseRefName", "headRefOid", "baseRefOid"];
   if (!keys.every(key => pr[key] && pr[key] === current[key])) return false;
-  if (current.state !== "OPEN" || current.isDraft !== false || current.mergeStateStatus !== "CLEAN") return false;
+  if (current.state !== "OPEN" || current.isDraft !== false || !["CLEAN", "UNSTABLE"].includes(current.mergeStateStatus)) return false;
   if (![null, "APPROVED"].includes(current.reviewDecision)) return false;
   const threads = current.reviewThreads;
   return threads?.pageInfo?.hasNextPage === false && Array.isArray(threads.nodes) &&
@@ -30,6 +30,10 @@ export function stablePullRequest(repo, pr, current) {
 
 /** Require explicit clean verdicts in two live snapshots. Review counts alone cannot clear a merge. */
 export function cleanBotVerdicts(pr, before, after) {
+  for (const entries of [before, after]) {
+    const latest = latestBotEvent(entries, "chatgpt-codex-connector[bot]");
+    if (!latest || latest !== currentCodexCompletion(entries, pr.headRefOid, pr.url)) return false;
+  }
   const finders = [currentCodexCompletion, currentCodeRabbitCompletion];
   return finders.every(find => {
     const entry = find(after, pr.headRefOid, pr.url);
@@ -112,8 +116,8 @@ function matchesNativeReview(entry, head, evidence) {
     entry.body.startsWith("<!-- coderabbit-ai-generated:v1 -->");
 }
 
-function latestRabbitEvent(entries) {
-  const events = entries.filter(entry => entry?.user?.login === "coderabbitai[bot]");
+function latestBotEvent(entries, login) {
+  const events = entries.filter(entry => entry?.user?.login === login);
   const dated = events.map(entry => ({ entry, time: Math.max(Date.parse(entry.created_at), Date.parse(entry.updated_at)) }));
   if (dated.some(event => !Number.isFinite(event.time))) return null;
   dated.sort((left, right) => right.time - left.time);
@@ -141,7 +145,7 @@ function matchesReply(entry, head) {
 /** Locate a supported authenticated CodeRabbit artifact. Merge clearance also requires a second live snapshot. */
 export function currentCodeRabbitCompletion(entries, head, prUrl, evidence = null) {
   if (!/^[0-9a-f]{40}(?:[0-9a-f]{24})?$/.test(head)) return null;
-  const entry = latestRabbitEvent(entries);
+  const entry = latestBotEvent(entries, "coderabbitai[bot]");
   if (!isBotComment(entry, prUrl)) return null;
   if (matchesNativeReview(entry, head, evidence)) return entry;
   return matchesReply(entry, head) ? entry : null;
