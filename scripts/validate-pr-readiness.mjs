@@ -2,7 +2,7 @@
 
 import { existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
-import { summarizeReviews } from "./lib/pr-review-evidence.mjs";
+import { liveProof, summarizeReviews } from "./lib/pr-review-evidence.mjs";
 import {
   checkAncestry,
   checkDirty,
@@ -360,9 +360,18 @@ const mergeQuery = `query($owner:String!, $name:String!, $number:Int!) {
   }
 }`;
 
-function verifyMerge(result, pr, before) {
+function snapshot(result, pr) {
+  const entries = reviewComments(result, result.repo, pr.number);
+  const root = `repos/${result.repo}/commits/`;
+  const data = commandJson(result, GH, ["api", root + pr.headRefOid + "/check-runs?filter=latest&per_page=100"], "Review checks");
+  const runs = Array.isArray(data?.check_runs) && data.total_count === data.check_runs.length ? data.check_runs : [];
+  const resolve = id => commandJson(result, GH, ["api", root + id], "Review revision")?.sha;
+  return { entries, ...liveProof(pr, entries, runs, resolve) };
+}
+
+function verifyMerge(result, pr, first) {
   const [owner, name] = result.repo.split("/");
-  const after = reviewComments(result, result.repo, pr.number);
+  const last = snapshot(result, pr);
   const args = ["api", "graphql", "-f", `query=${mergeQuery}`, "-f", `owner=${owner}`,
     "-f", `name=${name}`, "-F", `number=${pr.number}`];
   const response = commandJson(result, GH, args, "Final PR and review threads");
@@ -370,16 +379,16 @@ function verifyMerge(result, pr, before) {
   const local = run(GIT, ["rev-parse", "HEAD"]);
   if (!local.ok || local.stdout.trim() !== pr.headRefOid) addBlocker(result, "local_head_changed", "Check out the reviewed PR head");
   if (response?.errors || !stablePullRequest(result.repo, pr, current)) addBlocker(result, "review_state_blocked", "PR changed, is not clean or lacks a complete resolved thread inventory");
-  if (!cleanBotVerdicts(pr, before, after)) addBlocker(result, "review_verdict_missing", "Both providers must report stable clean verdicts for this revision");
+  if (!cleanBotVerdicts(pr, first.entries, last.entries, first, last)) addBlocker(result, "review_verdict_missing", "Both providers must report stable clean verdicts for this revision");
 }
 
 function checkHosted(result, options, pr) {
   checkStackParent(result, result.repo, pr, result.default_branch);
   const required = requiredChecks(result, result.repo, result.default_branch, run, GH, commandJson, parseJson, addBlocker);
   checkChecks(result, result.repo, pr, result.default_branch, required);
-  const before = options.phase === "merge" ? reviewComments(result, result.repo, pr.number) : [];
-  checkReviews(result, result.repo, pr, required.requiredApprovals, { before });
-  if (options.phase === "merge") verifyMerge(result, pr, before);
+  const first = snapshot(result, pr);
+  checkReviews(result, result.repo, pr, required.requiredApprovals, { ...first, before: first.entries });
+  if (options.phase === "merge") verifyMerge(result, pr, first);
 }
 
 function evaluate(options) {

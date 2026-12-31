@@ -393,3 +393,47 @@ test("native summaries require the same live bot comment and a full verified che
   }
   assert.equal(currentCodeRabbitCompletion([entry], head, url), null);
 });
+
+import { liveProof, summarizeReviews } from "./lib/pr-review-evidence.mjs";
+
+const head = "a".repeat(40), base = "b".repeat(40);
+const pr = { headRefOid: head, baseRefOid: base, url: "https://github.com/o/r/pull/2" };
+const state = { commit_sha: head, status: "completed", has_any_findings: null, has_unresolved_findings: null };
+const revision = "**Reviewed commit:** `aaaaaaaaaa`";
+const coverage = { sourceCommitId: head, coveredCommitId: head, kind: "reviewed" };
+const check = { id: 8, app: { id: 347564, slug: "coderabbitai" }, name: "CodeRabbit", status: "completed",
+  conclusion: "success", head_sha: head, output: { summary: "Result: Success - Review completed\nRun ID: test\nCodeRabbit Review: [Open CodeRabbit Review](https://app.coderabbit.ai/change-stack/o/r/pull/2)" } };
+
+function event(id, body) {
+  const time = `2026-12-01T10:00:0${id}Z`;
+  return { id, body, created_at: time, updated_at: time, html_url: `${pr.url}#issuecomment-${id}`,
+    user: { id: id === 4 ? 2 : 3, type: "Bot", login: id === 4 ? "coderabbitai[bot]" : "chatgpt-codex-connector[bot]" } };
+}
+
+const entries = [
+  event(1, `<!-- codex-review-receipt:v1 -->\n\nCodex Review: Didn't find any major issues. Hooray!\n\n${revision}\n\n<details> <summary>ℹ️ About Codex in GitHub</summary>`),
+  event(2, `<!-- codex-review-receipt:v1 -->\n\n### 🛡️ Codex Security Review · _Automatically triggered_\n\nSecurity review completed. No security issues were found in this pull request.\n\n${revision}\n\n[View security finding report](https://chatgpt.com/codex/cloud/tasks/task_test)`),
+  event(3, `<!-- codex-pull-request-review-summary -->\n<!-- codex-review-state:v1 ${JSON.stringify({ code_review: state, security_review: state })} -->`),
+  event(4, `<!-- coderabbit-ai-generated:v1 -->\nNo actionable comments were generated in the recent review.\n<!-- final_review_risk_coverage:${JSON.stringify(coverage)} -->\nReviewing files that changed from the base of the PR and between ${base} and ${head}.`),
+];
+const proof = liveProof(pr, entries, [check], () => head);
+
+test("direct verification reaches inventory and final clearance", () => {
+  const { summary } = summarizeReviews([], pr, 0, { ...proof, before: entries }, () => entries);
+  assert.equal(summary.current_codex, 1);
+  assert.equal(summary.current_coderabbit, 1);
+  assert.equal(cleanBotVerdicts(pr, entries, entries, proof, proof), true);
+});
+
+test("reject a changed check, unverified app, missing receipt, ambiguous revision or later concern", () => {
+  for (const runs of [[], [check, check], [{ ...check, id: 9 }], [{ ...check, app: {} }],
+    [{ ...check, head_sha: base }], [{ ...check, conclusion: "neutral" }]]) {
+    assert.equal(cleanBotVerdicts(pr, entries, entries, proof, liveProof(pr, entries, runs, () => head)), false);
+  }
+  assert.equal(liveProof(pr, entries, [check], () => base).codex, null);
+  for (const changed of [entries.slice(1), [...entries, event(5, "New concern")],
+    [...entries.slice(0, 3), event(4, entries[3].body.replace(base, head))],
+    [...entries.slice(0, 3), event(4, entries[3].body + "\nReviews paused")]]) {
+    assert.equal(cleanBotVerdicts(pr, entries, changed, proof, liveProof(pr, changed, [check], () => head)), false);
+  }
+});

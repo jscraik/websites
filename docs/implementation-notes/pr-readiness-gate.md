@@ -31,13 +31,13 @@ The merge gate compares two snapshots of GitHub comments and formal reviews.
 It requires stable clean verdicts for the current head, a complete inventory
 of resolved threads and a final head and base check. A newer provider concern
 blocks clearance. Codex can refresh its summary after a concern. CodeRabbit
-must provide a new explicit clean reply for this commit. Re-run the gate after
+must provide a clean reply or verified full review. Re-run the gate after
 the updated verdict is visible. A missing or ambiguous verdict blocks merge.
 
 For `review_verdict_missing`, check both providers. Look for exactly one
 authenticated Codex summary on this PR for the full current head SHA. Its
 code review must be completed with both finding flags explicitly false.
-Missing, unknown or conflicting results block clearance. Check the latest
+Unknown flags require verified split receipts. Conflicting results block clearance. Check the latest
 provider comments and formal reviews for later concerns. Resolve any findings,
 obtain a current verdict through the approved process and rerun the merge
 command after updates settle. Both snapshots must agree on the same comments,
@@ -96,10 +96,15 @@ npm run validate:pr-readiness -- \
 
 The JSON output has schema `portfolio-pr-readiness/v1` and includes `ancestry`, `stack`, `reviews`, `checks`, `scope`, `dirty_worktree`, and a severity-neutral `blockers` array. A blocked result is evidence that creation or merge readiness is not established; it is not evidence that the source code itself fails its ordinary validation suite.
 
-The hosted command cannot authenticate a native summary alone or separate
-code and security receipts. Until independent proof is available, obtain a
-current explicit clean verdict from each provider. Unknown finding flags
-leave the gate closed.
+For a native summary, require a successful CodeRabbit app check linked to
+this PR, exact base-to-head coverage and an explicit no-actionable-comments
+result. Paused, filtered and incremental reviews cannot establish clearance.
+Both reads must identify the same check and unchanged summary.
+
+For split Codex receipts, verify distinct bot comments for code and security
+against a completed summary for both reviews. Resolve the abbreviated commit
+through GitHub and require the full PR head. Reject changed or ambiguous
+receipts and newer concerns. A missing proof keeps the gate closed.
 
 ## Compatibility and rollback
 

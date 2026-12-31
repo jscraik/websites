@@ -29,16 +29,19 @@ export function stablePullRequest(repo, pr, current) {
 }
 
 /** Require explicit clean verdicts in two live snapshots. Review counts alone cannot clear a merge. */
-export function cleanBotVerdicts(pr, before, after) {
-  for (const entries of [before, after]) {
+export function cleanBotVerdicts(pr, before, after, first = {}, last = {}) {
+  if (first.rabbit?.check_run_id !== last.rabbit?.check_run_id ||
+      JSON.stringify(first.codex) !== JSON.stringify(last.codex)) return false;
+  const snapshots = [[before, first], [after, last]];
+  const pairs = snapshots.map(([entries, proof]) => {
+    const code = currentCodexCompletion(entries, pr.headRefOid, pr.url, { ...proof.codex, before });
     const latest = latestBotEvent(entries, "chatgpt-codex-connector[bot]");
-    if (!latest || latest !== currentCodexCompletion(entries, pr.headRefOid, pr.url)) return false;
-  }
-  const finders = [currentCodexCompletion, currentCodeRabbitCompletion];
-  return finders.every(find => {
-    const entry = find(after, pr.headRefOid, pr.url);
-    return Boolean(entry && unchangedComment(before, entry) && find(before, pr.headRefOid, pr.url)?.id === entry.id);
+    const rabbit = currentCodeRabbitCompletion(entries, pr.headRefOid, pr.url, proof.rabbit);
+    if (!latest || (latest !== code && (!proof.codex || latest.html_url !== proof.codex.summary_url))) return [];
+    return [code, rabbit];
   });
+  return pairs.every(pair => pair.length === 2) && pairs[1].every((entry, i) =>
+    Boolean(entry && entry.id === pairs[0][i]?.id && unchangedComment(before, entry)));
 }
 
 /** Reject edits, replacements or deletions across the live recheck. */
@@ -198,4 +201,66 @@ export function summarizeReviews(reviews, pr, requiredApprovals, evidence, getCo
     ...botEvidence(current, pr, evidence, getComments),
   };
   return { summary, independentApprovals };
+}
+
+function exactCoverage(body, pr) {
+  const markers = [...body.matchAll(/^<!-- final_review_risk_coverage:(.*) -->$/gm)];
+  const ranges = body.split("\n").filter(line => line.startsWith("Reviewing files that changed"));
+  if (markers.length !== 1 || ranges.length !== 1) return false;
+  const expected = `Reviewing files that changed from the base of the PR and between ${pr.baseRefOid} and ${pr.headRefOid}.`;
+  try {
+    const data = JSON.parse(markers[0][1]);
+    return ranges[0] === expected && data.kind === "reviewed" && data.sourceCommitId === pr.headRefOid &&
+      data.coveredCommitId === pr.headRefOid && [false, undefined].includes(data.pathFiltersExcludedFiles);
+  } catch { return false; }
+}
+
+function nativeProof(pr, entries, runs) {
+  const entry = latestBotEvent(entries, "coderabbitai[bot]");
+  if (!isBotComment(entry, pr.url) || !exactCoverage(entry.body, pr)) return null;
+  if (!/^No actionable comments were generated in the recent review\.$/m.test(entry.body) ||
+      /reviews paused|review paused|incremental review|review skipped/i.test(entry.body)) return null;
+  return verifiedCheck(pr, runs, entry);
+}
+
+function verifiedCheck(pr, runs, entry) {
+  const matches = runs.filter(run => run?.app?.id === 347564 && run.app.slug === "coderabbitai" && run.name === "CodeRabbit");
+  const [run] = matches;
+  if (matches.length !== 1 || run.head_sha !== pr.headRefOid || run.status !== "completed" ||
+      run.conclusion !== "success" || !run.output?.summary?.startsWith("Result: Success - Review completed\n")) return null;
+  const link = pr.url.replace("https://github.com/", "https://app.coderabbit.ai/change-stack/");
+  const line = run.output.summary.split("\n")[2];
+  if (line?.split("?")[0].replace(/\)$/, "") !== `CodeRabbit Review: [Open CodeRabbit Review](${link}`) return null;
+  return { reviewed_head: pr.headRefOid, summary_url: entry.html_url, summary_body: entry.body,
+    incremental: false, check_run_id: run.id };
+}
+
+function receiptKind(entry, head, prUrl) {
+  if (!isBotComment(entry, prUrl) || entry.user.login !== "chatgpt-codex-connector[bot]") return null;
+  const [marker, ...parts] = entry.body.split("\n\n");
+  if (marker !== "<!-- codex-review-receipt:v1 -->") return null;
+  const revision = "**Reviewed commit:** `" + head.slice(0, 10) + "`";
+  if (parts[0] === "Codex Review: Didn't find any major issues. Hooray!" && parts[1] === revision &&
+      parts[2]?.startsWith("<details> <summary>ℹ️ About Codex in GitHub</summary>")) return "code";
+  if (parts[0] === "### 🛡️ Codex Security Review · _Automatically triggered_" && parts[2] === revision &&
+      parts[1] === "Security review completed. No security issues were found in this pull request." &&
+      /^\[View security finding report\]\(https:\/\/chatgpt\.com\/codex\/cloud\/tasks\/task_[a-z0-9_]+\)$/.test(parts[3])) return "security";
+  return null;
+}
+
+function splitProof(pr, entries, resolve) {
+  const head = pr.headRefOid, summary = codexSummary(entries, head, pr.url)?.entry;
+  if (!summary || summary !== latestBotEvent(entries, "chatgpt-codex-connector[bot]")) return null;
+  const security = JSON.parse(summary.body.match(/<!-- codex-review-state:v1 (.*?) -->/)[1]).security_review;
+  if (security?.commit_sha !== head || security.status !== "completed" ||
+      ![null, false].includes(security.has_any_findings) || ![null, false].includes(security.has_unresolved_findings)) return null;
+  const find = kind => entries.filter(item => item.user?.id === summary.user.id && receiptKind(item, head, pr.url) === kind);
+  const code = find("code"), scan = find("security");
+  if (code.length !== 1 || scan.length !== 1 || resolve(head.slice(0, 10)) !== head) return null;
+  return { reviewed_head: head, code_findings: "none", security_findings: "no_findings",
+    code_receipt_url: code[0].html_url, security_receipt_url: scan[0].html_url, summary_url: summary.html_url };
+}
+
+export function liveProof(pr, entries, runs, resolve) {
+  return { rabbit: nativeProof(pr, entries, runs), codex: splitProof(pr, entries, resolve) };
 }
