@@ -34,6 +34,14 @@ blocks clearance. Codex can refresh its summary after a concern. CodeRabbit
 must provide a new explicit clean reply for this commit. Re-run the gate after
 the updated verdict is visible. A missing or ambiguous verdict blocks merge.
 
+For `review_verdict_missing`, compare the authenticated CodeRabbit reply
+with the [accepted reply fixture](../../scripts/test-pr-readiness.mjs).
+The parser expects the generated reply header, the exact sentence
+`No findings for <full SHA>.` with the current lowercase commit ID, and
+the automated AI footer. The sentence alone cannot clear the gate. Request
+a fresh provider verdict through the approved review process. Never paste
+or edit a reply to simulate provider evidence.
+
 ## Scope manifest
 
 Use a short-lived, reviewable manifest for each PR boundary. The schema is `portfolio-pr-scope/v1`:
