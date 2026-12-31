@@ -28,9 +28,7 @@ Claude Code runs it after every edit through `.claude/settings.json`. Never add 
 - For visual work, verify the affected route(s), not only the homepage hero. When a request compares against the Jose Ocando reference or site-wide presentation, inspect the relevant top-level surfaces such as /, /now, /proof, and affected work pages before closing the claim.
 
 ## Codestyle
-- For technical work, read and follow the repository-local [CODESTYLE.md](./CODESTYLE.md) and use its verification commands for the affected scope, then use the global Codex codestyle front door at `/Users/jamiecraik/dev/configs/codex/instructions/CODESTYLE.md` only as the fallback when the local file is unavailable.
-- After the front door, open only the codestyle module that matches the task surface and keep repository-specific overrides in the project override module.
-- If neither codestyle front door can be read, report codestyle guidance as blocked and continue only from discovered AGENTS.md files, local code patterns, and explicit user instructions.
+- Follow [CODESTYLE.md](./CODESTYLE.md) and its relevant project modules. Report any unavailable verification.
 
 ## GitHub community defaults
 

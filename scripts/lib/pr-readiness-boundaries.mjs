@@ -284,7 +284,7 @@ export function rulesetApplies(ruleset, branch, defaultBranch = branch) {
   return included && !excluded;
 }
 
-export { checkHumanApprovals, currentBotReviews, checkGlobalReviewReceipt,
+export { checkHumanApprovals, currentBotReviews, stablePullRequest, cleanBotVerdicts,
   currentCodeRabbitCompletion, currentCodexCompletion } from "./pr-review-evidence.mjs";
 
 function rulesetDetail(summary, { result, repo, gh, commandJson, addBlocker }) {

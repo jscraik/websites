@@ -10,7 +10,8 @@ import {
   currentCodexCompletion,
   currentCodeRabbitCompletion,
   currentBotReviews,
-  checkGlobalReviewReceipt,
+  stablePullRequest,
+  cleanBotVerdicts,
   globMatches,
   loadScope,
   readChangedFiles,
@@ -28,6 +29,17 @@ test("CodeRabbit reply artifacts require exact identity, PR, head and complete s
   const body = `<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated reply by CodeRabbit -->\n\n> [!TIP]\n> For best results, initiate chat on the files or code changes.\n\n<details>\n<summary>🧩 Analysis chain</summary>\n\n🏁 Script executed:\n\n\`\`\`shell\ngh api repos/jscraik/websites/issues/comments/123\n\`\`\`\n\nLength of output: 5055\n\n---\n\n</details>\n\n\`@jscraik\`\n\nNo findings for ${head}.\n\n_You are interacting with an AI system._`;
   const entry = { id: 124, user: { id: 456, login: "coderabbitai[bot]", type: "Bot" }, html_url: `${prUrl}#issuecomment-124`, body, created_at: "2026-10-21T10:00:00Z", updated_at: "2026-10-21T10:00:00Z" };
   assert.equal(currentCodeRabbitCompletion([entry], head, prUrl), entry);
+  const code_review = { commit_sha: head, status: "completed", has_any_findings: false, has_unresolved_findings: false };
+  const codex = { ...entry, id: 125, html_url: `${prUrl}#issuecomment-125`,
+    user: { ...entry.user, login: "chatgpt-codex-connector[bot]" },
+    body: `<!-- codex-pull-request-review-summary -->\n<!-- codex-review-state:v1 ${JSON.stringify({ code_review })} -->` };
+  const pr = { headRefOid: head, url: prUrl }, both = [codex, entry];
+  assert.equal(cleanBotVerdicts(pr, both, both), true);
+  for (const changed of [[entry], [codex], [codex, { ...entry, body: "changed" }],
+    [entry, { ...codex, updated_at: "2027-01-01T00:00:00Z" }]]) {
+    assert.equal(cleanBotVerdicts(pr, both, changed), false);
+    assert.equal(cleanBotVerdicts(pr, changed, both), false);
+  }
   const invalid = [
     { ...entry, user: { ...entry.user, login: "author" } },
     { ...entry, user: { ...entry.user, type: "User" } },
@@ -86,35 +98,23 @@ test("non-zero human quorum and unknown policy fail closed", () => {
   }
 });
 
-test("merge clearance consumes a matching global receipt and cannot rely on artifact counts", () => {
-  const head = "a".repeat(40), pr = { number: 49, headRefOid: head, headRefName: "jscraik/portfolio-polish", baseRefName: "main" };
-  const evidence = { reviewed_head: head, incremental: false, check_run_id: 7 };
-  const details = { head_sha: head, review_mode: "bot_quorum", coderabbit_completion_evidence: evidence };
-  const receipt = { schema_version: "pr-readiness/v1", status: "pass", phase: "update",
-    repo: { head_sha: head, branch: pr.headRefName, base_branch: "main", root: "/fixture" }, lanes: { reviews: { status: "pass", details }, required_checks: { status: "pass" } } };
-  for (const [payload, ok, expected] of [
-    [receipt, true, "pass"], [receipt, false, "blocked"],
-    [{ ...receipt, status: "fail" }, true, "blocked"],
-    [{ ...receipt, phase: "review_inspection" }, true, "blocked"],
-    [{ ...receipt, repo: { ...receipt.repo, head_sha: "b".repeat(40) } }, true, "blocked"],
-    [{ ...receipt, repo: { ...receipt.repo, branch: "other" } }, true, "blocked"],
-    [{ ...receipt, repo: { ...receipt.repo, base_branch: "other" } }, true, "blocked"],
-    [{ ...receipt, repo: { ...receipt.repo, root: "/other" } }, true, "blocked"],
-    [{ ...receipt, lanes: { ...receipt.lanes, reviews: { status: "fail" } } }, true, "blocked"],
-    [{ ...receipt, lanes: { ...receipt.lanes, required_checks: { status: "blocked" } } }, true, "blocked"],
-    [null, true, "blocked"], ["malformed", true, "blocked"],
-  ]) {
-    const result = { repo: "jscraik/websites", repo_root: "/fixture", blockers: [], reviews: { current_codex: 1, current_coderabbit: 1 } };
-    const run = (command, args) => {
-      assert.equal(command, "python3");
-      assert.deepEqual(args, ["/gate/pr-readiness.py", "--phase", "update", "--check-receipt", "--expected-repo", "jscraik/websites", "--expected-pr", "49", "--expected-head", pr.headRefName, "--expected-base", "main"]);
-      return { ok, stdout: payload === "malformed" ? "not JSON" : JSON.stringify(payload), output: "review recheck result" };
-    };
-    const native = checkGlobalReviewReceipt(result, pr, run, "python3", "/gate/pr-readiness.py", (target, code) => target.blockers.push(code));
-    assert.equal(result.global_review_clearance.status, expected);
-    assert.deepEqual(native, expected === "pass" ? { rabbit: evidence, codex: null } : null);
-    assert.equal(result.blockers.length, expected === "pass" ? 0 : 1);
+test("merge needs unchanged revisions and a complete, resolved live inventory", () => {
+  const repo = "jscraik/websites";
+  const pr = { number: 49, url: `https://github.com/${repo}/pull/49`, headRefName: "feature",
+    headRefOid: "a".repeat(40), baseRefName: "main", baseRefOid: "b".repeat(40) };
+  const reviewThreads = { totalCount: 1, pageInfo: { hasNextPage: false }, nodes: [{ isResolved: true }] };
+  const live = { ...pr, state: "OPEN", isDraft: false, mergeStateStatus: "CLEAN", reviewDecision: null, reviewThreads };
+  assert.ok(stablePullRequest(repo, pr, live));
+  for (const change of [{ headRefOid: "other" }, { baseRefOid: "other" }, { baseRefName: "other" },
+    { url: "other" }, { number: 42 }, { state: "CLOSED" }, { isDraft: true }, { mergeStateStatus: "BLOCKED" },
+    { reviewDecision: "CHANGES_REQUESTED" }, { reviewThreads: null },
+    { reviewThreads: { ...reviewThreads, nodes: [{ isResolved: false }] } },
+    { reviewThreads: { ...reviewThreads, totalCount: 2 } },
+    { reviewThreads: { ...reviewThreads, pageInfo: { hasNextPage: true } } }]) {
+    assert.equal(stablePullRequest(repo, pr, { ...live, ...change }), false);
   }
+  assert.equal(stablePullRequest(repo, pr, null), false);
+  assert.equal(cleanBotVerdicts(pr, [], []), false);
 });
 
 test("Codex artifact detection rejects stale, unauthenticated and incomplete summaries", () => {

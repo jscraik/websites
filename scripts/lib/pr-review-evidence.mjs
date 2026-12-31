@@ -16,46 +16,28 @@ export function currentBotReviews(entries, head, prUrl, login) {
     ["APPROVED", "COMMENTED"].includes(review.state));
 }
 
-function validReceipt(receipt, pr, root) {
-  return receipt?.schema_version === "pr-readiness/v1" &&
-    receipt.status === "pass" && receipt.phase === "update" &&
-    receipt.repo?.head_sha === pr.headRefOid && receipt.repo?.branch === pr.headRefName &&
-    receipt.repo?.base_branch === pr.baseRefName && receipt.repo?.root === root &&
-    receipt.lanes?.reviews?.status === "pass" && receipt.lanes?.required_checks?.status === "pass";
+/** Re-read the PR after the checks and reject incomplete thread inventories. */
+export function stablePullRequest(repo, pr, current) {
+  if (!current || current.url !== `https://github.com/${repo}/pull/${pr.number}`) return false;
+  const keys = ["url", "number", "headRefName", "baseRefName", "headRefOid", "baseRefOid"];
+  if (!keys.every(key => pr[key] && pr[key] === current[key])) return false;
+  if (current.state !== "OPEN" || current.isDraft !== false || current.mergeStateStatus !== "CLEAN") return false;
+  if (![null, "APPROVED"].includes(current.reviewDecision)) return false;
+  const threads = current.reviewThreads;
+  return threads?.pageInfo?.hasNextPage === false && Array.isArray(threads.nodes) &&
+    threads.totalCount === threads.nodes.length && threads.nodes.every(thread => thread?.isResolved === true);
 }
 
-function readReceipt(execution) {
-  let receipt;
-  try {
-    receipt = JSON.parse(execution.stdout);
-  } catch {
-    receipt = null;
-  }
-  return receipt;
+/** Require explicit clean verdicts in two live snapshots. Review counts alone cannot clear a merge. */
+export function cleanBotVerdicts(pr, before, after) {
+  const finders = [currentCodexCompletion, currentCodeRabbitCompletion];
+  return finders.every(find => {
+    const entry = find(after, pr.headRefOid, pr.url);
+    return Boolean(entry && unchangedComment(before, entry) && find(before, pr.headRefOid, pr.url)?.id === entry.id);
+  });
 }
 
-/** Revalidate the global receipt so artifact presence alone cannot admit a merge. */
-export function checkGlobalReviewReceipt(result, pr, run, python, gatePath, addBlocker) {
-  const execution = run(python, [gatePath, "--phase", "update", "--check-receipt",
-    "--expected-repo", result.repo, "--expected-pr", String(pr.number),
-    "--expected-head", pr.headRefName, "--expected-base", pr.baseRefName]);
-  const receipt = readReceipt(execution);
-  const valid = execution.ok && validReceipt(receipt, pr, result.repo_root);
-  result.global_review_clearance = { status: valid ? "pass" : "blocked", head_sha: pr.headRefOid,
-    source: "fresh global update receipt with live hosted-state recheck" };
-  if (!valid) addBlocker(result, "global_review_clearance_missing",
-    "Merge requires a passing current-head global update receipt and live review/check revalidation",
-    { output: execution.output });
-  return valid ? reviewEvidence(receipt.lanes.reviews.details, pr) : null;
-}
-
-function reviewEvidence(details, pr) {
-  if (details?.review_mode !== "bot_quorum" || details.head_sha !== pr.headRefOid) return null;
-  return { rabbit: details.coderabbit_completion_evidence ?? null,
-    codex: details.codex_completion_evidence ?? null };
-}
-
-/** Reject edits, replacements or deletions across the live Dots recheck. */
+/** Reject edits, replacements or deletions across the live recheck. */
 function unchangedComment(before, entry) {
   if (!Array.isArray(before) || !Number.isFinite(Date.parse(entry.updated_at))) return false;
   const matches = before.filter(item => item?.id === entry.id);
@@ -66,7 +48,7 @@ function unchangedComment(before, entry) {
     prior.user.login === entry.user.login && prior.user.type === entry.user.type;
 }
 
-/** Dots verifies both verdicts. Require their distinct live artifacts on this PR. */
+/** For separately verified verdicts, require their distinct live artifacts on this PR. */
 function splitCodexReview(entries, head, prUrl, proof) {
   if (proof?.reviewed_head !== head || proof.code_findings !== "none" ||
     proof.security_findings !== "no_findings" || proof.code_receipt_url === proof.security_receipt_url) return null;
@@ -122,7 +104,7 @@ function matchesSplitSummary(entry, code, proof, clean) {
   return (clean || unknown) && proof.summary_url === entry.html_url && unchangedComment(proof.before, entry);
 }
 
-/** Match the live comment against a full review already verified by the global gate. */
+/** Match the live comment against a full review already verified by the caller. */
 function matchesNativeReview(entry, head, evidence) {
   return evidence?.reviewed_head === head && evidence.incremental === false &&
     evidence.summary_url === entry.html_url && evidence.summary_body === entry.body &&
@@ -156,7 +138,7 @@ function matchesReply(entry, head) {
   return body === `No findings for ${head}.\n\n_You are interacting with an AI system._`;
 }
 
-/** Locate a supported authenticated CodeRabbit artifact. Global readiness owns clearance. */
+/** Locate a supported authenticated CodeRabbit artifact. Merge clearance also requires a second live snapshot. */
 export function currentCodeRabbitCompletion(entries, head, prUrl, evidence = null) {
   if (!/^[0-9a-f]{40}(?:[0-9a-f]{24})?$/.test(head)) return null;
   const entry = latestRabbitEvent(entries);
