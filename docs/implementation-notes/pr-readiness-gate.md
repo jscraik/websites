@@ -84,6 +84,20 @@ code and security receipts. Until independent proof is available, obtain a
 current explicit clean verdict from each provider. Unknown finding flags
 leave the gate closed.
 
+## Compatibility and rollback
+
+The local gate ignores an existing `~/.codex/scripts/pr-readiness.py`.
+Operators can leave it installed. This gate no longer requires
+`--write-receipt`. Native summaries and separate receipts need independent
+proof before they can be accepted. Keep the gate closed when proof is missing.
+
+For a squash merge, obtain the merge SHA from the merged PR, then run
+`git fetch origin main`, `git switch -c revert-readiness origin/main` and
+`git revert -S <merge-sha>`. Review the entire diff, including dependency
+changes, and submit it through a regular PR. The previous gate reports
+`global_review_clearance_missing` when the old verifier or its receipt is
+unavailable. Check the result before relying on the restored workflow.
+
 ## Failure policy
 
 The gate must fail closed when it cannot read a required surface. Examples include missing Git ancestry, an unreadable scope manifest, unavailable hosted PR metadata, unavailable reviews or checks, no configured required checks, stale-head review evidence, a missing stacked parent, or an unapproved dirty path. Use the exact command and blocker code in the closeout so the next iteration can repair the correct boundary rather than re-running unrelated tests.
