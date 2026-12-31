@@ -401,7 +401,7 @@ const pr = { headRefOid: head, baseRefOid: base, url: "https://github.com/o/r/pu
 const state = { commit_sha: head, status: "completed", has_any_findings: null, has_unresolved_findings: null };
 const revision = "**Reviewed commit:** `aaaaaaaaaa`";
 const coverage = { sourceCommitId: head, coveredCommitId: head, kind: "reviewed" };
-const check = { id: 8, app: { id: 347564, slug: "coderabbitai" }, name: "CodeRabbit", status: "completed",
+const check = { started_at: "2026-12-01T10:00:03Z", completed_at: "2026-12-01T10:00:05Z", id: 8, app: { id: 347564, slug: "coderabbitai" }, name: "CodeRabbit", status: "completed",
   conclusion: "success", head_sha: head, output: { summary: "Result: Success - Review completed\nRun ID: test\nCodeRabbit Review: [Open CodeRabbit Review](https://app.coderabbit.ai/change-stack/o/r/pull/2)" } };
 
 function event(id, body) {
@@ -436,4 +436,28 @@ test("reject a changed check, unverified app, missing receipt, ambiguous revisio
     [...entries.slice(0, 3), event(4, entries[3].body + "\nReviews paused")]]) {
     assert.equal(cleanBotVerdicts(pr, entries, changed, proof, liveProof(pr, changed, [check], () => head)), false);
   }
+});
+
+test("clean code cannot override a conflicting or unverified security review", () => {
+  const clean = { ...state, has_any_findings: false, has_unresolved_findings: false };
+  for (const security of [{ ...clean, has_any_findings: true }, { ...clean, has_unresolved_findings: true },
+    { ...clean, status: "failed" }, { ...clean, commit_sha: base }, null, state, clean]) {
+    const data = { code_review: clean, security_review: security };
+    const summary = event(3, `<!-- codex-pull-request-review-summary -->\n<!-- codex-review-state:v1 ${JSON.stringify(data)} -->`);
+    const pair = [summary, entries[3]];
+    const evidence = liveProof(pr, pair, [check], () => head);
+    assert.equal(cleanBotVerdicts(pr, pair, pair, evidence, evidence), security === clean);
+  }
+});
+
+test("only a newer verified full review supersedes an intervening reply", () => {
+  const summary = { ...entries[3], created_at: "2026-12-01T09:59:00Z" };
+  const reply = { ...event(2, "Reviews resumed"), user: summary.user, id: 88 };
+  const items = [summary, reply];
+  const verify = run => liveProof(pr, items, [run], () => head).rabbit;
+  assert.equal(currentCodeRabbitCompletion(items, head, pr.url, verify(check)), summary);
+  assert.equal(currentCodeRabbitCompletion(items, head, pr.url), null);
+  assert.equal(verify({ ...check, started_at: reply.created_at, completed_at: reply.created_at }), null);
+  reply.updated_at = "2026-12-01T10:00:06Z";
+  assert.equal(verify(check), null);
 });

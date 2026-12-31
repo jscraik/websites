@@ -83,8 +83,8 @@ function codexSummary(entries, head, prUrl) {
     const markers = [...entry.body.matchAll(/<!-- codex-review-state:v1 (.*?) -->/g)];
     if (markers.length !== 1) return null;
     try {
-      const code = JSON.parse(markers[0][1]).code_review;
-      if (code?.commit_sha === head) candidates.push({ entry, code });
+      const { code_review: code, security_review: security } = JSON.parse(markers[0][1]);
+      if (code?.commit_sha === head) candidates.push({ entry, code, security });
     } catch {
       return null;
     }
@@ -92,14 +92,22 @@ function codexSummary(entries, head, prUrl) {
   return candidates.length === 1 ? candidates[0] : null;
 }
 
+function consistentSecurity(security, head, split) {
+  if (security === undefined) return true;
+  if (security?.commit_sha !== head || security.status !== "completed") return false;
+  const flags = [security.has_any_findings, security.has_unresolved_findings];
+  return flags.every(value => value === false) || (split && flags.every(value => value === null));
+}
+
 /** Locate an authenticated current-head Codex completion artifact, not merge clearance. */
 export function currentCodexCompletion(entries, head, prUrl, proof = null) {
   const summary = codexSummary(entries, head, prUrl);
   if (!summary) return null;
   const { entry, code } = summary;
-  if (code.status !== "completed") return null;
+  const split = Boolean(proof?.code_receipt_url && proof.security_receipt_url);
+  if (code.status !== "completed" || !consistentSecurity(summary.security, head, split)) return null;
   const clean = code.has_any_findings === false && code.has_unresolved_findings === false;
-  if (proof?.code_receipt_url && proof.security_receipt_url) {
+  if (split) {
     if (!matchesSplitSummary(entry, code, proof, clean)) return null;
     return splitCodexReview(entries, head, prUrl, proof);
   }
@@ -119,13 +127,13 @@ function matchesNativeReview(entry, head, evidence) {
     entry.body.startsWith("<!-- coderabbit-ai-generated:v1 -->");
 }
 
-function latestBotEvent(entries, login) {
+function latestBotEvent(entries, login, fullReview = false) {
   const events = entries.filter(entry => entry?.user?.login === login);
   const dated = events.map(entry => ({ entry, time: Math.max(Date.parse(entry.created_at), Date.parse(entry.updated_at)) }));
   if (dated.some(event => !Number.isFinite(event.time))) return null;
   dated.sort((left, right) => right.time - left.time);
   if (!dated.length || (dated[1] && dated[0].time === dated[1].time)) return null;
-  if (login === "chatgpt-codex-connector[bot]") return dated[0].entry;
+  if (fullReview || login === "chatgpt-codex-connector[bot]") return dated[0].entry;
   const newestCreated = Date.parse(dated[0].entry.created_at);
   if (dated.slice(1).some(event => Date.parse(event.entry.created_at) >= newestCreated)) return null;
   return dated[0].entry;
@@ -149,9 +157,10 @@ function matchesReply(entry, head) {
 /** Locate a supported authenticated CodeRabbit artifact. Merge clearance also requires a second live snapshot. */
 export function currentCodeRabbitCompletion(entries, head, prUrl, evidence = null) {
   if (!/^[0-9a-f]{40}(?:[0-9a-f]{24})?$/.test(head)) return null;
+  const native = latestBotEvent(entries, "coderabbitai[bot]", true);
+  if (isBotComment(native, prUrl) && matchesNativeReview(native, head, evidence)) return native;
   const entry = latestBotEvent(entries, "coderabbitai[bot]");
   if (!isBotComment(entry, prUrl)) return null;
-  if (matchesNativeReview(entry, head, evidence)) return entry;
   return matchesReply(entry, head) ? entry : null;
 }
 
@@ -216,11 +225,14 @@ function exactCoverage(body, pr) {
 }
 
 function nativeProof(pr, entries, runs) {
-  const entry = latestBotEvent(entries, "coderabbitai[bot]");
+  const entry = latestBotEvent(entries, "coderabbitai[bot]", true);
   if (!isBotComment(entry, pr.url) || !exactCoverage(entry.body, pr)) return null;
   if (!/^No actionable comments were generated in the recent review\.$/m.test(entry.body) ||
       /reviews paused|review paused|incremental review|review skipped/i.test(entry.body)) return null;
-  return verifiedCheck(pr, runs, entry);
+  const proof = verifiedCheck(pr, runs, entry);
+  const others = entries.filter(item => item !== entry && item.user?.login === entry.user.login);
+  if (!proof || others.some(item => Math.max(Date.parse(item.created_at), Date.parse(item.updated_at)) >= proof.completed)) return null;
+  return proof;
 }
 
 function verifiedCheck(pr, runs, entry) {
@@ -228,11 +240,14 @@ function verifiedCheck(pr, runs, entry) {
   const [run] = matches;
   if (matches.length !== 1 || run.head_sha !== pr.headRefOid || run.status !== "completed" ||
       run.conclusion !== "success" || !run.output?.summary?.startsWith("Result: Success - Review completed\n")) return null;
+  const completed = Date.parse(run.completed_at);
+  if (!Number.isFinite(completed) || Date.parse(entry.updated_at) < Date.parse(run.started_at) ||
+      !Number.isFinite(Date.parse(run.started_at)) || Date.parse(run.started_at) > completed) return null;
   const link = pr.url.replace("https://github.com/", "https://app.coderabbit.ai/change-stack/");
   const line = run.output.summary.split("\n")[2];
   if (line?.split("?")[0].replace(/\)$/, "") !== `CodeRabbit Review: [Open CodeRabbit Review](${link}`) return null;
   return { reviewed_head: pr.headRefOid, summary_url: entry.html_url, summary_body: entry.body,
-    incremental: false, check_run_id: run.id };
+    incremental: false, check_run_id: run.id, completed };
 }
 
 function receiptKind(entry, head, prUrl) {
@@ -249,11 +264,9 @@ function receiptKind(entry, head, prUrl) {
 }
 
 function splitProof(pr, entries, resolve) {
-  const head = pr.headRefOid, summary = codexSummary(entries, head, pr.url)?.entry;
+  const head = pr.headRefOid, { entry: summary, security } = codexSummary(entries, head, pr.url) ?? {};
   if (!summary || summary !== latestBotEvent(entries, "chatgpt-codex-connector[bot]")) return null;
-  const security = JSON.parse(summary.body.match(/<!-- codex-review-state:v1 (.*?) -->/)[1]).security_review;
-  if (security?.commit_sha !== head || security.status !== "completed" ||
-      ![null, false].includes(security.has_any_findings) || ![null, false].includes(security.has_unresolved_findings)) return null;
+  if (!security || !consistentSecurity(security, head, true)) return null;
   const find = kind => entries.filter(item => item.user?.id === summary.user.id && receiptKind(item, head, pr.url) === kind);
   const code = find("code"), scan = find("security");
   if (code.length !== 1 || scan.length !== 1 || resolve(head.slice(0, 10)) !== head) return null;
