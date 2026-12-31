@@ -157,7 +157,8 @@ function matchesReply(entry, head) {
 /** Locate a supported authenticated CodeRabbit artifact. Merge clearance also requires a second live snapshot. */
 export function currentCodeRabbitCompletion(entries, head, prUrl, evidence = null) {
   if (!/^[0-9a-f]{40}(?:[0-9a-f]{24})?$/.test(head)) return null;
-  const native = latestBotEvent(entries, "coderabbitai[bot]", true);
+  const candidates = entries.filter(item => !cleanSubmission(item, { headRefOid: head, url: prUrl }, evidence));
+  const native = latestBotEvent(candidates, "coderabbitai[bot]", true);
   if (isBotComment(native, prUrl) && matchesNativeReview(native, head, evidence)) return native;
   const entry = latestBotEvent(entries, "coderabbitai[bot]");
   if (!isBotComment(entry, prUrl)) return null;
@@ -224,13 +225,22 @@ function exactCoverage(body, pr) {
   } catch { return false; }
 }
 
+function cleanSubmission(item, pr, run) {
+  if (!item.formal || !run || !currentBotReviews([item], pr.headRefOid, pr.url, "coderabbitai[bot]").length) return false;
+  const time = Date.parse(item.submitted_at);
+  if (!(time >= run.started && time <= run.completed)) return false;
+  if (item.state === "APPROVED" && item.body === "") return true;
+  return ["No actionable comments were generated in the recent review.", `No findings for ${pr.headRefOid}.`].includes(item.body);
+}
+
 function nativeProof(pr, entries, runs) {
-  const entry = latestBotEvent(entries, "coderabbitai[bot]", true);
+  const entry = latestBotEvent(entries.filter(item => !item.formal), "coderabbitai[bot]", true);
   if (!isBotComment(entry, pr.url) || !exactCoverage(entry.body, pr)) return null;
   if (!/^No actionable comments were generated in the recent review\.$/m.test(entry.body) ||
       /reviews paused|review paused|incremental review|review skipped/i.test(entry.body)) return null;
   const proof = verifiedCheck(pr, runs, entry);
-  const others = entries.filter(item => item !== entry && item.user?.login === entry.user.login);
+  const others = entries.filter(item => item !== entry && item.user?.login === entry.user.login &&
+    !cleanSubmission(item, pr, proof));
   if (!proof || others.some(item => Math.max(Date.parse(item.created_at), Date.parse(item.updated_at)) >= proof.started)) return null;
   return proof;
 }
@@ -247,8 +257,12 @@ function verifiedCheck(pr, runs, entry) {
   const line = run.output.summary.split("\n")[2];
   if (line?.split("?")[0].replace(/\)$/, "") !== `CodeRabbit Review: [Open CodeRabbit Review](${link}`) return null;
   return { reviewed_head: pr.headRefOid, summary_url: entry.html_url, summary_body: entry.body,
-    incremental: false, check_run_id: run.id, started: Date.parse(run.started_at) };
+    incremental: false, check_run_id: run.id, started: Date.parse(run.started_at), completed };
 }
+
+// The optional help text must match the complete provider footer, including its closing tag.
+const codeHelp = "<details> <summary>ℹ️ About Codex in GitHub</summary>\n<br/>\n\n[Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you\n- Open a pull request for review\n- Mark a draft as ready\n- Comment \"@codex review\".\n\nIf Codex has suggestions, it will comment; otherwise it will react with 👍.\n\n\n</details>";
+const securityHelp = "_Only the user who started this review can view the report in Codex._\n\n<details> <summary>ℹ️ About Codex security reviews in GitHub</summary>\n<br/>\n\nThis is an experimental Codex feature. Security reviews are triggered when:\n- You comment \"@codex security review\"\n- A regular code review gets triggered (for example, \"@codex review\" or when a PR is opened), and you’re opted in so security review runs alongside code review\n\nOnce complete, Codex will leave suggestions, or a comment if no findings are found.\n\n\n</details>";
 
 function receiptKind(entry, head, prUrl) {
   if (!isBotComment(entry, prUrl) || entry.user.login !== "chatgpt-codex-connector[bot]") return null;
@@ -256,10 +270,11 @@ function receiptKind(entry, head, prUrl) {
   if (marker !== "<!-- codex-review-receipt:v1 -->") return null;
   const revision = "**Reviewed commit:** `" + head.slice(0, 10) + "`";
   if (parts[0] === "Codex Review: Didn't find any major issues. Hooray!" && parts[1] === revision &&
-      parts[2]?.startsWith("<details> <summary>ℹ️ About Codex in GitHub</summary>")) return "code";
+      parts.slice(2).join("\n\n") === codeHelp) return "code";
   if (parts[0] === "### 🛡️ Codex Security Review · _Automatically triggered_" && parts[2] === revision &&
       parts[1] === "Security review completed. No security issues were found in this pull request." &&
-      /^\[View security finding report\]\(https:\/\/chatgpt\.com\/codex\/cloud\/tasks\/task_[a-z0-9_]+\)$/.test(parts[3])) return "security";
+      /^\[View security finding report\]\(https:\/\/chatgpt\.com\/codex\/cloud\/tasks\/task_[a-z0-9_]+\)$/.test(parts[3]) &&
+      parts.slice(4).join("\n\n") === securityHelp) return "security";
   return null;
 }
 

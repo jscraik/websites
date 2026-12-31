@@ -264,8 +264,8 @@ function getReviews(result, repo, number) {
 function reviewComments(result, repo, number) {
   const pages = commandJson(result, GH, ["api", "--paginate", "--slurp", `repos/${repo}/issues/${number}/comments`], "Bot completion artifacts");
   if (Array.isArray(pages) && pages.every(Array.isArray)) {
-    const events = getReviews(result, repo, number).map(({ user, submitted_at }) => ({
-      user, created_at: submitted_at, updated_at: submitted_at,
+    const events = getReviews(result, repo, number).map(review => ({
+      ...review, formal: true, created_at: review.submitted_at, updated_at: review.submitted_at,
     }));
     return [...pages.flat(), ...events];
   }

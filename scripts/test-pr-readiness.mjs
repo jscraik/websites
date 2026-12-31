@@ -18,12 +18,10 @@ import {
   requiredChecks,
   rulesetApplies,
 } from "./lib/pr-readiness-boundaries.mjs";
-
 test("directory scope patterns include nested files", () => {
   assert.equal(globMatches("docs/implementation-notes/pr-readiness-gate.md", "docs/implementation-notes/"), true);
   assert.equal(globMatches("docs/implementation-notes/pr-readiness-gate.md", "docs/implementation-notes"), true);
 });
-
 test("CodeRabbit reply artifacts require exact identity, PR, head and complete supported layout", () => {
   const head = "a".repeat(40), prUrl = "https://github.com/jscraik/websites/pull/49";
   const body = `<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated reply by CodeRabbit -->\n\n> [!TIP]\n> For best results, initiate chat on the files or code changes.\n\n<details>\n<summary>🧩 Analysis chain</summary>\n\n🏁 Script executed:\n\n\`\`\`shell\ngh api repos/jscraik/websites/issues/comments/123\n\`\`\`\n\nLength of output: 5055\n\n---\n\n</details>\n\n\`@jscraik\`\n\nNo findings for ${head}.\n\n_You are interacting with an AI system._`;
@@ -75,14 +73,12 @@ test("CodeRabbit reply artifacts require exact identity, PR, head and complete s
   assert.equal(currentCodeRabbitCompletion([entry, { ...later, updated_at: entry.updated_at, created_at: entry.created_at }], head, prUrl), null);
   assert.equal(currentCodeRabbitCompletion([entry, { ...later, updated_at: "invalid" }], head, prUrl), null);
 });
-
 test("solo-maintainer human quorum can be zero without satisfying bot-review lanes", () => {
   const result = { blockers: [], reviews: { current_codex: 0, current_coderabbit: 0 } };
   checkHumanApprovals(result, [], 0, "current", (target, code) => target.blockers.push(code));
   assert.deepEqual(result.blockers, []);
   assert.deepEqual(result.reviews, { current_codex: 0, current_coderabbit: 0 });
 });
-
 test("formal review artifacts reject human impersonation, stale heads and invalid states", () => {
   const head = "a".repeat(40), prUrl = "https://github.com/jscraik/websites/pull/49";
   for (const login of ["coderabbitai[bot]", "chatgpt-codex-connector[bot]"]) {
@@ -99,7 +95,6 @@ test("formal review artifacts reject human impersonation, stale heads and invali
   }
   assert.deepEqual(currentBotReviews([], head, prUrl, "unknown"), []);
 });
-
 test("non-zero human quorum and unknown policy fail closed", () => {
   for (const required of [1, 2, undefined, -1, "0"]) {
     const result = { blockers: [] };
@@ -107,7 +102,6 @@ test("non-zero human quorum and unknown policy fail closed", () => {
     assert.equal(result.blockers.length, 1);
   }
 });
-
 test("merge needs unchanged revisions and a complete, resolved live inventory", () => {
   const repo = "jscraik/websites";
   const pr = { number: 49, url: `https://github.com/${repo}/pull/49`, headRefName: "feature",
@@ -127,7 +121,6 @@ test("merge needs unchanged revisions and a complete, resolved live inventory", 
   assert.equal(stablePullRequest(repo, pr, null), false);
   assert.equal(cleanBotVerdicts(pr, [], []), false);
 });
-
 test("Codex artifact detection rejects stale, unauthenticated and incomplete summaries", () => {
   const head = "a".repeat(40), prUrl = "https://github.com/jscraik/websites/pull/49";
   const state = { code_review: { commit_sha: head, status: "completed", has_any_findings: false, has_unresolved_findings: false } };
@@ -153,23 +146,19 @@ test("Codex artifact detection rejects stale, unauthenticated and incomplete sum
   assert.equal(currentCodexCompletion([entry, laterFinding], head, prUrl), null);
   assert.equal(currentCodexCompletion([laterFinding, entry], head, prUrl), null);
 });
-
 test("single-star patterns stay within one path segment", () => {
   assert.equal(globMatches("scripts/validate-pr-readiness.mjs", "scripts/*.mjs"), true);
   assert.equal(globMatches("scripts/lib/pr-readiness-boundaries.mjs", "scripts/*.mjs"), false);
 });
-
 test("double-star patterns cross path segments", () => {
   assert.equal(globMatches("scripts/lib/pr-readiness-boundaries.mjs", "scripts/**/*.mjs"), true);
   assert.equal(globMatches("scripts/validate-pr-readiness.mjs", "scripts/**/*.mjs"), true);
 });
-
 test("exact patterns include the path itself and its descendants", () => {
   assert.equal(globMatches("package.json", "package.json"), true);
   assert.equal(globMatches("package.json/backup", "package.json"), true);
   assert.equal(globMatches("package-lock.json", "package.json"), false);
 });
-
 test("rulesets honor all-branch, glob, and exclusion targets", () => {
   const base = { enforcement: "active", target: "branch" };
   assert.equal(rulesetApplies({ ...base, conditions: { ref_name: { include: ["~ALL"] } } }, "release/candidate"), true);
@@ -177,7 +166,6 @@ test("rulesets honor all-branch, glob, and exclusion targets", () => {
   assert.equal(rulesetApplies({ ...base, conditions: { ref_name: { include: ["~ALL"], exclude: ["release/*"] } } }, "release/candidate"), false);
   assert.equal(rulesetApplies({ ...base, conditions: { ref_name: { include: ["~DEFAULT_BRANCH"] } } }, "main"), true);
 });
-
 test("scope manifests fail closed without applying malformed fields", async () => {
   const directory = await mkdtemp(path.join(os.tmpdir(), "portfolio-pr-readiness-"));
   const scopeFile = path.join(directory, "scope.json");
@@ -207,7 +195,6 @@ test("scope manifests fail closed without applying malformed fields", async () =
   );
   await rm(directory, { recursive: true, force: true });
 });
-
 test("changed and dirty paths preserve NUL-delimited filenames exactly", () => {
   const changedResult = {};
   const changed = readChangedFiles(
@@ -230,7 +217,6 @@ test("changed and dirty paths preserve NUL-delimited filenames exactly", () => {
   );
   assert.deepEqual(dirtyResult.dirty_worktree.files, ["new name", "old name", "file -> literal"]);
 });
-
 test("required checks union active rulesets and branch protection", () => {
   const result = { blockers: [] };
   const commandJson = (_result, _command, args) => {
@@ -260,7 +246,6 @@ test("required checks union active rulesets and branch protection", () => {
   assert.equal(checks.source, "active repository ruleset + branch protection");
   assert.deepEqual(result.blockers, []);
 });
-
 test("required checks fail closed when branch protection lookup is unavailable", () => {
   const result = { blockers: [] };
   const commandJson = (_result, _command, args) => {
@@ -281,7 +266,6 @@ test("required checks fail closed when branch protection lookup is unavailable",
   assert.equal(result.blockers[0].code, "required_checks_unavailable");
   assert.equal(result.blockers[1].code, "required_checks_unconfigured");
 });
-
 test("repository rulesets are valid but do not impose branch approval policy", () => {
   const result = { blockers: [] };
   const checks = requiredChecks(result, "jscraik/portfolio", "main",
@@ -294,7 +278,6 @@ test("repository rulesets are valid but do not impose branch approval policy", (
   assert.equal(checks.requiredApprovals, 0);
   assert.deepEqual(result.blockers, []);
 });
-
 test("only an explicit unprotected-branch response permits absent protection", () => {
   for (const output of ["HTTP 404: Not Found", "HTTP 404: Resource not accessible by integration", "HTTP 404: Branch not protected"]) {
     const result = { blockers: [] };
@@ -306,7 +289,6 @@ test("only an explicit unprotected-branch response permits absent protection", (
     assert.deepEqual(result.blockers, output.includes("Branch not protected") ? [] : ["required_checks_unavailable"]);
   }
 });
-
 test("hosted approval policy preserves zero and rejects malformed counts", () => {
   for (const count of [0, -1, "0"]) {
     const result = { blockers: [] };
@@ -318,7 +300,6 @@ test("hosted approval policy preserves zero and rejects malformed counts", () =>
     assert.deepEqual(result.blockers, count === 0 ? [] : ["approval_policy_invalid"]);
   }
 });
-
 test("malformed ruleset lists cannot infer zero approvals from branch checks", () => {
   for (const payload of [{}, null, [null], [{}], [[{ id: "1" }]]]) {
     const result = { blockers: [] };
@@ -329,7 +310,6 @@ test("malformed ruleset lists cannot infer zero approvals from branch checks", (
     assert.ok(result.blockers.includes("approval_policy_invalid"));
   }
 });
-
 test("malformed ruleset detail cannot silently remove a human quorum", () => {
   for (const detail of [null, {}, { enforcement: "active", target: "branch", rules: {} }]) {
     const result = { blockers: [] };
@@ -341,7 +321,6 @@ test("malformed ruleset detail cannot silently remove a human quorum", () => {
     assert.ok(result.blockers.includes("approval_policy_invalid"));
   }
 });
-
 test("Codex split receipts need both authenticated reviews from the live quorum", () => {
   const head = "a".repeat(40), url = "https://github.com/example/site/pull/42";
   const comment = id => ({ id, updated_at: "2026-12-14T12:00:00Z", user: { id: 5, type: "Bot", login: "chatgpt-codex-connector[bot]" },
@@ -378,7 +357,6 @@ test("Codex split receipts need both authenticated reviews from the live quorum"
   for (const entries of [[code], [security], [code, security, security], [code, { ...security, user: {} }],
     [code, { ...security, body: "unrecognised" }]]) assert.equal(check(entries), null);
 });
-
 test("native summaries require the same live bot comment and a full verified check", () => {
   const head = "a".repeat(40), url = "https://github.com/example/site/pull/42";
   const body = "<!-- coderabbit-ai-generated:v1 -->\n\nAutomatic review";
@@ -411,20 +389,18 @@ function event(id, body) {
 }
 
 const entries = [
-  event(1, `<!-- codex-review-receipt:v1 -->\n\nCodex Review: Didn't find any major issues. Hooray!\n\n${revision}\n\n<details> <summary>ℹ️ About Codex in GitHub</summary>`),
-  event(2, `<!-- codex-review-receipt:v1 -->\n\n### 🛡️ Codex Security Review · _Automatically triggered_\n\nSecurity review completed. No security issues were found in this pull request.\n\n${revision}\n\n[View security finding report](https://chatgpt.com/codex/cloud/tasks/task_test)`),
+  event(1, `<!-- codex-review-receipt:v1 -->\n\nCodex Review: Didn't find any major issues. Hooray!\n\n${revision}\n\n<details> <summary>ℹ️ About Codex in GitHub</summary>\n<br/>\n\n[Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you\n- Open a pull request for review\n- Mark a draft as ready\n- Comment \"@codex review\".\n\nIf Codex has suggestions, it will comment; otherwise it will react with 👍.\n\n\n</details>`),
+  event(2, `<!-- codex-review-receipt:v1 -->\n\n### 🛡️ Codex Security Review · _Automatically triggered_\n\nSecurity review completed. No security issues were found in this pull request.\n\n${revision}\n\n[View security finding report](https://chatgpt.com/codex/cloud/tasks/task_test)\n\n_Only the user who started this review can view the report in Codex._\n\n<details> <summary>ℹ️ About Codex security reviews in GitHub</summary>\n<br/>\n\nThis is an experimental Codex feature. Security reviews are triggered when:\n- You comment \"@codex security review\"\n- A regular code review gets triggered (for example, \"@codex review\" or when a PR is opened), and you’re opted in so security review runs alongside code review\n\nOnce complete, Codex will leave suggestions, or a comment if no findings are found.\n\n\n</details>`),
   event(3, `<!-- codex-pull-request-review-summary -->\n<!-- codex-review-state:v1 ${JSON.stringify({ code_review: state, security_review: state })} -->`),
   event(4, `<!-- coderabbit-ai-generated:v1 -->\nNo actionable comments were generated in the recent review.\n<!-- final_review_risk_coverage:${JSON.stringify(coverage)} -->\nReviewing files that changed from the base of the PR and between ${base} and ${head}.`),
 ];
 const proof = liveProof(pr, entries, [check], () => head);
-
 test("direct verification reaches inventory and final clearance", () => {
   const { summary } = summarizeReviews([], pr, 0, { ...proof, before: entries }, () => entries);
   assert.equal(summary.current_codex, 1);
   assert.equal(summary.current_coderabbit, 1);
   assert.equal(cleanBotVerdicts(pr, entries, entries, proof, proof), true);
 });
-
 test("reject a changed check, unverified app, missing receipt, ambiguous revision or later concern", () => {
   for (const runs of [[], [check, check], [{ ...check, id: 9 }], [{ ...check, app: {} }],
     [{ ...check, head_sha: base }], [{ ...check, conclusion: "neutral" }]]) {
@@ -437,7 +413,6 @@ test("reject a changed check, unverified app, missing receipt, ambiguous revisio
     assert.equal(cleanBotVerdicts(pr, entries, changed, proof, liveProof(pr, changed, [check], () => head)), false);
   }
 });
-
 test("clean code cannot override a conflicting or unverified security review", () => {
   const clean = { ...state, has_any_findings: false, has_unresolved_findings: false };
   for (const security of [{ ...clean, has_any_findings: true }, { ...clean, has_unresolved_findings: true },
@@ -449,7 +424,6 @@ test("clean code cannot override a conflicting or unverified security review", (
     assert.equal(cleanBotVerdicts(pr, pair, pair, evidence, evidence), security === clean);
   }
 });
-
 test("only a newer verified full review supersedes an intervening reply", () => {
   const summary = { ...entries[3], created_at: "2026-12-01T09:59:00Z" };
   const reply = { ...event(2, "Reviews resumed"), user: summary.user, id: 88 };
@@ -461,7 +435,6 @@ test("only a newer verified full review supersedes an intervening reply", () => 
   reply.updated_at = "2026-12-01T10:00:06Z";
   assert.equal(verify(check), null);
 });
-
 test("concerns during a check and conflicting current receipts block both snapshots", () => {
   const reply = { ...event(2, "Concern"), user: entries[3].user, updated_at: "2026-12-01T10:00:03.500Z" };
   const conflict = { ...entries[0], id: 91, html_url: pr.url + "#issuecomment-91",
@@ -479,7 +452,6 @@ test("concerns during a check and conflicting current receipts block both snapsh
     assert.equal(cleanBotVerdicts(pr, items, items, evidence, evidence), false);
   }
 });
-
 test("101 review threads must be complete, distinct, stable and resolved", () => {
   const pull = { ...pr, number: 2, headRefName: "topic", baseRefName: "main", state: "OPEN", isDraft: false,
     mergeStateStatus: "CLEAN", reviewDecision: null };
@@ -495,4 +467,27 @@ test("101 review threads must be complete, distinct, stable and resolved", () =>
   assert.equal(valid([first, page([{ id: "99", isResolved: true }], false)]), false);
   first.data.repository.pullRequest.headRefOid = base;
   assert.equal(valid([first, last]), false);
+});
+
+test("a clean prefix cannot conceal trailing findings on either receipt", () => {
+  for (const index of [0, 1]) {
+    const items = entries.map((entry, i) => i === index ? { ...entry, body: entry.body + "\n\nUnresolved issue" } : entry);
+    const evidence = liveProof(pr, items, [check], () => head);
+    assert.equal(cleanBotVerdicts(pr, items, items, evidence, evidence), false);
+  }
+});
+
+test("only authenticated clean submissions during the full check are exempt", () => {
+  const time = "2026-12-01T10:00:03.500Z";
+  const review = { ...entries[3], formal: true, id: 92, html_url: pr.url + "#pullrequestreview-92", commit_id: head,
+    body: "", state: "APPROVED", submitted_at: time, created_at: time, updated_at: time };
+  const valid = patch => {
+    const items = [...entries, { ...review, ...patch }];
+    const evidence = liveProof(pr, items, [check], () => head);
+    return cleanBotVerdicts(pr, items, items, evidence, evidence);
+  };
+  assert.ok(valid({}));
+  assert.ok(valid({ state: "COMMENTED", body: "No actionable comments were generated in the recent review." }));
+  for (const patch of [{ body: "Concern" }, { state: "CHANGES_REQUESTED" }, { commit_id: base }, { id: 93 }])
+    assert.equal(valid(patch), false);
 });
