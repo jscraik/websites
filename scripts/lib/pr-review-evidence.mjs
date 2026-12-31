@@ -231,7 +231,7 @@ function nativeProof(pr, entries, runs) {
       /reviews paused|review paused|incremental review|review skipped/i.test(entry.body)) return null;
   const proof = verifiedCheck(pr, runs, entry);
   const others = entries.filter(item => item !== entry && item.user?.login === entry.user.login);
-  if (!proof || others.some(item => Math.max(Date.parse(item.created_at), Date.parse(item.updated_at)) >= proof.completed)) return null;
+  if (!proof || others.some(item => Math.max(Date.parse(item.created_at), Date.parse(item.updated_at)) >= proof.started)) return null;
   return proof;
 }
 
@@ -247,7 +247,7 @@ function verifiedCheck(pr, runs, entry) {
   const line = run.output.summary.split("\n")[2];
   if (line?.split("?")[0].replace(/\)$/, "") !== `CodeRabbit Review: [Open CodeRabbit Review](${link}`) return null;
   return { reviewed_head: pr.headRefOid, summary_url: entry.html_url, summary_body: entry.body,
-    incremental: false, check_run_id: run.id, completed };
+    incremental: false, check_run_id: run.id, started: Date.parse(run.started_at) };
 }
 
 function receiptKind(entry, head, prUrl) {
@@ -263,10 +263,19 @@ function receiptKind(entry, head, prUrl) {
   return null;
 }
 
+function conflictingReceipt(entry, head, url) {
+  if (entry?.user?.login !== "chatgpt-codex-connector[bot]" || entry.user.type !== "Bot") return false;
+  if (!entry.body?.startsWith("<!-- codex-review-receipt:v1 -->")) return false;
+  const revisions = [...entry.body.matchAll(/\*\*Reviewed commit:\*\* `([0-9a-f]{7,40})`/gi)];
+  if (revisions.length !== 1) return true;
+  return head.startsWith(revisions[0][1].toLowerCase()) && !receiptKind(entry, head, url);
+}
+
 function splitProof(pr, entries, resolve) {
   const head = pr.headRefOid, { entry: summary, security } = codexSummary(entries, head, pr.url) ?? {};
   if (!summary || summary !== latestBotEvent(entries, "chatgpt-codex-connector[bot]")) return null;
   if (!security || !consistentSecurity(security, head, true)) return null;
+  if (entries.some(item => conflictingReceipt(item, head, pr.url))) return null;
   const find = kind => entries.filter(item => item.user?.id === summary.user.id && receiptKind(item, head, pr.url) === kind);
   const code = find("code"), scan = find("security");
   if (code.length !== 1 || scan.length !== 1 || resolve(head.slice(0, 10)) !== head) return null;
@@ -276,4 +285,24 @@ function splitProof(pr, entries, resolve) {
 
 export function liveProof(pr, entries, runs, resolve) {
   return { rabbit: nativeProof(pr, entries, runs), codex: splitProof(pr, entries, resolve) };
+}
+
+/** Join GitHub cursor pages only when every page describes the same PR. */
+export function combineThreads(pages) {
+  if (!Array.isArray(pages) || !pages.length || pages.some(page => page?.errors)) return null;
+  const pulls = pages.map(page => page?.data?.repository?.pullRequest);
+  const last = pulls.at(-1), total = last?.reviewThreads?.totalCount;
+  if (!Number.isSafeInteger(total) || !pulls.every((pull, i) => samePage(pull, last, i < pulls.length - 1))) return null;
+  const nodes = pulls.flatMap(pull => pull.reviewThreads.nodes);
+  if (nodes.length !== total || nodes.some(node => !node?.id) || new Set(nodes.map(node => node.id)).size !== total) return null;
+  return { ...last, reviewThreads: { ...last.reviewThreads, nodes } };
+}
+
+function samePage(pull, last, more) {
+  const threads = pull?.reviewThreads;
+  if (!Array.isArray(threads?.nodes) || threads.pageInfo?.hasNextPage !== more) return false;
+  if (more && (!threads.pageInfo.endCursor || !threads.nodes.length)) return false;
+  const keys = ["number", "url", "headRefName", "baseRefName", "headRefOid", "baseRefOid",
+    "state", "isDraft", "mergeStateStatus", "reviewDecision"];
+  return threads.totalCount === last.reviewThreads.totalCount && keys.every(key => pull[key] === last[key]);
 }

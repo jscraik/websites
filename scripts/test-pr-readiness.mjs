@@ -394,7 +394,7 @@ test("native summaries require the same live bot comment and a full verified che
   assert.equal(currentCodeRabbitCompletion([entry], head, url), null);
 });
 
-import { liveProof, summarizeReviews } from "./lib/pr-review-evidence.mjs";
+import { combineThreads, liveProof, summarizeReviews } from "./lib/pr-review-evidence.mjs";
 
 const head = "a".repeat(40), base = "b".repeat(40);
 const pr = { headRefOid: head, baseRefOid: base, url: "https://github.com/o/r/pull/2" };
@@ -460,4 +460,32 @@ test("only a newer verified full review supersedes an intervening reply", () => 
   assert.equal(verify({ ...check, started_at: reply.created_at, completed_at: reply.created_at }), null);
   reply.updated_at = "2026-12-01T10:00:06Z";
   assert.equal(verify(check), null);
+});
+
+test("concerns during a check and conflicting current receipts block both snapshots", () => {
+  const reply = { ...event(2, "Concern"), user: entries[3].user, updated_at: "2026-12-01T10:00:03.500Z" };
+  const conflict = { ...entries[0], id: 91, html_url: pr.url + "#issuecomment-91",
+    body: entries[0].body.replace("Didn't find any major issues. Hooray!", "Found 1 major issue") };
+  for (const item of [reply, conflict]) {
+    const items = [...entries, item];
+    const evidence = liveProof(pr, items, [check], () => head);
+    assert.equal(cleanBotVerdicts(pr, items, items, evidence, evidence), false);
+  }
+});
+
+test("101 review threads must be complete, distinct, stable and resolved", () => {
+  const pull = { ...pr, number: 2, headRefName: "topic", baseRefName: "main", state: "OPEN", isDraft: false,
+    mergeStateStatus: "CLEAN", reviewDecision: null };
+  const page = (nodes, more) => ({ data: { repository: { pullRequest: { ...pull, reviewThreads: {
+    nodes, totalCount: 101, pageInfo: { hasNextPage: more, endCursor: more ? "a" : "b" } } } } } });
+  const first = page(Array.from({ length: 100 }, (_, i) => ({ id: String(i), isResolved: true })), true);
+  const last = page([{ id: "100", isResolved: true }], false);
+  const valid = pages => stablePullRequest("o/r", pull, combineThreads(pages));
+  assert.equal(valid([first, last]), true);
+  assert.equal(valid([first]), false);
+  assert.equal(valid([first, { errors: ["failed"], ...last }]), false);
+  assert.equal(valid([first, page([{ id: "100", isResolved: false }], false)]), false);
+  assert.equal(valid([first, page([{ id: "99", isResolved: true }], false)]), false);
+  first.data.repository.pullRequest.headRefOid = base;
+  assert.equal(valid([first, last]), false);
 });

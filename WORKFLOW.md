@@ -68,9 +68,7 @@ npm run validate:pr-readiness -- --phase pre-pr --base origin/main --scope-file 
 Resolve each blocker before proceeding. The pre-PR check covers ancestry,
 scope and local changes. After publication, verify the saved PR body and head,
 collect [independent review evidence](CONTRIBUTING.md#review-artifacts-requirement)
-and refresh the current-head update receipt. The global receipt takes a
-newline-separated list of exact paths. Keep it separate from the local JSON
-manifest. See the [receipt requirements](docs/implementation-notes/pr-readiness-gate.md#proof-lanes). Follow the
+and obtain current Codex and CodeRabbit verdicts. Run the
 [hosted merge check](docs/implementation-notes/pr-readiness-gate.md#hosted-command)
 before requesting a merge. A new commit requires fresh evidence.
 

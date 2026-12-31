@@ -2,7 +2,7 @@
 
 import { existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
-import { liveProof, summarizeReviews } from "./lib/pr-review-evidence.mjs";
+import { combineThreads, liveProof, summarizeReviews } from "./lib/pr-review-evidence.mjs";
 import {
   checkAncestry,
   checkDirty,
@@ -351,11 +351,11 @@ function checkLocal(result, options, pr) {
   checkDirty(result, scope, run, GIT, addBlocker);
 }
 
-const mergeQuery = `query($owner:String!, $name:String!, $number:Int!) {
+const mergeQuery = `query($owner:String!, $name:String!, $number:Int!, $endCursor:String) {
   repository(owner:$owner, name:$name) {
     pullRequest(number:$number) {
       number url state isDraft headRefOid headRefName baseRefOid baseRefName mergeStateStatus reviewDecision
-      reviewThreads(first:100) { totalCount pageInfo { hasNextPage } nodes { isResolved } }
+      reviewThreads(first:100, after:$endCursor) { totalCount pageInfo { hasNextPage endCursor } nodes { id isResolved } }
     }
   }
 }`;
@@ -372,10 +372,10 @@ function snapshot(result, pr) {
 function verifyMerge(result, pr, first) {
   const [owner, name] = result.repo.split("/");
   const last = snapshot(result, pr);
-  const args = ["api", "graphql", "-f", `query=${mergeQuery}`, "-f", `owner=${owner}`,
+  const args = ["api", "graphql", "--paginate", "--slurp", "-f", `query=${mergeQuery}`, "-f", `owner=${owner}`,
     "-f", `name=${name}`, "-F", `number=${pr.number}`];
   const response = commandJson(result, GH, args, "Final PR and review threads");
-  const current = response?.data?.repository?.pullRequest;
+  const current = combineThreads(response);
   const local = run(GIT, ["rev-parse", "HEAD"]);
   if (!local.ok || local.stdout.trim() !== pr.headRefOid) addBlocker(result, "local_head_changed", "Check out the reviewed PR head");
   if (response?.errors || !stablePullRequest(result.repo, pr, current)) addBlocker(result, "review_state_blocked", "PR changed, is not clean or lacks a complete resolved thread inventory");
