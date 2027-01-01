@@ -390,7 +390,7 @@ const entries = [
   event(4, `<!-- coderabbit-ai-generated:v1 -->\nNo actionable comments were generated in the recent review.\n<!-- final_review_risk_coverage:${JSON.stringify(coverage)} -->\nReviewing files that changed from the base of the PR and between ${base} and ${head}.`),
 ];
 test("manual receipts match only explicit clean variants", () => {
-  for (const ending of ["Nice work!", ":rocket:", "What shall we delve into next?", "Nice work! Finding"]) {
+  for (const ending of ["Nice work!", ":tada:", ":tada: Finding", ":rocket:", "What shall we delve into next?", "Nice work! Finding"]) {
     const items = entries.map(item => ({ ...item, body: item.body.replace("Hooray!", ending).replace(" · _Automatically triggered_", "") }));
     const candidate = liveProof(pr, items, [check], () => head);
     assert.equal(cleanBotVerdicts(pr, items, items, candidate, candidate), !ending.includes("Finding"));
