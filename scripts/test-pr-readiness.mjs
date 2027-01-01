@@ -510,3 +510,15 @@ test("native check inventory spans pages and rejects truncation, duplicates and 
   for (const pages of [[first], [first, { ...last, total_count: 102 }], [first, { ...last, check_runs: [{ id: 20 }] }]])
     assert.deepEqual(combineChecks(pages), []);
 });
+test("older formal review edits invalidate an otherwise clean full review", () => {
+  const submitted = "2026-12-01T09:00:00Z";
+  const older = { ...entries[3], formal: true, id: 93, html_url: pr.url + "#pullrequestreview-93",
+    commit_id: head, state: "COMMENTED", body: "Earlier review", submitted_at: submitted, created_at: submitted, updated_at: submitted };
+  const first = [...entries, older];
+  const validate = last => cleanBotVerdicts(pr, first, last, liveProof(pr, first, [check], () => head),
+    liveProof(pr, last, [check], () => head));
+  assert.ok(validate(first));
+  for (const patch of [{ body: "New concern" }, { id: 94 }, { state: "CHANGES_REQUESTED" }])
+    assert.equal(validate([...entries, { ...older, ...patch }]), false);
+  assert.equal(validate(entries), false);
+});

@@ -30,6 +30,10 @@ export function stablePullRequest(repo, pr, current) {
 
 /** Require explicit clean verdicts in two live snapshots. Review counts alone cannot clear a merge. */
 export function cleanBotVerdicts(pr, before, after, first = {}, last = {}) {
+  // REST exposes submission time only. Compare all formal reviews, including older ones.
+  const inventory = entries => JSON.stringify(entries.filter(item => item.formal).map(item =>
+    [item.id, item.user?.id, item.user?.login, item.commit_id, item.submitted_at, item.state, item.body]));
+  if (inventory(before) !== inventory(after)) return false;
   if (first.rabbit?.check_run_id !== last.rabbit?.check_run_id ||
       JSON.stringify(first.codex) !== JSON.stringify(last.codex)) return false;
   const snapshots = [[before, first], [after, last]];
