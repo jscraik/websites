@@ -282,7 +282,7 @@ function receiptKind(entry, head, prUrl) {
   const [marker, ...parts] = entry.body.split("\n\n");
   if (marker !== "<!-- codex-review-receipt:v1 -->") return null;
   const revision = "**Reviewed commit:** `" + head.slice(0, 10) + "`";
-  const cleanCode = ["Hooray!", "Nice work!", "Chef's kiss.", ":tada:", ":rocket:", "What shall we delve into next?"]
+  const cleanCode = ["Hooray!", "Nice work!", "Chef's kiss.", ":tada:", ":rocket:", "What shall we delve into next?", "Already looking forward to the next diff."]
     .some(ending => parts[0] === "Codex Review: Didn't find any major issues. " + ending);
   if (cleanCode && parts[1] === revision &&
       parts.slice(2).join("\n\n") === codeHelp) return "code";
