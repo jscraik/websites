@@ -233,11 +233,20 @@ function cleanSubmission(item, pr, run) {
   return ["No actionable comments were generated in the recent review.", `No findings for ${pr.headRefOid}.`].includes(item.body);
 }
 
+function blockedReviewStatus(body) {
+  return body.split("\n").some(line => {
+    const text = line.trim().replace(/^(?:>\s*)+/, "").replace(/^#{1,6}\s+/, "");
+    if (/^<!-- This is an auto-generated comment: (?:reviews? paused|incremental review|review skipped) by coderabbit\.ai -->$/i.test(text)) return true;
+    const label = text.replace(/^<summary>/i, "").replace(/<\/summary>$/i, "").replace(/\*\*/g, "");
+    return /^(?:reviews? paused|incremental review|review skipped)(?:[.!]?|\s*[·:]\s*.+)$/i.test(label);
+  });
+}
+
 function nativeProof(pr, entries, runs) {
   const entry = latestBotEvent(entries.filter(item => !item.formal), "coderabbitai[bot]", true);
   if (!isBotComment(entry, pr.url) || !exactCoverage(entry.body, pr)) return null;
   if (!/^No actionable comments were generated in the recent review\.$/m.test(entry.body) ||
-      /reviews paused|review paused|incremental review|review skipped/i.test(entry.body)) return null;
+      blockedReviewStatus(entry.body)) return null;
   const proof = verifiedCheck(pr, runs, entry);
   const others = entries.filter(item => item !== entry && item.user?.login === entry.user.login &&
     !cleanSubmission(item, pr, proof));

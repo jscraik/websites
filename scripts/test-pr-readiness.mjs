@@ -403,6 +403,18 @@ test("direct verification reaches inventory and final clearance", () => {
   assert.equal(summary.current_coderabbit, 1);
   assert.equal(cleanBotVerdicts(pr, entries, entries, proof, proof), true);
 });
+test("distinguish CodeRabbit status markers from walkthrough prose", () => {
+  const result = text => {
+    const events = [...entries.slice(0, 3), event(4, entries[3].body + "\n" + text)];
+    return liveProof(pr, events, [check], () => head).rabbit;
+  };
+  assert.ok(result("The policy requires a non-incremental review and explains reviews paused by the author."));
+  for (const marker of ["Reviews paused", "**Reviews paused** · [Why reviews pause](https://docs.coderabbit.ai)",
+    "<!-- This is an auto-generated comment: review paused by coderabbit.ai -->",
+    "> **Review skipped**", "Incremental review", "<summary>Incremental review</summary>"]) {
+    assert.equal(result(marker), null);
+  }
+});
 test("reject a changed check, unverified app, missing receipt, ambiguous revision or later concern", () => {
   for (const runs of [[], [check, check], [{ ...check, id: 9 }], [{ ...check, app: {} }],
     [{ ...check, head_sha: base }], [{ ...check, conclusion: "neutral" }]]) {
