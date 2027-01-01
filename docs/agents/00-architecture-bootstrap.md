@@ -91,15 +91,16 @@ Its strongest applicable count and fail-closed policy lookup are covered by
 `npm run test:pr-readiness`; independent bot-review and CI lanes remain separate.
 The local Codex artifact inventory also recognises an authenticated current-head
 completion summary. Negative fixtures reject stale, incomplete, failed or
-wrong-author summaries. Global update receipts retain final clearance authority.
+wrong-author summaries.
 Multiple current-head summaries are ambiguous even when one claims no findings;
 artifact detection must not filter away a later findings or failure summary.
 CodeRabbit's exact current-head chat reply is supported alongside formal reviews;
 its strict layout and negative fixtures live in the same readiness boundary.
-The local inventory records presence only, while the global update receipt
-checks all later concerns before permitting merge.
-The local merge phase enforces that separation by consuming the global update
-receipt with an exact repository/PR/head/base binding and hosted-state recheck.
+The merge gate compares live comments and formal reviews, rechecks the PR
+identity and resolved threads, and verifies the local checkout. See the
+[readiness checks](../implementation-notes/pr-readiness-gate.md) for the
+supported verdicts and recovery steps.
+
 The SkillsBar demo's ordered stage names, initial security states,
 next-required index, summary and symbols live in
 `src/lib/skillsbar-demo-fixtures.ts` so server markup and client enhancement use

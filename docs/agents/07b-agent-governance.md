@@ -58,17 +58,14 @@ not become an independent approval. Keep current local validation, hosted checks
 review artifacts and merge readiness as distinct evidence
 lanes.
 
-Codex's authenticated current-head completion summary is a supported review
-artifact even when no formal review submission is created. Artifact presence
-does not replace the global update receipt's verdict, reaction and concern checks.
-CodeRabbit's authenticated current-head chat reply is also a supported local
-artifact when its complete recognised layout contains an explicit no-findings
-statement. Global update receipts still own clearance and later-concern checks.
-Formal artifacts require exact bot logins/types, positive actor and review IDs,
-the current head, the exact PR review URL and an allowed review state; a human
-account with provider-like words in its name cannot satisfy either bot lane.
-The local merge gate consumes and live-revalidates the global update receipt.
-Artifact presence alone cannot produce a passing merge-readiness result.
+Run the repository readiness validator against the open PR. It checks
+authenticated Codex and CodeRabbit completion comments for the current head
+and compares them across two reads. A formal review alone cannot replace a
+clean completion comment. A later provider comment blocks clearance until a fresh verdict.
+Required checks must pass even when optional checks fail. Recheck the base and head, the merge state and all
+review threads before merge. If GitHub returns an incomplete thread list or
+a verdict changes, stop and inspect the live PR. No workstation receipt is
+required.
 
 CodeRabbit review includes the npm lockfile, authored image assets and committed
 visual snapshots through exact default-ignore overrides in `.coderabbit.yaml`.

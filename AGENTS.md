@@ -28,9 +28,7 @@ Claude Code runs it after every edit through `.claude/settings.json`. Never add 
 - For visual work, verify the affected route(s), not only the homepage hero. When a request compares against the Jose Ocando reference or site-wide presentation, inspect the relevant top-level surfaces such as /, /now, /proof, and affected work pages before closing the claim.
 
 ## Codestyle
-- For technical work, read and follow the repository-local [CODESTYLE.md](./CODESTYLE.md) and use its verification commands for the affected scope, then use the global Codex codestyle front door at `/Users/jamiecraik/dev/configs/codex/instructions/CODESTYLE.md` only as the fallback when the local file is unavailable.
-- After the front door, open only the codestyle module that matches the task surface and keep repository-specific overrides in the project override module.
-- If neither codestyle front door can be read, report codestyle guidance as blocked and continue only from discovered AGENTS.md files, local code patterns, and explicit user instructions.
+- Follow [CODESTYLE.md](./CODESTYLE.md) and its relevant project modules. Report any unavailable verification.
 
 ## GitHub community defaults
 
@@ -227,7 +225,7 @@ record it as blocked for agent execution and use the nearest safe fallback.
 - Classify delegated validation failures before remediation as introduced by current patch, pre-existing, unrelated dirty worktree, environment/tooling failure, or user-owned config drift requiring explicit approval.
 
 ## Context Ledger
-- Root: Astro portfolio purpose, dirty-worktree preservation, artifact hygiene, codestyle fallback, validation routing, Jose parity claim boundary, and compact subagent coordination rules.
+- Root: Astro portfolio purpose, dirty-worktree preservation, artifact hygiene, CODESTYLE.md and project modules, validation routing, Jose parity claim boundary, and compact subagent coordination rules.
 - Context pointers: package.json, docs/decisions/2026-07-31-freeze-jose-reference-authority.md, docs/implementation-notes/jose-parity-guardrail.md, docs/reference/jose-ocando/README.md, scripts/jose-parity-measurements.mjs, scripts/validate-page-surfaces.mjs, scripts/validate-jose-claim-boundary.mjs, scripts/smoke-pages.mjs, and tests/**.
 - Supplemental: generated screenshots, recordings, runtime cards, Playwright reports, and ad hoc artifacts unless the user explicitly asks to promote them.
 

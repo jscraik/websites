@@ -27,66 +27,29 @@ Formal bot artifacts require the exact provider login, Bot account type,
 positive actor/review IDs, current commit, exact PR review URL and an APPROVED
 or COMMENTED state. Human accounts with provider-like names, stale reviews,
 pending/dismissed reviews and requests for changes cannot fill either bot lane.
-Artifact inventory remains separate from the global verdict and concern checks.
-The local `merge` phase now executes the projected global validator with
-`--phase update --check-receipt`, bound to the exact repository, PR, head and
-base. That consumption rechecks hosted reviews, later concerns, threads and
-CI. Missing, stale, failed or mismatched receipts block local merge readiness;
-a successful artifact inventory cannot replace this clearance lane.
-The consumer's `--expected-head` argument names the PR source branch; the
-receipt's `repo.head_sha` separately binds the immutable commit. The local
-adapter checks both identities, along with the base branch and checkout root.
-The merge phase requires Python 3 and a readable
-`~/.codex/scripts/pr-readiness.py` supplied by the operator's managed Codex
-configuration (the Configs repository's canonical `codex/scripts` projection).
-This website repository does not provision that global file. The global script
-must support `--phase update --check-receipt` with the exact repository, PR,
-head and base arguments and emit the validated `pr-readiness/v1` receipt.
-The ordinary PR CI workflow does not run this operator merge phase. Any CI
-environment that runs it must provision the same trusted validator and create
-the matching update receipt first. A missing/invalid script or receipt produces
-`global_review_clearance_missing` and blocks merge; no override skips the check.
-Before the local merge command, produce the global receipt from the clean,
-published candidate. Its scope input is a newline list of exact changed paths,
-separate from this repository's JSON scope manifest:
+The merge gate compares two snapshots of GitHub comments and formal reviews.
+It requires stable clean verdicts for the current head, a complete inventory
+of resolved threads and a final head and base check. A newer provider concern
+blocks clearance. Codex can refresh its summary after a concern. CodeRabbit
+must provide a clean reply or verified full review. Re-run the gate after
+the updated verdict is visible. A missing or ambiguous verdict blocks merge.
 
-```sh
-git diff --name-only --output=.playwright-tmp/pr-scope.txt origin/main...HEAD
-python3 ~/.codex/scripts/pr-readiness.py --phase update --scope-file .playwright-tmp/pr-scope.txt --write-receipt
-```
+For `review_verdict_missing`, check both providers. Look for exactly one
+authenticated Codex summary on this PR for the full current head SHA. Its
+code review must be completed with both finding flags explicitly false.
+Unknown flags require verified split receipts. Conflicting results block clearance. Check the latest
+provider comments and formal reviews for later concerns. Resolve any findings,
+obtain a current verdict through the approved process and rerun the merge
+command after updates settle. Both snapshots must agree on the same comments,
+authors, timestamps, URLs and bodies. Passing CI alone cannot supply a verdict.
 
-Run the local merge validator with its JSON manifest only after that update
-phase passes. The consumer rechecks the live hosted state rather than trusting
-the recorded receipt alone.
-
-Codex can publish a no-findings review as its authenticated PR completion
-summary instead of a formal PR review submission. The local artifact inventory
-accepts only the exact Codex bot, PR URL and current head with a completed code
-review and explicit false finding flags. A security-only, stale, failed,
-incomplete, malformed or ambiguous summary does not count. This is artifact
-detection, not independent clearance: the global current-head update receipt
-still verifies reviewer verdicts, reaction provenance, later concerns and all
-other merge requirements before merge.
-
-For automatic CodeRabbit summaries, the merge gate first rechecks the global
-update receipt. A full bot-quorum review must identify the current commit and
-native check run. Its saved summary must match the latest authenticated bot
-comment on this PR byte for byte. An edited summary, incremental review or
-missing receipt cannot supply this evidence.
-
-CodeRabbit can also publish its result as a chat reply. The local inventory
-recognises the supported complete reply layout with the exact bot identity,
-PR comment URL and full current-head no-findings statement. Versioned headers
-and the known read-only comment-fetch trace are decoration; quoted verdicts,
-unknown analysis, appended findings and incomplete replies do not count.
-Only the latest authenticated bot event can supply that artifact. A later
-concern, incomplete response, unknown layout, invalid timestamp or tied latest
-events blocks the local inventory, including when an older comment is edited.
-The selected reply must also be newest by creation time. An edit to an older
-clean reply cannot displace a newer substantive response, while edits adding
-concerns to older comments still block the inventory.
-This inventory does not clear later concerns: the global update receipt remains
-mandatory and independently evaluates the full review history.
+For CodeRabbit, compare the authenticated reply
+with the [accepted reply fixture](../../scripts/test-pr-readiness.mjs).
+The parser expects the generated reply header, the exact sentence
+`No findings for <full SHA>.` with the current lowercase commit ID, and
+the automated AI footer. The sentence alone cannot clear the gate. Request
+a fresh provider verdict through the approved review process. Never paste
+or edit a reply to simulate provider evidence.
 
 ## Scope manifest
 
@@ -133,13 +96,29 @@ npm run validate:pr-readiness -- \
 
 The JSON output has schema `portfolio-pr-readiness/v1` and includes `ancestry`, `stack`, `reviews`, `checks`, `scope`, `dirty_worktree`, and a severity-neutral `blockers` array. A blocked result is evidence that creation or merge readiness is not established; it is not evidence that the source code itself fails its ordinary validation suite.
 
-If the Codex summary leaves both code finding flags unknown, it cannot clear the
-review. The gate can instead match separate code and security receipts when
-Dots revalidates both verdicts for the current commit. Both bot comments must
-still exist on this PR and match their distinct receipt URLs. An unknown verdict
-on either receipt keeps the gate closed. The gate reads GitHub comments before
-and after the Dots check. The summary and both receipts must retain the same
-body, author, URL, ID and edit timestamp throughout that check.
+For a native summary, require a successful CodeRabbit app check linked to
+this PR, exact base-to-head coverage and an explicit no-actionable-comments
+result. Paused, filtered and incremental reviews cannot establish clearance.
+Both reads must identify the same check and unchanged summary.
+
+For split Codex receipts, verify distinct bot comments for code and security
+against a completed summary for both reviews. Resolve the abbreviated commit
+through GitHub and require the full PR head. Reject changed or ambiguous
+receipts and newer concerns. A missing proof keeps the gate closed.
+
+## Compatibility and rollback
+
+The local gate ignores an existing `~/.codex/scripts/pr-readiness.py`.
+Operators can leave it installed. This gate no longer requires
+`--write-receipt`. Native summaries and separate receipts need independent
+proof before they can be accepted. Keep the gate closed when proof is missing.
+
+For a squash merge, obtain the merge SHA from the merged PR, then run
+`git fetch origin main`, `git switch -c revert-readiness origin/main` and
+`git revert -S <merge-sha>`. Review the entire diff, including dependency
+changes, and submit it through a regular PR. The previous gate reports
+`global_review_clearance_missing` when the old verifier or its receipt is
+unavailable. Check the result before relying on the restored workflow.
 
 ## Failure policy
 

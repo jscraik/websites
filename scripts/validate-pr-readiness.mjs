@@ -2,14 +2,13 @@
 
 import { existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
-import { homedir } from "node:os";
-import { join } from "node:path";
-import { summarizeReviews } from "./lib/pr-review-evidence.mjs";
+import { combineChecks, combineThreads, liveProof, summarizeReviews } from "./lib/pr-review-evidence.mjs";
 import {
   checkAncestry,
   checkDirty,
   checkHumanApprovals,
-  checkGlobalReviewReceipt,
+  stablePullRequest,
+  cleanBotVerdicts,
   checkScope,
   checkTrackedHead,
   loadScope,
@@ -257,13 +256,19 @@ function checkStackParent(result, repo, pr, defaultBranch) {
 
 function getReviews(result, repo, number) {
   const payload = commandJson(result, GH, ["api", "--paginate", "--slurp", `repos/${repo}/pulls/${number}/reviews`], `PR #${number} reviews`);
-  if (!Array.isArray(payload)) return [];
-  return payload.flatMap((page) => (Array.isArray(page) ? page : [page]));
+  if (Array.isArray(payload) && payload.every(Array.isArray)) return payload.flat();
+  addBlocker(result, "review_inventory_invalid", "Expected pages of formal reviews");
+  return [];
 }
 
 function reviewComments(result, repo, number) {
   const pages = commandJson(result, GH, ["api", "--paginate", "--slurp", `repos/${repo}/issues/${number}/comments`], "Bot completion artifacts");
-  if (Array.isArray(pages) && pages.every(Array.isArray)) return pages.flat();
+  if (Array.isArray(pages) && pages.every(Array.isArray)) {
+    const events = getReviews(result, repo, number).map(review => ({
+      ...review, formal: true, created_at: review.submitted_at, updated_at: review.submitted_at,
+    }));
+    return [...pages.flat(), ...events];
+  }
   addBlocker(result, "review_artifacts_invalid", "Bot comment inventory must contain pages of comments");
   return [];
 }
@@ -346,15 +351,44 @@ function checkLocal(result, options, pr) {
   checkDirty(result, scope, run, GIT, addBlocker);
 }
 
+const mergeQuery = `query($owner:String!, $name:String!, $number:Int!, $endCursor:String) {
+  repository(owner:$owner, name:$name) {
+    pullRequest(number:$number) {
+      number url state isDraft headRefOid headRefName baseRefOid baseRefName mergeStateStatus reviewDecision
+      reviewThreads(first:100, after:$endCursor) { totalCount pageInfo { hasNextPage endCursor } nodes { id isResolved } }
+    }
+  }
+}`;
+
+function snapshot(result, pr) {
+  const entries = reviewComments(result, result.repo, pr.number);
+  const root = `repos/${result.repo}/commits/`;
+  const data = commandJson(result, GH, ["api", "--paginate", "--slurp", root + pr.headRefOid + "/check-runs?filter=latest&per_page=100"], "Review checks");
+  const runs = combineChecks(data);
+  const resolve = id => commandJson(result, GH, ["api", root + id], "Review revision")?.sha;
+  return { entries, ...liveProof(pr, entries, runs, resolve) };
+}
+
+function verifyMerge(result, pr, first) {
+  const [owner, name] = result.repo.split("/");
+  const last = snapshot(result, pr);
+  const args = ["api", "graphql", "--paginate", "--slurp", "-f", `query=${mergeQuery}`, "-f", `owner=${owner}`,
+    "-f", `name=${name}`, "-F", `number=${pr.number}`];
+  const response = commandJson(result, GH, args, "Final PR and review threads");
+  const current = combineThreads(response);
+  const local = run(GIT, ["rev-parse", "HEAD"]);
+  if (!local.ok || local.stdout.trim() !== pr.headRefOid) addBlocker(result, "local_head_changed", "Check out the reviewed PR head");
+  if (response?.errors || !stablePullRequest(result.repo, pr, current)) addBlocker(result, "review_state_blocked", "PR changed, is not clean or lacks a complete resolved thread inventory");
+  if (!cleanBotVerdicts(pr, first.entries, last.entries, first, last)) addBlocker(result, "review_verdict_missing", "Both providers must report stable clean verdicts for this revision");
+}
+
 function checkHosted(result, options, pr) {
   checkStackParent(result, result.repo, pr, result.default_branch);
   const required = requiredChecks(result, result.repo, result.default_branch, run, GH, commandJson, parseJson, addBlocker);
   checkChecks(result, result.repo, pr, result.default_branch, required);
-  const before = options.phase === "merge" ? reviewComments(result, result.repo, pr.number) : [];
-  const evidence = options.phase === "merge"
-    ? checkGlobalReviewReceipt(result, pr, run, "python3", join(homedir(), ".codex/scripts/pr-readiness.py"), addBlocker)
-    : null;
-  checkReviews(result, result.repo, pr, required.requiredApprovals, { ...evidence, before });
+  const first = snapshot(result, pr);
+  checkReviews(result, result.repo, pr, required.requiredApprovals, { ...first, before: first.entries });
+  if (options.phase === "merge") verifyMerge(result, pr, first);
 }
 
 function evaluate(options) {
