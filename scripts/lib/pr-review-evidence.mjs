@@ -23,7 +23,10 @@ export function stablePullRequest(repo, pr, current) {
   if (!keys.every(key => pr[key] && pr[key] === current[key])) return false;
   if (current.state !== "OPEN" || current.isDraft !== false || !["CLEAN", "UNSTABLE"].includes(current.mergeStateStatus)) return false;
   if (![null, "APPROVED"].includes(current.reviewDecision)) return false;
-  const threads = current.reviewThreads;
+  return allThreadsResolved(current.reviewThreads);
+}
+
+function allThreadsResolved(threads) {
   return threads?.pageInfo?.hasNextPage === false && Array.isArray(threads.nodes) &&
     threads.totalCount === threads.nodes.length && threads.nodes.every(thread => thread?.isResolved === true);
 }
@@ -258,19 +261,25 @@ function nativeProof(pr, entries, runs) {
   return proof;
 }
 
+function completedReviewWindow(run, entry) {
+  const started = Date.parse(run.started_at), completed = Date.parse(run.completed_at);
+  if (!Number.isFinite(started) || !Number.isFinite(completed) ||
+      Date.parse(entry.updated_at) < started || started > completed) return null;
+  return { started, completed };
+}
+
 function verifiedCheck(pr, runs, entry) {
   const matches = runs.filter(run => run?.app?.id === 347564 && run.app.slug === "coderabbitai" && run.name === "CodeRabbit");
   const [run] = matches;
   if (matches.length !== 1 || run.head_sha !== pr.headRefOid || run.status !== "completed" ||
       run.conclusion !== "success" || !run.output?.summary?.startsWith("Result: Success - Review completed\n")) return null;
-  const completed = Date.parse(run.completed_at);
-  if (!Number.isFinite(completed) || Date.parse(entry.updated_at) < Date.parse(run.started_at) ||
-      !Number.isFinite(Date.parse(run.started_at)) || Date.parse(run.started_at) > completed) return null;
+  const window = completedReviewWindow(run, entry);
+  if (!window) return null;
   const link = pr.url.replace("https://github.com/", "https://app.coderabbit.ai/change-stack/");
   const line = run.output.summary.split("\n")[2];
   if (line?.split("?")[0].replace(/\)$/, "") !== `CodeRabbit Review: [Open CodeRabbit Review](${link}`) return null;
   return { reviewed_head: pr.headRefOid, summary_url: entry.html_url, summary_body: entry.body,
-    incremental: false, check_run_id: run.id, started: Date.parse(run.started_at), completed };
+    incremental: false, check_run_id: run.id, ...window };
 }
 
 // The optional help text must match the complete provider footer, including its closing tag.
@@ -282,10 +291,14 @@ function receiptKind(entry, head, prUrl) {
   const [marker, ...parts] = entry.body.split("\n\n");
   if (marker !== "<!-- codex-review-receipt:v1 -->") return null;
   const revision = "**Reviewed commit:** `" + head.slice(0, 10) + "`";
-  const cleanCode = ["Hooray!", "Nice work!", "Chef's kiss.", ":tada:", ":rocket:", "What shall we delve into next?"]
+  const cleanCode = ["Hooray!", "Nice work!", "Chef's kiss.", ":tada:", ":rocket:", "What shall we delve into next?", "Already looking forward to the next diff."]
     .some(ending => parts[0] === "Codex Review: Didn't find any major issues. " + ending);
   if (cleanCode && parts[1] === revision &&
       parts.slice(2).join("\n\n") === codeHelp) return "code";
+  return securityReceiptKind(parts, revision);
+}
+
+function securityReceiptKind(parts, revision) {
   const securityTitles = ["### 🛡️ Codex Security Review", "### 🛡️ Codex Security Review · _Automatically triggered_"];
   if (securityTitles.includes(parts[0]) && parts[2] === revision &&
       parts[1] === "Security review completed. No security issues were found in this pull request." &&
